@@ -265,6 +265,8 @@
   .pill:hover { border-color: var(--rose-border); color: var(--rose-deep); }
   .pill.active { background: var(--rose); border-color: var(--rose); color: #ffffff; }
   .pill.pill-mint.active { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+  .pill.pill-lilac:hover { border-color: var(--lilac-border); color: var(--lilac-deep); }
+  .pill.pill-lilac.active { background: var(--lilac); border-color: var(--lilac); color: #ffffff; }
 
   /* Card Grid */
   .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(268px, 1fr)); gap: 14px; }
@@ -491,6 +493,25 @@
   }
   .hide-zh .item-tile:hover .tile-meaning,
   .hide-zh .item-tile.peek .tile-meaning {
+    filter: blur(0);
+  }
+  .hide-en .tile-word {
+    filter: blur(7px);
+    user-select: none;
+    transition: filter 0.18s ease;
+  }
+  .hide-en .tile-ipa {
+    filter: blur(5.5px);
+    user-select: none;
+    transition: filter 0.18s ease;
+  }
+  .hide-en .tile-meaning {
+    color: var(--text);
+  }
+  .hide-en .item-tile:hover .tile-word,
+  .hide-en .item-tile.peek .tile-word,
+  .hide-en .item-tile:hover .tile-ipa,
+  .hide-en .item-tile.peek .tile-ipa {
     filter: blur(0);
   }
 
@@ -785,6 +806,7 @@ let searchQuery = '';
 let typeFilter = 'all';
 let onlyUnlearned = false;
 let hideZh = false;
+let hideEn = false;
 let lastListScrollY = 0;
 let collapsedSemesters = { '上册': false, '下册': false };
 
@@ -1064,10 +1086,11 @@ function renderSidebar() {
 
 function setTypeFilter(val) { typeFilter = val; renderMain(); }
 function toggleOnlyUnlearned() { onlyUnlearned = !onlyUnlearned; renderMain(); }
-function toggleHideZh() { hideZh = !hideZh; renderMain(); }
+function toggleHideZh() { hideZh = !hideZh; if (hideZh) hideEn = false; renderMain(); }
+function toggleHideEn() { hideEn = !hideEn; if (hideEn) hideZh = false; renderMain(); }
 function onSearchInput(el) { searchQuery = el.value; renderGridOnly(); }
 function clearSearch() { searchQuery = ''; const i = document.getElementById('searchInput'); if (i) i.value = ''; renderGridOnly(); }
-function resetUnitFilters() { searchQuery = ''; typeFilter = 'all'; onlyUnlearned = false; hideZh = false; renderMain(); }
+function resetUnitFilters() { searchQuery = ''; typeFilter = 'all'; onlyUnlearned = false; hideZh = false; hideEn = false; renderMain(); }
 
 function renderUnitListPage() {
   const unitInfo = activeUnit === 'all' ? null : UNIT_LIST.find(u => u.unit === activeUnit);
@@ -1142,10 +1165,11 @@ function renderUnitListPage() {
           <button class="pill ${typeFilter === 'phrase' ? 'active' : ''}" onclick="setTypeFilter('phrase')">短语</button>
           <button class="pill pill-mint ${onlyUnlearned ? 'active' : ''}" onclick="toggleOnlyUnlearned()">未掌握</button>
           <button class="pill ${hideZh ? 'active' : ''}" onclick="toggleHideZh()" title="悬停卡片即可偷看中文">${hideZh ? '已遮住中文' : '遮住中文自测'}</button>
+          <button class="pill pill-lilac ${hideEn ? 'active' : ''}" onclick="toggleHideEn()" title="悬停卡片即可偷看英文与音标">${hideEn ? '已遮住英文' : '遮住英文自测'}</button>
         </div>
       </div>
     </section>
-    <section id="wordGrid" class="card-grid ${hideZh ? 'hide-zh' : ''}"></section>
+    <section id="wordGrid" class="card-grid${hideZh ? ' hide-zh' : ''}${hideEn ? ' hide-en' : ''}"></section>
   `;
   renderGridOnly();
 }
