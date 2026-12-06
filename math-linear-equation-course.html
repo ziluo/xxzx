@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>一元一次方程专项教辅课（浙教版七上）· Grade 7 Math</title>
+<style>
+  :root {
+    --bg: #faf8f7;
+    --surface: #ffffff;
+    --sidebar-bg: #ffffff;
+    --subtle-bg: #f6f2f3;
+    --text: #2c262d;
+    --text-sub: #5f5563;
+    --text-muted: #938896;
+
+    --rose: #d97288;
+    --rose-deep: #be566d;
+    --rose-soft: #fcf1f4;
+    --rose-border: #f3d6de;
+
+    --lilac: #8879c4;
+    --lilac-deep: #6b5cae;
+    --lilac-soft: #f5f3fb;
+    --lilac-border: #e3ddf4;
+
+    --mint: #4a9d7c;
+    --mint-deep: #377f63;
+    --mint-soft: #f0f9f5;
+    --mint-border: #cdeae0;
+
+    --amber: #c9863c;
+    --amber-soft: #fdf9f0;
+    --amber-border: #f3e4c6;
+
+    --sky: #5593b8;
+    --sky-soft: #f2f8fc;
+    --sky-border: #d5e7f2;
+
+    --border: #ede7e9;
+    --border-hover: #dfc9d0;
+    --shadow-sm: 0 1px 3px rgba(60, 40, 50, 0.04);
+    --shadow-md: 0 6px 20px rgba(60, 40, 50, 0.06);
+    --sidebar-w: 276px;
+    --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.72; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+  button, input { font-family: inherit; color: inherit; }
+  a { text-decoration: none; color: inherit; }
+
+  .app-layout { display: flex; min-height: 100vh; }
+
+  /* Sidebar */
+  .sidebar {
+    width: var(--sidebar-w); flex-shrink: 0; background: var(--sidebar-bg);
+    border-right: 1px solid var(--border); height: 100vh; position: sticky; top: 0;
+    display: flex; flex-direction: column; z-index: 50; transition: transform 0.24s ease;
+  }
+  .sidebar-brand {
+    padding: 18px 16px 16px;
+    background: linear-gradient(150deg, #f6f3fc 0%, #fdf3f6 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .subject-tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-bottom: 14px;
+    background: rgba(255, 255, 255, 0.85); border: 1px solid var(--border); padding: 3px; border-radius: 10px;
+  }
+  .subject-tab { text-align: center; font-size: 0.75rem; font-weight: 600; padding: 5px 2px; border-radius: 7px; color: var(--text-sub); transition: all 0.16s; }
+  .subject-tab:hover { color: var(--lilac-deep); background: rgba(136, 121, 196, 0.1); }
+  .subject-tab.current { background: var(--lilac); color: #ffffff; font-weight: 700; }
+
+  .brand-title { font-size: 1.04rem; font-weight: 700; color: var(--text); }
+  .brand-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+  .sidebar-progress { margin-top: 12px; background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+  .sp-top { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 600; color: var(--text-sub); }
+  .sp-top span:last-child { color: var(--lilac-deep); font-weight: 700; }
+  .sp-bar { height: 5px; background: #f3ebee; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .sp-fill { height: 100%; background: linear-gradient(90deg, var(--lilac), var(--rose)); border-radius: 999px; transition: width 0.3s ease; }
+
+  .sidebar-scroll { flex: 1; overflow-y: auto; padding: 14px 12px 24px; display: flex; flex-direction: column; gap: 5px; }
+  .nav-btn {
+    width: 100%; border: 1px solid transparent; background: transparent; border-radius: 10px;
+    padding: 9px 11px; text-align: left; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    transition: all 0.14s ease;
+  }
+  .nav-btn:hover { background: var(--subtle-bg); }
+  .nav-btn.active { background: var(--lilac-soft); border-color: var(--lilac-border); }
+  .nav-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .nav-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .nav-text { font-size: 0.83rem; font-weight: 600; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nav-btn.active .nav-text { color: var(--lilac-deep); font-weight: 700; }
+  .nav-badge { font-size: 0.7rem; font-weight: 700; background: var(--subtle-bg); color: var(--text-muted); padding: 1px 7px; border-radius: 999px; flex-shrink: 0; }
+  .nav-badge.done { background: var(--mint-soft); color: var(--mint-deep); }
+  .nav-sep { height: 1px; background: var(--border); margin: 8px 4px; }
+  .back-math-link {
+    display: block; text-align: center; margin-top: 8px; padding: 8px 10px;
+    border-radius: 10px; border: 1px dashed var(--border-hover); background: var(--bg);
+    font-size: 0.8rem; font-weight: 600; color: var(--text-sub); transition: all 0.14s;
+  }
+  .back-math-link:hover { border-color: var(--lilac); color: var(--lilac-deep); background: var(--lilac-soft); }
+
+  /* Mobile bar */
+  .mobile-bar {
+    display: none; position: sticky; top: 0; z-index: 40;
+    background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border); padding: 11px 16px;
+    align-items: center; justify-content: space-between;
+  }
+  .menu-toggle { border: 1px solid var(--border); background: var(--bg); font-weight: 600; font-size: 0.82rem; padding: 5px 12px; border-radius: 8px; cursor: pointer; }
+  .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(44, 38, 45, 0.28); z-index: 45; }
+  .sidebar-backdrop.show { display: block; }
+
+  /* Main */
+  .main-area { flex: 1; min-width: 0; padding: 26px 32px 72px; max-width: 1040px; margin: 0 auto; width: 100%; }
+  .fade-in { animation: fadeSlide 0.2s ease; }
+  @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero-card {
+    background: linear-gradient(135deg, #f7f4fd 0%, #fdf4f6 55%, #f2f9f6 100%);
+    border: 1px solid var(--border); border-radius: 20px; padding: 24px 26px;
+    box-shadow: var(--shadow-sm); margin-bottom: 20px; position: relative; overflow: hidden;
+  }
+  .hero-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--lilac), var(--rose), var(--mint)); }
+  .hero-card h1 { font-size: clamp(1.3rem, 2.5vw, 1.72rem); font-weight: 800; color: var(--text); line-height: 1.3; }
+  .hero-sub { font-size: 0.9rem; color: var(--text-sub); margin-top: 6px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+  .tag { font-size: 0.74rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .tag-lilac { background: var(--lilac-soft); color: var(--lilac-deep); border: 1px solid var(--lilac-border); }
+  .tag-rose { background: var(--rose-soft); color: var(--rose-deep); border: 1px solid var(--rose-border); }
+  .tag-mint { background: var(--mint-soft); color: var(--mint-deep); border: 1px solid var(--mint-border); }
+  .tag-amber { background: var(--amber-soft); color: #9c6222; border: 1px solid var(--amber-border); }
+
+  /* Panels */
+  .section-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 20px 22px; box-shadow: var(--shadow-sm); margin-bottom: 16px;
+  }
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .sec-h2 { font-size: 1.04rem; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 8px; }
+  .sec-badge { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--lilac-soft); color: var(--lilac-deep); }
+
+  .pain-box {
+    background: var(--amber-soft); border: 1px solid var(--amber-border); border-left: 4px solid var(--amber);
+    border-radius: 12px; padding: 13px 16px; font-size: 0.92rem; color: #7a4f1f; margin-bottom: 16px;
+  }
+  .svg-frame { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 8px; overflow: hidden; }
+  .svg-frame svg { display: block; width: 100%; height: auto; max-height: 220px; }
+
+  .kp-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .kp-list li {
+    background: var(--mint-soft); border: 1px solid var(--mint-border); border-radius: 11px;
+    padding: 10px 14px; font-size: 0.93rem; color: var(--text);
+  }
+
+  /* Translator flashcards */
+  .trans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 11px; }
+  .trans-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 13px;
+    padding: 13px 15px; cursor: pointer; transition: all 0.16s ease;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .trans-card:hover { border-color: var(--lilac); background: #ffffff; box-shadow: var(--shadow-sm); }
+  .trans-cn { font-size: 0.91rem; font-weight: 700; color: var(--text); }
+  .trans-ans {
+    display: none; background: var(--rose-soft); border: 1px solid var(--rose-border);
+    border-radius: 9px; padding: 8px 11px;
+  }
+  .trans-card.open .trans-ans { display: block; }
+  .trans-math { font-family: var(--mono); font-size: 0.98rem; font-weight: 800; color: var(--rose-deep); }
+  .trans-tip { font-size: 0.8rem; color: var(--text-sub); margin-top: 3px; }
+  .trans-cta { font-size: 0.76rem; font-weight: 700; color: var(--lilac-deep); }
+
+  /* Worked Examples */
+  .ex-card {
+    background: var(--bg); border: 1px solid var(--lilac-border); border-radius: 15px;
+    padding: 17px 19px; margin-bottom: 14px;
+  }
+  .ex-card:last-child { margin-bottom: 0; }
+  .ex-title { font-size: 0.94rem; font-weight: 800; color: var(--lilac-deep); margin-bottom: 6px; }
+  .ex-q { font-size: 0.97rem; font-weight: 700; color: var(--text); background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; margin-bottom: 11px; }
+  .detective-box {
+    background: var(--sky-soft); border: 1px solid var(--sky-border); border-radius: 11px;
+    padding: 11px 14px; margin-bottom: 10px;
+  }
+  .detective-head { font-size: 0.82rem; font-weight: 800; color: #3a6e8f; margin-bottom: 6px; }
+  .detective-list { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 0.89rem; color: var(--text); }
+  .sol-box {
+    background: #ffffff; border: 1px solid var(--mint-border); border-left: 3.5px solid var(--mint);
+    border-radius: 10px; padding: 11px 14px; font-size: 0.9rem; white-space: pre-line; color: var(--text);
+  }
+  .sol-ans { margin-top: 8px; font-weight: 800; color: var(--mint-deep); font-size: 0.93rem; }
+
+  /* Practice Problems with Progressive Hints */
+  .prac-card {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 15px;
+    padding: 16px 18px; margin-bottom: 12px; transition: border-color 0.15s;
+  }
+  .prac-card.done { border-color: var(--mint-border); background: #fbfefd; }
+  .prac-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .prac-q { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 11px; }
+  .hint-bar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .hint-btn {
+    border: 1px solid var(--border); background: var(--bg); color: var(--text-sub);
+    font-size: 0.8rem; font-weight: 600; padding: 5px 12px; border-radius: 8px;
+    cursor: pointer; transition: all 0.14s;
+  }
+  .hint-btn:hover { border-color: var(--lilac); color: var(--lilac-deep); background: var(--lilac-soft); }
+  .hint-btn.active { background: var(--lilac); color: #ffffff; border-color: var(--lilac); }
+  .hint-btn.btn-sol.active { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+  .done-chk {
+    border: 1px solid var(--border); background: #ffffff; color: var(--text-sub);
+    font-size: 0.78rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; cursor: pointer;
+    transition: all 0.14s;
+  }
+  .done-chk.checked { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+
+  .hint-panel { display: none; margin-top: 9px; padding: 10px 13px; border-radius: 10px; font-size: 0.88rem; }
+  .hint-panel.open { display: block; }
+  .hp-1 { background: var(--amber-soft); border: 1px solid var(--amber-border); color: #7a4f1f; }
+  .hp-2 { background: var(--sky-soft); border: 1px solid var(--sky-border); color: #2b5470; }
+  .hp-3 { background: var(--mint-soft); border: 1px solid var(--mint-border); color: var(--text); white-space: pre-line; }
+
+  /* Overview Grid */
+  .lesson-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .lesson-tile {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px; box-shadow: var(--shadow-sm); cursor: pointer;
+    display: flex; flex-direction: column; gap: 8px; position: relative; overflow: hidden;
+    transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+  }
+  .lesson-tile::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: var(--accent, var(--lilac)); }
+  .lesson-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--border-hover); }
+  .lesson-tile-title { font-size: 1rem; font-weight: 800; color: var(--text); line-height: 1.4; }
+  .lesson-tile-goal { font-size: 0.84rem; color: var(--text-sub); }
+  .lesson-tile-foot { margin-top: auto; padding-top: 8px; border-top: 1px solid #f4eff1; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; }
+
+  /* Quiz */
+  .quiz-card { background: #ffffff; border: 1px solid var(--border); border-radius: 15px; padding: 16px 18px; margin-bottom: 12px; }
+  .quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; margin-top: 10px; }
+  .q-opt {
+    border: 1px solid var(--border); background: var(--bg); border-radius: 10px;
+    padding: 9px 12px; font-size: 0.9rem; font-weight: 600; text-align: left; cursor: pointer;
+    display: flex; align-items: center; gap: 8px; transition: all 0.14s;
+  }
+  .q-opt:hover:not(:disabled) { border-color: var(--lilac); background: var(--lilac-soft); color: var(--lilac-deep); }
+  .q-opt.sel { border-color: var(--lilac); background: var(--lilac-soft); color: var(--lilac-deep); }
+  .q-opt.right { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-deep); }
+  .q-opt.wrong { border-color: #d65a6e; background: #fdf0f2; color: #b83b50; }
+  .q-key { width: 22px; height: 22px; border-radius: 6px; background: #ffffff; border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; flex-shrink: 0; }
+  .primary-btn { border: none; background: var(--lilac); color: #ffffff; font-size: 0.92rem; font-weight: 700; padding: 10px 22px; border-radius: 10px; cursor: pointer; transition: background 0.15s; }
+  .primary-btn:hover { background: var(--lilac-deep); }
+  .ghost-btn { border: 1px solid var(--border); background: #ffffff; color: var(--text-sub); font-size: 0.86rem; font-weight: 600; padding: 9px 16px; border-radius: 10px; cursor: pointer; }
+  .ghost-btn:hover { border-color: var(--rose); color: var(--rose-deep); background: var(--rose-soft); }
+
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .pager-btn { border: 1px solid var(--border); background: #ffffff; border-radius: 13px; padding: 13px 16px; cursor: pointer; text-align: left; box-shadow: var(--shadow-sm); transition: all 0.14s; }
+  .pager-btn.next { text-align: right; }
+  .pager-btn:hover:not(:disabled) { border-color: var(--lilac); background: var(--lilac-soft); }
+  .pager-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .pager-dir { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+  .pager-name { font-size: 0.94rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+
+  @media (max-width: 900px) {
+    .mobile-bar { display: flex; }
+    .sidebar { position: fixed; left: 0; top: 0; bottom: 0; transform: translateX(-100%); box-shadow: 8px 0 28px rgba(44, 38, 45, 0.14); }
+    .sidebar.open { transform: translateX(0); }
+    .main-area { padding: 18px 14px 56px; }
+    .pager { grid-template-columns: 1fr; }
+    .pager-btn.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-toggle" onclick="toggleSidebar(true)">课程目录</button>
+  <strong style="font-size:0.94rem;">一元一次方程 · 专项教辅课</strong>
+  <span id="mobileProg" style="font-size:0.8rem;color:var(--lilac-deep);font-weight:700;">0%</span>
+</div>
+<div class="sidebar-backdrop" id="backdrop" onclick="toggleSidebar(false)"></div>
+
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="subject-tabs">
+        <a class="subject-tab" href="index.html">首页</a>
+        <a class="subject-tab" href="grade7-english.html">英语</a>
+        <a class="subject-tab current" href="grade7-math.html">数学</a>
+        <a class="subject-tab" href="grade7-science.html">科学</a>
+      </div>
+      <div class="brand-title">一元一次方程 · 专项突破课</div>
+      <div class="brand-sub">浙教版七上第5章 · 6讲阶梯教辅</div>
+      <div class="sidebar-progress">
+        <div class="sp-top">
+          <span>巩固题通关进度</span>
+          <span id="sidebarProgText">0 / 18</span>
+        </div>
+        <div class="sp-bar"><div class="sp-fill" id="sidebarProgFill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="sidebar-scroll" id="sidebarNav"></div>
+  </aside>
+
+  <main class="main-area" id="mainArea"></main>
+</div>
+
+<script>
+const COURSE = {"meta":{"title":"一元一次方程 · 从“没思路”到“秒列方程”专项教辅课","subtitle":"浙教版七年级上册第5章 · 6 讲手把手引导 + 12 道精讲母题 + 18 道分级巩固题 + 综合诊断","audience":"专为“读完题发呆、找不到等量关系、解方程总粗心”的七年级同学设计"},"translatorCards":[{"cn":"女生人数比男生人数 x 的 2 倍少 15 人","math":"2x − 15","tip":"抓顺序：先算“的 2 倍”（2x），再“少 15”（−15）"},{"cn":"商品原价 x 元，先提价 40%，再打八折","math":"1.4x × 0.8 = 1.12x","tip":"提价 40% 是 (1+40%)x = 1.4x；打八折是乘 0.8"},{"cn":"静水速度 x km/h，水流速度 3 km/h，逆水航行 6 小时路程","math":"6(x − 3)","tip":"逆水被水推着走，速度 = 静水速 − 水速，记得加括号！"},{"cn":"甲、乙共买 9 件文具，甲买了 x 件，乙买了多少件？","math":"9 − x","tip":"和为定值时，另一部分永远 = 总数 − x"},{"cn":"1 个螺钉配 2 个螺母，生产螺钉 a 个、螺母 b 个刚好配套","math":"b = 2a","tip":"口诀“谁少乘谁”：螺钉少，把螺钉数乘 2 才等于螺母数！"},{"cn":"月用水 x 吨（超过 20 吨），前 20 吨 3 元/吨，超出部分 4.5 元/吨","math":"60 + 4.5(x − 20)","tip":"分段计费切记：高价单价只乘“超出部分 (x − 20)”！"}],"lessons":[{"id":1,"badge":"第 1 讲 · 破冰心法","title":"为什么总找不到思路？掌握「找等号」万能四步法","goal":"解决“读完应用题大脑空白、不知设谁、列不出方程”的头号痛点","painPoint":"很多同学拿到应用题就想直接用小学算术一步步倒推，结果绕晕了。初中方程的超级优势是**「顺着题意讲故事」**：把不知道的量直接叫作 x，让 x 像真数字一样参与运算！","svg":"four_steps","keyPoints":["【第一步：圈出“问题”，定下 x】大多数题目“问什么就设什么为 x”；如果有两个未知数（如男生和女生），设其中较小的或作基准的那个为 x，另一个用含 x 的式子表示。","【第二步：打开“隐形等号雷达”】方程的核心就是一个“=”号！在题目里专门找这 4 类词：① 显性词（共、合计、相等、一样多、正好）；② 比较词（比…多/少、是…的几倍）；③ 不变量（总数不变、路程不变、钱数不变）；④ 公式（路程=速度×时间、总价=单价×数量）。","【第三步：左右翻译列方程】把“=”号左边和右边分别翻译成含 x 的代数式，连起来就是方程！","【第四步：求解并“生活验算”】解出 x 后代入原题验证：人数是不是整数？加起来对不对？"],"examples":[{"title":"母题 1：和差倍分（学会用“比较句”表示第二个量，用“总数句”列方程）","q":"某班共有学生 48 人，其中女生人数比男生人数的 2 倍少 15 人，求这个班男、女生各有多少人？","detective":["① 设谁为 x？题目说“女生比男生…”，男生是基准，设男生有 x 人。","② 怎么表示女生？顺着“比男生人数的 2 倍少 15 人”翻译 → 女生有 (2x − 15) 人。","③ 等号藏在哪？第一句“共有学生 48 人” → 男生人数 + 女生人数 = 48！"],"solution":"设男生有 x 人，则女生有 (2x − 15) 人。\n依题意列方程：x + (2x − 15) = 48\n去括号合并：3x − 15 = 48\n移项得：3x = 63\n解得：x = 21\n女生人数：2 × 21 − 15 = 27（人）。\n检验：21 + 27 = 48，且 27 = 2×21 − 15，完全符合题意。","ans":"男生 21 人，女生 27 人。"},{"title":"母题 2：鸡兔同笼 / 购物问题（一个条件表示数量，另一个条件列总价方程）","q":"小明用 65 元在文具店买了笔记本和钢笔共 9 件，已知笔记本每本 5 元，钢笔每支 10 元，小明买了笔记本和钢笔各多少件？","detective":["① 有两个条件：“共 9 件”和“共用 65 元”，分工明确：一个用来设未知数，另一个用来列方程！","② 设钢笔买了 x 支，用“共 9 件”表示笔记本：笔记本买了 (9 − x) 本。","③ 用“共用 65 元”找等号：钢笔总价 + 笔记本总价 = 65！"],"solution":"设买了钢笔 x 支，则买了笔记本 (9 − x) 本。\n依题意列方程：10x + 5(9 − x) = 65\n去括号：10x + 45 − 5x = 65\n合并移项：5x = 20\n解得：x = 4\n笔记本数量：9 − 4 = 5（本）。","ans":"钢笔 4 支，笔记本 5 本。"}],"practices":[{"level":"基础巩固","q":"三个连续偶数的和是 78，求这三个连续偶数分别是多少？","hint1":"相邻两个偶数相差 2，设中间那个偶数为 x 最巧妙，则前一个是 (x − 2)，后一个是 (x + 2)！","hint2":"根据“和是 78”列方程：(x − 2) + x + (x + 2) = 78。","solution":"设中间的偶数为 x，则另外两个为 x − 2 和 x + 2。\n(x − 2) + x + (x + 2) = 78 ⇒ 3x = 78 ⇒ x = 26。\n所以这三个连续偶数是 24、26、28。"},{"level":"核心变式","q":"爸爸今年 38 岁，儿子今年 10 岁，多少年后爸爸的年龄恰好是儿子年龄的 3 倍？","hint1":"抓住“两人同时长大”：设 x 年后，爸爸变成 (38 + x) 岁，儿子变成 (10 + x) 岁（别忘了给儿子也加 x！）。","hint2":"等量关系：x 年后爸爸年龄 = 3 × x 年后儿子年龄，即 38 + x = 3(10 + x)。","solution":"设 x 年后爸爸年龄是儿子的 3 倍。\n38 + x = 3(10 + x) ⇒ 38 + x = 30 + 3x ⇒ 2x = 8 ⇒ x = 4。\n检验：4 年后爸爸 42 岁，儿子 14 岁，42 = 3 × 14，正确！答：4 年后。"},{"level":"能力提升","q":"一个长方形的周长是 44 cm，它的长比宽的 2 倍多 1 cm，求这个长方形的长和宽。","hint1":"“长比宽的 2 倍多 1”说明宽是基准，设宽为 x cm，则长为 (2x + 1) cm。","hint2":"套公式等号：长方形周长 = 2 × (长 + 宽) = 44，即 2[x + (2x + 1)] = 44。","solution":"设宽为 x cm，则长为 (2x + 1) cm。\n2(x + 2x + 1) = 44 ⇒ 3x + 1 = 22 ⇒ 3x = 21 ⇒ x = 7。\n长为 2 × 7 + 1 = 15 cm。答：长 15 cm，宽 7 cm。"}]},{"id":2,"badge":"第 2 讲 · 计算零失误","title":"解方程“五步法”与四大高频防错手术台","goal":"列对了方程却算错 x 太可惜！彻底消灭去分母漏乘、移项忘变号、小数分母出错","painPoint":"解方程就像“剥洋葱”，目标只有一个：把方程一步步变成 **x = 常数**。90% 的计算丢分都集中在这 4 个固定坑里，提前贴上警示条就能拿满分！","svg":"five_steps_solve","keyPoints":["【标准五步】① 去分母（两边同乘最小公倍数）→ ② 去括号 → ③ 移项（过等号必变号）→ ④ 合并同类项 → ⑤ 系数化为 1（两边同除以 x 的系数）。","【防错坑 1：去分母漏乘常数项】看到等号右边单独的 “1” 或 “2”，必须同样乘最小公倍数！","【防错坑 2：分子多项式忘加括号】分数线本身自带括号！去分母后如 −(x+2)/4 乘 12 必须写成 −3(x + 2)，否则后面 +2 会漏变号！","【防错坑 3：分母含小数】先用“分数基本性质”，只把带小数的那个分数分子分母同乘 10 化为整数，切忌错乘方程里的其他项！"],"examples":[{"title":"母题 3：含分数线的标准方程（重点盯紧常数项和负号后的括号）","q":"解方程：(2x − 1)/3 − (x + 2)/4 = 1","detective":["① 分母是 3 和 4，最小公倍数是 12。","② 两边每一项同乘 12：第一项变 4(2x−1)，第二项变 −3(x+2)，右边的 1 必须乘 12 变成 12！","③ 去括号时盯紧 −3(x + 2) = −3x − 6，两项都要变负号。"],"solution":"去分母（两边同乘 12）：4(2x − 1) − 3(x + 2) = 12\n去括号：8x − 4 − 3x − 6 = 12\n合并同类项：5x − 10 = 12\n移项：5x = 22\n系数化为 1：x = 22/5（或 4.4）。","ans":"x = 22/5（4.4）。"},{"title":"母题 4：分母含小数（先单独化整，再统一去分母）","q":"解方程：(0.2x − 0.1)/0.3 − (x − 1)/2 = 1","detective":["① 先处理第一个分数：分子分母同乘 10 变成 (2x − 1)/3（注意：后面 −(x−1)/2 和右边的 1 完全不动！）。","② 再找 3 和 2 的最小公倍数 6，两边每一项同乘 6 去分母。","③ 特别小心 −3(x − 1) 展开后是 −3x + 3（负负得正）。"],"solution":"小数分母化整：(2x − 1)/3 − (x − 1)/2 = 1\n去分母（两边同乘 6）：2(2x − 1) − 3(x − 1) = 6\n去括号：4x − 2 − 3x + 3 = 6\n合并：x + 1 = 6\n移项解得：x = 5。","ans":"x = 5。"}],"practices":[{"level":"基础巩固","q":"解方程：(x + 1)/2 − 1 = (2x − 1)/3","hint1":"分母 2 和 3 的最小公倍数是 6，记得把左边的“−1”也乘以 6 变成“−6”！","hint2":"去分母得 3(x + 1) − 6 = 2(2x − 1)，去括号后移项合并即可。","solution":"两边同乘 6：3(x + 1) − 6 = 2(2x − 1)\n去括号：3x + 3 − 6 = 4x − 2\n合并：3x − 3 = 4x − 2\n移项：3x − 4x = −2 + 3 ⇒ −x = 1 ⇒ x = −1。"},{"level":"小数进阶","q":"解方程：(0.2x + 0.4)/0.3 − (x − 1)/2 = 2","hint1":"先只把第一项的分子分母同乘 10，化为 (2x + 4)/3 − (x − 1)/2 = 2（右边 2 千万不要乘 10！）。","hint2":"两边再同乘 6 得 2(2x + 4) − 3(x − 1) = 12。","solution":"化整得：(2x + 4)/3 − (x − 1)/2 = 2\n两边同乘 6：2(2x + 4) − 3(x − 1) = 12\n去括号：4x + 8 − 3x + 3 = 12\n合并：x + 11 = 12 ⇒ x = 1。"},{"level":"期中常考·同解含参","q":"已知关于 x 的方程 2x − 3 = 5 与 3x − a = 7 的解相同，求 a 的值。","hint1":"“解相同”意思是两个方程里的 x 是同一个数！先解第一个不含 a 的方程求出 x。","hint2":"解得 x = 4，把 x = 4 直接代入第二个方程 3×4 − a = 7 即可求出 a。","solution":"解 2x − 3 = 5 得 2x = 8 ⇒ x = 4。\n把 x = 4 代入 3x − a = 7：12 − a = 7 ⇒ a = 5。"}]},{"id":3,"badge":"第 3 讲 · 表格破局","title":"调配、配套与比例问题：画张小表，思路秒现","goal":"攻克“调来调去绕晕”和“1配2总是把倍数乘反”两大经典应用题","painPoint":"调配题总容易把加减搞混，配套题 80% 的同学会把倍数乘反！用**「原—变—现三行表」**和**「配套交叉相乘口诀」**，一秒变清晰。","svg":"table_matching","keyPoints":["【调配题神技：三行表格】列出甲、乙两列和“原有 / 变化 / 现有”三行：从乙调 x 到甲，甲就是 +x，乙就是 −x；再按“现有关系”列方程！","【配套题防反口诀：“谁少乘谁” / 交叉相乘】若 1 个螺钉配 2 个螺母，说明螺母数量是螺钉的 2 倍 → 螺母总数 = 2 × 螺钉总数（千万别写成 2×螺母 = 螺钉！）。","【检验防反大招】列完配套方程后，脑子里代入“10 个螺钉、20 个螺母”检验等式两边相不相等，3 秒 100% 排错！","【遇比例设份数 kx】题目出现“甲 : 乙 : 丙 = 2 : 3 : 5”，直接设甲 = 2x、乙 = 3x、丙 = 5x，比直接设某数为 x 好算十倍！"],"examples":[{"title":"母题 5：人员调配问题（三行表一列，等式自动跳出来）","q":"甲组原有 32 人，乙组原有 28 人。现要从乙组调多少人到甲组，才能使甲组人数正好是乙组人数的 2 倍？","detective":["① 设从乙组调 x 人到甲组。","② 填“现有”状态：甲组现有 (32 + x) 人，乙组现有 (28 − x) 人。","③ 找等号：“甲组现有人数 = 2 × 乙组现有人数” → 32 + x = 2(28 − x)！"],"solution":"设从乙组调 x 人到甲组。\n则调配后甲组有 (32 + x) 人，乙组有 (28 − x) 人。\n列方程：32 + x = 2(28 − x)\n去括号：32 + x = 56 − 2x\n移项合并：3x = 24 ⇒ x = 8。\n检验：调完后甲 40 人、乙 20 人，40 恰好是 20 的 2 倍！","ans":"从乙组调 8 人到甲组。"},{"title":"母题 6：课本必考·螺钉螺母配套问题（交叉相乘防反）","q":"某车间有 22 名工人，每人每天可生产 1200 个螺钉或 2000 个螺母。1 个螺钉需要配 2 个螺母，为使每天生产的螺钉和螺母刚好配套，应安排多少名工人生产螺钉，多少名生产螺母？","detective":["① 设安排 x 人生产螺钉，则 (22 − x) 人生产螺母。","② 分别算总产量：螺钉 1200x 个，螺母 2000(22 − x) 个。","③ 套口诀“谁少乘谁”：1 钉配 2 母，螺钉少 → 2 × 螺钉数 = 螺母数！"],"solution":"设安排 x 名工人生产螺钉，则 (22 − x) 名工人生产螺母。\n依题意列方程：2 × 1200x = 2000(22 − x)\n化简：2400x = 44000 − 2000x\n移项合并：4400x = 44000 ⇒ x = 10。\n生产螺母人数：22 − 10 = 12（名）。\n检验：10 人产 12000 个螺钉，12 人产 24000 个螺母，正好 1:2 配套！","ans":"10 人生产螺钉，12 人生产螺母。"}],"practices":[{"level":"基础巩固","q":"甲书架原有 90 本书，乙书架原有 54 本书，从甲书架拿多少本书放到乙书架，两个书架的书就一样多？","hint1":"设从甲拿 x 本放乙：甲现有 (90 − x) 本，乙现有 (54 + x) 本。","hint2":"等号词“一样多” → 90 − x = 54 + x。","solution":"设拿 x 本：90 − x = 54 + x ⇒ 2x = 36 ⇒ x = 18。\n检验：90 − 18 = 72，54 + 18 = 72。答：拿 18 本。"},{"level":"核心配套","q":"1 张方桌由 1 个桌面和 4 条桌腿组成。已知 1 m³ 木料可做 50 个桌面或 300 条桌腿，现有 5 m³ 木料，各用多少立方米做桌面和桌腿刚好配套？能做多少张方桌？","hint1":"设用 x m³ 做桌面，则 (5 − x) m³ 做桌腿；桌面总数 = 50x，桌腿总数 = 300(5 − x)。","hint2":"1 桌面配 4 桌腿（桌面少，乘 4！）：4 × 50x = 300(5 − x)。","solution":"设用 x m³ 做桌面，(5 − x) m³ 做桌腿。\n4 × 50x = 300(5 − x) ⇒ 200x = 1500 − 300x ⇒ 500x = 1500 ⇒ x = 3。\n桌腿用料 5 − 3 = 2 m³，可做桌面 50 × 3 = 150 个，即 150 张方桌。"},{"level":"巧设份数","q":"甲、乙、丙三个数的比是 2 : 3 : 5，且它们的和为 120，求这三个数分别是多少？","hint1":"看到连比立刻“设一份为 x”：设甲为 2x，乙为 3x，丙为 5x！","hint2":"根据“和为 120”列方程：2x + 3x + 5x = 120。","solution":"设甲、乙、丙分别为 2x、3x、5x。\n2x + 3x + 5x = 120 ⇒ 10x = 120 ⇒ x = 12。\n故三个数分别是 24、36、60。"}]},{"id":4,"badge":"第 4 讲 · 画图秒懂","title":"行程问题：一条线段图搞定相遇、追及与航行","goal":"学会用线段图把动态运动“拍成照片”，看清路程和差与“相距双解”","painPoint":"行程题字多且人和车都在动，光靠脑想必乱！只要画一条横线，标出**起点、箭头方向、相遇/追及点**，方程就在图上明摆着！","svg":"travel_diagram","keyPoints":["【核心公式】路程 = 速度 × 时间（s = vt），动笔前先检查单位是否统一（如分钟换小时：15 分钟 = 1/4 小时！）。","【相遇模型（面对面）】等量关系：甲路程 + 乙路程 = 原来总距离；若问“相距 d 千米”，切记分“相遇前（和 = 总 − d）”和“相遇后（和 = 总 + d）”两种情况！","【追及模型（同方向）】等量关系：快者路程 − 慢者路程 = 原来相距距离（先出发的慢者多走的那一段，就是原来相距距离！）。","【航行与过桥】顺水速 = 静水速 + 水速，逆水速 = 静水速 − 水速（往返两地路程相等）；火车完全过桥路程 = 桥长 + 车长。"],"examples":[{"title":"母题 7：相遇问题“相距 d 千米”双解经典（防漏解必练）","q":"A、B 两地相距 360 km，甲车以 70 km/h、乙车以 50 km/h 分别从 A、B 两地同时出发相向而行，经过几小时两车相距 60 km？","detective":["① 画线段图发现“相距 60 km”会出现两次：第一次是还没碰到面、差 60 km；第二次是擦肩而过后又拉开 60 km！","② 设经过 x 小时，甲走 70x km，乙走 50x km。","③ 情况一：70x + 50x = 360 − 60；情况二：70x + 50x = 360 + 60。"],"solution":"设经过 x 小时两车相距 60 km。\n① 相遇前：70x + 50x = 360 − 60 ⇒ 120x = 300 ⇒ x = 2.5；\n② 相遇后：70x + 50x = 360 + 60 ⇒ 120x = 420 ⇒ x = 3.5。","ans":"经过 2.5 小时或 3.5 小时。"},{"title":"母题 8：先出发的追及问题（统一单位 + 画线段找路程相等）","q":"弟弟以 4 km/h 的速度步行去公园，出发 15 分钟后，哥哥骑自行车以 16 km/h 的速度沿同一条路追赶弟弟，哥哥出发后多少分钟能追上弟弟？","detective":["① 追上意味着：两人从家出发到追上点，走过的总路程完全相等！","② 注意单位统一：速度单位是 km/h，设哥哥骑行时间为 x 小时（或把 15 分钟化为 1/4 小时）。","③ 弟弟一共走了 (x + 1/4) 小时 → 16x = 4(x + 1/4)！"],"solution":"15 分钟 = 1/4 小时。设哥哥出发 x 小时后追上弟弟。\n由两人总路程相等列方程：16x = 4(x + 1/4)\n去括号：16x = 4x + 1\n移项：12x = 1 ⇒ x = 1/12（小时）= 5（分钟）。","ans":"哥哥出发后 5 分钟追上弟弟。"}],"practices":[{"level":"基础巩固·顺逆流","q":"一艘轮船从甲码头到乙码头顺流航行用了 4 小时，从乙码头返回甲码头逆流航行用了 6 小时。已知水流速度为 3 km/h，求船在静水中的速度及两码头间距离。","hint1":"不变量是“往返路程相等”！设静水速度为 x km/h，则顺水速 (x + 3)，逆水速 (x − 3)。","hint2":"列方程：4(x + 3) = 6(x − 3)，求出 x 后代入 4(x + 3) 得距离。","solution":"设静水速度 x km/h：4(x + 3) = 6(x − 3) ⇒ 4x + 12 = 6x − 18 ⇒ 2x = 30 ⇒ x = 15。\n两码头距离 = 4 × (15 + 3) = 72 km。"},{"level":"核心变式·环形跑道","q":"在 400 m 环形跑道上，甲每秒跑 6 m，乙每秒跑 4 m，两人从同一地点同时出发：① 若背向而行，几秒后首次相遇？② 若同向而行，几秒后甲首次追上乙？","hint1":"环形跑道铁律：同地背向首次相遇，路程和 = 1 圈（400 m）；同地同向首次追上，路程差 = 1 圈（400 m）！","hint2":"① 6t + 4t = 400；② 6t − 4t = 400。","solution":"① 设背向 t₁ 秒相遇：6t₁ + 4t₁ = 400 ⇒ t₁ = 40 s；\n② 设同向 t₂ 秒追上：6t₂ − 4t₂ = 400 ⇒ t₂ = 200 s。"},{"level":"能力提升·火车过桥","q":"一列长 200 m 的火车以 25 m/s 的速度匀速完全通过一座大桥，从车头上桥到车尾离桥共用 36 s，求这座大桥的长度。","hint1":"画出车头上桥和车尾离桥两个位置：车头走过的总路程 = 桥长 + 车长！","hint2":"设桥长为 x m，列方程：x + 200 = 25 × 36。","solution":"设桥长为 x m。x + 200 = 25 × 36 ⇒ x + 200 = 900 ⇒ x = 700。\n答：大桥长 700 m。"}]},{"id":5,"badge":"第 5 讲 · 公式链条","title":"销售利润与工程问题：顺着链条套公式，稳拿大题分","goal":"厘清进价、标价、折扣、售价、利润的关系链，掌握工程“总量看作 1”建模法","painPoint":"销售题名词太多（进价、标价、售价、利润率），容易把“利润率乘在标价上”；工程题没给具体工作量就不知道怎么算。其实只要记住两条固定链条，这类题全都是送分题！","svg":"profit_work_chain","keyPoints":["【销售四环链条】进价 —(提价)→ 标价 —(×折扣/10)→ 售价；利润 = 售价 − 进价 = 进价 × 利润率（利润率永远以“进价”为基数！）。","【万能利润方程】售价 − 进价 = 利润（或 进价 × 利润率），左右对照一写即成！","【工程问题黄金法则】当题目未给具体工作总量时，一律把总工作量看作“1”！单独做需 n 天，则每天工作效率 = 1/n。","【合作与分段工程】等量关系永远是：各阶段完成的工作量之和 = 1（即 效率₁×时间₁ + 效率₂×时间₂ = 1）。"],"examples":[{"title":"母题 9：提价再打折利润题（顺着四环链条一步步推）","q":"一件运动服按进价提高 40% 后标价，后来商场搞活动按标价打八折出售，结果仍获利 18 元，求这件运动服的进价是多少元？","detective":["① 问进价，直接设进价为 x 元。","② 顺着链条推：标价 = (1 + 40%)x = 1.4x 元；打八折后的售价 = 1.4x × 0.8 = 1.12x 元。","③ 套等号公式“售价 − 进价 = 利润” → 1.12x − x = 18！"],"solution":"设这件运动服的进价为 x 元。\n则标价为 1.4x 元，实际售价为 1.4x × 0.8 = 1.12x 元。\n列方程：1.12x − x = 18\n0.12x = 18 ⇒ x = 150。\n检验：进价 150 → 标价 210 → 八折售价 168，赚 168 − 150 = 18 元！","ans":"进价为 150 元。"},{"title":"母题 10：先独做再合做工程问题（把总工作量看作 1）","q":"整理一批图书，甲单独做需要 12 天完成，乙单独做需要 18 天完成。现在先由甲单独做 2 天，剩下的由甲、乙两人合做完成，还需要几天才能完成？","detective":["① 把工作总量看作 1：甲每天做 1/12，乙每天做 1/18。","② 设剩下的还需合做 x 天：甲先做 2 天完成 2/12；合做 x 天完成 (1/12 + 1/18)x。","③ 等量关系：先做的工作量 + 合做的工作量 = 1！"],"solution":"设还需要 x 天完成。\n列方程：2/12 + (1/12 + 1/18)x = 1\n化简：1/6 + (5/36)x = 1\n移项：(5/36)x = 5/6\n两边同乘 36/5 解得：x = 6。","ans":"还需要 6 天完成。"}],"practices":[{"level":"高频易错·盈亏陷阱","q":"某商店同时卖出两件上衣，售价都是 120 元。其中一件盈利 20%，另一件亏损 20%，卖出这两件上衣总体是赚了还是亏了？赚或亏了多少元？","hint1":"千万别凭感觉答“不赚不亏”！必须分别设两件上衣的进价为 x 元和 y 元，各自求出进价！","hint2":"盈利件：(1 + 20%)x = 120；亏损件：(1 − 20%)y = 120；算出总进价 (x + y) 再和总售价 240 比较。","solution":"设盈利件进价 x 元：1.2x = 120 ⇒ x = 100 元；\n设亏损件进价 y 元：0.8y = 120 ⇒ y = 150 元。\n总进价 = 100 + 150 = 250 元 > 总售价 240 元，故总体亏了 10 元！"},{"level":"基础巩固·求折扣","q":"某书包进价 200 元，标价 300 元，商店想要获得 20% 的利润率，应该按标价打几折出售？","hint1":"设打 x 折出售，那么售价 = 标价 × (x/10) = 30x 元（注意“打 x 折”要除以 10！）。","hint2":"售价 − 进价 = 进价 × 利润率 → 30x − 200 = 200 × 20%。","solution":"设打 x 折出售：300 × (x/10) − 200 = 200 × 20% ⇒ 30x − 200 = 40 ⇒ 30x = 240 ⇒ x = 8。\n答：应打八折。"},{"level":"核心工程","q":"一项工程甲单独做需 10 小时，乙单独做需 15 小时。甲、乙合做 4 小时后甲有事离开，剩下的由乙单独完成，乙还需要几小时？","hint1":"甲效率 1/10，乙效率 1/15；先算合做 4 小时完成了多少，再加乙单独 x 小时完成的量等于 1。","hint2":"列方程：4 × (1/10 + 1/15) + x/15 = 1。","solution":"设乙还需 x 小时：4(1/10 + 1/15) + x/15 = 1 ⇒ 4 × (1/6) + x/15 = 1 ⇒ 2/3 + x/15 = 1 ⇒ x/15 = 1/3 ⇒ x = 5。\n答：乙还需要 5 小时。"}]},{"id":6,"badge":"第 6 讲 · 期末压轴","title":"分段计费与方案选择：找准“分界点”秒破压轴题","goal":"攻克浙教版期末最爱考的阶梯水电费、出租车计费与“选哪种方案更省钱”决策题","painPoint":"这类题文字往往像一篇小短文，小朋友一看就头大。其实核心秘诀就两句话：**分段计费先算临界值定区间；方案选择先令“两方案费用相等”找平衡点！**","svg":"plan_compare","keyPoints":["【分段计费第一动作：先算临界费用！】比如水费 20 吨内 3 元/吨，立刻口算临界值 20×3 = 60 元！题目说交了 87 元 > 60 元，立刻锁定用水量一定超过 20 吨！","【分段计费防错公式】总费用 = 前段满额固定费 + 超出单价 × (x − 临界量)（切记不是直接乘 x！）。","【方案选择压轴三步法】① 分别写出方案 A 和方案 B 关于 x 的费用代数式；② 令“方案 A = 方案 B”解出平衡点 x₀；③ 结合实际（或代个数比大小）得出结论：x < x₀ 选哪个、x = x₀ 一样、x > x₀ 选哪个！","【直觉理解平衡点】买会员卡/月租类方案前期多掏“门槛费”，后期单价更便宜，所以买得少时无门槛方案划算，超过平衡点 x₀ 后会员方案省钱！"],"examples":[{"title":"母题 11：阶梯水费分段计费（先算临界值，绝不猜区间）","q":"某市实行阶梯水价：每月用水不超过 20 吨按 3 元/吨收费；超过 20 吨的部分按 4.5 元/吨收费。小明家上月共交水费 87 元，他家上月用水多少吨？","detective":["① 先算临界值：如果刚好用满 20 吨，水费 = 20 × 3 = 60 元。","② 比较定区间：因为 87 > 60，所以小明家用水一定超过了 20 吨！","③ 分两段列方程：前 20 吨的 60 元 + 超出部分 4.5(x − 20) = 87！"],"solution":"因为 20 × 3 = 60（元）< 87 元，所以上月用水超过 20 吨。\n设上月用水 x 吨（x > 20）。\n列方程：60 + 4.5(x − 20) = 87\n移项：4.5(x − 20) = 27\n两边除以 4.5：x − 20 = 6 ⇒ x = 26。\n检验：20×3 + 6×4.5 = 60 + 27 = 87 元，正确！","ans":"上月用水 26 吨。"},{"title":"母题 12：会员卡 vs 直接打折方案选择（平衡点思维一招通吃）","q":"某书店推出两种购书方案：方案 A：花 50 元办一张会员卡，所有图书一律打八折；方案 B：不办卡，所有图书一律打九折。① 买原价多少元的图书时，两种方案花钱一样多？② 如果计划买原价 600 元的图书，选哪种方案更省钱？","detective":["① 设购买原价为 x 元的图书，分别写出两方案总花费：方案 A = 50 + 0.8x；方案 B = 0.9x。","② 找平衡点：令两式相等 50 + 0.8x = 0.9x，解出 x = 500 元。","③ 比较 600 元：直接把 x = 600 代入两个式子比大小（或因 600 > 500，选折扣更低的方案 A！）。"],"solution":"① 设买原价 x 元的图书时两方案费用相等。\n方案 A 花费：(50 + 0.8x) 元；方案 B 花费：0.9x 元。\n列方程：50 + 0.8x = 0.9x ⇒ 0.1x = 50 ⇒ x = 500。\n② 当 x = 600 时，方案 A = 50 + 0.8×600 = 530 元；方案 B = 0.9×600 = 540 元。\n因为 530 < 540，所以选方案 A 更省钱（省 10 元）。","ans":"① 原价 500 元时费用相同；② 买 600 元选方案 A 更省钱。"}],"practices":[{"level":"基础巩固·出租车计费","q":"某城市出租车起步价为 11 元（3 km 以内含 3 km），超过 3 km 后每千米加收 2.5 元。小华乘出租车共付车费 26 元，他乘坐了多少千米？","hint1":"先判区间：26 元 > 起步价 11 元，说明路程超过了 3 km！设路程为 x km。","hint2":"起步价 + 超出里程费 = 总车费 → 11 + 2.5(x − 3) = 26。","solution":"因为 26 > 11，路程超过 3 km。设行了 x km。\n11 + 2.5(x − 3) = 26 ⇒ 2.5(x − 3) = 15 ⇒ x − 3 = 6 ⇒ x = 9。\n答：乘坐了 9 km。"},{"level":"核心方案·手机套餐","q":"手机通话两种套餐：A 套餐月租 30 元，通话 0.2 元/分钟；B 套餐无月租，通话 0.5 元/分钟。① 每月通话多少分钟时两套餐费用相等？② 若每月通话 150 分钟，选哪种套餐划算？","hint1":"设每月通话 x 分钟：A 套餐费用 = 30 + 0.2x，B 套餐费用 = 0.5x。","hint2":"令 30 + 0.2x = 0.5x 求平衡点，再把 x = 150 代入对比。","solution":"① 30 + 0.2x = 0.5x ⇒ 0.3x = 30 ⇒ x = 100（分钟）。\n② 通话 150 分钟时，A = 30 + 30 = 60 元，B = 0.5 × 150 = 75 元，选 A 套餐更划算。"},{"level":"压轴思维·打折 vs 满减","q":"某超市促销（针对消费 200~400 元的顾客）：方案甲为全场打八折；方案乙为满 200 元立减 50 元。消费多少元时两种方案花钱一样多？如果分别消费 220 元和 300 元，各选哪种更划算？","hint1":"在 200~400 元区间内，方案甲花费 0.8x 元，方案乙花费 (x − 50) 元。","hint2":"令 0.8x = x − 50 算出平衡点 x = 250 元！再分别代入 220 和 300 比较。","solution":"设消费 x 元（200 ≤ x ≤ 400）时费用相同：\n0.8x = x − 50 ⇒ 0.2x = 50 ⇒ x = 250 元。\n• 消费 220 元时：甲 176 元，乙 170 元 → 选方案乙；\n• 消费 300 元时：甲 240 元，乙 250 元 → 选方案甲。\n（规律：200~250 元选满减，超过 250 元选八折！）"}]}],"quiz":[{"num":1,"lesson":1,"q":"“x 的 3 倍比它的 2 倍大 7”，用方程表示正确的是？","options":["3x + 2x = 7","3x − 2x = 7","3(x − 2) = 7","2x − 3x = 7"],"answer":1,"explain":"“A 比 B 大 7”就是 A − B = 7，即 3x − 2x = 7（解得 x = 7）。"},{"num":2,"lesson":2,"q":"解方程 (x − 1)/2 − 1 = x/3 去分母（两边同乘 6）后，变形完全正确的是？","options":["3x − 1 − 1 = 2x","3(x − 1) − 1 = 2x","3(x − 1) − 6 = 2x","3(x − 1) + 6 = 2x"],"answer":2,"explain":"去分母两点铁律：① 分子多项式加括号 3(x−1)；② 常数项 −1 也要乘 6 变 −6！"},{"num":3,"lesson":3,"q":"1 把茶壶配 4 个茶杯，若生产了茶壶 x 把、茶杯 y 个刚好配套，等量关系应列为？","options":["x = 4y","y = 4x","x + y = 5","4x + y = 0"],"answer":1,"explain":"口诀“谁少乘谁”：茶壶少，茶杯数量是茶壶的 4 倍，所以 y = 4x（代 1 壶 4 杯验算：4 = 4×1 成立！）。"},{"num":4,"lesson":4,"q":"甲、乙两地相距 300 km，快车 60 km/h、慢车 40 km/h 同时从两地相向而行，几小时后相遇？","options":["2 小时","3 小时","5 小时","7.5 小时"],"answer":1,"explain":"相遇问题用路程和：60t + 40t = 300 ⇒ 100t = 300 ⇒ t = 3 小时。"},{"num":5,"lesson":5,"q":"某书包进价 100 元，标价 150 元，按标价打八折售出后，获得的利润是多少元？","options":["10 元","20 元","30 元","50 元"],"answer":1,"explain":"售价 = 150 × 0.8 = 120 元，利润 = 售价 − 进价 = 120 − 100 = 20 元。"},{"num":6,"lesson":6,"q":"方案 A：花 40 元办卡后全场八折；方案 B：直接九折。买原价多少元商品时两方案花钱一样多？","options":["300 元","360 元","400 元","450 元"],"answer":2,"explain":"令两方案费用相等：40 + 0.8x = 0.9x ⇒ 0.1x = 40 ⇒ x = 400 元。"}]};
+const SVGS = {"four_steps":"<svg viewBox=\"0 0 560 175\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"找等号万能四步法\"><rect width=\"560\" height=\"175\" rx=\"10\" fill=\"#ffffff\"/><rect x=\"14\" y=\"34\" width=\"118\" height=\"106\" rx=\"12\" fill=\"#fcf1f4\" stroke=\"#d97288\" stroke-width=\"1.7\"/><text x=\"73\" y=\"60\" font-size=\"12.5\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">① 圈问题设 x</text><text x=\"73\" y=\"84\" font-size=\"10.2\" fill=\"#5f5563\" text-anchor=\"middle\">问谁设谁为主</text><text x=\"73\" y=\"102\" font-size=\"10.2\" fill=\"#5f5563\" text-anchor=\"middle\">两量设基准/小量</text><text x=\"73\" y=\"122\" font-size=\"9.8\" fill=\"#be566d\" text-anchor=\"middle\">遇比例设 kx</text><line x1=\"134\" y1=\"87\" x2=\"150\" y2=\"87\" stroke=\"#8879c4\" stroke-width=\"2\"/><polygon points=\"155,87 148,82 148,92\" fill=\"#8879c4\"/><rect x=\"156\" y=\"34\" width=\"122\" height=\"106\" rx=\"12\" fill=\"#f5f3fb\" stroke=\"#8879c4\" stroke-width=\"1.7\"/><text x=\"217\" y=\"60\" font-size=\"12.5\" fill=\"#6b5cae\" text-anchor=\"middle\" font-weight=\"700\">② 雷达找“=”</text><text x=\"217\" y=\"84\" font-size=\"10.2\" fill=\"#5f5563\" text-anchor=\"middle\">共 / 相等 / 一样多</text><text x=\"217\" y=\"102\" font-size=\"10.2\" fill=\"#5f5563\" text-anchor=\"middle\">比…多/少 / 几倍</text><text x=\"217\" y=\"122\" font-size=\"9.8\" fill=\"#6b5cae\" text-anchor=\"middle\">不变量 &amp; 公式</text><line x1=\"280\" y1=\"87\" x2=\"296\" y2=\"87\" stroke=\"#5593b8\" stroke-width=\"2\"/><polygon points=\"301,87 294,82 294,92\" fill=\"#5593b8\"/><rect x=\"302\" y=\"34\" width=\"118\" height=\"106\" rx=\"12\" fill=\"#f2f8fc\" stroke=\"#5593b8\" stroke-width=\"1.7\"/><text x=\"361\" y=\"60\" font-size=\"12.5\" fill=\"#3a6e8f\" text-anchor=\"middle\" font-weight=\"700\">③ 左右翻译</text><text x=\"361\" y=\"84\" font-size=\"10.2\" fill=\"#5f5563\" text-anchor=\"middle\">左边写成含 x 式</text><text x=\"361\" y=\"102\" font-size=\"10.2\" fill=\"#5f5563\" text-anchor=\"middle\">右边写成含 x 式</text><text x=\"361\" y=\"122\" font-size=\"9.8\" fill=\"#3a6e8f\" text-anchor=\"middle\">左式 = 右式</text><line x1=\"422\" y1=\"87\" x2=\"438\" y2=\"87\" stroke=\"#4a9d7c\" stroke-width=\"2\"/><polygon points=\"443,87 436,82 436,92\" fill=\"#4a9d7c\"/><rect x=\"444\" y=\"34\" width=\"102\" height=\"106\" rx=\"12\" fill=\"#f0f9f5\" stroke=\"#4a9d7c\" stroke-width=\"1.7\"/><text x=\"495\" y=\"60\" font-size=\"12.5\" fill=\"#377f63\" text-anchor=\"middle\" font-weight=\"700\">④ 求解验算</text><text x=\"495\" y=\"84\" font-size=\"10.2\" fill=\"#5f5563\" text-anchor=\"middle\">五步解出 x</text><text x=\"495\" y=\"102\" font-size=\"10.2\" fill=\"#5f5563\" text-anchor=\"middle\">代回原题核对</text><text x=\"495\" y=\"122\" font-size=\"9.8\" fill=\"#377f63\" text-anchor=\"middle\">检验生活合理</text></svg>","five_steps_solve":"<svg viewBox=\"0 0 560 180\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"解方程五步法与四大防错警报\"><rect width=\"560\" height=\"180\" rx=\"10\" fill=\"#ffffff\"/><rect x=\"14\" y=\"18\" width=\"96\" height=\"46\" rx=\"10\" fill=\"#fcf1f4\" stroke=\"#d97288\" stroke-width=\"1.6\"/><text x=\"62\" y=\"45\" font-size=\"12\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">1.去分母</text><rect x=\"122\" y=\"18\" width=\"96\" height=\"46\" rx=\"10\" fill=\"#f5f3fb\" stroke=\"#8879c4\" stroke-width=\"1.6\"/><text x=\"170\" y=\"45\" font-size=\"12\" fill=\"#6b5cae\" text-anchor=\"middle\" font-weight=\"700\">2.去括号</text><rect x=\"230\" y=\"18\" width=\"96\" height=\"46\" rx=\"10\" fill=\"#f2f8fc\" stroke=\"#5593b8\" stroke-width=\"1.6\"/><text x=\"278\" y=\"45\" font-size=\"12\" fill=\"#3a6e8f\" text-anchor=\"middle\" font-weight=\"700\">3.移项</text><rect x=\"338\" y=\"18\" width=\"96\" height=\"46\" rx=\"10\" fill=\"#fdf9f0\" stroke=\"#c9863c\" stroke-width=\"1.6\"/><text x=\"386\" y=\"45\" font-size=\"12\" fill=\"#9c6222\" text-anchor=\"middle\" font-weight=\"700\">4.合并</text><rect x=\"446\" y=\"18\" width=\"100\" height=\"46\" rx=\"10\" fill=\"#f0f9f5\" stroke=\"#4a9d7c\" stroke-width=\"1.6\"/><text x=\"496\" y=\"45\" font-size=\"12\" fill=\"#377f63\" text-anchor=\"middle\" font-weight=\"700\">5.系数化1</text><path d=\"M111 41 H121 M219 41 H229 M327 41 H337 M435 41 H445\" stroke=\"#5f5563\" stroke-width=\"1.8\"/><rect x=\"18\" y=\"82\" width=\"254\" height=\"82\" rx=\"11\" fill=\"#fdf0f2\" stroke=\"#f3d6de\" stroke-width=\"1.5\"/><text x=\"32\" y=\"104\" font-size=\"11.5\" fill=\"#be566d\" font-weight=\"700\">⚠ 警报 1 &amp; 2（去分母与去括号）</text><text x=\"32\" y=\"126\" font-size=\"10.5\" fill=\"#5f5563\">• 常数项 1 也要乘最小公倍数，绝不漏乘！</text><text x=\"32\" y=\"146\" font-size=\"10.5\" fill=\"#5f5563\">• 分子多项式加括号：−(x+2) 变 −x−2！</text><rect x=\"288\" y=\"82\" width=\"254\" height=\"82\" rx=\"11\" fill=\"#fdf9f0\" stroke=\"#f3e4c6\" stroke-width=\"1.5\"/><text x=\"302\" y=\"104\" font-size=\"11.5\" fill=\"#9c6222\" font-weight=\"700\">⚠ 警报 3 &amp; 4（移项与小数分母）</text><text x=\"302\" y=\"126\" font-size=\"10.5\" fill=\"#5f5563\">• 跨过等号才变号，留在同侧绝不变号！</text><text x=\"302\" y=\"146\" font-size=\"10.5\" fill=\"#5f5563\">• 小数分母只把该分数上下同乘 10 化整！</text></svg>","table_matching":"<svg viewBox=\"0 0 560 180\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"调配三行表与配套交叉相乘\"><rect width=\"560\" height=\"180\" rx=\"10\" fill=\"#ffffff\"/><rect x=\"16\" y=\"18\" width=\"256\" height=\"144\" rx=\"12\" fill=\"#f5f3fb\" stroke=\"#e3ddf4\" stroke-width=\"1.5\"/><text x=\"144\" y=\"40\" font-size=\"12\" fill=\"#6b5cae\" text-anchor=\"middle\" font-weight=\"700\">调配问题“原—变—现”三行表</text><rect x=\"28\" y=\"50\" width=\"232\" height=\"24\" fill=\"#ffffff\" stroke=\"#e3ddf4\"/><text x=\"64\" y=\"66\" font-size=\"10.5\" fill=\"#5f5563\" text-anchor=\"middle\" font-weight=\"700\">状态</text><text x=\"140\" y=\"66\" font-size=\"10.5\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">甲组</text><text x=\"220\" y=\"66\" font-size=\"10.5\" fill=\"#3a6e8f\" text-anchor=\"middle\" font-weight=\"700\">乙组</text><rect x=\"28\" y=\"74\" width=\"232\" height=\"24\" fill=\"#faf8f7\" stroke=\"#e3ddf4\"/><text x=\"64\" y=\"90\" font-size=\"10.5\" fill=\"#5f5563\" text-anchor=\"middle\">原有</text><text x=\"140\" y=\"90\" font-size=\"10.5\" fill=\"#2c262d\" text-anchor=\"middle\">32</text><text x=\"220\" y=\"90\" font-size=\"10.5\" fill=\"#2c262d\" text-anchor=\"middle\">28</text><rect x=\"28\" y=\"98\" width=\"232\" height=\"24\" fill=\"#ffffff\" stroke=\"#e3ddf4\"/><text x=\"64\" y=\"114\" font-size=\"10.5\" fill=\"#5f5563\" text-anchor=\"middle\">调配</text><text x=\"140\" y=\"114\" font-size=\"10.5\" fill=\"#377f63\" text-anchor=\"middle\">+ x</text><text x=\"220\" y=\"114\" font-size=\"10.5\" fill=\"#be566d\" text-anchor=\"middle\">− x</text><rect x=\"28\" y=\"122\" width=\"232\" height=\"26\" fill=\"#fcf1f4\" stroke=\"#f3d6de\"/><text x=\"64\" y=\"139\" font-size=\"10.5\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">现有</text><text x=\"140\" y=\"139\" font-size=\"10.8\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">32 + x</text><text x=\"220\" y=\"139\" font-size=\"10.8\" fill=\"#3a6e8f\" text-anchor=\"middle\" font-weight=\"700\">28 − x</text><rect x=\"288\" y=\"18\" width=\"256\" height=\"144\" rx=\"12\" fill=\"#f0f9f5\" stroke=\"#cdeae0\" stroke-width=\"1.5\"/><text x=\"416\" y=\"42\" font-size=\"12\" fill=\"#377f63\" text-anchor=\"middle\" font-weight=\"700\">配套问题防反口诀：谁少乘谁！</text><rect x=\"306\" y=\"56\" width=\"96\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#d97288\" stroke-width=\"1.5\"/><text x=\"354\" y=\"78\" font-size=\"11\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">1 个螺钉</text><text x=\"416\" y=\"78\" font-size=\"12\" fill=\"#5f5563\" text-anchor=\"middle\" font-weight=\"700\">配</text><rect x=\"430\" y=\"56\" width=\"96\" height=\"36\" rx=\"8\" fill=\"#ffffff\" stroke=\"#4a9d7c\" stroke-width=\"1.5\"/><text x=\"478\" y=\"78\" font-size=\"11\" fill=\"#377f63\" text-anchor=\"middle\" font-weight=\"700\">2 个螺母</text><text x=\"416\" y=\"116\" font-size=\"12.5\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">2 × 螺钉总数 = 螺母总数</text><text x=\"416\" y=\"142\" font-size=\"10.2\" fill=\"#5f5563\" text-anchor=\"middle\">验算妙招：代“10钉20母”→ 2×10 = 20 ✓</text></svg>","travel_diagram":"<svg viewBox=\"0 0 560 182\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"行程问题相遇与追及线段图\"><rect width=\"560\" height=\"182\" rx=\"10\" fill=\"#ffffff\"/><text x=\"28\" y=\"26\" font-size=\"12\" fill=\"#be566d\" font-weight=\"700\">① 相遇模型（相向而行）：s甲 + s乙 = 总路程（问“相距 d”有相遇前/后双解！）</text><line x1=\"36\" y1=\"54\" x2=\"524\" y2=\"54\" stroke=\"#5f5563\" stroke-width=\"2.2\"/><circle cx=\"36\" cy=\"54\" r=\"5\" fill=\"#d97288\"/><text x=\"36\" y=\"72\" font-size=\"10.5\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">A地(甲)</text><circle cx=\"524\" cy=\"54\" r=\"5\" fill=\"#5593b8\"/><text x=\"524\" y=\"72\" font-size=\"10.5\" fill=\"#3a6e8f\" text-anchor=\"middle\" font-weight=\"700\">B地(乙)</text><line x1=\"42\" y1=\"45\" x2=\"236\" y2=\"45\" stroke=\"#d97288\" stroke-width=\"2.4\"/><polygon points=\"242,45 233,40 233,50\" fill=\"#d97288\"/><text x=\"140\" y=\"40\" font-size=\"10.5\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">甲：70x</text><line x1=\"518\" y1=\"45\" x2=\"344\" y2=\"45\" stroke=\"#5593b8\" stroke-width=\"2.4\"/><polygon points=\"338,45 347,40 347,50\" fill=\"#5593b8\"/><text x=\"430\" y=\"40\" font-size=\"10.5\" fill=\"#3a6e8f\" text-anchor=\"middle\" font-weight=\"700\">乙：50x</text><rect x=\"246\" y=\"42\" width=\"88\" height=\"22\" rx=\"6\" fill=\"#fdf9f0\" stroke=\"#c9863c\" stroke-width=\"1.4\"/><text x=\"290\" y=\"57\" font-size=\"10\" fill=\"#9c6222\" text-anchor=\"middle\" font-weight=\"700\">相距 60 km</text><line x1=\"20\" y1=\"90\" x2=\"540\" y2=\"90\" stroke=\"#ede7e9\" stroke-width=\"1.2\"/><text x=\"28\" y=\"114\" font-size=\"12\" fill=\"#377f63\" font-weight=\"700\">② 追及模型（同向而行）：快者路程 − 慢者路程 = 初始距离（或先走的路程）</text><line x1=\"36\" y1=\"146\" x2=\"524\" y2=\"146\" stroke=\"#5f5563\" stroke-width=\"2.2\"/><circle cx=\"36\" cy=\"146\" r=\"5\" fill=\"#4a9d7c\"/><text x=\"36\" y=\"166\" font-size=\"10.5\" fill=\"#377f63\" text-anchor=\"middle\" font-weight=\"700\">家(哥哥)</text><circle cx=\"176\" cy=\"146\" r=\"5\" fill=\"#8879c4\"/><text x=\"176\" y=\"166\" font-size=\"10.5\" fill=\"#6b5cae\" text-anchor=\"middle\" font-weight=\"700\">弟弟先走15分</text><circle cx=\"468\" cy=\"146\" r=\"5\" fill=\"#c9863c\"/><text x=\"468\" y=\"166\" font-size=\"10.5\" fill=\"#9c6222\" text-anchor=\"middle\" font-weight=\"700\">追上点(总路程相等)</text><line x1=\"42\" y1=\"136\" x2=\"462\" y2=\"136\" stroke=\"#4a9d7c\" stroke-width=\"2.2\"/><text x=\"252\" y=\"131\" font-size=\"10.5\" fill=\"#377f63\" text-anchor=\"middle\" font-weight=\"700\">哥哥总路程 16x = 弟弟总路程 4(x + 1/4)</text></svg>","profit_work_chain":"<svg viewBox=\"0 0 560 182\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"销售价格链条与工程总量分段图\"><rect width=\"560\" height=\"182\" rx=\"10\" fill=\"#ffffff\"/><text x=\"24\" y=\"24\" font-size=\"12\" fill=\"#be566d\" font-weight=\"700\">① 销售利润四环链（利润率永远乘在进价上！）</text><rect x=\"22\" y=\"36\" width=\"96\" height=\"44\" rx=\"10\" fill=\"#fcf1f4\" stroke=\"#d97288\" stroke-width=\"1.6\"/><text x=\"70\" y=\"62\" font-size=\"12\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">进价 x</text><line x1=\"120\" y1=\"58\" x2=\"178\" y2=\"58\" stroke=\"#8879c4\" stroke-width=\"1.8\"/><polygon points=\"184,58 176,53 176,63\" fill=\"#8879c4\"/><text x=\"150\" y=\"50\" font-size=\"9.5\" fill=\"#6b5cae\" text-anchor=\"middle\">×(1+提价%)</text><rect x=\"186\" y=\"36\" width=\"112\" height=\"44\" rx=\"10\" fill=\"#f5f3fb\" stroke=\"#8879c4\" stroke-width=\"1.6\"/><text x=\"242\" y=\"62\" font-size=\"12\" fill=\"#6b5cae\" text-anchor=\"middle\" font-weight=\"700\">标价 1.4x</text><line x1=\"300\" y1=\"58\" x2=\"358\" y2=\"58\" stroke=\"#5593b8\" stroke-width=\"1.8\"/><polygon points=\"364,58 356,53 356,63\" fill=\"#5593b8\"/><text x=\"330\" y=\"50\" font-size=\"9.5\" fill=\"#3a6e8f\" text-anchor=\"middle\">×折扣/10</text><rect x=\"366\" y=\"36\" width=\"172\" height=\"44\" rx=\"10\" fill=\"#f2f8fc\" stroke=\"#5593b8\" stroke-width=\"1.6\"/><text x=\"452\" y=\"55\" font-size=\"11.5\" fill=\"#3a6e8f\" text-anchor=\"middle\" font-weight=\"700\">售价 = 1.12x</text><text x=\"452\" y=\"72\" font-size=\"10\" fill=\"#be566d\" text-anchor=\"middle\">利润 = 售价 − 进价</text><line x1=\"20\" y1=\"94\" x2=\"540\" y2=\"94\" stroke=\"#ede7e9\" stroke-width=\"1.2\"/><text x=\"24\" y=\"116\" font-size=\"12\" fill=\"#377f63\" font-weight=\"700\">② 工程问题（总工作量 = 1，分段累加之和 = 1）</text><rect x=\"24\" y=\"128\" width=\"128\" height=\"36\" rx=\"8\" fill=\"#fdf9f0\" stroke=\"#c9863c\" stroke-width=\"1.6\"/><text x=\"88\" y=\"150\" font-size=\"11\" fill=\"#9c6222\" text-anchor=\"middle\" font-weight=\"700\">甲独做 2 天：2/12</text><rect x=\"156\" y=\"128\" width=\"292\" height=\"36\" rx=\"8\" fill=\"#f0f9f5\" stroke=\"#4a9d7c\" stroke-width=\"1.6\"/><text x=\"302\" y=\"150\" font-size=\"11\" fill=\"#377f63\" text-anchor=\"middle\" font-weight=\"700\">甲乙合做 x 天：(1/12 + 1/18)x</text><rect x=\"456\" y=\"128\" width=\"84\" height=\"36\" rx=\"8\" fill=\"#fcf1f4\" stroke=\"#d97288\" stroke-width=\"1.6\"/><text x=\"498\" y=\"150\" font-size=\"12\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">= 总量 1</text></svg>","plan_compare":"<svg viewBox=\"0 0 560 182\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"分段计费与方案选择平衡点数轴\"><rect width=\"560\" height=\"182\" rx=\"10\" fill=\"#ffffff\"/><text x=\"24\" y=\"24\" font-size=\"12\" fill=\"#6b5cae\" font-weight=\"700\">① 分段计费：先算临界费用定区间，高价只乘“超出部分 (x − 20)”！</text><rect x=\"24\" y=\"36\" width=\"220\" height=\"34\" rx=\"8\" fill=\"#f2f8fc\" stroke=\"#5593b8\" stroke-width=\"1.5\"/><text x=\"134\" y=\"57\" font-size=\"11\" fill=\"#3a6e8f\" text-anchor=\"middle\" font-weight=\"700\">前 20 吨：20 × 3 = 60 元</text><rect x=\"248\" y=\"36\" width=\"288\" height=\"34\" rx=\"8\" fill=\"#fcf1f4\" stroke=\"#d97288\" stroke-width=\"1.5\"/><text x=\"392\" y=\"57\" font-size=\"11\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">超出部分 (x − 20) 吨 × 4.5 元 = 共 87 元</text><line x1=\"20\" y1=\"86\" x2=\"540\" y2=\"86\" stroke=\"#ede7e9\" stroke-width=\"1.2\"/><text x=\"24\" y=\"108\" font-size=\"12\" fill=\"#377f63\" font-weight=\"700\">② 方案选择核心：令“方案 A = 方案 B”算出平衡点 x₀ = 500 元</text><line x1=\"36\" y1=\"142\" x2=\"524\" y2=\"142\" stroke=\"#5f5563\" stroke-width=\"2.2\"/><polygon points=\"530,142 522,137 522,147\" fill=\"#5f5563\"/><circle cx=\"280\" cy=\"142\" r=\"7\" fill=\"#d97288\"/><text x=\"280\" y=\"128\" font-size=\"11\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">平衡点 x₀ = 500 元（一样贵）</text><rect x=\"46\" y=\"150\" width=\"210\" height=\"24\" rx=\"6\" fill=\"#f2f8fc\" stroke=\"#d5e7f2\"/><text x=\"151\" y=\"166\" font-size=\"10.5\" fill=\"#3a6e8f\" text-anchor=\"middle\" font-weight=\"700\">x &lt; 500：选方案 B（直接9折省钱）</text><rect x=\"304\" y=\"150\" width=\"210\" height=\"24\" rx=\"6\" fill=\"#f0f9f5\" stroke=\"#cdeae0\"/><text x=\"409\" y=\"166\" font-size=\"10.5\" fill=\"#377f63\" text-anchor=\"middle\" font-weight=\"700\">x &gt; 500：选方案 A（办卡8折省钱）</text></svg>"};
+const ACCENTS = ['#d97288', '#8879c4', '#4a9d7c', '#5593b8', '#c9863c', '#b57ba6'];
+
+const STORE_KEY = 'grade7_eq_course_v1';
+let progress = { done: {}, quizBest: null };
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+  if (saved && typeof saved === 'object') progress = Object.assign({ done: {}, quizBest: null }, saved);
+} catch (e) {}
+function saveProg() { try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch (e) {} }
+
+let activeView = 'overview'; // 'overview' | 1..6 | 'quiz'
+let quizState = { answers: {}, submitted: false };
+
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function fmt(s) {
+  return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+}
+function toggleSidebar(open) {
+  document.getElementById('sidebar').classList.toggle('open', open);
+  document.getElementById('backdrop').classList.toggle('show', open);
+}
+
+function goView(view, pushHash = true) {
+  activeView = view;
+  toggleSidebar(false);
+  if (pushHash) {
+    const h = view === 'overview' ? '#overview' : (view === 'quiz' ? '#quiz' : `#lesson/${view}`);
+    if (location.hash !== h) history.pushState(null, '', h);
+  }
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function syncHash() {
+  const h = location.hash || '';
+  if (h === '#quiz') activeView = 'quiz';
+  else if (h.startsWith('#lesson/')) {
+    const n = Number(h.slice(8));
+    activeView = COURSE.lessons.some(l => l.id === n) ? n : 'overview';
+  } else {
+    activeView = 'overview';
+  }
+  renderAll();
+}
+window.addEventListener('hashchange', syncHash);
+
+function totalPractices() {
+  return COURSE.lessons.reduce((a, l) => a + l.practices.length, 0);
+}
+function donePracticesInLesson(lessonId) {
+  const l = COURSE.lessons.find(x => x.id === lessonId);
+  if (!l) return 0;
+  return l.practices.filter((_, i) => progress.done[`L${lessonId}P${i}`]).length;
+}
+function togglePracticeDone(lessonId, pIdx) {
+  const k = `L${lessonId}P${pIdx}`;
+  if (progress.done[k]) delete progress.done[k]; else progress.done[k] = true;
+  saveProg();
+  renderSidebar();
+  const btn = document.getElementById(`chk-${k}`);
+  const card = document.getElementById(`pcard-${k}`);
+  const isDone = !!progress.done[k];
+  if (btn) {
+    btn.classList.toggle('checked', isDone);
+    btn.textContent = isDone ? '✓ 已掌握此题' : '○ 标记已掌握';
+  }
+  if (card) card.classList.toggle('done', isDone);
+}
+
+function toggleHint(id, btn) {
+  const panel = document.getElementById(id);
+  if (!panel) return;
+  const open = panel.classList.toggle('open');
+  btn.classList.toggle('active', open);
+}
+
+function toggleTransCard(el) {
+  el.classList.toggle('open');
+  const cta = el.querySelector('.trans-cta');
+  if (cta) cta.textContent = el.classList.contains('open') ? '点击收起答案' : '先自己翻译，点击核对 →';
+}
+
+function renderSidebar() {
+  const total = totalPractices();
+  const doneCnt = Object.keys(progress.done).filter(k => progress.done[k]).length;
+  const pct = total ? Math.round((doneCnt / total) * 100) : 0;
+  document.getElementById('sidebarProgText').textContent = `${doneCnt} / ${total}`;
+  document.getElementById('sidebarProgFill').style.width = pct + '%';
+  document.getElementById('mobileProg').textContent = `${pct}%`;
+
+  document.getElementById('sidebarNav').innerHTML = `
+    <button class="nav-btn ${activeView === 'overview' ? 'active' : ''}" onclick="goView('overview')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--lilac);"></span><span class="nav-text">课程导学与翻译训练</span></span>
+      <span class="nav-badge">导学</span>
+    </button>
+    <div class="nav-sep"></div>
+    ${COURSE.lessons.map((l, idx) => {
+      const done = donePracticesInLesson(l.id);
+      const tot = l.practices.length;
+      const color = ACCENTS[idx % ACCENTS.length];
+      return `
+        <button class="nav-btn ${activeView === l.id ? 'active' : ''}" onclick="goView(${l.id})">
+          <span class="nav-left">
+            <span class="nav-dot" style="background:${color};"></span>
+            <span class="nav-text">第${l.id}讲 · ${esc(l.title.split('：')[0].replace(/为什么总找不到思路？/, '找等号万能法'))}</span>
+          </span>
+          <span class="nav-badge ${done === tot ? 'done' : ''}">${done}/${tot}</span>
+        </button>`;
+    }).join('')}
+    <div class="nav-sep"></div>
+    <button class="nav-btn ${activeView === 'quiz' ? 'active' : ''}" onclick="goView('quiz')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--rose);"></span><span class="nav-text">综合诊断过关测（6题）</span></span>
+      <span class="nav-badge ${progress.quizBest === 6 ? 'done' : ''}">${progress.quizBest !== null ? progress.quizBest + '/6' : '自测'}</span>
+    </button>
+    <a class="back-math-link" href="grade7-math.html#chapter/5">← 返回浙教版数学第5章笔记</a>
+  `;
+}
+
+function renderOverview() {
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card">
+        <div class="tag-row">
+          <span class="tag tag-lilac">浙教版七年级上册 · 第5章</span>
+          <span class="tag tag-rose">专治“找不到做题思路”</span>
+          <span class="tag tag-mint">6 讲精讲 + 12 母题 + 18 巩固题</span>
+        </div>
+        <h1>${esc(COURSE.meta.title)}</h1>
+        <p class="hero-sub">${esc(COURSE.meta.subtitle)}</p>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin-top:6px;">使用建议：每天学 1~2 讲，先看「思路侦探三问」学找等号的方法，做巩固题时卡壳先点「提示 1」再点「提示 2」，切忌直接抄答案！</p>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🎯 课前热身：中文 → 数学密码「翻译官」</h2>
+          <span class="sec-badge">点击卡片自测</span>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-sub);margin-bottom:12px;">列方程卡壳的第一大原因是“中文翻不成代数式”。先在心里把下面 6 句话写成含 x 的式子，再点卡片核对！</p>
+        <div class="trans-grid">
+          ${COURSE.translatorCards.map(c => `
+            <div class="trans-card" onclick="toggleTransCard(this)">
+              <div class="trans-cn">${esc(c.cn)}</div>
+              <div class="trans-cta">先自己翻译，点击核对 →</div>
+              <div class="trans-ans">
+                <div class="trans-math">${esc(c.math)}</div>
+                <div class="trans-tip">${esc(c.tip)}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">📚 6 讲阶梯突破课程表</h2>
+          <button class="primary-btn" style="padding:7px 15px;font-size:0.82rem;" onclick="goView(1)">从第 1 讲开始学 →</button>
+        </div>
+        <div class="lesson-grid">
+          ${COURSE.lessons.map((l, idx) => {
+            const done = donePracticesInLesson(l.id);
+            const tot = l.practices.length;
+            return `
+              <article class="lesson-tile" style="--accent:${ACCENTS[idx % ACCENTS.length]};" onclick="goView(${l.id})">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <span class="tag tag-lilac">${esc(l.badge)}</span>
+                  <span class="nav-badge ${done === tot ? 'done' : ''}">巩固 ${done}/${tot}</span>
+                </div>
+                <div class="lesson-tile-title">${esc(l.title)}</div>
+                <div class="lesson-tile-goal">${esc(l.goal)}</div>
+                <div class="lesson-tile-foot">
+                  <span style="color:var(--text-muted);">2 道精讲母题 · 3 道同类巩固</span>
+                  <span style="color:var(--lilac-deep);font-weight:700;">进入学习 →</span>
+                </div>
+              </article>`;
+          }).join('')}
+        </div>
+      </section>
+    </div>`;
+}
+
+function renderLesson(lessonId) {
+  const l = COURSE.lessons.find(x => x.id === lessonId);
+  if (!l) { goView('overview'); return; }
+  const idx = COURSE.lessons.findIndex(x => x.id === lessonId);
+  const prev = idx > 0 ? COURSE.lessons[idx - 1] : null;
+  const next = idx < COURSE.lessons.length - 1 ? COURSE.lessons[idx + 1] : null;
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card">
+        <div class="tag-row">
+          <span class="tag tag-lilac">${esc(l.badge)}</span>
+          <span class="tag tag-mint">目标：${esc(l.goal)}</span>
+        </div>
+        <h1>${esc(l.title)}</h1>
+      </section>
+
+      <div class="pain-box"><strong>🧭 老师点拨（为什么以前没思路）：</strong>${fmt(l.painPoint)}</div>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">🗺️ 思维导图与核心要点</h2><span class="sec-badge">先看图记套路</span></div>
+        ${l.svg && SVGS[l.svg] ? `<div class="svg-frame" style="margin-bottom:14px;">${SVGS[l.svg]}</div>` : ''}
+        <ul class="kp-list">
+          ${l.keyPoints.map(k => `<li>${fmt(k)}</li>`).join('')}
+        </ul>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">🔍 详细例题精讲（跟着“思路侦探”一步步找等号）</h2><span class="sec-badge">共 ${l.examples.length} 道母题</span></div>
+        ${l.examples.map(ex => `
+          <div class="ex-card">
+            <div class="ex-title">${esc(ex.title)}</div>
+            <div class="ex-q">【题目】${esc(ex.q)}</div>
+            <div class="detective-box">
+              <div class="detective-head">🕵️ 思路侦探三步拆解（怎么想到列这个方程的？）</div>
+              <ul class="detective-list">
+                ${ex.detective.map(d => `<li>${esc(d)}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="sol-box"><strong>【规范解答】</strong>\n${esc(ex.solution)}<div class="sol-ans">✅ 最终答案：${esc(ex.ans)}</div></div>
+          </div>
+        `).join('')}
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">✏️ 同类题巩固训练（先动笔，卡壳再逐级点提示！）</h2><span class="sec-badge">共 ${l.practices.length} 题</span></div>
+        ${l.practices.map((p, pi) => {
+          const k = `L${l.id}P${pi}`;
+          const isDone = !!progress.done[k];
+          return `
+            <div class="prac-card ${isDone ? 'done' : ''}" id="pcard-${k}">
+              <div class="prac-top">
+                <span class="tag tag-amber">巩固 ${pi + 1} · ${esc(p.level)}</span>
+                <button type="button" class="done-chk ${isDone ? 'checked' : ''}" id="chk-${k}" onclick="togglePracticeDone(${l.id}, ${pi})">${isDone ? '✓ 已掌握此题' : '○ 标记已掌握'}</button>
+              </div>
+              <div class="prac-q">${esc(p.q)}</div>
+              <div class="hint-bar">
+                <button type="button" class="hint-btn" onclick="toggleHint('h1-${k}', this)">💡 提示 1：帮我找思路</button>
+                <button type="button" class="hint-btn" onclick="toggleHint('h2-${k}', this)">🧩 提示 2：帮我列方程</button>
+                <button type="button" class="hint-btn btn-sol" onclick="toggleHint('h3-${k}', this)">✅ 查看完整解答</button>
+              </div>
+              <div class="hint-panel hp-1" id="h1-${k}"><strong>思路提示：</strong>${esc(p.hint1)}</div>
+              <div class="hint-panel hp-2" id="h2-${k}"><strong>列式提示：</strong>${esc(p.hint2)}</div>
+              <div class="hint-panel hp-3" id="h3-${k}"><strong>完整解答：</strong>\n${esc(p.solution)}</div>
+            </div>`;
+        }).join('')}
+      </section>
+
+      <div class="pager">
+        <button class="pager-btn prev" onclick="goView(${prev ? prev.id : "'overview'"})">
+          <div class="pager-dir">← ${prev ? '上一讲' : '返回导学'}</div>
+          <div class="pager-name">${prev ? `第${prev.id}讲 · ${esc(prev.title)}` : '课程导学与翻译训练'}</div>
+        </button>
+        <button class="pager-btn next" onclick="goView(${next ? next.id : "'quiz'"})">
+          <div class="pager-dir">${next ? '下一讲' : '去测一测'} →</div>
+          <div class="pager-name">${next ? `第${next.id}讲 · ${esc(next.title)}` : '综合诊断过关测（6题）'}</div>
+        </button>
+      </div>
+    </div>`;
+}
+
+function pickQuizOpt(num, oi) {
+  if (quizState.submitted) return;
+  quizState.answers[num] = oi;
+  renderQuiz();
+}
+function submitQuiz() {
+  quizState.submitted = true;
+  let score = 0;
+  COURSE.quiz.forEach(q => { if (quizState.answers[q.num] === q.answer) score++; });
+  if (progress.quizBest === null || score > progress.quizBest) {
+    progress.quizBest = score;
+    saveProg();
+    renderSidebar();
+  }
+  renderQuiz();
+}
+function resetQuiz() {
+  quizState = { answers: {}, submitted: false };
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const letters = ['A', 'B', 'C', 'D'];
+  let score = 0;
+  const weakLessons = [];
+  if (quizState.submitted) {
+    COURSE.quiz.forEach(q => {
+      if (quizState.answers[q.num] === q.answer) score++;
+      else weakLessons.push(q.lesson);
+    });
+  }
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card">
+        <div class="tag-row">
+          <span class="tag tag-rose">6 题精准诊断</span>
+          <span class="tag tag-lilac">每题对应 1 讲核心思路</span>
+        </div>
+        <h1>一元一次方程 · 综合过关诊断测</h1>
+        <p class="hero-sub">做完提交后自动判分，并精准定位哪一讲还需要回看巩固！</p>
+      </section>
+
+      ${quizState.submitted ? `
+      <section class="section-box" style="background:linear-gradient(120deg,#f0f9f5,#f5f3fb);border-color:var(--mint-border);">
+        <h2 style="font-size:1.35rem;color:var(--mint-deep);margin-bottom:6px;">本次诊断得分：${score} / ${COURSE.quiz.length}</h2>
+        ${weakLessons.length === 0
+          ? `<p style="font-size:0.92rem;color:var(--text);">太棒了！全部 6 个核心思维关口一次通关，一元一次方程的解题思路已经稳稳掌握！</p>`
+          : `<p style="font-size:0.9rem;color:var(--text-sub);margin-bottom:10px;">系统定位出需要重点回看的薄弱讲次（点击按钮直接跳回对应讲解）：</p>
+             <div style="display:flex;flex-wrap:wrap;gap:8px;">
+               ${weakLessons.map(lid => {
+                 const l = COURSE.lessons.find(x => x.id === lid);
+                 return `<button class="hint-btn active" onclick="goView(${lid})">回看第 ${lid} 讲：${esc(l.badge)} →</button>`;
+               }).join('')}
+             </div>`}
+      </section>` : ''}
+
+      ${COURSE.quiz.map(q => {
+        const chosen = quizState.answers[q.num];
+        return `
+          <div class="quiz-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+              <span class="tag tag-lilac">第 ${q.num} 题 · 对应第 ${q.lesson} 讲</span>
+              ${quizState.submitted ? `<span class="tag ${chosen === q.answer ? 'tag-mint' : 'tag-rose'}">${chosen === q.answer ? '✓ 正确' : '✗ 需巩固'}</span>` : ''}
+            </div>
+            <div style="font-size:0.95rem;font-weight:700;color:var(--text);">${esc(q.q)}</div>
+            <div class="quiz-opts">
+              ${q.options.map((opt, oi) => {
+                let cls = '';
+                if (quizState.submitted) {
+                  if (oi === q.answer) cls = 'right';
+                  else if (oi === chosen) cls = 'wrong';
+                } else if (oi === chosen) {
+                  cls = 'sel';
+                }
+                return `
+                  <button type="button" class="q-opt ${cls}" ${quizState.submitted ? 'disabled' : ''} onclick="pickQuizOpt(${q.num}, ${oi})">
+                    <span class="q-key">${letters[oi]}</span>
+                    <span>${esc(opt)}</span>
+                  </button>`;
+              }).join('')}
+            </div>
+            ${quizState.submitted ? `<div class="hint-panel hp-3 open" style="margin-top:10px;"><strong>解析（正确答案 ${letters[q.answer]}）：</strong>${esc(q.explain)}</div>` : ''}
+          </div>`;
+      }).join('')}
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+        ${!quizState.submitted ? `<button class="primary-btn" onclick="submitQuiz()">提交诊断判分</button>` : ''}
+        <button class="ghost-btn" onclick="resetQuiz()">重新测一次</button>
+        <button class="ghost-btn" onclick="goView('overview')">返回课程导学</button>
+      </div>
+    </div>`;
+}
+
+function renderAll() {
+  renderSidebar();
+  if (activeView === 'overview') renderOverview();
+  else if (activeView === 'quiz') renderQuiz();
+  else renderLesson(activeView);
+}
+
+syncHash();
+</script>
+</body>
+</html>

@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>七年级科学笔记（浙教版新课标）· Grade 7 Science</title>
+<style>
+  :root {
+    --bg: #faf8f7;
+    --surface: #ffffff;
+    --sidebar-bg: #ffffff;
+    --subtle-bg: #f6f2f3;
+    --text: #2c262d;
+    --text-sub: #5f5563;
+    --text-muted: #938896;
+
+    --rose: #d97288;
+    --rose-deep: #be566d;
+    --rose-soft: #fcf1f4;
+    --rose-border: #f3d6de;
+
+    --lilac: #8879c4;
+    --lilac-deep: #6b5cae;
+    --lilac-soft: #f5f3fb;
+    --lilac-border: #e3ddf4;
+
+    --mint: #4a9d7c;
+    --mint-deep: #377f63;
+    --mint-soft: #f0f9f5;
+    --mint-border: #cdeae0;
+
+    --amber: #c9863c;
+    --amber-soft: #fdf9f0;
+    --amber-border: #f3e4c6;
+
+    --sky: #5593b8;
+    --sky-soft: #f2f8fc;
+    --sky-border: #d5e7f2;
+
+    --border: #ede7e9;
+    --border-hover: #dfc9d0;
+    --shadow-sm: 0 1px 3px rgba(60, 40, 50, 0.04);
+    --shadow-md: 0 6px 20px rgba(60, 40, 50, 0.06);
+    --sidebar-w: 272px;
+    --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.68;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input { font-family: inherit; color: inherit; }
+  a { text-decoration: none; color: inherit; }
+
+  .app-layout { display: flex; min-height: 100vh; }
+
+  /* ==================== Clean Soft Sidebar ==================== */
+  .sidebar {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border);
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 50;
+    transition: transform 0.24s ease;
+  }
+  .sidebar-brand {
+    padding: 18px 16px 16px;
+    background: linear-gradient(150deg, #fdf3f6 0%, #f6f3fc 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .subject-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3px;
+    margin-bottom: 14px;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid var(--border);
+    padding: 3px;
+    border-radius: 10px;
+  }
+  .subject-tab {
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 5px 2px;
+    border-radius: 7px;
+    color: var(--text-sub);
+    transition: all 0.16s ease;
+  }
+  .subject-tab:hover { color: var(--rose-deep); background: rgba(217, 114, 136, 0.08); }
+  .subject-tab.current {
+    background: var(--rose);
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .brand-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+  .brand-sub {
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .sidebar-progress {
+    margin-top: 12px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .sp-top { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 600; color: var(--text-sub); }
+  .sp-top span:last-child { color: var(--rose-deep); font-weight: 700; }
+  .sp-bar { height: 5px; background: #f3ebee; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .sp-fill { height: 100%; background: linear-gradient(90deg, var(--rose), var(--lilac)); border-radius: 999px; transition: width 0.3s ease; }
+
+  .sidebar-scroll { flex: 1; overflow-y: auto; padding: 14px 12px 24px; }
+  .sidebar-scroll::-webkit-scrollbar { width: 5px; }
+  .sidebar-scroll::-webkit-scrollbar-thumb { background: #e6dde0; border-radius: 999px; }
+
+  .nav-all-btn {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    transition: all 0.15s ease;
+  }
+  .nav-all-btn:hover { border-color: var(--rose-border); background: var(--rose-soft); color: var(--rose-deep); }
+  .nav-all-btn.active {
+    background: var(--rose-soft);
+    border-color: var(--rose-border);
+    color: var(--rose-deep);
+    font-weight: 700;
+  }
+
+  .sem-group { margin-bottom: 14px; }
+  .sem-header {
+    width: 100%; border: none; background: transparent; padding: 6px 8px;
+    font-size: 0.76rem; font-weight: 700; color: var(--text-muted);
+    letter-spacing: 0.02em;
+    display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer; border-radius: 8px;
+  }
+  .sem-header:hover { background: var(--subtle-bg); color: var(--text-sub); }
+  .sem-arrow { font-size: 0.65rem; transition: transform 0.2s ease; }
+  .sem-group.collapsed .sem-arrow { transform: rotate(-90deg); }
+  .sem-group.collapsed .unit-list { display: none; }
+
+  .unit-list { display: flex; flex-direction: column; gap: 3px; margin-top: 3px; }
+  .unit-btn {
+    width: 100%; border: 1px solid transparent; background: transparent;
+    border-radius: 9px; padding: 7px 10px; text-align: left; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    transition: all 0.14s ease;
+  }
+  .unit-btn:hover { background: var(--subtle-bg); }
+  .unit-btn.active {
+    background: var(--rose-soft);
+    border-color: var(--rose-border);
+  }
+  .unit-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .unit-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--unit-color, var(--rose)); flex-shrink: 0; opacity: 0.85; }
+  .unit-text { font-size: 0.82rem; font-weight: 500; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .unit-btn.active .unit-text { font-weight: 700; color: var(--rose-deep); }
+  .nav-badge { font-size: 0.7rem; font-weight: 600; background: var(--subtle-bg); color: var(--text-muted); padding: 1px 7px; border-radius: 999px; flex-shrink: 0; }
+  .unit-btn.active .nav-badge { background: #ffffff; color: var(--rose-deep); }
+  .nav-badge.done-all { background: var(--mint-soft); color: var(--mint-deep); }
+
+  /* Mobile Bar */
+  .mobile-bar {
+    display: none; position: sticky; top: 0; z-index: 40;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    color: var(--text); padding: 11px 16px; align-items: center; justify-content: space-between;
+  }
+  .menu-toggle {
+    border: 1px solid var(--border); background: var(--bg);
+    color: var(--text); font-weight: 600; font-size: 0.82rem; padding: 5px 12px; border-radius: 8px; cursor: pointer;
+  }
+  .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(44, 38, 45, 0.28); z-index: 45; }
+  .sidebar-backdrop.show { display: block; }
+
+  /* ==================== Main Area ==================== */
+  .main-area { flex: 1; min-width: 0; padding: 28px 32px 64px; max-width: 1080px; margin: 0 auto; width: 100%; }
+
+  .unit-hero {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 22px 24px; box-shadow: var(--shadow-sm);
+    margin-bottom: 20px;
+  }
+  .unit-hero h1 { font-size: clamp(1.28rem, 2.2vw, 1.6rem); font-weight: 700; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; letter-spacing: -0.015em; }
+  .sem-pill { font-size: 0.74rem; font-weight: 600; background: var(--rose-soft); color: var(--rose-deep); border: 1px solid var(--rose-border); padding: 2px 10px; border-radius: 999px; }
+  .unit-hero-tip { font-size: 0.86rem; color: var(--text-muted); margin-top: 5px; }
+
+  /* Feature Banner (Grammar / Method / Lab) */
+  .feature-banner {
+    margin-top: 16px;
+    background: linear-gradient(110deg, #fdf5f7 0%, #f7f5fc 100%);
+    border: 1px solid var(--lilac-border);
+    border-radius: 13px;
+    padding: 13px 16px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    cursor: pointer; transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+  }
+  .feature-banner:hover { transform: translateY(-1px); border-color: var(--rose); box-shadow: var(--shadow-md); }
+  .fb-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .fb-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: #ffffff; border: 1px solid var(--rose-border);
+    color: var(--rose-deep); font-size: 0.82rem; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .fb-title { font-size: 0.92rem; font-weight: 700; color: var(--text); }
+  .fb-sub { font-size: 0.8rem; color: var(--text-sub); margin-top: 2px; }
+  .fb-cta {
+    border: 1px solid var(--rose-border); background: #ffffff; color: var(--rose-deep);
+    font-size: 0.8rem; font-weight: 600; padding: 6px 14px; border-radius: 999px;
+    flex-shrink: 0; cursor: pointer; transition: all 0.15s;
+  }
+  .feature-banner:hover .fb-cta { background: var(--rose); color: #ffffff; border-color: var(--rose); }
+
+  /* Toolbar */
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .search-wrap { flex: 1 1 240px; position: relative; }
+  .search-wrap input {
+    width: 100%; padding: 8px 32px 8px 34px; border: 1px solid var(--border);
+    border-radius: 10px; background: var(--bg); font-size: 0.88rem; outline: none; transition: all 0.16s;
+  }
+  .search-wrap input:focus { border-color: var(--rose); background: #ffffff; box-shadow: 0 0 0 3px var(--rose-soft); }
+  .search-ico { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); pointer-events: none; font-size: 0.82rem; opacity: 0.55; }
+  .clear-btn { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: none; background: var(--border); color: var(--text-sub); width: 20px; height: 20px; border-radius: 50%; font-size: 0.7rem; cursor: pointer; display: none; align-items: center; justify-content: center; }
+  .clear-btn.show { display: inline-flex; }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pill {
+    border: 1px solid var(--border); background: #ffffff; color: var(--text-sub);
+    padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+    cursor: pointer; transition: all 0.14s ease;
+  }
+  .pill:hover { border-color: var(--rose-border); color: var(--rose-deep); }
+  .pill.active { background: var(--rose); border-color: var(--rose); color: #ffffff; }
+  .pill.pill-mint.active { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+
+  /* Card Grid */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(268px, 1fr)); gap: 14px; }
+  .item-tile {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 15px;
+    padding: 16px 17px 14px; box-shadow: var(--shadow-sm);
+    cursor: pointer; display: flex; flex-direction: column; gap: 8px;
+    position: relative; overflow: hidden;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  .item-tile::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--tile-accent, var(--rose)); opacity: 0.75; }
+  .item-tile:hover { transform: translateY(-2px); border-color: var(--border-hover); box-shadow: var(--shadow-md); }
+  .item-tile.learned { background: #fbfefd; border-color: var(--mint-border); }
+  .item-tile.learned::before { background: var(--mint); opacity: 0.85; }
+
+  .tile-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .tile-title { font-size: 1.04rem; font-weight: 700; color: var(--text); line-height: 1.35; }
+  .tile-word { font-size: 1.24rem; font-weight: 700; color: var(--text); line-height: 1.25; letter-spacing: -0.01em; }
+  .tile-actions { display: flex; gap: 5px; flex-shrink: 0; }
+  .mini-circle {
+    width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text-sub); cursor: pointer; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem;
+    transition: all 0.14s ease;
+  }
+  .mini-circle.speak:hover, .mini-circle.speak.speaking {
+    background: var(--rose-soft); border-color: var(--rose); color: var(--rose-deep);
+  }
+  .mini-circle.done.active {
+    background: var(--mint); border-color: var(--mint); color: #ffffff; font-weight: 700;
+  }
+
+  .tile-sub-pill {
+    font-family: var(--mono); font-size: 0.8rem; color: var(--text-sub);
+    background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 9px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .tile-ipa {
+    font-family: var(--mono); font-size: 0.82rem; font-weight: 500; color: var(--lilac-deep);
+    background: var(--lilac-soft); display: inline-block; padding: 1px 8px; border-radius: 6px; align-self: flex-start;
+  }
+  .tile-meaning {
+    font-size: 0.89rem; color: var(--text-sub);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .tile-footer { margin-top: auto; padding-top: 8px; border-top: 1px solid #f4eff1; display: flex; align-items: center; justify-content: space-between; font-size: 0.74rem; }
+
+  .tag { font-size: 0.71rem; font-weight: 600; padding: 2px 8px; border-radius: 6px; }
+  .tag-primary { background: var(--lilac-soft); color: var(--lilac-deep); }
+  .tag-rose { background: var(--rose-soft); color: var(--rose-deep); }
+  .tag-unit { background: var(--subtle-bg); color: var(--text-sub); }
+  .enter-link { color: var(--rose-deep); font-weight: 600; }
+
+  /* ==================== Dedicated Detail Page ==================== */
+  .detail-page { animation: fadeSlide 0.2s ease; }
+  @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .detail-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .back-btn {
+    border: 1px solid var(--border); background: #ffffff; color: var(--text-sub);
+    font-size: 0.84rem; font-weight: 600; padding: 7px 14px; border-radius: 10px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    box-shadow: var(--shadow-sm); transition: all 0.14s ease;
+  }
+  .back-btn:hover { border-color: var(--rose-border); color: var(--rose-deep); background: var(--rose-soft); }
+  .breadcrumb { font-size: 0.82rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .breadcrumb strong { color: var(--text); font-weight: 600; }
+
+  .detail-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+    padding: 28px 30px; box-shadow: var(--shadow-sm);
+    position: relative; overflow: hidden;
+  }
+  .detail-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--detail-accent, var(--rose)); opacity: 0.85; }
+
+  .detail-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+  .detail-title { font-size: clamp(1.55rem, 3vw, 2.2rem); font-weight: 700; color: var(--text); line-height: 1.25; letter-spacing: -0.02em; }
+  .detail-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+  .detail-head-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  .big-speak-btn {
+    border: 1px solid var(--rose-border); background: var(--rose-soft); color: var(--rose-deep);
+    padding: 8px 16px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.14s ease;
+  }
+  .big-speak-btn:hover, .big-speak-btn.speaking { background: var(--rose); border-color: var(--rose); color: #ffffff; }
+
+  .big-done-btn {
+    border: 1px solid var(--border); background: #ffffff; color: var(--text-sub);
+    padding: 8px 16px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+    cursor: pointer; transition: all 0.14s ease;
+  }
+  .big-done-btn:hover { border-color: var(--mint-border); color: var(--mint-deep); background: var(--mint-soft); }
+  .big-done-btn.active { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+
+  .detail-sections { display: flex; flex-direction: column; gap: 16px; margin-top: 20px; }
+  .sec-title { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); margin-bottom: 9px; letter-spacing: 0.02em; }
+
+  /* Subtle Soft Pastel Content Panels */
+  .panel-butter { background: var(--amber-soft); border: 1px solid var(--amber-border); border-radius: 13px; padding: 13px 17px; }
+  .panel-rose { background: var(--rose-soft); border: 1px solid var(--rose-border); border-radius: 13px; padding: 15px 18px; }
+  .panel-mint { background: var(--mint-soft); border: 1px solid var(--mint-border); border-radius: 13px; padding: 15px 17px; }
+  .panel-lilac { background: var(--lilac-soft); border: 1px solid var(--lilac-border); border-radius: 13px; padding: 15px 17px; }
+  .panel-sky { background: var(--sky-soft); border: 1px solid var(--sky-border); border-radius: 13px; padding: 16px 18px; }
+  .panel-peach { background: var(--amber-soft); border: 1px solid var(--amber-border); border-radius: 13px; padding: 13px 17px; font-size: 0.9rem; color: #7a4f1f; }
+  .panel-peach strong { color: #9c6222; }
+
+  .formula-text { font-family: var(--mono); font-size: 1rem; font-weight: 600; color: var(--rose-deep); line-height: 1.65; }
+  .pron-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .pron-ipa { font-family: var(--mono); font-size: 1.18rem; font-weight: 700; color: var(--lilac-deep); }
+  .pron-tip { font-size: 0.9rem; color: var(--text-sub); }
+  .meaning-big { font-size: 1.16rem; font-weight: 700; color: var(--text); line-height: 1.5; }
+
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+
+  .soft-ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .soft-ul li { background: #ffffff; border: 1px solid var(--mint-border); border-radius: 10px; padding: 8px 12px; font-size: 0.92rem; color: var(--text); }
+  .soft-ul.sky-ul li { border-color: var(--sky-border); }
+
+  .forms-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .form-chip { background: #ffffff; border: 1px solid var(--lilac-border); color: var(--lilac-deep); font-size: 0.85rem; font-weight: 500; padding: 5px 11px; border-radius: 8px; }
+
+  .ex-stack { display: flex; flex-direction: column; gap: 10px; }
+  .ex-row { background: #ffffff; border: 1px solid var(--sky-border); border-radius: 11px; padding: 12px 15px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .ex-en { font-size: 0.98rem; font-weight: 600; color: var(--text); line-height: 1.55; }
+  .ex-en mark { background: linear-gradient(180deg, transparent 58%, #f8d8e1 58%); color: var(--text); font-weight: 700; padding: 0 3px; border-radius: 2px; }
+  .ex-zh { font-size: 0.88rem; color: var(--text-sub); margin-top: 3px; }
+  .ex-speak-pill { border: 1px solid var(--rose-border); background: var(--rose-soft); color: var(--rose-deep); padding: 5px 11px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; cursor: pointer; flex-shrink: 0; transition: all 0.14s; }
+  .ex-speak-pill:hover, .ex-speak-pill.speaking { background: var(--rose); color: #ffffff; border-color: var(--rose); }
+
+  .ex-box { background: #ffffff; border: 1px solid var(--lilac-border); border-radius: 11px; padding: 13px 15px; display: flex; flex-direction: column; gap: 7px; }
+  .ex-q { font-size: 0.95rem; font-weight: 700; color: var(--text); }
+  .ex-steps { font-size: 0.9rem; color: var(--text-sub); background: var(--lilac-soft); padding: 8px 12px; border-radius: 8px; border-left: 3px solid var(--lilac); }
+  .ex-ans { font-size: 0.9rem; font-weight: 700; color: var(--mint-deep); }
+
+  .life-box { background: #ffffff; border: 1px solid var(--amber-border); border-radius: 11px; padding: 13px 15px; display: flex; flex-direction: column; gap: 5px; }
+  .life-scene { font-size: 0.94rem; font-weight: 700; color: #7a4f1f; }
+  .life-exp { font-size: 0.9rem; color: var(--text-sub); }
+
+  /* Sub-pages (Grammar / Method / Lab) */
+  .slogan-box { margin-top: 14px; background: var(--rose-soft); border: 1px solid var(--rose-border); border-radius: 12px; padding: 12px 16px; font-size: 0.94rem; font-weight: 600; color: var(--rose-deep); }
+  .sub-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 11px; }
+  .sub-title { font-size: 1.02rem; font-weight: 700; color: var(--text); }
+  .sub-ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .sub-ul li { background: var(--bg); border-left: 3px solid var(--rose); border-radius: 0 9px 9px 0; padding: 8px 13px; font-size: 0.92rem; color: var(--text); }
+  .lab-conc { background: var(--mint-soft); border: 1px solid var(--mint-border); border-radius: 10px; padding: 10px 14px; font-size: 0.9rem; font-weight: 600; color: var(--mint-deep); }
+
+  .pitfall-card { background: #fef7f8; border: 1px solid var(--rose-border); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .pitfall-item { background: #ffffff; border: 1px solid var(--rose-border); border-radius: 11px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+  .pf-wrong { color: #c94a5e; font-weight: 600; font-size: 0.91rem; text-decoration: line-through; }
+  .pf-right { color: var(--mint-deep); font-weight: 700; font-size: 0.93rem; }
+  .pf-note { font-size: 0.84rem; color: var(--text-sub); }
+
+  /* Pager */
+  .detail-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .pager-btn { border: 1px solid var(--border); background: #ffffff; border-radius: 13px; padding: 13px 16px; cursor: pointer; text-align: left; box-shadow: var(--shadow-sm); transition: all 0.14s ease; }
+  .pager-btn.next { text-align: right; }
+  .pager-btn:hover:not(:disabled) { border-color: var(--rose-border); background: var(--rose-soft); }
+  .pager-btn:disabled { opacity: 0.42; cursor: not-allowed; box-shadow: none; }
+  .pager-dir { font-size: 0.76rem; font-weight: 600; color: var(--text-muted); }
+  .pager-word { font-size: 0.96rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+
+  .empty { grid-column: 1 / -1; text-align: center; padding: 48px 20px; background: #ffffff; border: 1px dashed var(--border-hover); border-radius: 16px; color: var(--text-muted); }
+  .reset-btn { margin-top: 12px; border: none; background: var(--rose); color: #ffffff; font-weight: 600; font-size: 0.86rem; padding: 8px 18px; border-radius: 999px; cursor: pointer; }
+
+  /* ==================== Self-Check Reveal & SVG Diagram ==================== */
+  .svg-panel {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .svg-frame {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 8px;
+    overflow: hidden;
+  }
+  .svg-frame svg { display: block; width: 100%; height: auto; max-height: 215px; }
+
+  .sec-head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .sec-head-row .sec-title { margin-bottom: 0; }
+  .toggle-all-btn {
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--text-sub);
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .toggle-all-btn:hover { border-color: var(--rose-border); color: var(--rose-deep); background: var(--rose-soft); }
+
+  .reveal-btn {
+    align-self: flex-start;
+    border: 1px dashed var(--lilac-border);
+    background: var(--lilac-soft);
+    color: var(--lilac-deep);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .reveal-btn:hover { background: var(--lilac); color: #ffffff; border-style: solid; border-color: var(--lilac); }
+  .reveal-body { display: none; flex-direction: column; gap: 6px; margin-top: 2px; }
+  .reveal-body.open { display: flex; }
+
+  /* English self-check blur */
+  .hide-zh .tile-meaning {
+    filter: blur(5.5px);
+    user-select: none;
+    transition: filter 0.18s ease;
+  }
+  .hide-zh .item-tile:hover .tile-meaning,
+  .hide-zh .item-tile.peek .tile-meaning {
+    filter: blur(0);
+  }
+
+  .math-sup { font-size: 0.76em; vertical-align: super; line-height: 0; }
+  .tag-svg { background: var(--sky-soft); color: var(--sky); }
+
+  /* Minimalist Interactive Visual Lab */
+  .inter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.84rem;
+    color: var(--text-sub);
+  }
+  .inter-controls label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+  }
+  .inter-controls input[type="range"] {
+    accent-color: var(--rose);
+    cursor: pointer;
+    width: 140px;
+  }
+  .inter-readout {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--rose-deep);
+    background: var(--rose-soft);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  @media (max-width: 900px) {
+    .mobile-bar { display: flex; }
+    .sidebar { position: fixed; left: 0; top: 0; bottom: 0; transform: translateX(-100%); box-shadow: 8px 0 28px rgba(44, 38, 45, 0.14); }
+    .sidebar.open { transform: translateX(0); }
+    .main-area { padding: 18px 14px 56px; }
+    .detail-card { padding: 20px 18px; border-radius: 16px; }
+    .detail-pager { grid-template-columns: 1fr; }
+    .pager-btn.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-toggle" onclick="toggleSidebar(true)">目录</button>
+  <strong style="font-size:0.96rem;">七年级科学笔记 · 浙教版</strong>
+  <span id="mobileProg" style="font-size:0.8rem;color:var(--rose-deep);font-weight:700;">0%</span>
+</div>
+<div class="sidebar-backdrop" id="backdrop" onclick="toggleSidebar(false)"></div>
+
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="subject-tabs">
+        <a class="subject-tab" href="index.html">首页</a>
+        <a class="subject-tab" href="grade7-english.html">英语</a>
+        <a class="subject-tab" href="grade7-math.html">数学</a>
+        <a class="subject-tab current" href="grade7-science.html">科学</a>
+      </div>
+      <div class="brand-title">七年级科学笔记（浙教版）</div>
+      <div class="brand-sub">物·化·生·地 全学年 · 8 章核心</div>
+      <div class="sidebar-progress">
+        <div class="sp-top">
+          <span>学习进度</span>
+          <span id="sidebarProgText">0 / 0</span>
+        </div>
+        <div class="sp-bar"><div class="sp-fill" id="sidebarProgFill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="sidebar-scroll" id="sidebarNav"></div>
+  </aside>
+
+  <main class="main-area" id="mainArea"></main>
+</div>
+
+<script>
+const ITEMS_DATA = [{"id":"s01","semester":"上册","chapter":1,"chapterName":"第1章 探索自然的科学","title":"科学并不神秘与科学观察","tag":"科学入门","formula":"科学始于好奇心与观察：直接观察（感官） + 间接观察（借助仪器拓展感官）","points":["科学要研究各种自然现象，寻找它们产生、发展的原因和规律；科学发现往往始于对身边细微现象的认真观察。","人的感官判断存在局限甚至错觉（如温水同时放进刚泡过冷水与热水的双手感受相反），必须借助测量仪器进行定量观察。","科学实验室安全守则：不直接闻试剂气味（用手扇闻）、不品尝药品、酒精灯失火用湿抹布盖灭、烧伤/烫伤立刻用大量冷水冲洗。","常见仪器规范：胶头滴管竖直悬空滴加（不伸入试管、不倒置）；给液体加热用酒精灯外焰，试管内液体不超过容积的 1/3。"],"examples":[{"scene":"为什么实验室取用滴管滴加试剂后不能平放或倒置，也不能把滴管伸入试管口内？","explain":"平放或倒置会让药液倒流腐蚀橡胶胶帽；伸入试管或接触管壁会污染滴管及原瓶试剂。"},{"scene":"两张一模一样的线段图，加上不同方向箭头后看起来一长一短（缪勒-莱耶错觉），这说明什么？","explain":"仅凭肉眼等感官做出的直接观察有时并不可靠，需要用刻度尺等工具进行精确的科学测量。"}],"tip":"酒精灯熄灭必须用灯帽盖灭（绝不能用嘴吹灭！），点燃用火柴（绝不能用燃着的酒精灯去引燃另一盏）。"},{"id":"s02","semester":"上册","chapter":1,"chapterName":"第1章 探索自然的科学","title":"长度测量与刻度尺读数","tag":"高频必考","svg":"ruler_thermo","formula":"国际单位：米 (m)；1 m = 10 dm = 100 cm = 1000 mm = 10^6 μm = 10^9 nm；读数 = 准确值 + 估读值 + 单位","points":["刻度尺“五会”：会选（量程与分度值）、会放（零刻度对齐、刻度线紧贴被测物、放正）、会看（视线与尺面垂直）、会读（估读到分度值下一位）、会记（数字 + 单位）。","若刻度尺零刻度磨损，可从其他整刻度线量起，最后用“末刻度 − 始刻度”求长度。","特殊长度测量四大方法：① 累积法（测一张纸厚、细铜丝直径）；② 化曲为直法（棉线测地图曲线）；③ 滚轮法（车轮周长×圈数）；④ 辅助工具法（三角板卡硬币直径）。","误差不可避免但可减小（多次测量求平均值、换精密仪器）；错误可以避免（读错/放歪）。"],"examples":[{"scene":"用分度值为 1 mm 的刻度尺测木块，左端对 2.00 cm，右端对 5.65 cm，木块长度记作多少？","explain":"长度 = 5.65 cm − 2.00 cm = 3.65 cm（其中 3.6 cm 是准确值，0.05 cm 是估读值；若正好对准 5.6 cm 须记作 3.60 cm！）。"},{"scene":"四次测同一本书宽度记录为 18.42 cm、18.43 cm、18.82 cm、18.41 cm，书宽平均值是多少？","explain":"18.82 cm 明显偏离属于测量错误必须剔除！剩余三数平均 = (18.42 + 18.43 + 18.41) / 3 = 18.42 cm。"}],"tip":"求平均值时必须先剔除明显错误的异常数据，结果保留的小数位数与原测量值一致！"},{"id":"s03","semester":"上册","chapter":1,"chapterName":"第1章 探索自然的科学","title":"体积测量（量筒）与温度测量（温度计）","tag":"实验核心","svg":"cylinder_read","formula":"1 m³ = 10³ L = 10⁶ mL (cm³)；排水法：V物 = V₂ − V₁；摄氏度：冰水混合物 0℃、标准气压沸水 100℃","points":["量筒读数：放平桌面，视线与凹液面中央最低处相平；口诀“俯大仰小”（俯视读数偏大，仰视读数偏小）。","排水法测不规则固体体积：先放适量水记 V₁，轻放浸没固体记 V₂，V = V₂ − V₁；漂浮物（如蜡块）用“针压法”或“沉坠法”。","液体温度计利用液体热胀冷缩原理工作：玻璃泡完全浸没且不碰杯底/杯壁，示数稳定后再读数，读数时不能离开被测液体。","体温计特殊结构：量程 35~42℃、分度值 0.1℃，玻璃泡上方有细小缩口，故可以离开人体读数，但下次使用前必须用力甩下水银柱！"],"examples":[{"scene":"用量筒量取 50 mL 水时，某同学俯视凹液面读到 50 mL，实际量取的水比 50 mL 多还是少？","explain":"俯视使读数偏大，读到 50 mL 时实际液面在 50 mL 刻度下方，因此实际量取的水少于 50 mL！"},{"scene":"一支示数为 37.8℃ 的体温计没甩就直接去测体温 37.0℃ 的人，示数显示多少？若测 38.5℃ 的人呢？","explain":"缩口只升不降！测 37.0℃ 时水银柱无法回落仍显示 37.8℃；测 38.5℃ 时水银膨胀冲过缩口显示 38.5℃。"}],"tip":"区分“测已有液体体积（俯大仰小）”和“量取指定体积液体（俯少仰多）”，画一条视线图 3 秒必对！"},{"id":"s04","semester":"上册","chapter":1,"chapterName":"第1章 探索自然的科学","title":"像科学家那样探究（科学探究与控制变量法）","tag":"方法论必考","formula":"提出问题 → 建立猜想与假设 → 制定研究方案 → 获取事实与证据 → 检验假设得出结论 → 合作与交流","points":["科学探究的核心思想方法：① 控制变量法（每次只改变一个自变量，其余无关变量严格相同）；② 对照实验（设实验组与对照组）；③ 转换法（将不易直接观测的量转为易测现象）。","多次重复实验目的区分：① 探究普遍规律类实验（如种子萌发、脚印与身高关系）→ 避免偶然性，寻找普遍规律；② 测量类实验（如测桌面长度）→ 求平均值减小误差。","收集证据时须实事求是，若证据与猜想矛盾，应修改猜想或重新检验方案，绝不能篡改数据。","写实验结论时必须带上前提条件：“在……相同时，……越……，……越……”。"],"examples":[{"scene":"探究“水温对白糖溶解快慢的影响”时，应该如何设计对照实验？","explain":"控制变量：取两个相同烧杯、等量不同温度的水（如 20℃ 与 60℃）、加入等质量同颗粒大小的白糖、均不搅拌（或同样搅拌），比较完全溶解所需时间。"},{"scene":"为什么探究“影响纸飞机飞行距离的因素”时，同一架飞机要多投掷几次？","explain":"避免单次投掷用力不均或气流干扰带来的偶然性，使实验结论更可靠。"}],"tip":"写控制变量法结论漏掉“当其他条件相同时”是最常见丢分点，答实验题务必补全前提！"},{"id":"s05","semester":"上册","chapter":2,"chapterName":"第2章 丰富多彩的生命世界","title":"显微镜的构造与规范使用","tag":"必考实验","svg":"microscope","formula":"总放大倍数 = 目镜倍数 × 物镜倍数；成像特点：上下左右全倒立的虚像（旋转 180°）","points":["使用四步：安放 → 对光（低倍物镜对通光孔 + 调反光镜见白亮圆形视野）→ 放片调焦（降镜筒时眼看物镜防压碎！升镜筒时眼看目镜找物像）→ 观察记录。","镜头长度规律：目镜越长放大倍数越小；物镜越长放大倍数越大（且离装片越近）。","低倍换高倍四步：① 移像至中央（“偏哪移哪”！）→ ② 转动转换器换高倍镜 → ③ 调大光圈/凹面镜增亮 → ④ 只调细准焦螺旋至清晰！","视野明暗与细胞数：倍数越大，细胞越大、数目越少、视野越暗。"],"examples":[{"scene":"显微镜视野中字母“p”位于左上方，装片上实际写着什么？要移到视野正中央应向哪个方向移装片？","explain":"将“p”在纸面旋转 180° 得“d”，故装片上实际是“d”；移像口诀“偏哪移哪”，物像在左上方，应向左上方移动装片。"},{"scene":"视野中发现一个黑点，移动装片和转动目镜时黑点都不动，黑点在哪里？","explain":"污点只能在目镜、物镜、装片三处之一。动装片、动目镜均不动，说明污点在物镜上。"}],"tip":"换用高倍物镜后严禁转动粗准焦螺旋！只能微调细准焦螺旋，否则极易压碎玻片并损坏镜头。"},{"id":"s06","semester":"上册","chapter":2,"chapterName":"第2章 丰富多彩的生命世界","title":"生物体的基本单位：细胞结构与细胞学说","tag":"核心对比","svg":"cells_compare","formula":"动植物共有：细胞膜 + 细胞质 + 细胞核；植物特有：细胞壁 + 液泡 + 叶绿体（绿色部分）","points":["胡克发现软木死细胞壁；施莱登、施旺与魏尔肖共同确立细胞学说：所有动物和植物都由细胞构成，细胞是生物体结构和功能的基本单位，新细胞由老细胞分裂产生。","三大核心功能：细胞膜（保护并控制物质进出）、细胞质（生命活动主要场所）、细胞核（含遗传物质 DNA，生命活动控制中心）。","植物特有三结构：细胞壁（纤维素构成，保护与支持，使植物细胞呈多边形）、液泡（含细胞液，储存糖分与色素如西瓜汁）、叶绿体（光合作用场所，仅存于植物绿色部分，洋葱表皮与根尖细胞无叶绿体！）。","装片制作差异：洋葱表皮滴清水；人体口腔上皮细胞滴 0.9% 生理盐水（维持细胞正常形态，防吸水涨破）。"],"examples":[{"scene":"切开红心火龙果或炒紫甘蓝时流出的红色/紫色汁液来自细胞的哪个结构？","explain":"来自植物细胞液泡中的细胞液（色素溶于细胞液中，加热或切破细胞膜和液泡膜后流出）。"},{"scene":"洋葱鳞片叶内表皮细胞放在显微镜下观察，能看到叶绿体吗？","explain":"不能！洋葱内表皮埋在地下呈无色透明，不进行光合作用，因此不含叶绿体。"}],"tip":"不是所有植物细胞都有叶绿体！只有叶肉细胞、幼嫩茎表皮等绿色部分才有叶绿体。"},{"id":"s07","semester":"上册","chapter":2,"chapterName":"第2章 丰富多彩的生命世界","title":"形形色色的植物（五大植物类群）","tag":"分类必考","formula":"无种子（孢子繁殖）：藻类 → 苔藓 → 蕨类；有种子（种子繁殖）：裸子植物 → 被子植物","points":["藻类（海带、紫菜、水绵）：无根茎叶分化，大多生活在水中。","苔藓（葫芦藓、地钱）：有茎和叶，只有假根（无真正根和输导组织），矮小喜阴湿，可作监测空气污染的指示植物。","蕨类（肾蕨、胎生狗脊、满江红）：有真正的根、茎、叶及输导组织，叶背常有褐色孢子囊，古代蕨类形成煤炭。","种子植物分两类：裸子植物（松、杉、柏、银杏、苏铁——无果皮包被，种子裸露，无真正花和果实）；被子植物（绿色开花植物，有根茎叶花果实种子六大器官，种类最多、分布最广）。"],"examples":[{"scene":"白果（银杏的“果”）和松球果是真正的果实吗？","explain":"不是！银杏和马尾松都是裸子植物，没有子房壁发育成的果皮，“白果”和“松子”其实是裸露的种子。"},{"scene":"为什么走进阴湿森林时，树干背阴面常长满矮小的苔藓，而向阳干燥处很少见？","explain":"苔藓没有真正的根和输导组织，吸收和运输水分能力弱，且生殖过程离不开水，因此只能生活在阴湿环境。"}],"tip":"判别松/柏/银杏 vs 桃/水稻/花生：只看种子外有没有果皮包被！有果皮是被子植物，无果皮是裸子植物。"},{"id":"s08","semester":"上册","chapter":2,"chapterName":"第2章 丰富多彩的生命世界","title":"多姿多彩的动物（脊椎与无脊椎动物）","tag":"分类必考","formula":"按体内有无脊柱：脊椎动物（鱼、两栖、爬行、鸟、哺乳） vs. 无脊椎动物（节肢等）","points":["五大脊椎动物演化顺序：鱼类（鳃呼吸、鳍游泳、变温卵生）→ 两栖类（青蛙/大鲵，幼体鳃、成体肺+皮肤辅助，变温体外受精）→ 爬行类（龟/蛇/鳄鱼，鳞片或甲，肺呼吸，真正陆生，变温）→ 鸟类（羽毛、翼、肺呼吸+气囊辅助双重呼吸、恒温卵生）→ 哺乳类（体表被毛、胎生哺乳、恒温，最高等）。","体温恒定的只有鸟类和哺乳类；其他脊椎与无脊椎动物均为变温动物。","无脊椎动物重点类群：刺胞动物（水螅/海葵）、扁形动物（涡虫）、线虫动物（蛔虫）、环节动物（蚯蚓，身体分节）、软体动物（蜗牛/河蚌/乌贼）、节肢动物（种类最多！昆虫纲占最大比例，身体分头胸腹，3对足、2对翅，有外骨骼）、棘皮动物（海星）。","易错动物归类：鲸/海豚/蝙蝠是哺乳动物；企鹅/鸵鸟是鸟类；海马/鲨鱼是鱼类；娃娃鱼是两栖类；甲鱼/鳄鱼是爬行类；章鱼/鱿鱼是软体动物！"],"examples":[{"scene":"“带鱼、鲨鱼、娃娃鱼、鳄鱼、鲸鱼、鱿鱼”名字里都有“鱼”，哪些是真正的鱼类？","explain":"只有带鱼和鲨鱼是真正的鱼类！娃娃鱼（两栖）、鳄鱼（爬行）、鲸鱼（哺乳）、鱿鱼（软体无脊椎）都不是鱼类。"},{"scene":"蝙蝠会飞，为什么归入哺乳动物而不是鸟类？","explain":"蝙蝠体表被毛而非羽毛，且生殖方式是胎生、哺乳，具备哺乳动物最本质的特征。"}],"tip":"判断动物类群千万别被俗名欺骗，紧扣“脊柱、体表特征、呼吸器官、生殖方式、体温是否恒定”五大硬指标！"},{"id":"s09","semester":"上册","chapter":2,"chapterName":"第2章 丰富多彩的生命世界","title":"生物的分类、二歧检索表与生物多样性","tag":"高频图表","formula":"分类七等级（大→小）：界 → 门 → 纲 → 目 → 科 → 属 → 种（种是最基本单位）","points":["分类等级规律：分类等级越低（越靠近“种”），包含生物种类越少，生物之间共同特征越多，亲缘关系越近！","二歧分类检索表：每次根据一对相反的显著特征（如“有脊柱 vs 无脊柱”“胎生 vs 卵生”）把生物一分为二，逐级细分直到确定每一种生物。","生物多样性包含物种多样性、遗传（基因）多样性和生态系统多样性；生物对环境具有适应性（如拟态、保护色、警戒色）。","保护生物多样性最有效的措施是建立自然保护区（就地保护），禁止乱捕滥猎与盲目引进外来物种（防止生物入侵）。"],"examples":[{"scene":"猫和虎同属猫科，猫和狗同属食肉目，猫与谁的亲缘关系更近？","explain":"科比目等级更小、更具体，因此猫与虎共同特征更多，亲缘关系更近。"},{"scene":"为什么不能随意将外来宠物龟（如巴西红耳龟）放生到西湖等自然水域？","explain":"外来物种在新环境中往往缺少天敌，容易大量繁殖并挤占本土生物生存空间，导致生物入侵和本地物种多样性锐减。"}],"tip":"记住口诀：“等级越小，数量越少，共同点越多，亲缘越近”，选择题百试不爽！"},{"id":"s10","semester":"上册","chapter":3,"chapterName":"第3章 广袤浩瀚的宇宙","title":"认识地球：形状、大小与经纬网","tag":"地学基础","svg":"earth_grid","formula":"两极稍扁、赤道略鼓的不规则球体；赤道半径 6378 km，赤道周长约 4 万 km","points":["证明地球是球体的经典证据：① 麦哲伦环球航行；② 海边看远航帆船先见桅杆后见船身；③ 月食时地球落在月球上的影子边缘始终是圆弧；④ 人造卫星拍摄的地球照片。","纬线（指示东西方向）：圆圈，长度由赤道向两极递减；赤道 0° 为最长纬线，北纬 N（向北增大），南纬 S（向南增大）；低纬 0°~30°、中纬 30°~60°、高纬 60°~90°。","经线（指示南北方向）：半圆，所有经线等长且交于南北极点；本初子午线 0°，东经 E（向东增大），西经 W（向西增大），最大 180°。","经纬网定向：先判南北（纬度越靠北越偏北），再判东西（劣弧定向：东经越大越东，西经越大越西）。"],"examples":[{"scene":"杭州大约位于（30°N，120°E），它属于低、中、高哪一纬度带？","explain":"30°N 位于低纬度（0°~30°）与中纬度（30°~60°）的分界线上，属于北半球、东半球。"},{"scene":"某人从赤道某点出发，依次向北、向东、向南、向西各走 500 km，他能回到原点吗？","explain":"不能！因为纬线越靠近两极越短，在较高纬度向东走 500 km 跨过的经度比在赤道向西走 500 km 跨过的经度更大，最终落点在原点偏东处。"}],"tip":"经线是等长半圆，两条相对经线（经度和为 180°、一东一西）才能组成一个经线圈；纬线本身就是圆圈，长度不等！"},{"id":"s11","semester":"上册","chapter":3,"chapterName":"第3章 广袤浩瀚的宇宙","title":"东西南北半球划分与地图三要素","tag":"高频必考","formula":"南北半球界线：赤道 (0°)；东西半球界线：20°W 和 160°E 经线圈；比例尺 = 图上距离 / 实地距离","points":["东西半球记忆绝招：“小小为东，大大为西”——经度 < 20°（无论 E 或 W）都在东半球；经度 > 160°（无论 E 或 W）都在西半球；20°~160° 看字母（E 东半球，W 西半球）！","为什么不用 0° 和 180° 分东西半球？为了避免把欧洲和非洲大陆一分为二，选经海洋最多的 20°W 和 160°E。","地图三要素：比例尺、方向、图例与注记。定向优先级：有指向标看指向标（箭头指北）→ 有经纬网看经纬网 → 否则“上北下南，左西右东”。","比例尺大小对比：分母越小比例尺越大！图幅相同时，比例尺越大 → 表示实地范围越小 → 内容越详细（如校园平面图 vs 中国地图）。"],"examples":[{"scene":"判断点 A(15°W, 25°S) 和点 B(170°E, 40°N) 分别位于哪两个半球？","explain":"A：15°W < 20° 属东半球，25°S 属南半球；B：170°E > 160° 属西半球，40°N 属北半球。"},{"scene":"在比例尺为 1:50000 的地图上，量得两地相距 4 cm，实地距离是多少千米？","explain":"实地距离 = 4 cm × 50000 = 200000 cm = 2000 m = 2 km。"}],"tip":"15°W 是东半球、170°E 是西半球！绝对不能看到 W 就选西半球、看到 E 就选东半球！"},{"id":"s12","semester":"上册","chapter":3,"chapterName":"第3章 广袤浩瀚的宇宙","title":"太阳系的组成与八大行星","tag":"天文核心","svg":"solar_system","formula":"太阳（中心恒星，占总质量 99.86%）+ 八大行星（水、金、地、火、木、土、天王、海王）+ 小行星/彗星/卫星","points":["太阳结构由内到外：光球层（常见太阳黑子，周期约 11 年，太阳活动强弱标志）→ 色球层（耀斑、日珥）→ 日冕层（太阳风）。","八大行星按距日由近及远：水星、金星、地球、火星（类地行星，固体表面）｜小行星带（位于火星与木星之间！）｜木星、土星（巨行星，木星最大有大红斑，土星光环最美）、天王星、海王星。","八大行星公转共同特征：同向性（自西向东）、共面性、近圆性。","地球存在生命的核心条件：日地距离适中（适宜温度与液态水）、地球质量体积适中（留住大气层）、安全的宇宙环境。"],"examples":[{"scene":"太阳黑子其实并不“黑”，为什么在照片里看起来发黑？太阳活动剧烈时对地球有什么影响？","explain":"黑子是光球层上温度相对周围略低（约 4500℃ vs 6000℃）的区域，显得较暗；太阳活动剧烈会干扰短波无线电通信、引发磁暴和两极极光。"},{"scene":"小行星带位于哪两颗行星轨道之间？太阳系中体积最大的行星和最亮的行星分别是谁？","explain":"小行星带位于火星与木星之间；体积最大是木星；夜空中看起来最亮的行星是金星（启明星/长庚星）。"}],"tip":"月球本身不发光（靠反射太阳光），表面布满环形山（陨石撞击形成），没有空气和水，昼夜温差极大且无法传播声音！"},{"id":"s13","semester":"上册","chapter":3,"chapterName":"第3章 广袤浩瀚的宇宙","title":"银河系、河外星系与人类宇宙探索","tag":"宇宙尺度","formula":"天体系统层次（小→大）：地月系 ⊂ 太阳系 ⊂ 银河系（与河外星系并列）⊂ 可观测宇宙","points":["光年（l.y.）是长度/距离单位，不是时间单位！1 光年指光在真空中一年走过的距离，约 9.46 × 10^12 km。","银河系包含 2000 亿颗以上恒星，直径约 10 万光年，正面看像漩涡、侧面看像中间厚边缘薄的铁饼；太阳系位于猎户座旋臂上，距银心约 2.6 万光年。","星座与北极星：国际天文学联合会划分全天为 88 个星座；北极星位于小熊座，可借北斗七星（大熊座）勺口两星延长约 5 倍找到北极星，指示正北方向。","中国航天里程碑：东方红一号、神舟载人飞船、天宫空间站、嫦娥探月工程、天问一号火星探测、“中国天眼”FAST 射电望远镜。"],"examples":[{"scene":"牛郎星距地球约 16 光年，织女星距地球约 25 光年，我们今晚看到的织女星光芒是它什么时候发出的？","explain":"是它大约 25 年前发出的光，经过 25 年传播才到达地球。"},{"scene":"为什么在不同季节看到的北斗七星斗柄朝向不同？","explain":"由地球公转引起，我国古人总结出规律：“斗柄东指，天下皆春；斗柄南指，天下皆夏；斗柄西指，天下皆秋；斗柄北指，天下皆冬”。"}],"tip":"牢记两高频考点：① 光年是“距离单位”；② 银河系 ≠ 宇宙，银河系之外还有数以千亿计的河外星系（如仙女座星系）！"},{"id":"s14","semester":"上册","chapter":4,"chapterName":"第4章 多种多样的运动","title":"机械运动、参照物与速度计算","tag":"物理计算","formula":"v = s / t；1 m/s = 3.6 km/h；平均速度 v平 = s总 / t总（绝不是速度算术平均！）","points":["运动与静止的相对性：选择不同的参照物，同一物体的运动状态描述可能不同（选研究对象自身不能作参照物）。","匀速直线运动中速度 v 恒定不变，与路程 s 和时间 t 无关（s 与 t 成正比）；s-t 图像是过原点斜直线（斜率越大速度越大），v-t 图像是水平直线。","单位换算必背：1 m/s = 3.6 km/h（m/s 化 km/h 乘 3.6；km/h 化 m/s 除以 3.6，如 72 km/h = 20 m/s）。","变速运动平均速度必须用“总路程 ÷ 总时间”（含中途停留休息的时间！）。"],"examples":[{"scene":"小明骑车前半程 100 m 用时 20 s，中途休息 10 s，后半程 100 m 用时 20 s，全程平均速度是多少？","explain":"总路程 s总 = 200 m，总时间必须包含休息的 10 s：t总 = 20 + 10 + 20 = 50 s，故 v平 = 200 / 50 = 4 m/s。"},{"scene":"一列长 200 m 的高铁以 72 km/h 匀速完全通过一座长 1000 m 的大桥，需要多长时间？","explain":"先统一单位：v = 72 km/h = 20 m/s；完全通过总路程 s = 1000 + 200 = 1200 m；时间 t = 1200 / 20 = 60 s。"}],"tip":"速度计算题第一步永远先统一单位（m-s-m/s 或 km-h-km/h），再写公式、代数据、带单位计算！"},{"id":"s15","semester":"上册","chapter":4,"chapterName":"第4章 多种多样的运动","title":"地球的自转与昼夜交替","tag":"天文重点","formula":"自西向东绕地轴旋转（北逆南顺），周期约 24 小时（1 日）→ 产生昼夜交替、日月星辰东升西落与时差","points":["地球是不发光、不透明的球体 → 产生了“昼夜现象”；地球不停地自转 → 产生了“昼夜交替”！注意区分这两个概念。","晨昏线（圈）：昼半球与夜半球的分界线。顺着地球自西向东自转方向，由夜进入昼的是晨线（日出），由昼进入夜的是昏线（日落）。","俯视自转方向口诀：“北逆南顺”——从北极上空看逆时针转，从南极上空看顺时针转。","地方时与时差：东边比西边先看到日出，经度每相差 15°，时间相差 1 小时（东加西减）。"],"examples":[{"scene":"同样是早晨 6 点，黑龙江抚远已经阳光灿烂，而新疆喀什还是满天繁星，原因是什么？","explain":"地球自西向东自转，我国东部经度靠东先迎来日出，东西经度跨度超过 60°，时差达 4 小时以上。"},{"scene":"假如地球只公转不自转，地球上还有昼夜现象吗？还有昼夜交替吗？","explain":"仍有昼夜现象（半个球朝向太阳），也仍有昼夜交替，但周期会变成漫长的 1 年而不是 24 小时！"}],"tip":"区分“昼夜现象（地球不发光不透明）”和“昼夜交替（地球自转）”，填空题一字之差决定对错！"},{"id":"s16","semester":"上册","chapter":4,"chapterName":"第4章 多种多样的运动","title":"地球的公转、四季更替与太阳高度","tag":"核心重难点","svg":"earth_seasons","formula":"地轴倾斜（夹角 66.5°）且北端总指向北极星 → 太阳直射点在 23.5°N ~ 23.5°S 往返 → 四季与昼夜长短变化","points":["二分二至日（北半球）：春分(3.21)与秋分(9.23)直射赤道，全球昼夜等长；夏至(6.22)直射北回归线 23.5°N，北半球昼最长夜最短、正午太阳高度最大、影长最短；冬至(12.22)直射南回归线 23.5°S，北半球昼最短夜最长、影长最长。","正午杆影方向规律：浙江（约 30°N，在北回归线以北）全年正午太阳都在正南方，故正午杆影全年朝正北！","杆影长短与正午太阳高度成反比：正午太阳高度角越大，物体影子越短（夏季楼影短、冬季楼影长，买房看冬至日采光！）。","二十四节气是按地球在公转轨道上的位置（阳历）划分的，因此每年公历日期基本固定。"],"examples":[{"scene":"浙江某小区规划住宅楼间距时，为了保证底层住户全年都有阳光照进窗户，应以哪一天的正午楼影为准？","explain":"应以冬至日（12月22日前后）为准！因为冬至日太阳直射南回归线，浙江正午太阳高度全年最小，前排楼房的影子全年最长。"},{"scene":"为什么一年中杭州正午太阳高度夏季高、冬季低？是不是因为夏天地球离太阳更近？","explain":"不是！相反 7 月初地球在远日点！夏季热是因为地轴倾斜导致太阳直射点移到北半球，杭州正午太阳高度大且白昼长，单位面积获得太阳光热多。"}],"tip":"判断公转图夏至/冬至的绝招：看地轴北端“歪向太阳”就是北半球夏至，“背离太阳”就是北半球冬至！"},{"id":"s17","semester":"上册","chapter":4,"chapterName":"第4章 多种多样的运动","title":"日地月相对运动：月相、日食与月食","tag":"高频压轴","svg":"eclipse_moon","formula":"月相周期（朔望月）≈ 29.53 天；日食（初一新月）：日—月—地；月食（十五满月）：日—地—月","points":["月相口诀：“上上上西西，下下下东东”——上弦月（初七/八）上半夜见于西半天，西半边亮；下弦月（廿二/三）下半夜见于东半天，东半边亮；满月（十五/十六）整夜可见。","传统节日对应月相：春节/端午（新月/蛾眉月）、中秋/元宵（满月）、重阳（初九，近上弦月）。","日食成因：光的直线传播，月球挡住太阳光，仅发生在农历初一（新月）；类型有日全食、日偏食、日环食；亏损从太阳西缘开始、东缘结束。","月食成因：地球挡住太阳射向月球的光，仅发生在农历十五/十六（满月）；只有月全食和月偏食（没有月环食！因地球影子远大于月球）；亏损从月球东缘开始。"],"examples":[{"scene":"为什么不是每个农历初一都会发生日食、每个十五都会发生月食？","explain":"因为月球绕地公转轨道平面（白道面）与地球绕日公转轨道平面（黄道面）存在约 5° 的夹角，大多数初一、十五三球并不在同一直线上。"},{"scene":"傍晚太阳刚落山时，在西南方天空看到一弯月牙，亮面朝西，这大概是农历哪几天？","explain":"亮面朝西且上半夜可见，是农历初三、初四左右的蛾眉月（新月之后、上弦月之前）。"}],"tip":"记住亏蚀顺序口诀：“日食西亏东复圆，月食东亏西复圆”（月球自西向东公转导致！）。"},{"id":"s18","semester":"上册","chapter":4,"chapterName":"第4章 多种多样的运动","title":"地球板块的缓慢运动、火山与地震","tag":"地学核心","svg":"earth_plates","formula":"地球内部：地壳 → 地幔 → 地核；岩石圈（地壳 + 上地幔顶部）分为六大板块，漂浮在软流层上","points":["魏格纳提出“大陆漂移说”（大西洋两岸轮廓吻合、古老岩层与化石一致），发展为板块构造学说：全球分为亚欧、非洲、美洲、太平洋、印度洋、南极洲六大板块。","板块运动两种边界：① 碰撞挤压边界 → 形成高大山脉（喜马拉雅山脉=亚欧+印度洋板块碰撞）、海沟与岛弧；② 张裂拉伸边界 → 形成裂谷（东非大裂谷）与新海洋（红海扩大、大西洋扩大）。","火山与地震集中分布在板块交界处：环太平洋火山地震带 & 地中海—喜马拉雅火山地震带；板块内部地壳较稳定。","地震避险：室内躲在坚固家具旁或承重墙角（护头颈），不乘电梯、不跳楼；室外远离高楼电线杆跑向空旷处。"],"examples":[{"scene":"在喜马拉雅山脉海拔数千米的岩层中发现远古海洋鱼类化石，这证明了什么？","explain":"证明这里曾经是海洋，后来由于印度洋板块与亚欧板块碰撞挤压隆起抬升形成了高山，说明地壳在不断变动。"},{"scene":"为什么日本、台湾地区地震和火山频发？","explain":"它们正处于亚欧板块与太平洋板块的交界处（环太平洋火山地震带），地壳运动极其活跃。"}],"tip":"板块漂浮在“地幔上部的软流层”上，板块由“岩石圈（地壳 + 软流层以上的上地幔顶部）”构成，不只是地壳！"},{"id":"s19","semester":"上册","chapter":5,"chapterName":"第5章 探索技术与工程的世界","title":"认识技术与工程（科学与技术的联系）","tag":"新课标新章","formula":"科学（发现自然规律“是什么/为什么”） ⇄ 技术（发明方法工具“怎么做”） ⇄ 工程（综合集成建造系统解决复杂需求）","points":["科学的核心目标是认识自然、发现规律（如发现电磁感应规律）；技术的核心目标是改造自然、满足人类需求（如发明发电机、智能手机）。","工程是以解决复杂实际问题为目标，综合运用科学原理、多种技术、材料、成本与安全标准建造人工系统（如港珠澳大桥、中国空间站、高铁系统）。","三者相互促进：科学突破推动技术革新，技术进步又为科学研究提供更先进仪器（如显微镜、射电望远镜）。","技术具有两面性：在造福人类的同时也要关注资源消耗、环境影响与伦理安全，坚持绿色可持续发展。"],"examples":[{"scene":"区分下列三项活动分别属于科学、技术还是工程：① 发现万有引力定律；② 研发防抖手机镜头；③ 建设杭州湾跨海大桥。","explain":"① 探索自然规律属于科学；② 发明具体方法工具属于技术；③ 统筹地质、材料、预算与施工建造大型人工系统属于工程。"},{"scene":"为什么修建大型桥梁时工程师不能只追求“越结实越好”？","explain":"工程实践必须在“需求与限制条件”间寻找平衡——除安全承重外，还要综合权衡材料成本、施工周期、美观与生态环保等因素。"}],"tip":"抓关键词秒分三者：科学重“发现/规律”，技术重“发明/方法”，工程重“系统/建造/权衡约束”！"},{"id":"s20","semester":"上册","chapter":5,"chapterName":"第5章 探索技术与工程的世界","title":"像工程师那样实践（工程设计五步闭环）","tag":"工程思维","svg":"engineering_cycle","formula":"明确问题与限制 → 设计方案与画图 → 制作原型/模型 → 测试与评估 → 优化迭代","points":["明确问题：先梳理核心需求（要解决什么）和限制条件（时间、材料、尺寸、成本、承重等指标）。","方案设计：先发散构思多套方案，绘制清晰结构草图（标注尺寸与材料），通过评价表对比筛选最优方案。","原型测试：根据量化评价标准（如纸桥最大承重、小车滑行距离）进行对比测试，客观记录薄弱环节。","优化迭代：工程设计不是一次成功的直线流程，而是“测试 → 发现缺陷 → 改进方案 → 再测试”的螺旋迭代循环！"],"examples":[{"scene":"用 2 张 A4 纸制作跨度 20 cm 的“纸桥”要求承重最大，怎么利用结构优化提高承重？","explain":"平板纸极易弯曲，把纸折叠成波浪形（瓦楞结构）、三角形桁架或卷成空心圆筒做桥墩/桥面，可显著增大抗弯能力。"},{"scene":"某组制作保温杯模型第一次测试发现 10 分钟水温下降太快，下一步应该怎么做？","explain":"分析热量散失主因（如杯口未密封导致对流散热、外壳导热太快），针对性加装杯盖和隔热层后重新测试对比数据——这就是工程迭代优化。"}],"tip":"工程题答“如何改进”时一定要结合测试暴露的具体缺陷，提出可操作的结构/材料改进措施并说明需再次测试验证！"},{"id":"s21","semester":"下册","chapter":6,"chapterName":"第1章 生命的结构与生殖","title":"细胞分裂、分化与生物体的结构层次","tag":"生命核心","svg":"bio_levels","formula":"植物：细胞 → 组织 → 器官 → 植物体；动物：细胞 → 组织 → 器官 → 系统 → 动物体","points":["细胞分裂（数量增多，核心事件：染色体先复制再平均分配，子细胞与母细胞遗传物质完全相同）；细胞生长（体积增大）；细胞分化（形态功能改变，形成不同组织！）。","植物五大组织：保护组织（表皮）、营养组织（果肉/叶肉）、输导组织（导管运水盐、筛管运有机物）、机械组织（支撑）、分生组织（根尖/芽尖持续分裂）。","人体四大基本组织：上皮组织（保护分泌）、结缔组织（血液/骨/脂肪，分布最广）、肌肉组织（收缩运动）、神经组织（接受刺激传导兴奋）。","动植物结构层次核心区别：植物没有“系统”这一层次！皮肤是人体最大的器官（包含四大组织），血液属于结缔组织。"],"examples":[{"scene":"吃橘子时剥下的橘皮、里面的橘络（白丝）和酸甜橘肉分别属于什么组织？整个橘子是什么结构层次？","explain":"橘皮是保护组织，橘络是输导组织，橘肉是营养组织；整个橘子由多种组织有序构成，是生殖器官（果实）。"},{"scene":"1 个细胞连续分裂 3 次后形成多少个新细胞？每个细胞中染色体数目会减半吗？","explain":"形成 2^3 = 8 个细胞；分裂前染色体先加倍再均分，因此每个子细胞的染色体数目与原细胞完全相同，不会减半。"}],"tip":"细胞分裂只增加数量，形成各种不同“组织”的根本原因是“细胞分化”！"},{"id":"s22","semester":"下册","chapter":6,"chapterName":"第1章 生命的结构与生殖","title":"人的生殖、受精与胚胎发育（青春期）","tag":"人体生理","formula":"精卵在输卵管结合成受精卵（新生命起点）→ 子宫着床发育 → 胎盘与脐带进行物质交换","points":["男性主要生殖器官是睾丸（产生精子、分泌雄性激素）；女性主要生殖器官是卵巢（产生卵细胞、分泌雌性激素）。","三大高频地点必背：受精场所 = 输卵管；胚胎发育主要场所 = 子宫；母体与胎儿物质交换场所 = 胎盘（经脐带连接，母体与胎儿血液并不直接相通！）。","人类新生命的起点是“受精卵”，不是婴儿出生；早期胚胎营养来自卵黄，着床后靠胎盘从母体获得营养和氧气。","青春期特征：身高体重突增、出现第二性征（与性激素有关）、生殖器官发育成熟（遗精与月经是正常生理现象），同时应关注心理健康与人际沟通。"],"examples":[{"scene":"孕妇吸烟或酗酒为什么会对胎儿发育造成严重危害？","explain":"酒精、尼古丁等有害物质会通过母体血液经胎盘和脐带进入胎儿体内，影响胎儿神经系统与器官正常发育。"},{"scene":"“试管婴儿”属于有性生殖还是无性生殖？它在哪里完成受精与发育？","explain":"属于有性生殖！只是精子和卵细胞在体外试管中完成受精，早期胚胎仍需移入母体子宫内继续发育直至分娩。"}],"tip":"受精在“输卵管”，发育在“子宫”，物质交换在“胎盘”——这三个地点选择题高频互换设坑！"},{"id":"s23","semester":"下册","chapter":6,"chapterName":"第1章 生命的结构与生殖","title":"动物的生殖方式与变态发育","tag":"高频对比","formula":"完全变态：卵 → 幼虫 → 蛹 → 成虫；不完全变态：卵 → 幼虫（若虫） → 成虫","points":["受精方式：体外受精（鱼类、两栖类，需在水中完成） vs. 体内受精（昆虫、爬行类、鸟类、哺乳类，受精率高）。","胚胎发育方式：卵生（昆虫、鱼、两栖、爬行、鸟，营养来自卵黄）、胎生（绝大多数哺乳动物，营养来自母体胎盘，成活率最高！）、卵胎生（鲨鱼、蝮蛇，卵在母体内孵化但营养仍主要靠卵黄）。","昆虫变态发育对比：完全变态有“蛹”期（家蚕、蝴蝶、蜜蜂、苍蝇、蚊子）；不完全变态无“蛹”期（蝗虫、蟋蟀、螳螂、蟑螂）。","青蛙属于变态发育：受精卵 → 蝌蚪（鳃呼吸、有尾无四肢）→ 幼蛙 → 成蛙（肺+皮肤呼吸、无尾有四肢）。"],"examples":[{"scene":"成语“作茧自缚”“破茧成蝶”对应昆虫发育的哪两个时期？蝗虫一生会经历“茧（蛹）”期吗？","explain":"作茧自缚指进入“蛹”期，破茧成蝶指羽化为“成虫”；蝗虫是不完全变态发育，没有蛹期。"},{"scene":"为提高蚕丝产量，养蚕时应尽量延长家蚕发育的哪个时期？","explain":"应延长“幼虫期”，因为蚕宝宝只有在幼虫期大量吃桑叶积累营养，吐丝结茧才更厚实。"}],"tip":"胎生哺乳大大提高了后代的成活率，但并非所有动物繁殖能力最强——产卵量往往更少而每胎存活率更高！"},{"id":"s24","semester":"下册","chapter":6,"chapterName":"第1章 生命的结构与生殖","title":"植物的生殖与发育（花、种子与无性生殖）","tag":"必考图解","svg":"seed_flower","formula":"子房 → 果实；子房壁 → 果皮；胚珠 → 种子；受精卵 → 胚（新植物幼体）","points":["种子结构：双子叶（菜豆/花生，2片子叶储营养，无胚乳）；单子叶（玉米/水稻，1片子叶转运营养，胚乳储淀粉，遇碘变蓝！）；胚 = 胚芽 + 胚轴 + 胚根 + 子叶。","种子萌发外部三条件：适宜的温度、一定的水分、充足的空气（光照和土壤肥力一般不是必需条件！）；内部条件：胚完整且有活力、度过休眠期。萌发时胚根最先突破种皮。","花的主要结构是雄蕊（花药含花粉）和雌蕊（柱头、花柱、子房）；经传粉和受精后，子房发育成果实，胚珠发育成种子（西瓜多籽因有多个胚珠）。","植物无性生殖（不经两性生殖细胞结合，保持母本优良性状且繁殖快）：营养繁殖（扦插、压条、嫁接、分根）与组织培养；嫁接成活关键是接穗与砧木的“形成层”紧贴，所结果实性状随“接穗”！"],"examples":[{"scene":"把水蜜桃的枝条（接穗）嫁接到毛桃（砧木）上，长成后结出的桃子是什么品种？","explain":"结出水蜜桃！嫁接属于无性生殖，果实性状由提供地上部分遗传物质的接穗决定。"},{"scene":"玉米果穗上常出现缺粒现象，主要是什么原因引起的？农业上怎么补救？","explain":"主要是传粉不足（如遇连绵阴雨风媒传粉受阻）；可通过人工辅助授粉有效弥补。"}],"tip":"豆芽白嫩的食用部分主要由“胚轴”伸长发育而来；种子萌发初期有机物总量先减少（呼吸消耗），长出绿叶进行光合作用后才增加！"},{"id":"s25","semester":"下册","chapter":6,"chapterName":"第1章 生命的结构与生殖","title":"微生物（细菌与真菌）的结构与繁殖","tag":"结构辨析","formula":"细菌：单细胞、无成形细胞核（原核）、分裂生殖；真菌：有成形细胞核（真核）、孢子/出芽生殖","points":["细菌特征：个体微小（需高倍显微镜或电镜观察），有细胞壁、细胞膜、细胞质和未成形的细胞核（DNA 集中区），无叶绿体（绝大多数异养），靠二分裂快速繁殖。","真菌特征：细胞内有真正的细胞核（真核生物），无叶绿体；包括单细胞真菌（酵母菌，主要出芽生殖）和多细胞真菌（霉菌、蘑菇/木耳等大型食用菌，孢子生殖）。","微生物与食品制作：酵母菌发酵制面包/酿酒；乳酸菌（细菌！）制酸奶/泡菜；醋酸菌制醋。","食物防腐核心原理：抑制或杀死细菌和真菌的生长繁殖（巴氏消毒、冷藏冷冻、真空包装、晒干腌制）。"],"examples":[{"scene":"酵母菌和乳酸菌在细胞结构上最本质的区别是什么？","explain":"酵母菌是真菌，细胞内有成形的细胞核（真核生物）；乳酸菌是细菌，没有成形的细胞核（原核生物）。"},{"scene":"为什么夏天放在室温下的米饭很容易变馊发霉，而放进冰箱冷藏能保存好几天？","explain":"温暖潮湿条件极利于细菌和霉菌繁殖；冰箱低温虽不能杀死全部微生物，但能显著抑制它们的生长和繁殖速率。"}],"tip":"注意别把所有带“菌”字的都当细菌！酵母菌、青霉菌、食用菌（蘑菇）都是“真菌”（真核），只有杆菌、球菌、螺旋菌、乳酸菌、醋酸菌是“细菌”（原核）！"},{"id":"s26","semester":"下册","chapter":7,"chapterName":"第2章 物质的微观结构","title":"走进微观世界：分子热运动与扩散现象","tag":"浙教七下核心","formula":"物质由微粒构成；微粒之间存在空隙；微粒在永不停息地做无规则运动（温度越高越剧烈）","points":["分子极小且肉眼不可见（注意：灰尘飞舞、柳絮飘扬、PM2.5 漂浮属于宏观机械运动，不是分子热运动！）。","证明分子间有空隙的经典实验：50 mL 水与 50 mL 酒精充分混合后，总体积小于 100 mL（分子相互钻入彼此空隙中）。","扩散现象：不同物质相互接触时彼此进入对方的现象（如闻到花香、红墨水滴入水中整杯变红、腌咸鸭蛋变咸）；气体扩散最快、液体次之、固体最慢。","分子间同时存在引力和斥力：两块铅柱削平压紧后能吊起重物说明存在引力；固体液体很难被压缩说明存在斥力。"],"examples":[{"scene":"把两滴红墨水分别滴入等量冷水和热水中，观察到什么现象？说明什么规律？","explain":"热水中的红墨水扩散得明显更快、整杯水很快变红；说明温度越高，分子无规则热运动越剧烈。"},{"scene":"为什么打气筒把空气压进自行车胎很容易，但用注射器却几乎压不动水？","explain":"气体分子间空隙很大，容易被压缩；液体分子间空隙很小且分子间存在较强斥力，因此很难被压缩。"}],"tip":"凡是肉眼能直接看到一颗颗微粒在动的现象（尘土、烟雾颗粒、花粉），都不是分子运动！"},{"id":"s27","semester":"下册","chapter":7,"chapterName":"第2章 物质的微观结构","title":"建构分子模型（分子构成物质与性质）","tag":"模型建构","formula":"分子是保持物质化学性质的一种微粒；物理变化中分子种类不变，化学变化中分子破裂、原子重组","points":["模型与符号的区别：模型用来直观模拟实物结构或过程（如水分子球棍模型、地球仪、电路图）；符号用来简明代表事物（如 H₂O、m、v、交通标志）。","不同种类的分子化学性质不同（如水分子 H₂O 与过氧化氢分子 H₂O₂ 虽都由 H、O 原子构成，但分子结构不同，化学性质截然不同！）。","用分子观点解释变化：水蒸发（物理变化）只是水分子间的空隙变大，水分子本身不变；水通电分解生成氢气和氧气（化学变化）是水分子分裂成氢原子和氧原子，再重新组合成氢分子和氧分子。","并非所有物质都由分子构成！常见三大构成微粒：分子（水、氧气、二氧化碳）、原子（金属铁/铜、金刚石、稀有气体）、离子（氯化钠食盐）。"],"examples":[{"scene":"冰融化成水、水烧开变成水蒸气的过程中，水分子的大小和种类改变了吗？","explain":"都没有改变！改变的只是水分子之间的空隙大小和排列方式，因此物态变化属于物理变化。"},{"scene":"一氧化碳 (CO) 有毒且能燃烧，二氧化碳 (CO₂) 无毒且能灭火，从微观角度解释为什么性质完全不同？","explain":"因为构成它们的分子种类不同（1 个 CO 分子含 1 个氧原子，1 个 CO₂ 分子含 2 个氧原子），不同分子化学性质不同。"}],"tip":"化学变化中的最小微粒是“原子”而不是“分子”！分子在化学变化中可以再分，原子不能再分。"},{"id":"s28","semester":"下册","chapter":7,"chapterName":"第2章 物质的微观结构","title":"建构原子模型（原子结构与离子）","tag":"微观重难点","svg":"atom_model","formula":"原子 = 原子核（质子带正电 + 中子不带电）+ 核外电子（带负电）；电中性：核电荷数 = 质子数 = 核外电子数","points":["原子模型演进史（必背顺序）：道尔顿（实心球）→ 汤姆生（发现电子，西瓜/葡萄干面包模型）→ 卢瑟福（α 粒子散射实验，发现原子核，核式行星模型）→ 玻尔（分层轨道模型）→ 现代电子云模型。","原子核体积占整个原子的极小部分，但集中了原子几乎全部质量；质子数决定元素的种类！并非所有原子都有中子（普通氢原子核内只有 1 个质子，没有中子）。","同位素概念：质子数相同、中子数不同的同一类原子互称同位素（如氕、氘、氚，碳-12 与碳-14）。","带电的原子或原子团叫离子：原子失去电子带正电叫阳离子（如 Na⁺、Mg²⁺），得到电子带负电叫阴离子（如 Cl⁻、O²⁻）。"],"examples":[{"scene":"卢瑟福 α 粒子轰击金箔实验中，为什么绝大多数 α 粒子直线穿过，极少数发生大角度偏转甚至弹回？","explain":"绝大多数直接穿过说明原子内部绝大部分是空的；极少数大角度偏转或弹回说明原子中心存在一个体积很小、质量很大且带正电的原子核。"},{"scene":"某原子核内有 11 个质子、12 个中子，它的核外电子数是多少？失去 1 个电子后变成什么微粒？","explain":"电中性原子中核外电子数 = 质子数 = 11；失去 1 个电子后核外剩 10 个电子，带 1 个单位正电荷，变成钠离子 Na⁺。"}],"tip":"判断微粒是否属于同种元素，唯一标准是“质子数（核电荷数）是否相同”，与中子数、电子数无关！"},{"id":"s29","semester":"下册","chapter":7,"chapterName":"第2章 物质的微观结构","title":"探究物质组成：元素、单质与化合物","tag":"化学入门必考","formula":"纯净物 = 单质（同种元素组成）∪ 化合物（不同种元素组成）；元素只讲种类不讲个数","points":["元素是具有相同核电荷数（质子数）的一类原子的总称；元素符号书写“一大二小”（如 Fe、Cu、Cl、Ca、Mg，不能写成 FE、cu）。","地壳中元素含量前四位口诀：“氧硅铝铁”（O、Si、Al、Fe）；人体中含量最高的元素是氧（O），海水中除氧氢外最多的金属元素是钠（Na）。","元素符号双重意义：① 宏观表示一种元素；② 微观表示该元素的一个原子（由原子直接构成的物质还能表示该物质，如 Fe 表示铁元素、1 个铁原子、铁这种物质）；符号前加数字只表示微观原子个数（2H 只表示 2 个氢原子！）。","物质分类陷阱：由同种元素组成的物质不一定是纯净物/单质！如氧气 O₂ 和臭氧 O₃ 混在一起虽只含氧元素，却是混合物！"],"examples":[{"scene":"判断下列物质属于单质、化合物还是混合物：氧气 (O₂)、蒸馏水 (H₂O)、空气、高锰酸钾 (KMnO₄)、冰水混合物。","explain":"氧气是单质；蒸馏水和冰水混合物（本质都是 H₂O！）、高锰酸钾都是化合物；空气含氮气、氧气等多种物质是混合物。"},{"scene":"补钙口服液中的“钙”和加碘食盐中的“碘”指的是原子、分子还是元素？","explain":"指的是“元素”，表示宏观物质成分，并不指金属钙单质或碘单质。"}],"tip":"“冰水混合物”虽然名字带“混合”，但冰和水都是同一种物质 H₂O，属于纯净物中的化合物！"},{"id":"s30","semester":"下册","chapter":7,"chapterName":"第2章 物质的微观结构","title":"用化学式表示物质、化合价与相对分子质量","tag":"必考计算","formula":"化合物中正负化合价代数和 = 0；单质中元素化合价 = 0；相对分子质量 = 各原子相对原子质量总和","points":["化学式（如 H₂O）四层意义：宏观① 表示水这种物质、② 水由氢元素和氧元素组成；微观③ 表示 1 个水分子、④ 1 个水分子由 2 个氢原子和 1 个氧原子构成。","常见元素与原子团化合价速记：一价钾钠银氢 (+1)、氟氯溴碘 (−1)；二价钙镁钡锌 (+2)、氧 (−2)；三铝 (+3)；常见原子团：OH⁻ (−1)、NO₃⁻ (−1)、SO₄²⁻ (−2)、CO₃²⁻ (−2)、NH₄⁺ (+1)。","交叉法写化学式（如氧化铝）：标价 Al(+3)、O(−2) → 约简后绝对值交叉写右下角 → Al₂O₃，再验代数和 (+3)×2 + (−2)×3 = 0。","相对分子质量与元素质量分数：如 H₂O 的 Mr = 1×2 + 16 = 18；氢元素质量分数 = (1×2 / 18) × 100% ≈ 11.1%。"],"examples":[{"scene":"求高锰酸钾 (KMnO₄) 中锰元素 (Mn) 的化合价。","explain":"K 为 +1 价，O 为 −2 价，设 Mn 化合价为 x：(+1) + x + (−2)×4 = 0 ⇒ x = +7。"},{"scene":"计算二氧化碳 (CO₂) 的相对分子质量、碳氧元素质量比及碳元素质量分数（C-12，O-16）。","explain":"Mr(CO₂) = 12 + 16×2 = 44；质量比 m(C):m(O) = 12:32 = 3:8；碳质量分数 = 12/44 × 100% ≈ 27.3%。"}],"tip":"区分离子符号（右上角先数字后正负，如 Mg²⁺）和化合价（正上方先正负后数字，如 Mg 上标 +2），数字 1 离子省略而化合价不省略！"},{"id":"s31","semester":"下册","chapter":8,"chapterName":"第3章 物质的特性","title":"质量测量（托盘天平）与物质密度（ρ = m / V）","tag":"物理核心计算","svg":"density_lab","formula":"ρ = m / V；1 g/cm³ = 10³ kg/m³；水的密度 ρ水 = 1.0 g/cm³ = 1.0 × 10³ kg/m³","points":["质量是物体的属性，不随形状、物态、温度、地理位置改变；托盘天平操作：“放平 → 游码归零 → 调平衡螺母（左偏右调）→ 左物右码（镊子由大到小加砝码）→ 读数 m = m砝 + m游（看游码左侧！）”。","密度是物质的一种特性！同种物质在状态和温度不变时，密度 ρ 与质量 m、体积 V 无关（一滴水和一桶水密度相同；绝不能说 ρ 与 m 成正比！）。","m-V 图像解读：过原点的斜直线，直线越陡（越靠近 m 轴），物质的密度越大！","四大高频密度应用：① 鉴别物质（算密度查表）；② 判断空心实心（比体积/比质量/比密度）；③ 冰水互变（质量不变，结冰体积变大）；④ 测液体密度（烧杯连液体测总质量，倒出部分到量筒再测剩余质量，避免挂壁误差！）。"],"examples":[{"scene":"一块质量为 270 g 的金属块放入装有 60 mL 水的量筒中，水面升至 160 mL，求金属密度并鉴别种类（ρ铝 = 2.7 g/cm³）。","explain":"V = 160 mL − 60 mL = 100 cm³，ρ = m / V = 270 g / 100 cm³ = 2.7 g/cm³，该金属可能是铝。"},{"scene":"冬天室外装满水并拧紧的玻璃瓶为什么容易冻裂？","explain":"水结冰时质量 m 不变，但冰的密度（0.9 g/cm³）小于水的密度（1.0 g/cm³），由 V = m/ρ 可知体积增大约 1/9，把玻璃瓶胀裂。"}],"tip":"天平称量过程中绝对不能再动平衡螺母！若误放成“左码右物”，则实际质量 m物 = m砝 − m游。"},{"id":"s32","semester":"下册","chapter":8,"chapterName":"第3章 物质的特性","title":"物态变化（一）：熔化与凝固","tag":"图像必考","svg":"melting_curve","formula":"固 → 液：熔化（吸热）；液 → 固：凝固（放热）；晶体有固定熔点，非晶体无固定熔点","points":["晶体（冰、海波、食盐、各种金属）熔化图像有一段水平线段：吸热但温度保持熔点不变，此时处于固液共存态；非晶体（蜡、玻璃、松香、沥青）熔化时边吸热边升温变软，无水平段。","晶体熔化两必要条件：① 温度达到熔点；② 持续吸热（缺一不可！如把 0℃ 的冰放进 0℃ 的房间里不会熔化）。","同种晶体的熔点和凝固点相同（如标准气压下冰的熔点 = 水的凝固点 = 0℃）。","实验常用“水浴法”加热海波/石蜡：使固体受热均匀、升温缓慢，便于记录温度并观察状态变化。"],"examples":[{"scene":"为什么“下雪不冷化雪冷”？北方冬天菜窖里放几桶水能防止蔬菜冻坏是什么原理？","explain":"化雪是熔化过程，需要从周围空气大量吸热，使气温降低；菜窖里的水结冰（凝固）时会向外放出热量，减缓菜窖温度下降。"},{"scene":"把装有碎冰的大试管插入装满冰水混合物的大烧杯中，对烧杯缓慢加热，烧杯里的冰未完全熔化前，试管里的冰会熔化吗？","explain":"不会！烧杯中冰水混合物温度始终保持 0℃，试管里的冰虽达到熔点 0℃，但与烧杯没有温度差无法继续吸热，因此不会熔化。"}],"tip":"注意别写错字：“熔化”是火字旁（固体变液体），不是三点水的“融化”或“溶化”！"},{"id":"s33","semester":"下册","chapter":8,"chapterName":"第3章 物质的特性","title":"物态变化（二）：汽化、液化、升华与凝华","tag":"高频生活题","svg":"state_triangle","formula":"吸热三兄弟：熔化、汽化、升华；放热三兄弟：凝固、液化、凝华","points":["汽化两种方式对比：蒸发（任何温度、只在液体表面、缓慢；影响因素：液体温度、表面积、液面空气流速） vs. 沸腾（须达沸点且继续吸热、表面与内部同时剧烈进行、沸腾时温度保持沸点不变；气压越低沸点越低！）。","液化（气 → 液，放热）两种方法：降低温度（露、雾、所有“白气”！）和压缩体积（液化石油气、打火机气体）。","重要真相：所有肉眼能看见的“白气”都是小水珠（水蒸气遇冷液化而成），水蒸气本身是无色透明看不见的！","升华（固 → 气，吸热：樟脑丸变小、干冰人工降雨、冰冻衣服晾干）；凝华（气 → 固，放热：霜、雾凇、冬夜窗花、灯泡钨丝变细后内壁发黑）。"],"examples":[{"scene":"夏天剥开冰棒包装纸冒出的“白气”和冬天人呼出的“白气”分别来自哪里？是向上飘还是向下沉？","explain":"冰棒“白气”是周围空气中热的水蒸气遇冷冰棒液化成的小水珠，因冷空气下沉所以向下飘；人呼出“白气”是口中热的水蒸气遇室外冷空气液化而成。"},{"scene":"被 100℃ 的水蒸气烫伤为什么比被 100℃ 的开水烫伤更严重？","explain":"100℃ 的水蒸气接触皮肤后，先液化成 100℃ 的水会额外放出大量热量，再降温放热，因此烫伤更严重。"}],"tip":"找物态变化看“初态 → 末态”：水蒸气看不见，看见“雾/露/白气”末态必是液态（液化），看见“霜/雪/窗花”末态必是固态（凝华）！"},{"id":"s34","semester":"下册","chapter":8,"chapterName":"第3章 物质的特性","title":"物质的变化与性质（物理 vs. 化学）","tag":"概念核心","formula":"物理变化：无新物质生成；化学变化：有新物质生成；性质带“能/易/会/可”，变化是正在发生的动态过程","points":["本质区别：是否生成了新的物质（发光、放热、变色、产生气泡不一定都是化学变化！如灯泡通电发光、水沸腾冒泡都是物理变化）。","联系：发生化学变化时一定伴随物理变化（如蜡烛燃烧同时伴随石蜡熔化）；发生物理变化时不一定有化学变化。","物理性质（不需化学变化即可表现）：颜色、气味、状态、熔沸点、硬度、密度、溶解性、导电导热性、延展性。","化学性质（须通过化学变化才能表现）：可燃性、助燃性、氧化性/易生锈、酸碱性、毒性、稳定性。"],"examples":[{"scene":"区分以下两句话哪个是变化、哪个是性质：① 酒精挥发、酒精燃烧；② 酒精易挥发、酒精具有可燃性。","explain":"① 是变化（挥发是物理变化，燃烧是化学变化）；② 带“易/具有…性”描述的是性质（易挥发是物理性质，可燃性是化学性质）。"},{"scene":"区分下列日常现象属于物理变化还是化学变化：湿衣服晒干、铁锅生锈、食物腐败、玻璃摔碎、轮胎爆胎、烟花燃放。","explain":"湿衣服晒干、玻璃摔碎、轮胎爆胎无新物质生成是物理变化；铁锅生锈、食物腐败、烟花燃放有新物质生成是化学变化。"}],"tip":"区分“变化”与“性质”秒杀技巧：句子里有“能、会、易、可以、具有……性”的是性质，描述已经或正在发生的动作过程是变化！"},{"id":"s35","semester":"下册","chapter":9,"chapterName":"第4章 我们生活的大地","title":"探索地球表面：等高线地形图与内外力作用","tag":"读图必考","svg":"contour_map","formula":"陡密缓疏；凸低为脊（分水岭），凸高为谷（集水成河）；内力造高低，外力削高填低","points":["五种陆地地形：山地（海拔 > 500 m，坡陡）、高原（海拔 > 500 m，顶平边陡）、丘陵（200~500 m，起伏和缓）、平原（< 200 m，宽广平坦）、盆地（四周高中间低）。","等高线判读五大部位：① 山峰（闭合圈内高外低）；② 鞍部（两山峰之间马鞍形）；③ 陡崖（多条等高线重叠，适合攀岩或形成瀑布）；④ 山脊（等高线向海拔低处凸出）；⑤ 山谷（等高线向海拔高处凸出，易汇水成溪流）。","等高线越密集坡度越陡（登山费力），越稀疏坡度越缓（修盘山公路、选轻松登山路线）。","塑造地表形态的双力量：内力作用（来自地球内部热能，如地壳运动、火山地震，使地表变得高低不平）；外力作用（风力、流水、冰川、波浪的侵蚀与沉积，如黄土高原千沟万壑=流水侵蚀、长江三角洲=流水沉积、蘑菇石=风力侵蚀，使地表趋于平坦）。"],"examples":[{"scene":"野外宿营为什么绝对不能把帐篷搭在等高线向高处凸出的狭长地带？","explain":"等高线“凸高为谷”，该处是山谷集水区，若遇暴雨极易突发山洪或泥石流！"},{"scene":"西北沙漠中常见的“风蚀蘑菇”和河口处的“三角洲”分别是哪种外力作用形成的？","explain":"风蚀蘑菇主要是风力侵蚀作用形成；河口三角洲主要是流水流速减慢后的泥沙沉积作用形成。"}],"tip":"牢记等高线八字真经：“凸低为脊，凸高为谷，陡密缓疏，重叠为崖”，读图题直接套用！"},{"id":"s36","semester":"下册","chapter":9,"chapterName":"第4章 我们生活的大地","title":"土壤的成分、结构与三种质地","tag":"浙教七下核心","svg":"soil_profile","formula":"土壤成分 = 矿物质颗粒（约占固体 95%）+ 有机物（腐殖质）+ 水分 + 空气 + 土壤生物","points":["检验土壤四大非生命成分实验：① 有空气：把土块放入盛水烧杯中冒气泡（可测注水量求空气体积分数）；② 有水分：加热试管内土壤，试管壁出现水珠（无水硫酸铜变蓝）；③ 有有机物：充分灼烧干燥土壤，冒烟发焦味且质量减轻；④ 有无机盐：土壤浸出液过滤后蒸发结晶，玻璃片上留下白色晶体。","岩石风化形成矿物质颗粒：砂粒（最粗）、粉砂粒（中等）、黏粒（最细）。","三类土壤质地对比：① 砂土类（砂粒多：通气透水最强，但保水保肥最差，易干旱）；② 黏土类（黏粒多：保水保肥最强，但通气透水最差，易板结积水）；③ 壤土类（砂粒、粉砂粒、黏粒比例适中：既通气透水又保水保肥，最适合绝大多数植物生长！）。","土壤中的蚯蚓、细菌、真菌等生物能分解动植物遗体形成腐殖质，疏松土壤并提高肥力。"],"examples":[{"scene":"手捏湿润土壤，一搓就散、完全搓不成条的是哪类土壤？一搓就能弯成环且不裂的是哪类？","explain":"一搓就散、颗粒感强的是砂土类土壤；黏性极强、能弯成环不裂的是黏土类土壤；能搓成条但弯曲易裂的是壤土类土壤。"},{"scene":"为了测量一块体积为 V 的干燥土壤中空气所占的体积分数，为什么要找一块与土块同体积的铁块做对照？","explain":"分别往装土块和装同体积铁块的相同烧杯中加水至刚好浸没同一刻度，土块烧杯多加进去的那部分水的体积 ΔV 就是土壤空隙中原有空气的体积，空气体积分数 = ΔV / V。"}],"tip":"“保水保肥”与“通气透水”是一对矛盾：砂土重透气、黏土重保水，唯独“壤土”两全其美最宜耕作！"},{"id":"s37","semester":"下册","chapter":9,"chapterName":"第4章 我们生活的大地","title":"土壤与植物生长（根系、吸水失水与无机盐）","tag":"生物+土壤重点","formula":"细胞吸水：细胞液浓度 > 周围溶液浓度；细胞失水（烧苗）：细胞液浓度 < 周围溶液浓度","points":["植物根系两类：直根系（主根明显，绝大多数双子叶植物如大豆、油菜） vs. 须根系（主根不明显，单子叶植物如小麦、水稻、葱）。","根尖四区（从下到上）：根冠（保护）→ 分生区（不断分裂增细胞）→ 伸长区（细胞迅速伸长，根长长最快处）→ 根毛区/成熟区（长满大量根毛，增大吸收面积，是吸收水分和无机盐的主要部位！）。","细胞吸水与失水规律：水往“高浓度（较咸/较浓）”那边走！一次施肥过多导致土壤溶液浓度高于根毛细胞液浓度，细胞失水造成植物萎蔫“烧苗”。","三大必需无机盐口诀：“氮叶、磷花果、钾茎秆”——缺氮叶片发黄植株矮小；缺磷植株暗绿/开花结果少；缺钾茎秆软弱易倒伏、叶缘焦枯。"],"examples":[{"scene":"糖拌西红柿或盐腌黄瓜时，盘子里很快渗出许多汁液，用细胞吸水失水原理解释原因。","explain":"外界糖液或盐水浓度大于植物细胞液浓度，导致细胞大量失水渗出到盘中。"},{"scene":"移栽大树或花苗时，为什么常带土坨并剪去部分枝叶？","explain":"带土坨是为了保护幼嫩的根毛（减少根毛损伤，保证吸水能力）；剪去部分枝叶是为了减弱蒸腾作用、减少水分散失。"}],"tip":"水分子总是从“溶液浓度低”的一侧流向“溶液浓度高”的一侧（记作：水往浓处流）！"},{"id":"s38","semester":"下册","chapter":9,"chapterName":"第4章 我们生活的大地","title":"土壤资源与保护土壤","tag":"生态环保","formula":"地球陆地面积仅占 29%，真正适宜耕种的土壤资源极其有限且再生极其缓慢","points":["我国土壤资源现状：陆地面积广大，但人均耕地面积远低于世界平均水平，且面临水土流失、土地荒漠化、土壤盐渍化与污染等严峻威胁。","土壤污染主要来源：① 工业废水废气废渣（重金属铅、镉、汞等）；② 农业过量施用化肥与农药、难降解农用地膜；③ 生活垃圾与废旧电池随意丢弃。","生物富集危害：重金属和难降解农药进入土壤后被农作物吸收，沿食物链逐级浓缩，最终危害人体健康。","保护土壤核心举措：植树造林种草（固土防沙、减少水土流失）、退耕还林还草、科学施用有机肥替代过量石油化肥、垃圾分类与废电池专门回收、严格管控工业污染排放。"],"examples":[{"scene":"设计模拟实验探究“植被覆盖对水土流失的影响”，应控制哪些变量？预期现象是什么？","explain":"取两个坡度相同的斜坡木盒，一盒铺带草皮土壤、一盒铺裸露同质土壤，用相同喷壶从等高处喷洒等量水；观察到草皮盒流出的水少且清澈，裸土盒流出的水多且浑浊，说明植被能有效涵养水源、防止水土流失。"},{"scene":"为什么长期过量施用化肥反而会导致农田土壤板结、肥力下降？","explain":"过量施用化肥会破坏土壤团粒结构、杀死有益土壤微生物和蚯蚓、减少腐殖质含量，造成土壤板结和盐渍化。"}],"tip":"环保类开放问答紧扣“源头控污（减少化肥农药/垃圾分类）+ 生态修复（植树造林/施有机肥）”两大维度作答最全面！"},{"id":"s39","semester":"下册","chapter":10,"chapterName":"第5章 制造技术与工程","title":"走进制造（材料选择与制造工艺）","tag":"新课标新章","svg":"manufacturing_flow","formula":"需求分析 → 材料选型（金属/木材/塑料/复合材料）→ 加工工艺（减材/等材/增材 3D 打印）→ 装配质检","points":["材料特性决定用途：金属（强度高、导电导热、具延展性）、木材（轻便易加工、隔热）、塑料（轻质防水绝缘、易塑形，但需注意白色污染）、复合材料（兼顾轻质与高强度，如碳纤维）。","三大现代制造工艺对比：① 减材制造（车铣刨磨切割，去除多余材料）；② 等材制造（铸造、锻造、注塑成型，改变形状质量基本不变）；③ 增材制造（3D 打印，逐层堆积材料，适合复杂异形结构与快速原型制作）。","制造技术演进：手工制作 → 机械化流水线 → 自动化与智能制造（工业机器人 + 物联网 + 数字化设计 CAD）。","安全与标准化：使用锯、剪、热熔胶枪、电烙铁等工具时须佩戴防护用具，并遵守尺寸公差与标准件规范。"],"examples":[{"scene":"制作一架轻型航模机翼时，为什么常选用泡沫板、轻木或碳纤维，而不用钢板？","explain":"机翼要求密度小（质量轻）且具有一定刚度强度，钢板密度太大导致起飞困难，选材料要紧扣产品核心性能指标。"},{"scene":"3D 打印技术属于减材、等材还是增材制造？它相比传统模具注塑有什么优势？","explain":"属于增材制造；它无需预先制造昂贵模具，可直接将数字三维模型逐层打印成复杂结构，特别适合小批量定制与快速原型验证。"}],"tip":"分析产品选材题记住三要素：功能性能（密度/强度/导热绝缘）+ 加工难易度 + 成本与环保可回收性！"},{"id":"s40","semester":"下册","chapter":10,"chapterName":"第5章 制造技术与工程","title":"我们一起来制造（产品设计、测试与迭代）","tag":"综合实践","formula":"需求与指标 → 方案与图纸 → 选材与加工 → 性能测试 → 评估反思与产品迭代","points":["制定量化评价指标：好产品不能只说“好用”，必须转化为可测量的指标（如保温杯 30 分钟降温 ≤ 5℃、净水器出水浑浊度、桥梁承重 ≥ 500 g、成本预算等）。","规范绘制设计图：标注主视图/俯视图关键尺寸、连接方式与各部件材料清单，方便团队分工制造。","对比测试与控制变量：评估不同版本原型性能时，测试条件（如初始水温、测试时长、荷载位置）必须完全一致，确保数据公平可靠。","撰写工程反思报告：既总结成功之处，也坦诚记录测试失败原因及下一轮优化方向，体现严谨的工程态度。"],"examples":[{"scene":"小组制作简易净水器，用鹅卵石、细沙、活性炭、纱布自上而下怎么分层装填？","explain":"按“颗粒由粗到细”依次从上到下铺放：鹅卵石（滤大颗粒杂物）→ 细沙（滤细小泥沙）→ 活性炭（吸附色素和异味）→ 纱布/蓬松棉（托底防漏料），防止细料被大颗粒堵塞。"},{"scene":"两个小组都制作了电动小车，A 组直线跑得快但易偏航，B 组走得直但车轮打滑，各自该如何迭代优化？","explain":"A 组应检查车轴是否平行与左右车轮阻力是否一致，校准车轮同轴度；B 组可在驱动轮外缘套橡胶圈增大摩擦或适当调整重心位置。"}],"tip":"工程实践大题回答“评价与改进”时，务必对照题目给出的“评价量表（指标）”逐项打分并给出针对性修改方案！"}];
+const LABS_DATA = [{"chapter":1,"semester":"上册","chapterName":"第1章 探索自然的科学","title":"刻度尺、量筒排水法与温度计规范操作","slogan":"口诀：刻度尺要估读，量筒视线平凹底，普通温度计不离液，体温计用前先甩！","experiments":[{"heading":"实验 1：用排水法测量不规则小石块的体积","steps":["① 在量筒中倒入适量水（能浸没石块且总液面不超量程），平视凹液面最低处记下 V₁；","② 用细线系住石块缓慢浸没水中（防溅水），平视记下总体积 V₂；","③ 计算石块体积 V = V₂ − V₁。"],"conclusion":"利用“转换法”，将不规则固体体积转化为量筒内水面上升的体积差。"},{"heading":"实验 2：探究影响白糖溶解快慢的因素（控制变量法）","steps":["① 每次只改变水温、搅拌或颗粒大小中的一个因素；","② 严格保持烧杯、水量、白糖质量等其余条件完全相同；","③ 重复实验观察并记录完全溶解时间。"],"conclusion":"温度越高、颗粒越细、充分搅拌，白糖溶解越快；重复实验可避免偶然性。"}],"pitfalls":[{"wrong":"读量筒示数时俯视凹液面，觉得读数准确","right":"俯视读数偏大，仰视读数偏小（俯大仰小）","note":"读数时量筒须放平，视线与凹液面中央最低处相平。"},{"wrong":"读普通温度计时把温度计从热水里拿出来看","right":"普通温度计读数时玻璃泡必须留在被测液体中","note":"只有带缩口的体温计才能离开人体读数！"}]},{"chapter":2,"semester":"上册","chapterName":"第2章 丰富多彩的生命世界","title":"显微镜使用与临时装片制作（洋葱 & 口腔上皮）","slogan":"口诀：擦滴撕展盖染吸，降筒看物升看目，偏哪移哪换高倍只调细螺旋！","experiments":[{"heading":"实验 1：制作洋葱表皮与口腔上皮细胞临时装片","steps":["① 擦净载玻片后滴液：洋葱表皮滴清水，口腔上皮滴 0.9% 生理盐水；","② 取材展平/涂匀后，盖玻片一侧先接触液滴再呈 45° 缓缓放下（防止产生气泡！）；","③ 一侧滴红墨水或稀碘液，对侧用吸水纸吸引染色。"],"conclusion":"植物细胞具有细胞壁、液泡（绿色部分含叶绿体），动物细胞无细胞壁、液泡与叶绿体。"},{"heading":"实验 2：编写常见动植物二歧分类检索表","steps":["① 观察列出各类生物的显著外部形态与生殖特征；","② 按一对对立特征（如“有脊柱/无脊柱”、“种子有果皮/无果皮”）逐层二分。"],"conclusion":"分类等级越小，共同特征越多、亲缘关系越近。"}],"pitfalls":[{"wrong":"盖盖玻片时垂直平扣下来","right":"一侧先接触液滴呈 45° 缓缓放下","note":"平扣极易产生黑边明亮的气泡干扰观察。"},{"wrong":"换高倍镜后图像模糊，转粗准焦螺旋调清晰","right":"换高倍镜后只能调节细准焦螺旋","note":"高倍物镜离装片极近，动粗螺旋极易压碎玻片！"}]},{"chapter":3,"semester":"上册","chapterName":"第3章 广袤浩瀚的宇宙","title":"制作简易地球仪与太阳系尺度模型","slogan":"口诀：地轴倾斜六十六点五，经线半圆纬线圆，小小为东大大为西！","experiments":[{"heading":"实验 1：在乒乓球上绘制经纬网制作简易地球仪","steps":["① 确定南北两极并穿铁丝作地轴，使地轴与底座平面成 66.5° 倾角；","② 在正中画赤道（0° 纬线）及南北回归线，等分绘制经线并标出 20°W、160°E 东西半球界线。"],"conclusion":"所有经线等长相交于两极，纬线从赤道向两极逐渐缩短。"},{"heading":"实验 2：模拟太阳系八大行星比例模型","steps":["① 按距日由近及远排列水、金、地、火、（小行星带）、木、土、天王、海王；","② 感受类地行星小而近、巨行星大而远的空间尺度差异。"],"conclusion":"太阳占太阳系总质量 99.86%，地球处于温度适宜的宜居带。"}],"pitfalls":[{"wrong":"把 15°W 划到西半球、170°E 划到东半球","right":"15°W 在东半球，170°E 在西半球","note":"东西半球界线是 20°W 和 160°E，不是 0° 和 180°！"},{"wrong":"认为光年是时间单位","right":"光年是天文学中的距离（长度）单位","note":"1 光年 = 光在真空中传播 1 年走过的距离。"}]},{"chapter":4,"semester":"上册","chapterName":"第4章 多种多样的运动","title":"测平均速度、杆影观测、月相与板块模拟实验","slogan":"口诀：速度总路除总时，夏至影短冬至长，初一日食十五月食，板块交界多震山！","experiments":[{"heading":"实验 1：测量小车沿斜面下滑的平均速度","steps":["① 搭小坡度斜面（减小坡度便于精确计时！），用刻度尺测总路程 s 与前半程 s₁；","② 用停表测全程时间 t 和前半程时间 t₁，分别算 v全、v前、v后。"],"conclusion":"小车沿斜面下滑做加速运动，下半程平均速度大于上半程平均速度。"},{"heading":"实验 2：手电筒与黑白球模拟月相、日食及板块碰撞","steps":["① 保持太阳光方向不变，绕“地球”公转白黑球观察亮面变化规律；","② 用两本厚书/两块海绵相对挤压模拟喜马拉雅山脉褶皱隆起，拉扯海绵模拟裂谷。"],"conclusion":"月相变化源于日地月三者相对位置周期改变；板块碰撞造山、张裂成谷成海。"}],"pitfalls":[{"wrong":"计算全程平均速度把前半程和后半程速度相加除以 2","right":"必须用 全程总路程 ÷ 全程总时间","note":"两段路程相同但时间不同时，算术平均必然出错！"},{"wrong":"认为夏天热是因为夏天地球离太阳更近","right":"是地轴倾斜导致太阳直射北半球、正午太阳高度大且昼长","note":"北半球夏季 7 月初地球反而位于远日点。"}]},{"chapter":5,"semester":"上册","chapterName":"第5章 探索技术与工程的世界","title":"纸桥承重 / 简易保温装置工程实践","slogan":"口诀：明确限制画草图，建构原型量数据，发现短板再迭代！","experiments":[{"heading":"实践 1：A4 纸桥结构优化与极限承重测试","steps":["① 明确跨度 20 cm、限用 2 张 A4 纸和少量胶带的约束条件；","② 对比平板桥面、瓦楞折叠桥面、三角形桁架三种设计方案并逐一加载砝码测承重；","③ 针对弯折失效部位加固后再次测试。"],"conclusion":"改变结构形状（折成瓦楞、三角或圆筒）可在不增加材料的前提下大幅提升抗弯承重能力。"}],"pitfalls":[{"wrong":"只凭主观感觉说“第二版比第一版更结实”","right":"必须给出同一测试标准下的量化对比数据","note":"工程评估讲究可重复、可量化的客观测试证据。"},{"wrong":"第一次失败就直接放弃或随意换用违规材料","right":"在既定约束条件下分析失效点并进行迭代优化","note":"受限条件下寻求最优解是工程思维的精髓。"}]},{"chapter":6,"semester":"下册","chapterName":"第1章 生命的结构与生殖","title":"探究种子萌发条件与解剖观察花的结构","slogan":"口诀：水气适宜温三条件，三组对照控单变，每组多粒防偶然！","experiments":[{"heading":"实验 1：探究种子萌发所需的外部环境条件","steps":["① 设置 4 组每组 10 粒饱满绿豆：A 室温无水、B 室温适量水（对照组）、C 室温水完全浸没（缺氧）、D 冰箱 4℃ 适量水；","② 几天后统计各组发芽率：只有 B 组正常萌发。"],"conclusion":"种子萌发必须同时具备一定的水分、充足的空气和适宜的温度。"},{"heading":"实验 2：由外向内解剖油菜花/桃花与观察玉米种子纵切","steps":["① 用镊子依次取下花萼、花瓣、雄蕊、雌蕊，纵切子房用放大镜观察内部胚珠；","② 纵切浸软玉米种子，在切面滴一滴碘液，观察胚乳变蓝。"],"conclusion":"花的核心是雄蕊与雌蕊；玉米种子营养主要储存在胚乳（含大量淀粉）。"}],"pitfalls":[{"wrong":"每组只放 1 粒种子做实验","right":"每组至少放 10 粒以上饱满种子","note":"单粒种子可能胚已死亡或处休眠期，导致偶然误差！"},{"wrong":"在实验组中同时改变“水分”和“温度”两个条件","right":"每次对照必须只保留唯一变量","note":"变量不唯一就无法判断究竟是哪个因素导致不萌发。"}]},{"chapter":7,"semester":"下册","chapterName":"第2章 物质的微观结构","title":"分子扩散、空隙验证与分子/原子模型建构","slogan":"口诀：水酒混合体积缩，热水扩散快得多，原子核小占全重，质子定元素！","experiments":[{"heading":"实验 1：水与酒精混合验证分子间有空隙","steps":["① 在细长玻璃管中先注入一半体积的染色水，再缓缓注满酒精至管口，记下总液面；","② 塞紧橡皮塞上下颠倒充分混合，观察液面明显下降。"],"conclusion":"构成物质的分子之间存在空隙，水分子与酒精分子相互进入对方空隙使总体积变小。"},{"heading":"实验 2：用球棍模型拼装 H₂O、CO₂、O₂ 分子并模拟水电解","steps":["① 用不同颜色小球代表 H、O、C 原子，按原子个数比拼出分子模型；","② 拆开 2 个 H₂O 模型重组成 2 个 H₂ 和 1 个 O₂ 模型。"],"conclusion":"化学变化的微观实质是分子破裂为原子，原子重新组合成新分子，原子种类与数目不变。"}],"pitfalls":[{"wrong":"向细长管装液时先加酒精再加水","right":"先加密度较大的水，再缓缓加密度较小的酒精","note":"这样混合前两液分层清晰，避免未倒置前就提前混合影响现象！"},{"wrong":"说“水是由 2 个氢元素和 1 个氧元素组成的”","right":"水由氢元素和氧元素组成；1 个水分子由 2 个氢原子和 1 个氧原子构成","note":"元素只讲种类不讲个数，原子/分子才讲个数！"}]},{"chapter":8,"semester":"下册","chapterName":"第3章 物质的特性","title":"天平量筒测固液密度与晶体熔化/水沸腾实验","slogan":"口诀：测固先质后排水，测液先总倒再余，水浴加热控均匀，沸腾气泡下小上大！","experiments":[{"heading":"实验 1：测量盐水密度（消除烧杯壁残留误差标准步骤）","steps":["① 用天平测出烧杯和盐水的总质量 m₁；","② 将烧杯中适量盐水倒入量筒中，读出量筒内盐水体积 V；","③ 测出烧杯和剩余盐水的总质量 m₂；","④ 计算 ρ = (m₁ − m₂) / V。"],"conclusion":"先测总质量再倒出测剩余质量，彻底消除了量筒/烧杯内壁沾液带来的体积或质量偏差。"},{"heading":"实验 2：水浴法探究海波熔化与观察水沸腾","steps":["① 选碎海波装入试管放入水浴烧杯中加热，每隔 1 min 记温度和状态；","② 观察水沸腾前气泡上升变小，沸腾时气泡上升变大且温度计示数保持沸点不变。"],"conclusion":"晶体熔化与液体沸腾共同点：均需持续吸热，且温度保持恒定不变。"}],"pitfalls":[{"wrong":"测固体密度时先排水测体积，再把湿石块放天平称质量","right":"先测干燥固体质量 m，再用排水法测体积 V","note":"沾水会使测得质量偏大，导致计算出的密度偏大！"},{"wrong":"测液体密度时先在量筒量好体积再全部倒入烧杯称重","right":"应先测烧杯+液体总质量，再倒出一部分到量筒，再测剩余质量","note":"量筒壁残液会让倒入烧杯的质量偏小，导致密度偏小！"}]},{"chapter":9,"semester":"下册","chapterName":"第4章 我们生活的大地","title":"土壤成分鉴定、三类土壤渗水对比与水土流失模拟","slogan":"口诀：冒气泡验空气，烤水珠验水分，烧焦味验有机，蒸发结晶验盐分！","experiments":[{"heading":"实验 1：比较砂土、黏土、壤土的渗水与保水能力","steps":["① 取三只相同漏斗垫脱脂棉，分别装入等质量的干燥砂土、黏土、壤土；","② 同时向三只漏斗倒入等量清水，观察相同时间内下方量筒收集到的渗水量。"],"conclusion":"渗水最快最多的是砂土（透水强保水差），最慢最少的是黏土（保水强透气差），居中的壤土最适农作物生长。"},{"heading":"实验 2：探究植物细胞吸水与失水（萝卜条对比）","steps":["① 取两根大小相同的鲜萝卜条，分别浸入清水与浓盐水中；","② 20 分钟后对比：清水中萝卜条硬挺变长（吸水），浓盐水中萝卜条变软萎缩（失水）。"],"conclusion":"细胞液浓度 > 外界溶液浓度时吸水，反之失水。"}],"pitfalls":[{"wrong":"灼烧土壤验有机物时未先把土壤充分烘干","right":"先在 100℃ 左右烘干水分，再高温灼烧称质量差","note":"未烘干就把水分蒸发的质量错当成有机物燃烧的质量！"},{"wrong":"渗水实验三只漏斗装入不同质量或不同紧实度的土壤","right":"必须控制土壤质量、干湿程度与装填紧实度完全相同","note":"严格遵守控制变量法！"}]},{"chapter":10,"semester":"下册","chapterName":"第5章 制造技术与工程","title":"简易净水器 / 实用小产品的设计制造与迭代","slogan":"口诀：先定指标再选材，过滤由粗到细排，测试打分找短板，改进优化再验证！","experiments":[{"heading":"实践 1：制作简易多层净水器并测试净化效果","steps":["① 利用透明塑料瓶、鹅卵石、细沙、活性炭、纱布自上而下按“粗→细→吸附”顺序装填；","② 倒入浑浊泥水，对比过滤前后的清澈度、气味及出水速率，并记录改进方案。"],"conclusion":"滤层颗粒由粗到细可分级截留杂质防止堵塞，活性炭能吸附色素与异味（但过滤仍不能杀菌或淡化海水！）。"}],"pitfalls":[{"wrong":"认为经过简易净水器过滤出的清澈水可以直接饮用","right":"过滤和吸附只能去除不溶杂质、色素和异味，无法杀死细菌病毒，必须煮沸消毒后才能饮用","note":"净水程度：沉淀 < 过滤 < 吸附 < 蒸馏（纯水）。"},{"wrong":"把活性炭或细沙放在最上层、鹅卵石放在最下层","right":"应把鹅卵石放最上层，细沙在中层，活性炭在下层","note":"粗料在顶先拦大颗粒，才能防止细滤层迅速堵死！"}]}];
+const SVGS_DATA = {"cylinder_read":"<svg viewBox=\"0 0 560 175\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"量筒读数仰小俯大示意图\">\n  <rect width=\"560\" height=\"175\" rx=\"12\" fill=\"#ffffff\"/>\n  <text x=\"280\" y=\"22\" font-size=\"12.5\" fill=\"#2c262d\" text-anchor=\"middle\" font-weight=\"700\">量筒读数视线对比（口诀：仰小俯大，平视凹液面最低处）</text>\n  <!-- Cylinder -->\n  <rect x=\"170\" y=\"38\" width=\"76\" height=\"122\" rx=\"4\" fill=\"#f2f8fc\" stroke=\"#5593b8\" stroke-width=\"2\"/>\n  <!-- Liquid with meniscus -->\n  <path d=\"M 171 95 Q 208 112 245 95 L 245 159 L 171 159 Z\" fill=\"#b7dff0\" opacity=\"0.75\"/>\n  <path d=\"M 171 95 Q 208 112 245 95\" fill=\"none\" stroke=\"#5593b8\" stroke-width=\"2\"/>\n  <!-- Scale marks -->\n  <g stroke=\"#5f5563\" stroke-width=\"1.3\">\n    <line x1=\"228\" y1=\"65\" x2=\"245\" y2=\"65\"/><line x1=\"228\" y1=\"84\" x2=\"245\" y2=\"84\"/>\n    <line x1=\"224\" y1=\"103\" x2=\"245\" y2=\"103\" stroke=\"#4a9d7c\" stroke-width=\"2\"/>\n    <line x1=\"228\" y1=\"122\" x2=\"245\" y2=\"122\"/><line x1=\"228\" y1=\"141\" x2=\"245\" y2=\"141\"/>\n  </g>\n  <text x=\"155\" y=\"107\" font-size=\"11\" fill=\"#377f63\" text-anchor=\"end\" font-weight=\"700\">凹液面最低处</text>\n  <!-- Sight lines -->\n  <line x1=\"350\" y1=\"54\" x2=\"208\" y2=\"103\" stroke=\"#d97288\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\"/>\n  <text x=\"360\" y=\"58\" font-size=\"11.5\" fill=\"#be566d\" font-weight=\"700\">✗ 俯视：读数偏大</text>\n  <line x1=\"350\" y1=\"103\" x2=\"208\" y2=\"103\" stroke=\"#4a9d7c\" stroke-width=\"2.2\"/>\n  <text x=\"360\" y=\"107\" font-size=\"12\" fill=\"#377f63\" font-weight=\"700\">✓ 平视：读数准确</text>\n  <line x1=\"350\" y1=\"150\" x2=\"208\" y2=\"103\" stroke=\"#8879c4\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\"/>\n  <text x=\"360\" y=\"154\" font-size=\"11.5\" fill=\"#6b5cae\" font-weight=\"700\">✗ 仰视：读数偏小</text>\n</svg>","cells_compare":"<svg viewBox=\"0 0 560 190\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"植物细胞与动物细胞结构对比\">\n  <rect width=\"560\" height=\"190\" rx=\"12\" fill=\"#ffffff\"/>\n  <!-- Plant Cell -->\n  <text x=\"145\" y=\"22\" font-size=\"12.5\" fill=\"#377f63\" text-anchor=\"middle\" font-weight=\"700\">植物细胞（多 3 样：壁、液泡、叶绿体）</text>\n  <rect x=\"52\" y=\"34\" width=\"186\" height=\"132\" rx=\"22\" fill=\"#e6f5ee\" stroke=\"#4a9d7c\" stroke-width=\"3.5\"/>\n  <rect x=\"60\" y=\"42\" width=\"170\" height=\"116\" rx=\"16\" fill=\"#f7fcf9\" stroke=\"#82bfa6\" stroke-width=\"1.5\" stroke-dasharray=\"4 2\"/>\n  <!-- Vacuole -->\n  <ellipse cx=\"128\" cy=\"108\" rx=\"46\" ry=\"30\" fill=\"#e0f2fe\" stroke=\"#5593b8\" stroke-width=\"1.5\"/>\n  <text x=\"128\" y=\"112\" font-size=\"11\" fill=\"#3c7394\" text-anchor=\"middle\" font-weight=\"700\">大液泡</text>\n  <!-- Nucleus -->\n  <circle cx=\"192\" cy=\"78\" r=\"18\" fill=\"#f5e1e7\" stroke=\"#d97288\" stroke-width=\"1.8\"/>\n  <text x=\"192\" y=\"82\" font-size=\"10.5\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">细胞核</text>\n  <!-- Chloroplasts -->\n  <ellipse cx=\"88\" cy=\"66\" rx=\"13\" ry=\"7\" fill=\"#77bf9f\"/>\n  <ellipse cx=\"132\" cy=\"60\" rx=\"13\" ry=\"7\" fill=\"#77bf9f\"/>\n  <text x=\"108\" y=\"53\" font-size=\"10\" fill=\"#377f63\" text-anchor=\"middle\">叶绿体</text>\n  <text x=\"145\" y=\"182\" font-size=\"11\" fill=\"#5f5563\" text-anchor=\"middle\">外层：细胞壁（支持保护）+ 细胞膜</text>\n\n  <line x1=\"280\" y1=\"24\" x2=\"280\" y2=\"176\" stroke=\"#ede7e9\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\"/>\n\n  <!-- Animal Cell -->\n  <text x=\"420\" y=\"22\" font-size=\"12.5\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">动物细胞（膜、质、核）</text>\n  <ellipse cx=\"420\" cy=\"102\" rx=\"82\" ry=\"56\" fill=\"#fcf5f7\" stroke=\"#d97288\" stroke-width=\"2.2\"/>\n  <circle cx=\"420\" cy=\"100\" r=\"22\" fill=\"#f5e1e7\" stroke=\"#d97288\" stroke-width=\"2\"/>\n  <text x=\"420\" y=\"104\" font-size=\"11.5\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">细胞核</text>\n  <text x=\"420\" y=\"64\" font-size=\"11\" fill=\"#5f5563\" text-anchor=\"middle\">细胞质</text>\n  <text x=\"420\" y=\"182\" font-size=\"11\" fill=\"#5f5563\" text-anchor=\"middle\">最外层为细胞膜（无细胞壁、液泡、叶绿体）</text>\n</svg>","contour_map":"<svg viewBox=\"0 0 560 175\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"等高线地形图判读示意图\">\n  <rect width=\"560\" height=\"175\" rx=\"12\" fill=\"#ffffff\"/>\n  <text x=\"280\" y=\"21\" font-size=\"12.5\" fill=\"#2c262d\" text-anchor=\"middle\" font-weight=\"700\">等高线地形判读：密陡疏缓 · 凸高为谷（易成溪流）· 凸低为脊</text>\n  <!-- Left peak + saddle + right peak -->\n  <ellipse cx=\"140\" cy=\"102\" rx=\"86\" ry=\"54\" fill=\"#f6f2f3\" stroke=\"#938896\" stroke-width=\"1.4\"/>\n  <ellipse cx=\"140\" cy=\"102\" rx=\"58\" ry=\"36\" fill=\"#fcf1f4\" stroke=\"#d97288\" stroke-width=\"1.5\"/>\n  <ellipse cx=\"140\" cy=\"102\" rx=\"28\" ry=\"17\" fill=\"#f3d6de\" stroke=\"#be566d\" stroke-width=\"1.6\"/>\n  <text x=\"140\" y=\"106\" font-size=\"11\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">山峰 ▲</text>\n  <text x=\"72\" y=\"105\" font-size=\"10\" fill=\"#5f5563\">100m</text>\n  <text x=\"100\" y=\"105\" font-size=\"10\" fill=\"#be566d\">200m</text>\n  <!-- Saddle -->\n  <text x=\"242\" y=\"105\" font-size=\"11\" fill=\"#6b5cae\" text-anchor=\"middle\" font-weight=\"700\">鞍部</text>\n  <ellipse cx=\"320\" cy=\"102\" rx=\"52\" ry=\"34\" fill=\"#f5f3fb\" stroke=\"#8879c4\" stroke-width=\"1.5\"/>\n  <text x=\"320\" y=\"106\" font-size=\"11\" fill=\"#6b5cae\" text-anchor=\"middle\" font-weight=\"700\">山峰 ▲</text>\n  <!-- Valley vs Ridge -->\n  <g transform=\"translate(402,38)\">\n    <rect x=\"0\" y=\"0\" width=\"138\" height=\"58\" rx=\"8\" fill=\"#f2f8fc\" stroke=\"#d5e7f2\"/>\n    <path d=\"M 15 12 Q 55 24 15 36\" fill=\"none\" stroke=\"#5593b8\" stroke-width=\"1.6\"/>\n    <path d=\"M 35 8 Q 85 24 35 40\" fill=\"none\" stroke=\"#5593b8\" stroke-width=\"1.6\"/>\n    <text x=\"98\" y=\"25\" font-size=\"10.5\" fill=\"#3c7394\" text-anchor=\"middle\" font-weight=\"700\">凸高为谷</text>\n    <text x=\"98\" y=\"42\" font-size=\"10\" fill=\"#5f5563\" text-anchor=\"middle\">低→高（河流）</text>\n\n    <rect x=\"0\" y=\"66\" width=\"138\" height=\"58\" rx=\"8\" fill=\"#fdf9f0\" stroke=\"#f3e4c6\"/>\n    <path d=\"M 15 78 Q 55 90 15 102\" fill=\"none\" stroke=\"#c9863c\" stroke-width=\"1.6\"/>\n    <path d=\"M 35 74 Q 85 90 35 106\" fill=\"none\" stroke=\"#c9863c\" stroke-width=\"1.6\"/>\n    <text x=\"98\" y=\"91\" font-size=\"10.5\" fill=\"#9c6222\" text-anchor=\"middle\" font-weight=\"700\">凸低为脊</text>\n    <text x=\"98\" y=\"108\" font-size=\"10\" fill=\"#5f5563\" text-anchor=\"middle\">高→低（分水岭）</text>\n  </g>\n</svg>","melting_curve":"<svg viewBox=\"0 0 560 175\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"晶体与非晶体熔化曲线对比\">\n  <rect width=\"560\" height=\"175\" rx=\"12\" fill=\"#ffffff\"/>\n  <!-- Left: Crystal -->\n  <g transform=\"translate(26,12)\">\n    <text x=\"120\" y=\"14\" font-size=\"12\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">晶体熔化（有固定熔点）</text>\n    <line x1=\"30\" y1=\"138\" x2=\"225\" y2=\"138\" stroke=\"#5f5563\" stroke-width=\"1.6\"/>\n    <line x1=\"30\" y1=\"138\" x2=\"30\" y2=\"26\" stroke=\"#5f5563\" stroke-width=\"1.6\"/>\n    <text x=\"18\" y=\"34\" font-size=\"10.5\" fill=\"#938896\">T/℃</text>\n    <text x=\"220\" y=\"153\" font-size=\"10.5\" fill=\"#938896\">时间</text>\n    <polyline points=\"35,126 85,84 160,84 210,42\" fill=\"none\" stroke=\"#d97288\" stroke-width=\"2.6\"/>\n    <line x1=\"30\" y1=\"84\" x2=\"85\" y2=\"84\" stroke=\"#d97288\" stroke-width=\"1.2\" stroke-dasharray=\"3 3\"/>\n    <text x=\"58\" y=\"120\" font-size=\"10.5\" fill=\"#5f5563\">固态</text>\n    <text x=\"122\" y=\"76\" font-size=\"10.5\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">固液共存（吸热温不变）</text>\n    <text x=\"192\" y=\"70\" font-size=\"10.5\" fill=\"#5f5563\">液态</text>\n  </g>\n  <line x1=\"280\" y1=\"20\" x2=\"280\" y2=\"158\" stroke=\"#ede7e9\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\"/>\n  <!-- Right: Amorphous -->\n  <g transform=\"translate(306,12)\">\n    <text x=\"115\" y=\"14\" font-size=\"12\" fill=\"#6b5cae\" text-anchor=\"middle\" font-weight=\"700\">非晶体熔化（无固定熔点）</text>\n    <line x1=\"30\" y1=\"138\" x2=\"220\" y2=\"138\" stroke=\"#5f5563\" stroke-width=\"1.6\"/>\n    <line x1=\"30\" y1=\"138\" x2=\"30\" y2=\"26\" stroke=\"#5f5563\" stroke-width=\"1.6\"/>\n    <text x=\"18\" y=\"34\" font-size=\"10.5\" fill=\"#938896\">T/℃</text>\n    <text x=\"215\" y=\"153\" font-size=\"10.5\" fill=\"#938896\">时间</text>\n    <path d=\"M 35 128 Q 125 96 210 38\" fill=\"none\" stroke=\"#8879c4\" stroke-width=\"2.6\"/>\n    <text x=\"128\" y=\"114\" font-size=\"11\" fill=\"#6b5cae\" text-anchor=\"middle\" font-weight=\"700\">持续吸热，温度一直上升</text>\n    <text x=\"128\" y=\"130\" font-size=\"10\" fill=\"#938896\" text-anchor=\"middle\">（如蜡、玻璃、松香）</text>\n  </g>\n</svg>","eclipse_moon":"<svg viewBox=\"0 0 560 175\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"日食与月食位置关系示意图\">\n  <rect width=\"560\" height=\"175\" rx=\"12\" fill=\"#ffffff\"/>\n  <text x=\"280\" y=\"21\" font-size=\"12.5\" fill=\"#2c262d\" text-anchor=\"middle\" font-weight=\"700\">日食（初一 · 月在中间）与 月食（十五 · 地在中间）位置对比</text>\n  <!-- Solar Eclipse Row -->\n  <rect x=\"25\" y=\"34\" width=\"510\" height=\"58\" rx=\"10\" fill=\"#fdf9f0\" stroke=\"#f3e4c6\"/>\n  <text x=\"40\" y=\"67\" font-size=\"12\" fill=\"#9c6222\" font-weight=\"700\">日食（初一）</text>\n  <circle cx=\"170\" cy=\"63\" r=\"19\" fill=\"#f3c168\" stroke=\"#c9863c\" stroke-width=\"1.6\"/>\n  <text x=\"170\" y=\"67\" font-size=\"10.5\" fill=\"#7a4f1f\" text-anchor=\"middle\" font-weight=\"700\">太阳</text>\n  <line x1=\"195\" y1=\"63\" x2=\"295\" y2=\"63\" stroke=\"#c9863c\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n  <circle cx=\"310\" cy=\"63\" r=\"9\" fill=\"#8879c4\"/>\n  <text x=\"310\" y=\"86\" font-size=\"10\" fill=\"#6b5cae\" text-anchor=\"middle\" font-weight=\"700\">月球</text>\n  <line x1=\"323\" y1=\"63\" x2=\"412\" y2=\"63\" stroke=\"#8879c4\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n  <circle cx=\"430\" cy=\"63\" r=\"14\" fill=\"#5593b8\"/>\n  <text x=\"430\" y=\"67\" font-size=\"10\" fill=\"#ffffff\" text-anchor=\"middle\" font-weight=\"700\">地球</text>\n  <text x=\"492\" y=\"67\" font-size=\"10.5\" fill=\"#5f5563\" text-anchor=\"middle\">日—月—地</text>\n\n  <!-- Lunar Eclipse Row -->\n  <rect x=\"25\" y=\"102\" width=\"510\" height=\"58\" rx=\"10\" fill=\"#f5f3fb\" stroke=\"#e3ddf4\"/>\n  <text x=\"40\" y=\"135\" font-size=\"12\" fill=\"#6b5cae\" font-weight=\"700\">月食（十五）</text>\n  <circle cx=\"170\" cy=\"131\" r=\"19\" fill=\"#f3c168\" stroke=\"#c9863c\" stroke-width=\"1.6\"/>\n  <text x=\"170\" y=\"135\" font-size=\"10.5\" fill=\"#7a4f1f\" text-anchor=\"middle\" font-weight=\"700\">太阳</text>\n  <line x1=\"195\" y1=\"131\" x2=\"292\" y2=\"131\" stroke=\"#c9863c\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n  <circle cx=\"310\" cy=\"131\" r=\"14\" fill=\"#5593b8\"/>\n  <text x=\"310\" y=\"135\" font-size=\"10\" fill=\"#ffffff\" text-anchor=\"middle\" font-weight=\"700\">地球</text>\n  <line x1=\"328\" y1=\"131\" x2=\"417\" y2=\"131\" stroke=\"#5593b8\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/>\n  <circle cx=\"430\" cy=\"131\" r=\"9\" fill=\"#d97288\"/>\n  <text x=\"430\" y=\"154\" font-size=\"10\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">月球</text>\n  <text x=\"492\" y=\"135\" font-size=\"10.5\" fill=\"#5f5563\" text-anchor=\"middle\">日—地—月</text>\n</svg>","ruler_thermo":"<svg viewBox=\"0 0 560 165\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"刻度尺估读与体温计缩口示意图\">\n  <rect width=\"560\" height=\"165\" rx=\"12\" fill=\"#ffffff\"/>\n  <!-- Ruler -->\n  <text x=\"145\" y=\"21\" font-size=\"12\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">刻度尺读数（估读到分度值下一位）</text>\n  <rect x=\"28\" y=\"42\" width=\"152\" height=\"28\" rx=\"4\" fill=\"#fcf1f4\" stroke=\"#d97288\" stroke-width=\"1.6\"/>\n  <text x=\"104\" y=\"60\" font-size=\"11\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">被测物体 = 2.45 cm</text>\n  <rect x=\"28\" y=\"72\" width=\"232\" height=\"36\" rx=\"4\" fill=\"#faf8f7\" stroke=\"#938896\"/>\n  <g stroke=\"#5f5563\" stroke-width=\"1.2\">\n    <line x1=\"28\" y1=\"72\" x2=\"28\" y2=\"88\"/><line x1=\"90\" y1=\"72\" x2=\"90\" y2=\"88\"/>\n    <line x1=\"152\" y1=\"72\" x2=\"152\" y2=\"88\"/><line x1=\"214\" y1=\"72\" x2=\"214\" y2=\"88\"/>\n    <line x1=\"180\" y1=\"72\" x2=\"180\" y2=\"83\" stroke=\"#d97288\" stroke-width=\"1.8\"/>\n  </g>\n  <text x=\"32\" y=\"102\" font-size=\"10\" fill=\"#5f5563\">0</text><text x=\"87\" y=\"102\" font-size=\"10\" fill=\"#5f5563\">1</text>\n  <text x=\"149\" y=\"102\" font-size=\"10\" fill=\"#5f5563\">2</text><text x=\"211\" y=\"102\" font-size=\"10\" fill=\"#5f5563\">3 cm</text>\n  <text x=\"145\" y=\"132\" font-size=\"10.5\" fill=\"#5f5563\" text-anchor=\"middle\">准确值 2.4 cm + 估读值 0.05 cm</text>\n\n  <line x1=\"285\" y1=\"20\" x2=\"285\" y2=\"150\" stroke=\"#ede7e9\" stroke-width=\"1.4\" stroke-dasharray=\"4 4\"/>\n  <!-- Clinical Thermometer -->\n  <text x=\"422\" y=\"21\" font-size=\"12\" fill=\"#377f63\" text-anchor=\"middle\" font-weight=\"700\">体温计特有结构：弯曲缩口</text>\n  <rect x=\"315\" y=\"66\" width=\"210\" height=\"24\" rx=\"12\" fill=\"#f2f8fc\" stroke=\"#5593b8\" stroke-width=\"1.6\"/>\n  <circle cx=\"332\" cy=\"78\" r=\"9\" fill=\"#d97288\"/>\n  <path d=\"M 341 78 L 356 78 L 362 72 L 368 78 L 460 78\" fill=\"none\" stroke=\"#d97288\" stroke-width=\"3\"/>\n  <circle cx=\"362\" cy=\"75\" r=\"14\" fill=\"none\" stroke=\"#be566d\" stroke-dasharray=\"3 2\"/>\n  <text x=\"362\" y=\"54\" font-size=\"10.5\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">缩口</text>\n  <text x=\"422\" y=\"118\" font-size=\"11\" fill=\"#377f63\" text-anchor=\"middle\" font-weight=\"700\">可离开人体读数 · 用前必须甩一甩</text>\n  <text x=\"422\" y=\"138\" font-size=\"10.5\" fill=\"#5f5563\" text-anchor=\"middle\">量程 35℃ ~ 42℃ · 最小刻度 0.1℃</text>\n</svg>","microscope":"<svg viewBox=\"0 0 560 165\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"显微镜倒像与移片规律\">\n  <rect width=\"560\" height=\"165\" rx=\"12\" fill=\"#ffffff\"/>\n  <text x=\"280\" y=\"21\" font-size=\"12.5\" fill=\"#2c262d\" text-anchor=\"middle\" font-weight=\"700\">显微镜成像两大铁律：旋转 180° 倒像 · “偏哪往哪移”</text>\n  <g transform=\"translate(36,38)\">\n    <rect x=\"0\" y=\"0\" width=\"215\" height=\"108\" rx=\"11\" fill=\"#f5f3fb\" stroke=\"#e3ddf4\"/>\n    <text x=\"107\" y=\"22\" font-size=\"11.5\" fill=\"#6b5cae\" text-anchor=\"middle\" font-weight=\"700\">上下左右全倒立（转 180°）</text>\n    <rect x=\"24\" y=\"38\" width=\"58\" height=\"44\" rx=\"6\" fill=\"#ffffff\" stroke=\"#c8b6ff\"/>\n    <text x=\"53\" y=\"67\" font-size=\"22\" fill=\"#2c262d\" text-anchor=\"middle\" font-weight=\"700\">b</text>\n    <text x=\"108\" y=\"64\" font-size=\"16\" fill=\"#8879c4\" text-anchor=\"middle\">→</text>\n    <circle cx=\"162\" cy=\"60\" r=\"24\" fill=\"#ffffff\" stroke=\"#8879c4\" stroke-width=\"1.8\"/>\n    <text x=\"162\" y=\"67\" font-size=\"22\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">q</text>\n    <text x=\"107\" y=\"98\" font-size=\"10\" fill=\"#5f5563\" text-anchor=\"middle\">总放大倍数 = 目镜 × 物镜</text>\n  </g>\n  <g transform=\"translate(285,38)\">\n    <rect x=\"0\" y=\"0\" width=\"240\" height=\"108\" rx=\"11\" fill=\"#f0f9f5\" stroke=\"#cdeae0\"/>\n    <text x=\"120\" y=\"22\" font-size=\"11.5\" fill=\"#377f63\" text-anchor=\"middle\" font-weight=\"700\">移片口诀：物像偏哪，玻片往哪移</text>\n    <circle cx=\"72\" cy=\"66\" r=\"32\" fill=\"#ffffff\" stroke=\"#4a9d7c\" stroke-width=\"1.6\"/>\n    <circle cx=\"58\" cy=\"52\" r=\"7\" fill=\"#d97288\"/>\n    <text x=\"168\" y=\"54\" font-size=\"11\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">像偏左上方</text>\n    <text x=\"168\" y=\"74\" font-size=\"11\" fill=\"#377f63\" text-anchor=\"middle\" font-weight=\"700\">玻片向↖左上移</text>\n    <text x=\"168\" y=\"94\" font-size=\"10\" fill=\"#5f5563\" text-anchor=\"middle\">像就会回到正中央</text>\n  </g>\n</svg>","bio_levels":"<svg viewBox=\"0 0 560 155\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"动植物结构层次对比图\">\n  <rect width=\"560\" height=\"155\" rx=\"12\" fill=\"#ffffff\"/>\n  <text x=\"280\" y=\"22\" font-size=\"12.5\" fill=\"#2c262d\" text-anchor=\"middle\" font-weight=\"700\">生物体结构层次对比（核心区别：植物体没有“系统”！）</text>\n  <!-- Animal row -->\n  <g transform=\"translate(24,42)\" font-size=\"11.5\" text-anchor=\"middle\">\n    <text x=\"22\" y=\"22\" fill=\"#be566d\" font-weight=\"700\">动物</text>\n    <rect x=\"52\" y=\"2\" width=\"68\" height=\"32\" rx=\"8\" fill=\"#fcf1f4\" stroke=\"#f3d6de\"/><text x=\"86\" y=\"22\" fill=\"#be566d\" font-weight=\"700\">细胞</text>\n    <text x=\"132\" y=\"22\" fill=\"#938896\">→</text>\n    <rect x=\"144\" y=\"2\" width=\"68\" height=\"32\" rx=\"8\" fill=\"#fcf1f4\" stroke=\"#f3d6de\"/><text x=\"178\" y=\"22\" fill=\"#be566d\" font-weight=\"700\">组织</text>\n    <text x=\"224\" y=\"22\" fill=\"#938896\">→</text>\n    <rect x=\"236\" y=\"2\" width=\"68\" height=\"32\" rx=\"8\" fill=\"#fcf1f4\" stroke=\"#f3d6de\"/><text x=\"270\" y=\"22\" fill=\"#be566d\" font-weight=\"700\">器官</text>\n    <text x=\"316\" y=\"22\" fill=\"#938896\">→</text>\n    <rect x=\"328\" y=\"2\" width=\"68\" height=\"32\" rx=\"8\" fill=\"#d97288\"/><text x=\"362\" y=\"22\" fill=\"#ffffff\" font-weight=\"700\">系统</text>\n    <text x=\"408\" y=\"22\" fill=\"#938896\">→</text>\n    <rect x=\"420\" y=\"2\" width=\"84\" height=\"32\" rx=\"8\" fill=\"#fcf1f4\" stroke=\"#f3d6de\"/><text x=\"462\" y=\"22\" fill=\"#be566d\" font-weight=\"700\">动物体</text>\n  </g>\n  <!-- Plant row -->\n  <g transform=\"translate(24,96)\" font-size=\"11.5\" text-anchor=\"middle\">\n    <text x=\"22\" y=\"22\" fill=\"#377f63\" font-weight=\"700\">植物</text>\n    <rect x=\"52\" y=\"2\" width=\"68\" height=\"32\" rx=\"8\" fill=\"#f0f9f5\" stroke=\"#cdeae0\"/><text x=\"86\" y=\"22\" fill=\"#377f63\" font-weight=\"700\">细胞</text>\n    <text x=\"132\" y=\"22\" fill=\"#938896\">→</text>\n    <rect x=\"144\" y=\"2\" width=\"68\" height=\"32\" rx=\"8\" fill=\"#f0f9f5\" stroke=\"#cdeae0\"/><text x=\"178\" y=\"22\" fill=\"#377f63\" font-weight=\"700\">组织</text>\n    <text x=\"224\" y=\"22\" fill=\"#938896\">→</text>\n    <rect x=\"236\" y=\"2\" width=\"68\" height=\"32\" rx=\"8\" fill=\"#f0f9f5\" stroke=\"#cdeae0\"/><text x=\"270\" y=\"22\" fill=\"#377f63\" font-weight=\"700\">器官</text>\n    <line x1=\"308\" y1=\"18\" x2=\"414\" y2=\"18\" stroke=\"#4a9d7c\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\"/>\n    <text x=\"362\" y=\"12\" font-size=\"10\" fill=\"#938896\">无系统</text>\n    <rect x=\"420\" y=\"2\" width=\"84\" height=\"32\" rx=\"8\" fill=\"#f0f9f5\" stroke=\"#cdeae0\"/><text x=\"462\" y=\"22\" fill=\"#377f63\" font-weight=\"700\">植物体</text>\n  </g>\n</svg>","earth_plates":"<svg viewBox=\"0 0 560 175\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"地球内部圈层与板块运动图\">\n  <rect width=\"560\" height=\"175\" rx=\"12\" fill=\"#ffffff\"/>\n  <!-- Left: Earth layers -->\n  <text x=\"125\" y=\"20\" font-size=\"12\" fill=\"#2c262d\" text-anchor=\"middle\" font-weight=\"700\">地球内部三圈层</text>\n  <g transform=\"translate(125,98)\">\n    <circle r=\"60\" fill=\"#d5e7f2\" stroke=\"#5593b8\" stroke-width=\"2.5\"/>\n    <circle r=\"48\" fill=\"#f3e4c6\" stroke=\"#c9863c\" stroke-width=\"1.5\"/>\n    <circle r=\"24\" fill=\"#d97288\"/>\n    <text x=\"0\" y=\"4\" font-size=\"10.5\" fill=\"#ffffff\" text-anchor=\"middle\" font-weight=\"700\">地核</text>\n    <text x=\"0\" y=\"-32\" font-size=\"10\" fill=\"#9c6222\" text-anchor=\"middle\" font-weight=\"700\">地幔</text>\n    <text x=\"0\" y=\"-51\" font-size=\"9\" fill=\"#3c7394\" text-anchor=\"middle\" font-weight=\"700\">地壳</text>\n  </g>\n  <line x1=\"235\" y1=\"20\" x2=\"235\" y2=\"160\" stroke=\"#ede7e9\" stroke-width=\"1.4\" stroke-dasharray=\"4 4\"/>\n  <!-- Right: Plates collide & diverge -->\n  <text x=\"395\" y=\"20\" font-size=\"12\" fill=\"#2c262d\" text-anchor=\"middle\" font-weight=\"700\">板块运动造就宏伟地形</text>\n  <g transform=\"translate(260,34)\">\n    <rect x=\"0\" y=\"0\" width=\"274\" height=\"56\" rx=\"10\" fill=\"#fcf1f4\" stroke=\"#f3d6de\"/>\n    <text x=\"137\" y=\"21\" font-size=\"11.5\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">板块碰撞挤压（→ ◀▶ ←）</text>\n    <text x=\"137\" y=\"42\" font-size=\"10.5\" fill=\"#5f5563\" text-anchor=\"middle\">隆起高山 / 海沟（如喜马拉雅山长高）</text>\n\n    <rect x=\"0\" y=\"68\" width=\"274\" height=\"56\" rx=\"10\" fill=\"#f0f9f5\" stroke=\"#cdeae0\"/>\n    <text x=\"137\" y=\"89\" font-size=\"11.5\" fill=\"#377f63\" text-anchor=\"middle\" font-weight=\"700\">板块张裂拉伸（← ══ →）</text>\n    <text x=\"137\" y=\"110\" font-size=\"10.5\" fill=\"#5f5563\" text-anchor=\"middle\">形成裂谷 / 海洋（如东非大裂谷、红海扩大）</text>\n  </g>\n</svg>","state_triangle":"<svg viewBox=\"0 0 560 185\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"物质三态六大物态变化循环图\">\n  <rect width=\"560\" height=\"185\" rx=\"12\" fill=\"#ffffff\"/>\n  <text x=\"280\" y=\"20\" font-size=\"12.5\" fill=\"#2c262d\" text-anchor=\"middle\" font-weight=\"700\">物质三态与六大物态变化（粉线 = 吸热，蓝线 = 放热）</text>\n  <!-- Nodes -->\n  <rect x=\"232\" y=\"34\" width=\"96\" height=\"34\" rx=\"10\" fill=\"#f5f3fb\" stroke=\"#8879c4\" stroke-width=\"1.8\"/>\n  <text x=\"280\" y=\"56\" font-size=\"13\" fill=\"#6b5cae\" text-anchor=\"middle\" font-weight=\"700\">气态</text>\n  <rect x=\"52\" y=\"130\" width=\"96\" height=\"34\" rx=\"10\" fill=\"#fcf1f4\" stroke=\"#d97288\" stroke-width=\"1.8\"/>\n  <text x=\"100\" y=\"152\" font-size=\"13\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">固态</text>\n  <rect x=\"412\" y=\"130\" width=\"96\" height=\"34\" rx=\"10\" fill=\"#f2f8fc\" stroke=\"#5593b8\" stroke-width=\"1.8\"/>\n  <text x=\"460\" y=\"152\" font-size=\"13\" fill=\"#3c7394\" text-anchor=\"middle\" font-weight=\"700\">液态</text>\n  <!-- Solid <-> Liquid -->\n  <line x1=\"154\" y1=\"140\" x2=\"404\" y2=\"140\" stroke=\"#d97288\" stroke-width=\"2\"/>\n  <text x=\"280\" y=\"134\" font-size=\"11\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">熔化（吸热）→</text>\n  <line x1=\"404\" y1=\"154\" x2=\"154\" y2=\"154\" stroke=\"#5593b8\" stroke-width=\"2\"/>\n  <text x=\"280\" y=\"172\" font-size=\"11\" fill=\"#3c7394\" text-anchor=\"middle\" font-weight=\"700\">← 凝固（放热）</text>\n  <!-- Solid <-> Gas -->\n  <line x1=\"110\" y1=\"126\" x2=\"226\" y2=\"54\" stroke=\"#d97288\" stroke-width=\"2\"/>\n  <text x=\"136\" y=\"76\" font-size=\"11\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">升华(吸热)↗</text>\n  <text x=\"192\" y=\"102\" font-size=\"11\" fill=\"#3c7394\" text-anchor=\"middle\" font-weight=\"700\">↙凝华(放热)</text>\n  <!-- Liquid <-> Gas -->\n  <line x1=\"450\" y1=\"126\" x2=\"334\" y2=\"54\" stroke=\"#d97288\" stroke-width=\"2\"/>\n  <text x=\"424\" y=\"76\" font-size=\"11\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">↖汽化(吸热)</text>\n  <text x=\"368\" y=\"102\" font-size=\"11\" fill=\"#3c7394\" text-anchor=\"middle\" font-weight=\"700\">液化(放热)↘</text>\n</svg>","seed_flower":"<svg viewBox=\"0 0 560 165\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"双子叶与单子叶种子及果实发育对应图\">\n  <rect width=\"560\" height=\"165\" rx=\"12\" fill=\"#ffffff\"/>\n  <text x=\"280\" y=\"21\" font-size=\"12.5\" fill=\"#2c262d\" text-anchor=\"middle\" font-weight=\"700\">种子营养储存对比 与 花到果实的发育对应关系</text>\n  <g transform=\"translate(22,36)\">\n    <rect x=\"0\" y=\"0\" width=\"244\" height=\"110\" rx=\"11\" fill=\"#f0f9f5\" stroke=\"#cdeae0\"/>\n    <text x=\"122\" y=\"22\" font-size=\"12\" fill=\"#377f63\" text-anchor=\"middle\" font-weight=\"700\">双子叶 vs. 单子叶种子</text>\n    <text x=\"122\" y=\"48\" font-size=\"11\" fill=\"#2c262d\" text-anchor=\"middle\"><tspan font-weight=\"700\" fill=\"#be566d\">菜豆/花生：</tspan>2片肥厚子叶（营养在子叶）</text>\n    <text x=\"122\" y=\"72\" font-size=\"11\" fill=\"#2c262d\" text-anchor=\"middle\"><tspan font-weight=\"700\" fill=\"#6b5cae\">玉米/水稻：</tspan>有胚乳（滴碘液变蓝！）</text>\n    <text x=\"122\" y=\"96\" font-size=\"10.5\" fill=\"#5f5563\" text-anchor=\"middle\">萌发时最先突破种皮的是“胚根”</text>\n  </g>\n  <g transform=\"translate(284,36)\">\n    <rect x=\"0\" y=\"0\" width=\"254\" height=\"110\" rx=\"11\" fill=\"#fcf1f4\" stroke=\"#f3d6de\"/>\n    <text x=\"127\" y=\"22\" font-size=\"12\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">开花 → 传粉受精 → 果实发育</text>\n    <text x=\"127\" y=\"46\" font-size=\"11.5\" fill=\"#2c262d\" text-anchor=\"middle\">子房 ━━▶ <tspan fill=\"#be566d\" font-weight=\"700\">果实</tspan>（子房壁 → 果皮）</text>\n    <text x=\"127\" y=\"70\" font-size=\"11.5\" fill=\"#2c262d\" text-anchor=\"middle\">胚珠 ━━▶ <tspan fill=\"#6b5cae\" font-weight=\"700\">种子</tspan>（多粒种子=多胚珠）</text>\n    <text x=\"127\" y=\"94\" font-size=\"11.5\" fill=\"#2c262d\" text-anchor=\"middle\">受精卵 ━━▶ <tspan fill=\"#377f63\" font-weight=\"700\">胚</tspan>（新植物幼体）</text>\n  </g>\n</svg>","earth_seasons":"<svg viewBox=\"0 0 560 180\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"地球公转与二分二至四季变化图\">\n  <rect width=\"560\" height=\"180\" rx=\"12\" fill=\"#ffffff\"/>\n  <text x=\"280\" y=\"20\" font-size=\"12.5\" fill=\"#2c262d\" text-anchor=\"middle\" font-weight=\"700\">地球公转与北半球二分二至（地轴倾斜指向始终不变）</text>\n  <!-- Orbit ellipse -->\n  <ellipse cx=\"280\" cy=\"102\" rx=\"175\" ry=\"52\" fill=\"none\" stroke=\"#d5e7f2\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n  <!-- Sun -->\n  <circle cx=\"280\" cy=\"102\" r=\"20\" fill=\"#f3c168\" stroke=\"#c9863c\" stroke-width=\"1.8\"/>\n  <text x=\"280\" y=\"106\" font-size=\"11\" fill=\"#7a4f1f\" text-anchor=\"middle\" font-weight=\"700\">太阳</text>\n  <!-- Summer Solstice (Left) -->\n  <circle cx=\"105\" cy=\"102\" r=\"14\" fill=\"#5593b8\"/>\n  <line x1=\"112\" y1=\"84\" x2=\"98\" y2=\"120\" stroke=\"#2c262d\" stroke-width=\"1.8\"/>\n  <text x=\"52\" y=\"96\" font-size=\"11.5\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">夏至 6.22</text>\n  <text x=\"52\" y=\"112\" font-size=\"9.5\" fill=\"#5f5563\" text-anchor=\"middle\">直射北回归线</text>\n  <!-- Winter Solstice (Right) -->\n  <circle cx=\"455\" cy=\"102\" r=\"14\" fill=\"#5593b8\"/>\n  <line x1=\"462\" y1=\"84\" x2=\"448\" y2=\"120\" stroke=\"#2c262d\" stroke-width=\"1.8\"/>\n  <text x=\"510\" y=\"96\" font-size=\"11.5\" fill=\"#6b5cae\" text-anchor=\"middle\" font-weight=\"700\">冬至 12.22</text>\n  <text x=\"510\" y=\"112\" font-size=\"9.5\" fill=\"#5f5563\" text-anchor=\"middle\">直射南回归线</text>\n  <!-- Spring (Top) & Autumn (Bottom) -->\n  <circle cx=\"280\" cy=\"50\" r=\"11\" fill=\"#4a9d7c\"/>\n  <text x=\"280\" y=\"37\" font-size=\"11\" fill=\"#377f63\" text-anchor=\"middle\" font-weight=\"700\">春分 3.21（直射赤道）</text>\n  <circle cx=\"280\" cy=\"154\" r=\"11\" fill=\"#c9863c\"/>\n  <text x=\"280\" y=\"174\" font-size=\"11\" fill=\"#9c6222\" text-anchor=\"middle\" font-weight=\"700\">秋分 9.23（直射赤道）</text>\n</svg>","earth_grid":"<svg viewBox=\"0 0 560 180\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"经纬网与东西南北半球划分\"><rect width=\"560\" height=\"180\" rx=\"10\" fill=\"#ffffff\"/><circle cx=\"150\" cy=\"90\" r=\"68\" fill=\"#f2f8fc\" stroke=\"#5593b8\" stroke-width=\"2\"/><ellipse cx=\"150\" cy=\"90\" rx=\"68\" ry=\"18\" fill=\"none\" stroke=\"#d97288\" stroke-width=\"2\"/><ellipse cx=\"150\" cy=\"90\" rx=\"58\" ry=\"42\" fill=\"none\" stroke=\"#8879c4\" stroke-width=\"1.2\" stroke-dasharray=\"4 3\"/><ellipse cx=\"150\" cy=\"90\" rx=\"34\" ry=\"68\" fill=\"none\" stroke=\"#4a9d7c\" stroke-width=\"1.4\"/><line x1=\"150\" y1=\"16\" x2=\"150\" y2=\"164\" stroke=\"#5f5563\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"/><text x=\"150\" y=\"13\" font-size=\"11\" fill=\"#2c262d\" text-anchor=\"middle\" font-weight=\"700\">北极 N</text><text x=\"150\" y=\"176\" font-size=\"11\" fill=\"#2c262d\" text-anchor=\"middle\" font-weight=\"700\">南极 S</text><text x=\"226\" y=\"94\" font-size=\"11\" fill=\"#be566d\" font-weight=\"700\">赤道 0°</text><rect x=\"288\" y=\"20\" width=\"250\" height=\"62\" rx=\"11\" fill=\"#fcf1f4\" stroke=\"#f3d6de\" stroke-width=\"1.5\"/><text x=\"304\" y=\"42\" font-size=\"12\" fill=\"#be566d\" font-weight=\"700\">东西半球界线：20°W 与 160°E</text><text x=\"304\" y=\"64\" font-size=\"10.8\" fill=\"#5f5563\">口诀：小于20°全东半球，大于160°全西半球</text><rect x=\"288\" y=\"96\" width=\"250\" height=\"64\" rx=\"11\" fill=\"#f0f9f5\" stroke=\"#cdeae0\" stroke-width=\"1.5\"/><text x=\"304\" y=\"118\" font-size=\"12\" fill=\"#377f63\" font-weight=\"700\">经线 vs. 纬线</text><text x=\"304\" y=\"138\" font-size=\"10.8\" fill=\"#5f5563\">经线：等长半圆，指东西？错！指【南北】</text><text x=\"304\" y=\"153\" font-size=\"10.8\" fill=\"#5f5563\">纬线：不等长圆圈（赤道最长），指【东西】</text></svg>","solar_system":"<svg viewBox=\"0 0 560 175\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"太阳系八大行星顺序示意图\"><rect width=\"560\" height=\"175\" rx=\"10\" fill=\"#ffffff\"/><circle cx=\"42\" cy=\"88\" r=\"28\" fill=\"#fde6c4\" stroke=\"#c9863c\" stroke-width=\"2\"/><text x=\"42\" y=\"92\" font-size=\"12\" fill=\"#9c6222\" text-anchor=\"middle\" font-weight=\"700\">太阳</text><line x1=\"72\" y1=\"88\" x2=\"540\" y2=\"88\" stroke=\"#ede7e9\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><circle cx=\"96\" cy=\"88\" r=\"5\" fill=\"#938896\"/><text x=\"96\" y=\"115\" font-size=\"10.5\" fill=\"#5f5563\" text-anchor=\"middle\">水星</text><circle cx=\"136\" cy=\"88\" r=\"8\" fill=\"#e5b887\"/><text x=\"136\" y=\"115\" font-size=\"10.5\" fill=\"#5f5563\" text-anchor=\"middle\">金星</text><circle cx=\"182\" cy=\"88\" r=\"9\" fill=\"#5593b8\"/><text x=\"182\" y=\"115\" font-size=\"10.5\" fill=\"#3a6e8f\" text-anchor=\"middle\" font-weight=\"700\">地球</text><circle cx=\"228\" cy=\"88\" r=\"7\" fill=\"#d97288\"/><text x=\"228\" y=\"115\" font-size=\"10.5\" fill=\"#5f5563\" text-anchor=\"middle\">火星</text><line x1=\"264\" y1=\"36\" x2=\"264\" y2=\"140\" stroke=\"#c9863c\" stroke-width=\"1.8\" stroke-dasharray=\"3 4\"/><text x=\"264\" y=\"26\" font-size=\"10\" fill=\"#9c6222\" text-anchor=\"middle\" font-weight=\"700\">小行星带</text><circle cx=\"316\" cy=\"88\" r=\"19\" fill=\"#f3d6de\" stroke=\"#d97288\" stroke-width=\"1.5\"/><text x=\"316\" y=\"124\" font-size=\"10.5\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">木星(最大)</text><ellipse cx=\"386\" cy=\"88\" rx=\"25\" ry=\"7\" fill=\"none\" stroke=\"#c9863c\" stroke-width=\"2\"/><circle cx=\"386\" cy=\"88\" r=\"14\" fill=\"#fdf9f0\" stroke=\"#c9863c\" stroke-width=\"1.5\"/><text x=\"386\" y=\"124\" font-size=\"10.5\" fill=\"#9c6222\" text-anchor=\"middle\">土星(光环)</text><circle cx=\"452\" cy=\"88\" r=\"11\" fill=\"#cdeae0\" stroke=\"#4a9d7c\" stroke-width=\"1.4\"/><text x=\"452\" y=\"120\" font-size=\"10.5\" fill=\"#377f63\" text-anchor=\"middle\">天王星</text><circle cx=\"512\" cy=\"88\" r=\"11\" fill=\"#e3ddf4\" stroke=\"#8879c4\" stroke-width=\"1.4\"/><text x=\"512\" y=\"120\" font-size=\"10.5\" fill=\"#6b5cae\" text-anchor=\"middle\">海王星</text><text x=\"280\" y=\"158\" font-size=\"10.5\" fill=\"#5f5563\" text-anchor=\"middle\">天体系统层次：地月系 ⊂ 太阳系 ⊂ 银河系 ⊂ 可观测宇宙</text></svg>","engineering_cycle":"<svg viewBox=\"0 0 560 175\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"工程设计五步闭环\"><rect width=\"560\" height=\"175\" rx=\"10\" fill=\"#ffffff\"/><rect x=\"14\" y=\"48\" width=\"92\" height=\"58\" rx=\"10\" fill=\"#fcf1f4\" stroke=\"#d97288\" stroke-width=\"1.6\"/><text x=\"60\" y=\"74\" font-size=\"11.5\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">1.明确问题</text><text x=\"60\" y=\"92\" font-size=\"9.5\" fill=\"#5f5563\" text-anchor=\"middle\">需求与限制</text><rect x=\"124\" y=\"48\" width=\"92\" height=\"58\" rx=\"10\" fill=\"#f5f3fb\" stroke=\"#8879c4\" stroke-width=\"1.6\"/><text x=\"170\" y=\"74\" font-size=\"11.5\" fill=\"#6b5cae\" text-anchor=\"middle\" font-weight=\"700\">2.设计方案</text><text x=\"170\" y=\"92\" font-size=\"9.5\" fill=\"#5f5563\" text-anchor=\"middle\">草图与选优</text><rect x=\"234\" y=\"48\" width=\"92\" height=\"58\" rx=\"10\" fill=\"#f2f8fc\" stroke=\"#5593b8\" stroke-width=\"1.6\"/><text x=\"280\" y=\"74\" font-size=\"11.5\" fill=\"#3a6e8f\" text-anchor=\"middle\" font-weight=\"700\">3.制作模型</text><text x=\"280\" y=\"92\" font-size=\"9.5\" fill=\"#5f5563\" text-anchor=\"middle\">选材与搭建</text><rect x=\"344\" y=\"48\" width=\"92\" height=\"58\" rx=\"10\" fill=\"#fdf9f0\" stroke=\"#c9863c\" stroke-width=\"1.6\"/><text x=\"390\" y=\"74\" font-size=\"11.5\" fill=\"#9c6222\" text-anchor=\"middle\" font-weight=\"700\">4.测试评估</text><text x=\"390\" y=\"92\" font-size=\"9.5\" fill=\"#5f5563\" text-anchor=\"middle\">量化找短板</text><rect x=\"454\" y=\"48\" width=\"92\" height=\"58\" rx=\"10\" fill=\"#f0f9f5\" stroke=\"#4a9d7c\" stroke-width=\"1.6\"/><text x=\"500\" y=\"74\" font-size=\"11.5\" fill=\"#377f63\" text-anchor=\"middle\" font-weight=\"700\">5.优化迭代</text><text x=\"500\" y=\"92\" font-size=\"9.5\" fill=\"#5f5563\" text-anchor=\"middle\">改进再测试</text><path d=\"M 106 77 L 122 77 M 216 77 L 232 77 M 326 77 L 342 77 M 436 77 L 452 77\" stroke=\"#5f5563\" stroke-width=\"1.8\"/><path d=\"M 500 108 L 500 142 L 170 142 L 170 110\" fill=\"none\" stroke=\"#4a9d7c\" stroke-width=\"1.8\" stroke-dasharray=\"5 3\"/><polygon points=\"170,106 165,115 175,115\" fill=\"#4a9d7c\"/><text x=\"335\" y=\"158\" font-size=\"10.5\" fill=\"#377f63\" text-anchor=\"middle\" font-weight=\"700\">根据测试反馈持续循环优化（工程迭代思维）</text></svg>","atom_model":"<svg viewBox=\"0 0 560 180\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"原子结构与电中性关系示意图\"><rect width=\"560\" height=\"180\" rx=\"10\" fill=\"#ffffff\"/><ellipse cx=\"145\" cy=\"90\" rx=\"76\" ry=\"30\" fill=\"none\" stroke=\"#8879c4\" stroke-width=\"1.4\" transform=\"rotate(-24 145 90)\"/><ellipse cx=\"145\" cy=\"90\" rx=\"76\" ry=\"30\" fill=\"none\" stroke=\"#5593b8\" stroke-width=\"1.4\" transform=\"rotate(32 145 90)\"/><circle cx=\"145\" cy=\"90\" r=\"22\" fill=\"#fcf1f4\" stroke=\"#d97288\" stroke-width=\"2\"/><text x=\"145\" y=\"88\" font-size=\"10.5\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">原子核</text><text x=\"145\" y=\"102\" font-size=\"9.5\" fill=\"#be566d\" text-anchor=\"middle\">(带正电)</text><circle cx=\"208\" cy=\"60\" r=\"6\" fill=\"#5593b8\"/><text x=\"220\" y=\"56\" font-size=\"10\" fill=\"#3a6e8f\" font-weight=\"700\">e⁻</text><circle cx=\"82\" cy=\"118\" r=\"6\" fill=\"#8879c4\"/><text x=\"64\" y=\"132\" font-size=\"10\" fill=\"#6b5cae\" font-weight=\"700\">e⁻</text><rect x=\"262\" y=\"18\" width=\"276\" height=\"68\" rx=\"11\" fill=\"#fcf1f4\" stroke=\"#f3d6de\" stroke-width=\"1.5\"/><text x=\"278\" y=\"40\" font-size=\"12\" fill=\"#be566d\" font-weight=\"700\">原子核（极小，集中几乎全部质量）</text><text x=\"278\" y=\"60\" font-size=\"11\" fill=\"#5f5563\">• 质子（带正电，决定元素种类）</text><text x=\"278\" y=\"76\" font-size=\"11\" fill=\"#5f5563\">• 中子（不带电，普通氢原子无中子）</text><rect x=\"262\" y=\"98\" width=\"276\" height=\"64\" rx=\"11\" fill=\"#f0f9f5\" stroke=\"#cdeae0\" stroke-width=\"1.5\"/><text x=\"278\" y=\"120\" font-size=\"12\" fill=\"#377f63\" font-weight=\"700\">电中性等式与离子</text><text x=\"278\" y=\"140\" font-size=\"11\" fill=\"#5f5563\">原子：核电荷数 = 质子数 = 核外电子数</text><text x=\"278\" y=\"155\" font-size=\"10.5\" fill=\"#377f63\">失电子 → 阳离子(+) ｜ 得电子 → 阴离子(−)</text></svg>","density_lab":"<svg viewBox=\"0 0 560 190\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"560\" height=\"190\" rx=\"10\" fill=\"#ffffff\"/><text x=\"280\" y=\"24\" font-size=\"12\" fill=\"#2c262d\" text-anchor=\"middle\" font-weight=\"700\">物质密度与 m-V 图像互动实验</text></svg>","soil_profile":"<svg viewBox=\"0 0 560 175\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"三类土壤质地对比图\"><rect width=\"560\" height=\"175\" rx=\"10\" fill=\"#ffffff\"/><rect x=\"20\" y=\"22\" width=\"160\" height=\"132\" rx=\"12\" fill=\"#fdf9f0\" stroke=\"#c9863c\" stroke-width=\"1.6\"/><text x=\"100\" y=\"46\" font-size=\"13\" fill=\"#9c6222\" text-anchor=\"middle\" font-weight=\"700\">砂土类土壤</text><text x=\"100\" y=\"72\" font-size=\"11\" fill=\"#5f5563\" text-anchor=\"middle\">颗粒最粗（砂粒多）</text><text x=\"100\" y=\"96\" font-size=\"11\" fill=\"#377f63\" text-anchor=\"middle\">✓ 通气透水最强</text><text x=\"100\" y=\"118\" font-size=\"11\" fill=\"#be566d\" text-anchor=\"middle\">✗ 保水保肥最差</text><text x=\"100\" y=\"140\" font-size=\"10\" fill=\"#938896\" text-anchor=\"middle\">易干旱、水肥易流失</text><rect x=\"200\" y=\"22\" width=\"160\" height=\"132\" rx=\"12\" fill=\"#f0f9f5\" stroke=\"#4a9d7c\" stroke-width=\"2\"/><text x=\"280\" y=\"46\" font-size=\"13\" fill=\"#377f63\" text-anchor=\"middle\" font-weight=\"700\">壤土类土壤 ★最佳</text><text x=\"280\" y=\"72\" font-size=\"11\" fill=\"#5f5563\" text-anchor=\"middle\">砂粒/粉砂/黏粒适中</text><text x=\"280\" y=\"96\" font-size=\"11\" fill=\"#377f63\" text-anchor=\"middle\">✓ 既通气透水</text><text x=\"280\" y=\"118\" font-size=\"11\" fill=\"#377f63\" text-anchor=\"middle\">✓ 又保水保肥</text><text x=\"280\" y=\"140\" font-size=\"10\" fill=\"#377f63\" text-anchor=\"middle\">最适合多数植物生长</text><rect x=\"380\" y=\"22\" width=\"160\" height=\"132\" rx=\"12\" fill=\"#f5f3fb\" stroke=\"#8879c4\" stroke-width=\"1.6\"/><text x=\"460\" y=\"46\" font-size=\"13\" fill=\"#6b5cae\" text-anchor=\"middle\" font-weight=\"700\">黏土类土壤</text><text x=\"460\" y=\"72\" font-size=\"11\" fill=\"#5f5563\" text-anchor=\"middle\">颗粒最细（黏粒多）</text><text x=\"460\" y=\"96\" font-size=\"11\" fill=\"#377f63\" text-anchor=\"middle\">✓ 保水保肥最强</text><text x=\"460\" y=\"118\" font-size=\"11\" fill=\"#be566d\" text-anchor=\"middle\">✗ 通气透水最差</text><text x=\"460\" y=\"140\" font-size=\"10\" fill=\"#938896\" text-anchor=\"middle\">雨后易积水、干后板结</text></svg>","manufacturing_flow":"<svg viewBox=\"0 0 560 175\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"三大现代制造工艺对比\"><rect width=\"560\" height=\"175\" rx=\"10\" fill=\"#ffffff\"/><rect x=\"20\" y=\"26\" width=\"160\" height=\"122\" rx=\"12\" fill=\"#fcf1f4\" stroke=\"#d97288\" stroke-width=\"1.6\"/><text x=\"100\" y=\"52\" font-size=\"13\" fill=\"#be566d\" text-anchor=\"middle\" font-weight=\"700\">减材制造</text><text x=\"100\" y=\"78\" font-size=\"11\" fill=\"#5f5563\" text-anchor=\"middle\">切割、钻孔、打磨</text><text x=\"100\" y=\"102\" font-size=\"10.5\" fill=\"#5f5563\" text-anchor=\"middle\">去除多余材料成型</text><text x=\"100\" y=\"128\" font-size=\"10\" fill=\"#938896\" text-anchor=\"middle\">如：数控机床、木雕</text><rect x=\"200\" y=\"26\" width=\"160\" height=\"122\" rx=\"12\" fill=\"#f2f8fc\" stroke=\"#5593b8\" stroke-width=\"1.6\"/><text x=\"280\" y=\"52\" font-size=\"13\" fill=\"#3a6e8f\" text-anchor=\"middle\" font-weight=\"700\">等材制造</text><text x=\"280\" y=\"78\" font-size=\"11\" fill=\"#5f5563\" text-anchor=\"middle\">铸造、锻压、注塑</text><text x=\"280\" y=\"102\" font-size=\"10.5\" fill=\"#5f5563\" text-anchor=\"middle\">重塑形状、材料守恒</text><text x=\"280\" y=\"128\" font-size=\"10\" fill=\"#938896\" text-anchor=\"middle\">如：塑料瓶、金属铸件</text><rect x=\"380\" y=\"26\" width=\"160\" height=\"122\" rx=\"12\" fill=\"#f0f9f5\" stroke=\"#4a9d7c\" stroke-width=\"1.6\"/><text x=\"460\" y=\"52\" font-size=\"13\" fill=\"#377f63\" text-anchor=\"middle\" font-weight=\"700\">增材制造</text><text x=\"460\" y=\"78\" font-size=\"11\" fill=\"#5f5563\" text-anchor=\"middle\">3D 打印逐层堆积</text><text x=\"460\" y=\"102\" font-size=\"10.5\" fill=\"#5f5563\" text-anchor=\"middle\">无模具、擅长复杂结构</text><text x=\"460\" y=\"128\" font-size=\"10\" fill=\"#938896\" text-anchor=\"middle\">如：航空零件、快速原型</text></svg>"};
+const ACCENTS = ['#d97288', '#8f82c9', '#d29c5a', '#5da589', '#6c9ec2', '#cf826e', '#b57ba6'];
+
+const STORAGE_KEY = 'grade7_zjb_science_learned_v2';
+let learnedMap = {};
+try { learnedMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
+
+let activeChapter = 'all';
+let activeItemId = null;
+let activeLabCh = null;
+let searchQuery = '';
+let onlyUnlearned = false;
+let lastListScrollY = 0;
+let collapsedSem = { '上册': false, '下册': false };
+
+const CHAPTER_LIST = [];
+(function buildChapters() {
+  const map = new Map();
+  ITEMS_DATA.forEach(item => {
+    if (!map.has(item.chapter)) {
+      map.set(item.chapter, {
+        chapter: item.chapter,
+        semester: item.semester,
+        name: item.chapterName,
+        shortName: item.chapterName.replace(/^第\d+章\s*/, ''),
+        items: []
+      });
+    }
+    map.get(item.chapter).items.push(item);
+  });
+  [...map.values()].sort((a, b) => a.chapter - b.chapter).forEach(c => CHAPTER_LIST.push(c));
+})();
+
+function saveLearned() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(learnedMap)); } catch (e) {} }
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function toggleReveal(btn) {
+  const body = btn.nextElementSibling;
+  const isOpen = body.classList.toggle('open');
+  btn.textContent = isOpen ? '收起科学解释' : '先想一想原因，点击查看科学解释';
+}
+function toggleAllReveals(btn) {
+  const bodies = document.querySelectorAll('.reveal-body');
+  const allOpen = [...bodies].every(b => b.classList.contains('open'));
+  bodies.forEach(b => {
+    b.classList.toggle('open', !allOpen);
+    const bBtn = b.previousElementSibling;
+    if (bBtn) bBtn.textContent = !allOpen ? '收起科学解释' : '先想一想原因，点击查看科学解释';
+  });
+  btn.textContent = !allOpen ? '收起全部解释' : '展开全部解释';
+}
+function toggleSidebar(open) {
+  document.getElementById('sidebar').classList.toggle('open', open);
+  document.getElementById('backdrop').classList.toggle('show', open);
+}
+function toggleSem(sem) { collapsedSem[sem] = !collapsedSem[sem]; renderSidebar(); }
+
+function goToChapter(ch, push = true) {
+  activeChapter = ch === 'all' ? 'all' : Number(ch);
+  activeItemId = null;
+  activeLabCh = null;
+  toggleSidebar(false);
+  if (push) {
+    const h = activeChapter === 'all' ? '#all' : `#chapter/${activeChapter}`;
+    if (location.hash !== h) history.pushState(null, '', h);
+  }
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openItemPage(id, push = true) {
+  if (!ITEMS_DATA.some(x => x.id === id)) return;
+  if (!activeItemId && !activeLabCh) lastListScrollY = window.scrollY;
+  activeItemId = id;
+  activeLabCh = null;
+  toggleSidebar(false);
+  if (push) {
+    const h = `#item/${id}`;
+    if (location.hash !== h) history.pushState(null, '', h);
+  }
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openLabPage(ch, push = true) {
+  if (!activeItemId && !activeLabCh) lastListScrollY = window.scrollY;
+  activeItemId = null;
+  activeLabCh = ch === 'all' ? 'all' : Number(ch);
+  if (activeLabCh !== 'all') activeChapter = activeLabCh;
+  toggleSidebar(false);
+  if (push) {
+    const h = activeLabCh === 'all' ? '#lab/all' : `#lab/${activeLabCh}`;
+    if (location.hash !== h) history.pushState(null, '', h);
+  }
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function backToList() {
+  activeItemId = null;
+  activeLabCh = null;
+  const h = activeChapter === 'all' ? '#all' : `#chapter/${activeChapter}`;
+  if (location.hash !== h) history.pushState(null, '', h);
+  renderAll();
+  requestAnimationFrame(() => window.scrollTo({ top: lastListScrollY, behavior: 'auto' }));
+}
+
+function syncFromHash() {
+  const h = location.hash || '';
+  if (h.startsWith('#item/')) {
+    const id = h.slice(6);
+    const it = ITEMS_DATA.find(x => x.id === id);
+    if (it) { activeItemId = id; activeLabCh = null; if (activeChapter !== 'all') activeChapter = it.chapter; renderAll(); return; }
+  } else if (h === '#lab/all') {
+    activeItemId = null; activeLabCh = 'all'; renderAll(); return;
+  } else if (h.startsWith('#lab/')) {
+    const ch = Number(h.slice(5));
+    if (LABS_DATA.some(l => l.chapter === ch)) { activeItemId = null; activeChapter = ch; activeLabCh = ch; renderAll(); return; }
+  } else if (h.startsWith('#chapter/')) {
+    const ch = Number(h.slice(9));
+    if (CHAPTER_LIST.some(c => c.chapter === ch)) { activeChapter = ch; activeItemId = null; activeLabCh = null; renderAll(); return; }
+  }
+  activeItemId = null; activeLabCh = null;
+  if (h === '#all') activeChapter = 'all';
+  renderAll();
+}
+window.addEventListener('hashchange', syncFromHash);
+
+function toggleLearned(id, ev) {
+  if (ev) ev.stopPropagation();
+  if (learnedMap[id]) delete learnedMap[id]; else learnedMap[id] = true;
+  saveLearned();
+  renderAll();
+}
+
+function renderSidebar() {
+  const total = ITEMS_DATA.length;
+  const doneTotal = ITEMS_DATA.filter(v => learnedMap[v.id]).length;
+  const pct = total ? Math.round((doneTotal / total) * 100) : 0;
+  document.getElementById('sidebarProgText').textContent = `${doneTotal} / ${total}`;
+  document.getElementById('sidebarProgFill').style.width = pct + '%';
+  document.getElementById('mobileProg').textContent = `${pct}%`;
+
+  const curItem = activeItemId ? ITEMS_DATA.find(x => x.id === activeItemId) : null;
+  const highlightCh = curItem ? curItem.chapter : (activeLabCh && activeLabCh !== 'all' ? activeLabCh : activeChapter);
+
+  const semBlock = (sem, title) => {
+    const list = CHAPTER_LIST.filter(c => c.semester === sem);
+    const cnt = list.reduce((a, c) => a + c.items.length, 0);
+    return `
+      <div class="sem-group ${collapsedSem[sem] ? 'collapsed' : ''}">
+        <button class="sem-header" onclick="toggleSem('${sem}')">
+          <span>${title}（${cnt}点）</span>
+          <span class="sem-arrow">▼</span>
+        </button>
+        <div class="unit-list">
+          ${list.map(c => {
+            const done = c.items.filter(i => learnedMap[i.id]).length;
+            const color = ACCENTS[(c.chapter - 1) % ACCENTS.length];
+            return `
+              <button class="unit-btn ${highlightCh === c.chapter ? 'active' : ''}" style="--unit-color:${color};" onclick="goToChapter(${c.chapter})">
+                <span class="unit-left">
+                  <span class="unit-dot"></span>
+                  <span class="unit-text">${escapeHtml(c.name)}</span>
+                </span>
+                <span class="nav-badge ${done === c.items.length ? 'done-all' : ''}">${done}/${c.items.length}</span>
+              </button>`;
+          }).join('')}
+        </div>
+      </div>`;
+  };
+
+  document.getElementById('sidebarNav').innerHTML = `
+    <button class="nav-all-btn ${highlightCh === 'all' ? 'active' : ''}" onclick="goToChapter('all')">
+      <span>全部浙教版科学考点</span>
+      <span class="nav-badge">${total}</span>
+    </button>
+    ${semBlock('上册', '七年级上册（5章）')}
+    ${semBlock('下册', '七年级下册（5章）')}
+  `;
+}
+
+function getFilteredItems() {
+  const q = searchQuery.trim().toLowerCase();
+  return ITEMS_DATA.filter(it => {
+    if (activeChapter !== 'all' && it.chapter !== activeChapter) return false;
+    if (onlyUnlearned && learnedMap[it.id]) return false;
+    if (q) {
+      const hay = [it.title, it.tag, it.formula, it.chapterName, ...(it.points || []), it.tip || '', ...(it.examples || []).map(e => e.scene + ' ' + e.explain)].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function onSearch(el) { searchQuery = el.value; renderGridOnly(); }
+function clearSearch() { searchQuery = ''; const i = document.getElementById('searchInput'); if (i) i.value = ''; renderGridOnly(); }
+function toggleOnlyUnlearned() { onlyUnlearned = !onlyUnlearned; renderMain(); }
+function resetFilters() { searchQuery = ''; onlyUnlearned = false; renderMain(); }
+
+function renderListPage() {
+  const chInfo = activeChapter === 'all' ? null : CHAPTER_LIST.find(c => c.chapter === activeChapter);
+  const lab = chInfo ? LABS_DATA.find(x => x.chapter === chInfo.chapter) : null;
+
+  const bannerHtml = lab
+    ? `<div class="feature-banner" onclick="openLabPage(${lab.chapter})">
+        <div class="fb-left">
+          <span class="fb-icon">实验</span>
+          <div>
+            <div class="fb-title">本章核心实验与工程探究：${escapeHtml(lab.title)}</div>
+            <div class="fb-sub">${escapeHtml(lab.slogan)}</div>
+          </div>
+        </div>
+        <button class="fb-cta" type="button">查看实验 →</button>
+      </div>`
+    : `<div class="feature-banner" onclick="openLabPage('all')">
+        <div class="fb-left">
+          <span class="fb-icon">实验</span>
+          <div>
+            <div class="fb-title">浙教版七年级 10 章必考实验与工程探究汇总</div>
+            <div class="fb-sub">科学测量、显微镜装片、月相板块模拟、种子萌发、微观模型、密度物态、土壤与工程制造</div>
+          </div>
+        </div>
+        <button class="fb-cta" type="button">全部实验 →</button>
+      </div>`;
+
+  document.getElementById('mainArea').innerHTML = `
+    <section class="unit-hero">
+      <h1>
+        ${chInfo ? escapeHtml(chInfo.name) : '浙教版七年级科学核心知识点'}
+        <span class="sem-pill">${chInfo ? ('浙教版新课标 七年级' + chInfo.semester) : '浙教版新课标 · 上册 + 下册'}</span>
+      </h1>
+      <p class="unit-hero-tip">严格同步 2024/2025 新课标浙教版七年级上下册科学教材，点击任意卡片进入详情页学习与自查</p>
+      ${bannerHtml}
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="search-ico">⌕</span>
+          <input id="searchInput" type="text" value="${escapeHtml(searchQuery)}" placeholder="搜索科学概念、公式或现象（如 细胞、经纬网、原子、化学式、密度、土壤、工程）..." oninput="onSearch(this)" />
+          <button id="clearBtn" class="clear-btn ${searchQuery ? 'show' : ''}" onclick="clearSearch()">✕</button>
+        </div>
+        <button class="pill pill-mint ${onlyUnlearned ? 'active' : ''}" onclick="toggleOnlyUnlearned()">未掌握</button>
+      </div>
+    </section>
+    <section id="cardGrid" class="card-grid"></section>
+  `;
+  renderGridOnly();
+}
+
+function renderGridOnly() {
+  const cb = document.getElementById('clearBtn');
+  if (cb) cb.classList.toggle('show', searchQuery.trim().length > 0);
+  const grid = document.getElementById('cardGrid');
+  if (!grid) return;
+  const list = getFilteredItems();
+
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty"><div style="font-weight:600;color:var(--text);">没有找到匹配的科学考点</div><button class="reset-btn" onclick="resetFilters()">重置筛选</button></div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(it => {
+    const done = !!learnedMap[it.id];
+    const accent = ACCENTS[(it.chapter - 1) % ACCENTS.length];
+    return `
+      <article class="item-tile ${done ? 'learned' : ''}" style="--tile-accent:${accent};" onclick="openItemPage('${it.id}')">
+        <div class="tile-top">
+          <div class="tile-title">${escapeHtml(it.title)}</div>
+          <button class="mini-circle done ${done ? 'active' : ''}" title="${done ? '已掌握' : '标记已掌握'}" onclick="toggleLearned('${it.id}', event)">${done ? '✓' : '○'}</button>
+        </div>
+        <div class="tile-sub-pill">${escapeHtml(it.formula)}</div>
+        <div class="tile-footer">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span class="tag tag-primary">${escapeHtml(it.tag)}</span>
+            ${it.svg ? `<span class="tag tag-svg">图解</span>` : ''}
+            ${activeChapter === 'all' ? `<span class="tag tag-unit">${escapeHtml(it.semester)} ${escapeHtml(it.chapterName.split(' ')[0])}</span>` : ''}
+          </div>
+          <span class="enter-link">查看详情 →</span>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+function renderItemDetailPage(id) {
+  const it = ITEMS_DATA.find(x => x.id === id);
+  if (!it) { backToList(); return; }
+  const pool = activeChapter === 'all' ? ITEMS_DATA : ITEMS_DATA.filter(x => x.chapter === it.chapter);
+  const idx = pool.findIndex(x => x.id === id);
+  const prev = idx > 0 ? pool[idx - 1] : null;
+  const next = idx >= 0 && idx < pool.length - 1 ? pool[idx + 1] : null;
+  const done = !!learnedMap[it.id];
+  const accent = ACCENTS[(it.chapter - 1) % ACCENTS.length];
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="detail-page">
+      <div class="detail-nav">
+        <button class="back-btn" onclick="backToList()">← 返回${activeChapter === 'all' ? '全部列表' : escapeHtml(it.chapterName)}</button>
+        <div class="breadcrumb">
+          <span>浙教版七年级${it.semester}</span>
+          <span>/</span>
+          <span style="cursor:pointer;text-decoration:underline;" onclick="goToChapter(${it.chapter})">${escapeHtml(it.chapterName)}</span>
+          <span>/</span>
+          <strong>${escapeHtml(it.title)}</strong>
+          <span style="background:var(--rose-soft);color:var(--rose-deep);padding:1px 8px;border-radius:999px;font-size:0.74rem;">${idx + 1} / ${pool.length}</span>
+        </div>
+      </div>
+
+      <article class="detail-card" style="--detail-accent:${accent};">
+        <div class="detail-head">
+          <div>
+            <h1 class="detail-title">${escapeHtml(it.title)}</h1>
+            <div class="detail-tags">
+              <span class="tag tag-primary">${escapeHtml(it.tag)}</span>
+              <span class="tag tag-unit">${escapeHtml(it.semester)} · ${escapeHtml(it.chapterName)}</span>
+            </div>
+          </div>
+          <button class="big-done-btn ${done ? 'active' : ''}" onclick="toggleLearned('${it.id}')">
+            ${done ? '✓ 已掌握' : '标记已掌握'}
+          </button>
+        </div>
+
+        <div class="detail-sections">
+          <div class="panel-rose">
+            <div class="sec-title">核心原理与关键公式</div>
+            <div class="formula-text">${escapeHtml(it.formula)}</div>
+          </div>
+
+          ${it.svg && SVGS_DATA[it.svg] ? `
+          <div class="svg-panel">
+            <div class="sec-title">${it.svg === 'density_lab' ? '互动实验图解 · 拖动质量 m 与体积 V 感受密度 ρ = m / V 与 m-V 图像斜率' : '直观图解'}</div>
+            ${it.svg === 'density_lab' ? `
+              <div class="svg-frame" id="densityLabSvg"></div>
+              <div class="inter-controls">
+                <label>质量 m：<input type="range" id="densM" min="20" max="270" step="10" value="135" oninput="updateDensityLab()" /> <span id="densMVal">135 g</span></label>
+                <label>体积 V：<input type="range" id="densV" min="20" max="150" step="10" value="50" oninput="updateDensityLab()" /> <span id="densVVal">50 cm³</span></label>
+                <span class="inter-readout" id="densInfo"></span>
+              </div>
+            ` : `<div class="svg-frame">${SVGS_DATA[it.svg]}</div>`}
+          </div>` : ''}
+
+          <div class="panel-sky">
+            <div class="sec-title">重点规律与知识拆解</div>
+            <ul class="soft-ul sky-ul">${it.points.map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul>
+          </div>
+
+          <div class="panel-butter">
+            <div class="sec-head-row">
+              <div class="sec-title">生活中的科学应用自查</div>
+              <button class="toggle-all-btn" onclick="toggleAllReveals(this)">展开全部解释</button>
+            </div>
+            <div class="ex-stack">
+              ${it.examples.map((ex, i) => `
+                <div class="life-box">
+                  <div class="life-scene">情景 ${i + 1}：${escapeHtml(ex.scene)}</div>
+                  <button class="reveal-btn" onclick="toggleReveal(this)">先想一想原因，点击查看科学解释</button>
+                  <div class="reveal-body">
+                    <div class="life-exp">解析：${escapeHtml(ex.explain)}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          ${it.tip ? `<div class="panel-peach"><strong>易错与记忆提示：</strong>${escapeHtml(it.tip)}</div>` : ''}
+        </div>
+      </article>
+
+      <div class="detail-pager">
+        <button class="pager-btn prev" ${prev ? `onclick="openItemPage('${prev.id}')"` : 'disabled'}>
+          <div class="pager-dir">← 上一个知识点</div>
+          <div class="pager-word">${prev ? escapeHtml(prev.title) : '已是第一个'}</div>
+        </button>
+        <button class="pager-btn next" ${next ? `onclick="openItemPage('${next.id}')"` : 'disabled'}>
+          <div class="pager-dir">下一个知识点 →</div>
+          <div class="pager-word">${next ? escapeHtml(next.title) : '已是最后一个'}</div>
+        </button>
+      </div>
+    </div>`;
+  if (it.svg === 'density_lab') updateDensityLab();
+}
+
+function updateDensityLab() {
+  const mEl = document.getElementById('densM');
+  const vEl = document.getElementById('densV');
+  const box = document.getElementById('densityLabSvg');
+  if (!mEl || !vEl || !box) return;
+  const m = Number(mEl.value), v = Number(vEl.value);
+  const rho = m / v;
+  document.getElementById('densMVal').textContent = m + ' g';
+  document.getElementById('densVVal').textContent = v + ' cm³';
+  let ref = '介于常见物质之间';
+  if (Math.abs(rho - 1.0) <= 0.12) ref = '接近水 (1.0 g/cm³)';
+  else if (Math.abs(rho - 0.9) <= 0.08) ref = '接近冰/植物油 (0.9 g/cm³)';
+  else if (Math.abs(rho - 2.7) <= 0.25) ref = '接近铝 (2.7 g/cm³)';
+  else if (rho < 0.85) ref = '小于水（放入水中会漂浮）';
+  else if (rho > 3.0) ref = '较大密度（远大于水，沉底）';
+  document.getElementById('densInfo').textContent = `ρ = ${rho.toFixed(2)} g/cm³ · ${ref}`;
+
+  // Plot m-V graph: origin (62, 162), x-axis V: 0..160 -> 62..286, y-axis m: 0..300 -> 162..26
+  const ox = 62, oy = 162, maxV = 160, maxM = 300;
+  const px = ox + (v / maxV) * 224;
+  const py = oy - (m / maxM) * 136;
+  // Reference lines: water (rho=1 -> V=160,m=160), aluminum (rho=2.7 -> V=111,m=300)
+  const wX = ox + (160 / maxV) * 224, wY = oy - (160 / maxM) * 136;
+  const alX = ox + (111 / maxV) * 224, alY = oy - (300 / maxM) * 136;
+  // Extend ray through (v, m)
+  const endV = Math.min(maxV, maxM / rho);
+  const endM = rho * endV;
+  const rx = ox + (endV / maxV) * 224, ry = oy - (endM / maxM) * 136;
+
+  box.innerHTML = `<svg viewBox="0 0 560 192" width="100%" xmlns="http://www.w3.org/2000/svg">
+    <rect width="560" height="192" rx="10" fill="#ffffff"/>
+    <line x1="${ox}" y1="${oy}" x2="298" y2="${oy}" stroke="#5f5563" stroke-width="1.6"/>
+    <polygon points="304,${oy} 296,${oy-4} 296,${oy+4}" fill="#5f5563"/>
+    <text x="308" y="${oy+4}" font-size="11" fill="#2c262d" font-weight="700">V/cm³</text>
+    <line x1="${ox}" y1="${oy}" x2="${ox}" y2="18" stroke="#5f5563" stroke-width="1.6"/>
+    <polygon points="${ox},12 ${ox-4},20 ${ox+4},20" fill="#5f5563"/>
+    <text x="${ox-10}" y="22" font-size="11" fill="#2c262d" text-anchor="end" font-weight="700">m/g</text>
+    <line x1="${ox}" y1="${oy}" x2="${wX}" y2="${wY}" stroke="#5593b8" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="${wX-4}" y="${wY-5}" font-size="10" fill="#5593b8" text-anchor="end">水(1.0)</text>
+    <line x1="${ox}" y1="${oy}" x2="${alX}" y2="${alY}" stroke="#8879c4" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="${alX+6}" y="${alY+10}" font-size="10" fill="#8879c4">铝(2.7)</text>
+    <line x1="${ox}" y1="${oy}" x2="${rx}" y2="${ry}" stroke="#d97288" stroke-width="2.4"/>
+    <line x1="${px}" y1="${py}" x2="${px}" y2="${oy}" stroke="#d97288" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <line x1="${px}" y1="${py}" x2="${ox}" y2="${py}" stroke="#d97288" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <circle cx="${px}" cy="${py}" r="5.5" fill="#d97288"/>
+    <text x="${px+8}" y="${py-5}" font-size="10.5" fill="#be566d" font-weight="700">(${v}, ${m})</text>
+    <rect x="336" y="22" width="206" height="146" rx="12" fill="#f0f9f5" stroke="#cdeae0" stroke-width="1.5"/>
+    <text x="352" y="48" font-size="12.5" fill="#377f63" font-weight="700">实时密度计算</text>
+    <text x="352" y="76" font-size="13" fill="#be566d" font-weight="700">ρ = m / V = ${m} / ${v}</text>
+    <text x="352" y="100" font-size="13" fill="#be566d" font-weight="700">= ${rho.toFixed(2)} g/cm³</text>
+    <text x="352" y="126" font-size="10.8" fill="#5f5563">换算：${(rho * 1000).toFixed(0)} kg/m³</text>
+    <text x="352" y="150" font-size="10.5" fill="#377f63">★ m-V 直线越陡，密度越大！</text>
+  </svg>`;
+}
+
+function renderLabDetailPage(ch) {
+  const lab = LABS_DATA.find(x => x.chapter === ch);
+  if (!lab) { backToList(); return; }
+  const idx = LABS_DATA.findIndex(x => x.chapter === ch);
+  const prev = idx > 0 ? LABS_DATA[idx - 1] : null;
+  const next = idx >= 0 && idx < LABS_DATA.length - 1 ? LABS_DATA[idx + 1] : null;
+  const accent = ACCENTS[(lab.chapter - 1) % ACCENTS.length];
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="detail-page">
+      <div class="detail-nav">
+        <button class="back-btn" onclick="goToChapter(${lab.chapter})">← 返回${escapeHtml(lab.chapterName)}</button>
+        <div class="breadcrumb">
+          <span>浙教版七年级${lab.semester}</span>
+          <span>/</span>
+          <span style="cursor:pointer;text-decoration:underline;" onclick="goToChapter(${lab.chapter})">${escapeHtml(lab.chapterName)}</span>
+          <span>/</span>
+          <strong>核心实验与工程探究</strong>
+        </div>
+      </div>
+
+      <article class="detail-card" style="--detail-accent:${accent};margin-bottom:16px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+          <div>
+            <div style="display:flex;gap:7px;margin-bottom:8px;">
+              <span class="tag tag-primary">必考实验精讲</span>
+              <span class="tag tag-unit">${escapeHtml(lab.semester)} · ${escapeHtml(lab.chapterName)}</span>
+            </div>
+            <h1 style="font-size:clamp(1.35rem,2.6vw,1.8rem);font-weight:700;">${escapeHtml(lab.title)}</h1>
+          </div>
+          <button class="back-btn" onclick="openLabPage('all')">全部 10 章实验</button>
+        </div>
+        <div class="slogan-box">${escapeHtml(lab.slogan)}</div>
+      </article>
+
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        ${lab.experiments.map(exp => `
+          <section class="sub-card">
+            <h2 class="sub-title">${escapeHtml(exp.heading)}</h2>
+            <ul class="sub-ul">${exp.steps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
+            <div class="lab-conc">实验结论：${escapeHtml(exp.conclusion)}</div>
+          </section>
+        `).join('')}
+
+        <section class="pitfall-card">
+          <h2 style="font-size:1rem;font-weight:700;color:var(--rose-deep);">实验操作易错对比</h2>
+          ${lab.pitfalls.map(pf => `
+            <div class="pitfall-item">
+              <div class="pf-wrong">✗ ${escapeHtml(pf.wrong)}</div>
+              <div class="pf-right">✓ ${escapeHtml(pf.right)}</div>
+              <div class="pf-note">${escapeHtml(pf.note)}</div>
+            </div>
+          `).join('')}
+        </section>
+      </div>
+
+      <div class="detail-pager">
+        <button class="pager-btn prev" ${prev ? `onclick="openLabPage(${prev.chapter})"` : 'disabled'}>
+          <div class="pager-dir">← 上一章实验</div>
+          <div class="pager-word">${prev ? `${prev.semester} ${escapeHtml(prev.chapterName.split(' ')[0])} · ${escapeHtml(prev.title)}` : '已是第一章'}</div>
+        </button>
+        <button class="pager-btn next" ${next ? `onclick="openLabPage(${next.chapter})"` : 'disabled'}>
+          <div class="pager-dir">下一章实验 →</div>
+          <div class="pager-word">${next ? `${next.semester} ${escapeHtml(next.chapterName.split(' ')[0])} · ${escapeHtml(next.title)}` : '已是最后一章'}</div>
+        </button>
+      </div>
+    </div>`;
+}
+
+function renderLabOverview() {
+  document.getElementById('mainArea').innerHTML = `
+    <div class="detail-page">
+      <div class="detail-nav">
+        <button class="back-btn" onclick="goToChapter('all')">← 返回全部考点</button>
+        <div class="breadcrumb"><strong>浙教版七年级科学 10 章必考实验汇总</strong></div>
+      </div>
+      <section class="unit-hero">
+        <h1>浙教版七年级上下册核心实验与工程探究目录 <span class="sem-pill">共 10 讲</span></h1>
+        <p class="unit-hero-tip">点击任意章节卡片，查看实验步骤、现象结论与高频操作易错对比</p>
+      </section>
+      <div class="card-grid">
+        ${LABS_DATA.map(lab => {
+          const accent = ACCENTS[(lab.chapter - 1) % ACCENTS.length];
+          return `
+            <article class="item-tile" style="--tile-accent:${accent};" onclick="openLabPage(${lab.chapter})">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="tag tag-unit">${lab.semester} · ${escapeHtml(lab.chapterName)}</span>
+                <span class="enter-link" style="font-size:0.76rem;">查看 →</span>
+              </div>
+              <div class="tile-title">${escapeHtml(lab.title)}</div>
+              <div style="font-size:0.83rem;color:var(--text-sub);">${escapeHtml(lab.slogan)}</div>
+            </article>`;
+        }).join('')}
+      </div>
+    </div>`;
+}
+
+function renderMain() {
+  if (activeItemId) renderItemDetailPage(activeItemId);
+  else if (activeLabCh === 'all') renderLabOverview();
+  else if (activeLabCh) renderLabDetailPage(activeLabCh);
+  else renderListPage();
+}
+function renderAll() { renderSidebar(); renderMain(); }
+
+document.addEventListener('keydown', (e) => {
+  if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  if (activeItemId) {
+    const it = ITEMS_DATA.find(x => x.id === activeItemId);
+    if (!it) return;
+    const pool = activeChapter === 'all' ? ITEMS_DATA : ITEMS_DATA.filter(x => x.chapter === it.chapter);
+    const idx = pool.findIndex(x => x.id === activeItemId);
+    if (e.key === 'ArrowLeft' && idx > 0) openItemPage(pool[idx - 1].id);
+    else if (e.key === 'ArrowRight' && idx < pool.length - 1) openItemPage(pool[idx + 1].id);
+    else if (e.key === 'Escape') backToList();
+  } else if (activeLabCh && e.key === 'Escape') {
+    backToList();
+  }
+});
+
+syncFromHash();
+</script>
+</body>
+</html>
