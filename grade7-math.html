@@ -824,6 +824,19 @@ function renderListPage() {
       </a>`
     : '';
 
+  const dmsBanner = (activeChapter === 'all' || activeChapter === 6)
+    ? `<a class="feature-banner" href="math-dms-course.html" style="margin-top:10px;background:linear-gradient(110deg,#f2f8fc 0%,#f5f3fb 100%);border-color:var(--sky-border);">
+        <div class="fb-left">
+          <span class="fb-icon" style="border-color:var(--sky-border);color:#3a6e8f;">专训</span>
+          <div>
+            <div class="fb-title">度分秒专项教辅课：从“进制踩坑”到“零失误秒算”</div>
+            <div class="fb-sub">6 讲从易到难拆解 + 互动 60 进制分步换算器 + 12 母题 + 18 巩固题 + 基础/进阶双诊断测</div>
+          </div>
+        </div>
+        <span class="fb-cta" style="border-color:var(--sky-border);color:#3a6e8f;">进入专训课 →</span>
+      </a>`
+    : '';
+
   document.getElementById('mainArea').innerHTML = `
     <section class="unit-hero">
       <h1>
@@ -833,6 +846,7 @@ function renderListPage() {
       <p class="unit-hero-tip">严格同步浙教版七年级上下册教材，点击任意卡片进入详情页查看公式、核心要点与例题自查</p>
       ${bannerHtml}
       ${courseBanner}
+      ${dmsBanner}
       <div class="toolbar">
         <div class="search-wrap">
           <span class="search-ico">⌕</span>

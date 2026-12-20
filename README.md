@@ -18,6 +18,7 @@
 | [grade7-math.html](./grade7-math.html) | 数学 · **浙教版** | 12 章节 · 48 核心专题 · 12 讲方法 · 17 张矢量图 | 核心公式、要点拆解、「先想再看」自查例题、高频错解对比、完全平方公式互动面积实验室 |
 | [grade7-science.html](./grade7-science.html) | 科学 · **浙教版新课标** | 10 章节 · 40 核心考点 · 10 讲实验/工程 · 19 张矢量图 | 物理/化学/生物/地理/工程融合整理、生活情景自查、必考实验探究与操作避坑、密度 $m\text{-}V$ 互动实验室 |
 | [math-linear-equation-course.html](./math-linear-equation-course.html) | 数学专项课 · **浙教版七上第5章** | 6 讲阶梯课 · 12 母题 · 18 巩固题 · 基础/进阶双诊断测（各 6 题） | 专治一元一次方程“找不到做题思路”，含中文→代数式翻译翻翻卡、思路侦探三步拆解、三级渐进提示与基础/进阶薄弱讲次诊断 |
+| [math-dms-course.html](./math-dms-course.html) | 数学专项课 · **浙教版七上第6章** | 6 讲阶梯课 · 12 母题 · 18 巩固题 · 基础/进阶双诊断测（各 6 题） | 专治度分秒“60 进制踩坑与借位除法出错”，含互动 60 进制分步换算器、秒译翻翻卡、6 张思维图解与基础/进阶双诊断测 |
 
 ---
 
@@ -39,6 +40,7 @@
 - **数学 (`grade7-math.html`)**：`#all`、`#chapter/{1..12}`、`#item/{m01..m48}`、`#method/all`、`#method/{1..12}`
 - **科学 (`grade7-science.html`)**：`#all`、`#chapter/{1..10}`、`#item/{s01..s40}`、`#lab/all`、`#lab/{1..10}`
 - **一元一次方程专项课 (`math-linear-equation-course.html`)**：`#overview`、`#lesson/{1..6}`、`#quiz`、`#quiz-adv`
+- **度分秒专项课 (`math-dms-course.html`)**：`#overview`、`#lesson/{1..6}`、`#quiz`、`#quiz-adv`
 
 ### 2. `localStorage` 存储键清单
 
@@ -49,6 +51,7 @@
 | `grade7_zjb_math_learned_v2` | `grade7-math.html` & `index.html` | 浙教版数学 48 专题已掌握映射（`{ m01: true, ... }`） |
 | `grade7_zjb_science_learned_v2` | `grade7-science.html` & `index.html` | 浙教版新课标科学 40 考点已掌握映射（`{ s01: true, ... }`） |
 | `grade7_eq_course_v1` | `math-linear-equation-course.html` | 一元一次方程专项课 18 道巩固题勾选与基础/进阶两套 6 题诊断测最高分 |
+| `grade7_dms_course_v1` | `math-dms-course.html` | 度分秒专项课 18 道巩固题勾选与基础/进阶两套 6 题诊断测最高分 |
 
 > 升级题库或更换教材版本导致 ID 集合变化时，应同步递增 `STORAGE_KEY` 版本号并更新 `index.html` 中的 `TOTALS` 与 `countKeys()` 调用，避免旧数据计数错位。
 

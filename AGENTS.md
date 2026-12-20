@@ -20,7 +20,8 @@
 | **英语** | 人教版（2024/2025 新课标）七上/下 | `grade7-english.html` | 14 单元 · 265 词条 · 14 讲语法 · 14 篇完形（140 题） | 完形填空须 100% 覆盖单元词条、零超纲词汇 |
 | **数学** | 浙教版（2024/2025 新课标）七上/下 | `grade7-math.html` | 12 章 · 48 专题 · 12 讲方法 · 17 张矢量图 | 七上含**实数**；七下含**整式乘除 / 因式分解 / 分式**；**不含**平面直角坐标系与不等式 |
 | **科学** | 浙教版（2024/2025 新课标新版）七上/下 | `grade7-science.html` | 10 章 · 40 考点 · 10 讲实验/工程 · 19 张矢量图 | 上/下册各 5 章，含**物质微观结构**与两章**技术与工程** |
-| **数学专项** | 浙教版七上第 5 章专训 | `math-linear-equation-course.html` | 6 讲 · 12 母题 · 18 巩固题 · 基础/进阶诊断测（各 6 题） | 聚焦一元一次方程列方程思路与三级渐进提示 |
+| **数学专项（方程）** | 浙教版七上第 5 章专训 | `math-linear-equation-course.html` | 6 讲 · 12 母题 · 18 巩固题 · 基础/进阶诊断测（各 6 题） | 聚焦一元一次方程列方程思路与三级渐进提示 |
+| **数学专项（度分秒）** | 浙教版七上第 6 章专训 | `math-dms-course.html` | 6 讲 · 12 母题 · 18 巩固题 · 基础/进阶诊断测（各 6 题） | 聚焦 60 进制双向换算、四则借进位与几何/钟面综合，含互动分步换算器 |
 | **总览首页** | 三科聚合门户 | `index.html` | 汇总 **353** 个核心知识点 | 聚合 `localStorage` 掌握进度并提供快捷入口 |
 
 ---
@@ -35,6 +36,7 @@
 | `grade7-math.html` | `#all`、`#chapter/{1..12}`、`#item/{m01..m48}`、`#method/all`、`#method/{1..12}` |
 | `grade7-science.html` | `#all`、`#chapter/{1..10}`、`#item/{s01..s40}`、`#lab/all`、`#lab/{1..10}` |
 | `math-linear-equation-course.html` | `#overview`、`#lesson/{1..6}`、`#quiz`、`#quiz-adv` |
+| `math-dms-course.html` | `#overview`、`#lesson/{1..6}`、`#quiz`、`#quiz-adv` |
 
 ### 3.2 `localStorage` 存储键与跨文件联动
 
@@ -45,6 +47,7 @@
 | `grade7_zjb_math_learned_v2` | `grade7-math.html` & `index.html` | `STORAGE_KEY`；48 专题掌握映射 `{ m01: true, ... }` |
 | `grade7_zjb_science_learned_v2` | `grade7-science.html` & `index.html` | `STORAGE_KEY`；40 考点掌握映射 `{ s01: true, ... }` |
 | `grade7_eq_course_v1` | `math-linear-equation-course.html` | `STORE_KEY`；巩固题勾选与基础/进阶诊断测最高分（`quizBest` / `quizAdvBest`） |
+| `grade7_dms_course_v1` | `math-dms-course.html` | `STORE_KEY`；度分秒专项 18 题巩固勾选与基础/进阶诊断测最高分（`quizBest` / `quizAdvBest`） |
 
 **联动规则**：
 - 增删学科词条/专题/考点时，必须同步更新 `index.html` 中的 `TOTALS`、页面展示数字、以及 `README.md` / `docs/curriculum-spec.md`。
@@ -56,7 +59,7 @@
 - `grade7-english.html`：`VOCAB_DATA`、`GRAMMAR_DATA`、`ENG_SVGS`、`CLOZE_DATA_1` + `CLOZE_DATA_2` → `CLOZE_DATA`
 - `grade7-math.html`：`ITEMS_DATA`、`METHODS_DATA`、`SVGS_DATA`
 - `grade7-science.html`：`ITEMS_DATA`、`LABS_DATA`、`SVGS_DATA`
-- `math-linear-equation-course.html`：`COURSE`、`SVGS`
+- `math-linear-equation-course.html`、`math-dms-course.html`：`COURSE`、`SVGS`
 
 ---
 
@@ -90,7 +93,7 @@
    ```bash
    node -e '
    const fs = require("fs");
-   for (const f of ["index.html","grade7-english.html","grade7-math.html","grade7-science.html","math-linear-equation-course.html"]) {
+   for (const f of ["index.html","grade7-english.html","grade7-math.html","grade7-science.html","math-linear-equation-course.html","math-dms-course.html"]) {
      const html = fs.readFileSync(f, "utf8");
      const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
      scripts.forEach(code => new Function(code));
