@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>句型转换、There be、情态动词与祈使句专项突破课（人教版七年级英语）· Grade 7 English</title>
+<style>
+  :root {
+    --bg: #faf8f7;
+    --surface: #ffffff;
+    --sidebar-bg: #ffffff;
+    --subtle-bg: #f6f2f3;
+    --text: #2c262d;
+    --text-sub: #5f5563;
+    --text-muted: #938896;
+
+    --rose: #d97288;
+    --rose-deep: #be566d;
+    --rose-soft: #fcf1f4;
+    --rose-border: #f3d6de;
+
+    --lilac: #8879c4;
+    --lilac-deep: #6b5cae;
+    --lilac-soft: #f5f3fb;
+    --lilac-border: #e3ddf4;
+
+    --mint: #4a9d7c;
+    --mint-deep: #377f63;
+    --mint-soft: #f0f9f5;
+    --mint-border: #cdeae0;
+
+    --amber: #c9863c;
+    --amber-soft: #fdf9f0;
+    --amber-border: #f3e4c6;
+
+    --sky: #5593b8;
+    --sky-soft: #f2f8fc;
+    --sky-border: #d5e7f2;
+
+    --border: #ede7e9;
+    --border-hover: #dfc9d0;
+    --shadow-sm: 0 1px 3px rgba(60, 40, 50, 0.04);
+    --shadow-md: 0 6px 20px rgba(60, 40, 50, 0.06);
+    --sidebar-w: 276px;
+    --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.72; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+  button, input { font-family: inherit; color: inherit; }
+  a { text-decoration: none; color: inherit; }
+
+  .app-layout { display: flex; min-height: 100vh; }
+
+  /* Sidebar */
+  .sidebar {
+    width: var(--sidebar-w); flex-shrink: 0; background: var(--sidebar-bg);
+    border-right: 1px solid var(--border); height: 100vh; position: sticky; top: 0;
+    display: flex; flex-direction: column; z-index: 50; transition: transform 0.24s ease;
+  }
+  .sidebar-brand {
+    padding: 18px 16px 16px;
+    background: linear-gradient(150deg, #fdf3f6 0%, #f8f3fb 55%, #f2f8fc 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .subject-tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-bottom: 14px;
+    background: rgba(255, 255, 255, 0.85); border: 1px solid var(--border); padding: 3px; border-radius: 10px;
+  }
+  .subject-tab { text-align: center; font-size: 0.75rem; font-weight: 600; padding: 5px 2px; border-radius: 7px; color: var(--text-sub); transition: all 0.16s; }
+  .subject-tab:hover { color: var(--rose-deep); background: rgba(217, 114, 136, 0.1); }
+  .subject-tab.current { background: var(--rose); color: #ffffff; font-weight: 700; }
+
+  .brand-title { font-size: 1.02rem; font-weight: 700; color: var(--text); }
+  .brand-sub { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+  .sidebar-progress { margin-top: 12px; background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+  .sp-top { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 600; color: var(--text-sub); }
+  .sp-top span:last-child { color: var(--rose-deep); font-weight: 700; }
+  .sp-bar { height: 5px; background: #f3ebee; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .sp-fill { height: 100%; background: linear-gradient(90deg, var(--rose), var(--lilac), var(--mint)); border-radius: 999px; transition: width 0.3s ease; }
+
+  .sidebar-scroll { flex: 1; overflow-y: auto; padding: 14px 12px 24px; display: flex; flex-direction: column; gap: 5px; }
+  .nav-btn {
+    width: 100%; border: 1px solid transparent; background: transparent; border-radius: 10px;
+    padding: 9px 11px; text-align: left; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    transition: all 0.14s ease;
+  }
+  .nav-btn:hover { background: var(--subtle-bg); }
+  .nav-btn.active { background: var(--rose-soft); border-color: var(--rose-border); }
+  .nav-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .nav-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .nav-text { font-size: 0.83rem; font-weight: 600; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nav-btn.active .nav-text { color: var(--rose-deep); font-weight: 700; }
+  .nav-badge { font-size: 0.7rem; font-weight: 700; background: var(--subtle-bg); color: var(--text-muted); padding: 1px 7px; border-radius: 999px; flex-shrink: 0; }
+  .nav-badge.done { background: var(--mint-soft); color: var(--mint-deep); }
+  .nav-sep { height: 1px; background: var(--border); margin: 8px 4px; }
+  .back-eng-link {
+    display: block; text-align: center; margin-top: 8px; padding: 8px 10px;
+    border-radius: 10px; border: 1px dashed var(--border-hover); background: var(--bg);
+    font-size: 0.8rem; font-weight: 600; color: var(--text-sub); transition: all 0.14s;
+  }
+  .back-eng-link:hover { border-color: var(--rose); color: var(--rose-deep); background: var(--rose-soft); }
+
+  /* Mobile bar */
+  .mobile-bar {
+    display: none; position: sticky; top: 0; z-index: 40;
+    background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border); padding: 11px 16px;
+    align-items: center; justify-content: space-between;
+  }
+  .menu-toggle { border: 1px solid var(--border); background: var(--bg); font-weight: 600; font-size: 0.82rem; padding: 5px 12px; border-radius: 8px; cursor: pointer; }
+  .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(44, 38, 45, 0.28); z-index: 45; }
+  .sidebar-backdrop.show { display: block; }
+
+  /* Main */
+  .main-area { flex: 1; min-width: 0; padding: 26px 32px 72px; max-width: 1040px; margin: 0 auto; width: 100%; }
+  .fade-in { animation: fadeSlide 0.2s ease; }
+  @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero-card {
+    background: linear-gradient(135deg, #fdf4f6 0%, #f8f4fd 52%, #f2f8fc 100%);
+    border: 1px solid var(--border); border-radius: 20px; padding: 24px 26px;
+    box-shadow: var(--shadow-sm); margin-bottom: 20px; position: relative; overflow: hidden;
+  }
+  .hero-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--rose), var(--lilac), var(--sky)); }
+  .hero-card h1 { font-size: clamp(1.28rem, 2.4vw, 1.68rem); font-weight: 800; color: var(--text); line-height: 1.32; }
+  .hero-sub { font-size: 0.9rem; color: var(--text-sub); margin-top: 6px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+  .tag { font-size: 0.74rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .tag-rose { background: var(--rose-soft); color: var(--rose-deep); border: 1px solid var(--rose-border); }
+  .tag-lilac { background: var(--lilac-soft); color: var(--lilac-deep); border: 1px solid var(--lilac-border); }
+  .tag-mint { background: var(--mint-soft); color: var(--mint-deep); border: 1px solid var(--mint-border); }
+  .tag-amber { background: var(--amber-soft); color: #9c6222; border: 1px solid var(--amber-border); }
+  .tag-sky { background: var(--sky-soft); color: #3a6e8f; border: 1px solid var(--sky-border); }
+
+  /* Panels */
+  .section-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 20px 22px; box-shadow: var(--shadow-sm); margin-bottom: 16px;
+  }
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .sec-h2 { font-size: 1.04rem; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 8px; }
+  .sec-badge { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--rose-soft); color: var(--rose-deep); }
+
+  .pain-box {
+    background: var(--amber-soft); border: 1px solid var(--amber-border); border-left: 4px solid var(--amber);
+    border-radius: 12px; padding: 13px 16px; font-size: 0.92rem; color: #7a4f1f; margin-bottom: 16px;
+  }
+  .svg-frame { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 8px; overflow: hidden; }
+  .svg-frame svg { display: block; width: 100%; height: auto; max-height: 225px; }
+
+  .kp-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .kp-list li {
+    background: var(--mint-soft); border: 1px solid var(--mint-border); border-radius: 11px;
+    padding: 10px 14px; font-size: 0.93rem; color: var(--text);
+  }
+  .ul-part {
+    text-decoration: underline; text-decoration-color: var(--rose);
+    text-decoration-thickness: 2px; text-underline-offset: 3px;
+    font-weight: 800; color: var(--rose-deep);
+  }
+  .en-code {
+    font-family: var(--mono); font-size: 0.88em; font-weight: 700;
+    background: rgba(255, 255, 255, 0.85); border: 1px solid var(--border);
+    padding: 0 5px; border-radius: 5px; color: var(--rose-deep);
+  }
+
+  /* Speech button */
+  .speak-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    border: 1px solid var(--rose-border); background: #ffffff; color: var(--rose-deep);
+    font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+    cursor: pointer; transition: all 0.14s; vertical-align: middle;
+  }
+  .speak-btn:hover { background: var(--rose-soft); border-color: var(--rose); }
+  .speak-btn.speaking { background: var(--rose); color: #ffffff; border-color: var(--rose); }
+
+  /* Interactive Sentence Surgery Lab */
+  .sent-lab { background: var(--bg); border: 1px solid var(--rose-border); border-radius: 14px; padding: 15px 16px; }
+  .lab-sent-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .lab-sent-btn {
+    border: 1px solid var(--border); background: #ffffff; border-radius: 11px;
+    padding: 9px 12px; text-align: left; cursor: pointer; transition: all 0.14s;
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .lab-sent-btn:hover { border-color: var(--rose); background: var(--rose-soft); }
+  .lab-sent-btn.active { border-color: var(--rose); background: var(--rose-soft); box-shadow: var(--shadow-sm); }
+  .lab-sent-tag { font-size: 0.71rem; font-weight: 800; color: var(--rose-deep); }
+  .lab-sent-en { font-size: 0.85rem; font-weight: 700; color: var(--text); line-height: 1.4; }
+
+  .lab-ctrl-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .lab-mode-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  .lab-mode-btn {
+    border: 1px solid var(--border); background: #ffffff; color: var(--text-sub);
+    font-size: 0.82rem; font-weight: 700; padding: 6px 14px; border-radius: 999px; cursor: pointer; transition: all 0.14s;
+  }
+  .lab-mode-btn.active { background: var(--rose); border-color: var(--rose); color: #ffffff; }
+  .lab-step-ctrl { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .step-chip {
+    border: 1px solid var(--lilac-border); background: #ffffff; color: var(--lilac-deep);
+    font-size: 0.76rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; cursor: pointer; transition: all 0.14s;
+  }
+  .step-chip.active { background: var(--lilac); color: #ffffff; border-color: var(--lilac); }
+
+  .lab-orig-bar {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 11px;
+    padding: 10px 14px; margin-bottom: 10px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .lab-orig-en { font-size: 0.98rem; font-weight: 800; color: var(--text); }
+  .lab-orig-zh { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+
+  .lab-steps {
+    background: #ffffff; border: 1px solid var(--rose-border); border-left: 3.5px solid var(--rose);
+    border-radius: 11px; padding: 12px 14px; font-size: 0.89rem; color: var(--text);
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .lab-step-item {
+    padding: 6px 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border);
+    transition: opacity 0.16s;
+  }
+  .lab-step-item.current { background: var(--sky-soft); border-color: var(--sky-border); }
+  .lab-step-item.muted { opacity: 0.36; }
+  .lab-res-box {
+    margin-top: 4px; background: var(--mint-soft); border: 1px solid var(--mint-border);
+    border-radius: 10px; padding: 10px 13px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .lab-res-text { font-size: 1rem; font-weight: 800; color: var(--mint-deep); }
+  .lab-res-extra { font-size: 0.81rem; color: var(--text-sub); margin-top: 2px; }
+
+  /* Translator flashcards */
+  .trans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 11px; }
+  .trans-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 13px;
+    padding: 13px 15px; cursor: pointer; transition: all 0.16s ease;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .trans-card:hover { border-color: var(--rose); background: #ffffff; box-shadow: var(--shadow-sm); }
+  .trans-cn { font-size: 0.91rem; font-weight: 700; color: var(--text); }
+  .trans-ans {
+    display: none; background: var(--rose-soft); border: 1px solid var(--rose-border);
+    border-radius: 9px; padding: 8px 11px;
+  }
+  .trans-card.open .trans-ans { display: block; }
+  .trans-key { font-size: 0.93rem; font-weight: 800; color: var(--rose-deep); }
+  .trans-tip { font-size: 0.8rem; color: var(--text-sub); margin-top: 3px; }
+  .trans-cta { font-size: 0.76rem; font-weight: 700; color: var(--rose-deep); }
+
+  /* Worked Examples */
+  .ex-card {
+    background: var(--bg); border: 1px solid var(--rose-border); border-radius: 15px;
+    padding: 17px 19px; margin-bottom: 14px;
+  }
+  .ex-card:last-child { margin-bottom: 0; }
+  .ex-head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .ex-title { font-size: 0.94rem; font-weight: 800; color: var(--rose-deep); }
+  .ex-q { font-size: 0.96rem; font-weight: 700; color: var(--text); background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; margin-bottom: 11px; white-space: pre-line; }
+  .detective-box {
+    background: var(--sky-soft); border: 1px solid var(--sky-border); border-radius: 11px;
+    padding: 11px 14px; margin-bottom: 10px;
+  }
+  .detective-head { font-size: 0.82rem; font-weight: 800; color: #3a6e8f; margin-bottom: 6px; }
+  .detective-list { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 0.89rem; color: var(--text); }
+  .sol-box {
+    background: #ffffff; border: 1px solid var(--mint-border); border-left: 3.5px solid var(--mint);
+    border-radius: 10px; padding: 11px 14px; font-size: 0.9rem; white-space: pre-line; color: var(--text);
+  }
+  .sol-ans { margin-top: 8px; font-weight: 800; color: var(--mint-deep); font-size: 0.93rem; }
+
+  /* Practice Problems with Progressive Hints */
+  .prac-card {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 15px;
+    padding: 16px 18px; margin-bottom: 12px; transition: border-color 0.15s;
+  }
+  .prac-card.done { border-color: var(--mint-border); background: #fbfefd; }
+  .prac-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .prac-q { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 11px; white-space: pre-line; }
+  .hint-bar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .hint-btn {
+    border: 1px solid var(--border); background: var(--bg); color: var(--text-sub);
+    font-size: 0.8rem; font-weight: 600; padding: 5px 12px; border-radius: 8px;
+    cursor: pointer; transition: all 0.14s;
+  }
+  .hint-btn:hover { border-color: var(--rose); color: var(--rose-deep); background: var(--rose-soft); }
+  .hint-btn.active { background: var(--rose); color: #ffffff; border-color: var(--rose); }
+  .hint-btn.btn-sol.active { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+  .done-chk {
+    border: 1px solid var(--border); background: #ffffff; color: var(--text-sub);
+    font-size: 0.78rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; cursor: pointer;
+    transition: all 0.14s;
+  }
+  .done-chk.checked { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+
+  .hint-panel { display: none; margin-top: 9px; padding: 10px 13px; border-radius: 10px; font-size: 0.88rem; }
+  .hint-panel.open { display: block; }
+  .hp-1 { background: var(--amber-soft); border: 1px solid var(--amber-border); color: #7a4f1f; }
+  .hp-2 { background: var(--sky-soft); border: 1px solid var(--sky-border); color: #2b5470; }
+  .hp-3 { background: var(--mint-soft); border: 1px solid var(--mint-border); color: var(--text); white-space: pre-line; }
+
+  /* Overview Grid */
+  .lesson-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .lesson-tile {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px; box-shadow: var(--shadow-sm); cursor: pointer;
+    display: flex; flex-direction: column; gap: 8px; position: relative; overflow: hidden;
+    transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+  }
+  .lesson-tile::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: var(--accent, var(--rose)); }
+  .lesson-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--border-hover); }
+  .lesson-tile-title { font-size: 1rem; font-weight: 800; color: var(--text); line-height: 1.4; }
+  .lesson-tile-goal { font-size: 0.84rem; color: var(--text-sub); }
+  .lesson-tile-foot { margin-top: auto; padding-top: 8px; border-top: 1px solid #f4eff1; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; }
+
+  /* Quiz */
+  .hero-card.adv-hero { background: linear-gradient(135deg, #fdf8f0 0%, #fdf2f5 55%, #f6f3fc 100%); }
+  .hero-card.adv-hero::before { background: linear-gradient(90deg, var(--amber), var(--rose), var(--lilac)); }
+  .quiz-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .quiz-tab {
+    border: 1px solid var(--border); background: rgba(255, 255, 255, 0.9); color: var(--text-sub);
+    font-size: 0.84rem; font-weight: 700; padding: 7px 14px; border-radius: 999px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: all 0.15s ease;
+  }
+  .quiz-tab:hover { border-color: var(--rose); color: var(--rose-deep); background: #ffffff; }
+  .quiz-tab.active { background: var(--rose); border-color: var(--rose); color: #ffffff; }
+  .quiz-tab.adv.active { background: var(--amber); border-color: var(--amber); color: #ffffff; }
+  .quiz-tab-badge { font-size: 0.72rem; padding: 1px 7px; border-radius: 999px; background: rgba(44, 38, 45, 0.08); }
+  .quiz-tab.active .quiz-tab-badge { background: rgba(255, 255, 255, 0.24); color: #ffffff; }
+
+  .quiz-entry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+  .quiz-entry-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 15px;
+    padding: 16px 18px; cursor: pointer; display: flex; flex-direction: column; gap: 7px;
+    position: relative; overflow: hidden; transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+  }
+  .quiz-entry-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: var(--entry-accent, var(--rose)); }
+  .quiz-entry-card:hover { transform: translateY(-2px); background: #ffffff; box-shadow: var(--shadow-md); border-color: var(--border-hover); }
+
+  .quiz-card { background: #ffffff; border: 1px solid var(--border); border-radius: 15px; padding: 16px 18px; margin-bottom: 12px; }
+  .quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-top: 10px; }
+  .q-opt {
+    border: 1px solid var(--border); background: var(--bg); border-radius: 10px;
+    padding: 9px 12px; font-size: 0.89rem; font-weight: 600; text-align: left; cursor: pointer;
+    display: flex; align-items: center; gap: 8px; transition: all 0.14s;
+  }
+  .q-opt:hover:not(:disabled) { border-color: var(--rose); background: var(--rose-soft); color: var(--rose-deep); }
+  .q-opt.sel { border-color: var(--rose); background: var(--rose-soft); color: var(--rose-deep); }
+  .q-opt.right { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-deep); }
+  .q-opt.wrong { border-color: #d65a6e; background: #fdf0f2; color: #b83b50; }
+  .q-key { width: 22px; height: 22px; border-radius: 6px; background: #ffffff; border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; flex-shrink: 0; }
+  .primary-btn { border: none; background: var(--rose); color: #ffffff; font-size: 0.92rem; font-weight: 700; padding: 10px 22px; border-radius: 10px; cursor: pointer; transition: background 0.15s; }
+  .primary-btn:hover { background: var(--rose-deep); }
+  .ghost-btn { border: 1px solid var(--border); background: #ffffff; color: var(--text-sub); font-size: 0.86rem; font-weight: 600; padding: 9px 16px; border-radius: 10px; cursor: pointer; }
+  .ghost-btn:hover { border-color: var(--rose); color: var(--rose-deep); background: var(--rose-soft); }
+
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .pager-btn { border: 1px solid var(--border); background: #ffffff; border-radius: 13px; padding: 13px 16px; cursor: pointer; text-align: left; box-shadow: var(--shadow-sm); transition: all 0.14s; }
+  .pager-btn.next { text-align: right; }
+  .pager-btn:hover:not(:disabled) { border-color: var(--rose); background: var(--rose-soft); }
+  .pager-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .pager-dir { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+  .pager-name { font-size: 0.94rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+
+  @media (max-width: 900px) {
+    .mobile-bar { display: flex; }
+    .sidebar { position: fixed; left: 0; top: 0; bottom: 0; transform: translateX(-100%); box-shadow: 8px 0 28px rgba(44, 38, 45, 0.14); }
+    .sidebar.open { transform: translateX(0); }
+    .main-area { padding: 18px 14px 56px; }
+    .pager { grid-template-columns: 1fr; }
+    .pager-btn.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-toggle" onclick="toggleSidebar(true)">课程目录</button>
+  <strong style="font-size:0.92rem;">句型与情态 · 专项课</strong>
+  <span id="mobileProg" style="font-size:0.8rem;color:var(--rose-deep);font-weight:700;">0%</span>
+</div>
+<div class="sidebar-backdrop" id="backdrop" onclick="toggleSidebar(false)"></div>
+
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="subject-tabs">
+        <a class="subject-tab" href="index.html">首页</a>
+        <a class="subject-tab current" href="grade7-english.html">英语</a>
+        <a class="subject-tab" href="grade7-math.html">数学</a>
+        <a class="subject-tab" href="grade7-science.html">科学</a>
+      </div>
+      <div class="brand-title">句型转换与情态 · 专项课</div>
+      <div class="brand-sub">人教版七上/下 · 5讲阶梯教辅</div>
+      <div class="sidebar-progress">
+        <div class="sp-top">
+          <span>巩固题通关进度</span>
+          <span id="sidebarProgText">0 / 15</span>
+        </div>
+        <div class="sp-bar"><div class="sp-fill" id="sidebarProgFill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="sidebar-scroll" id="sidebarNav"></div>
+  </aside>
+
+  <main class="main-area" id="mainArea"></main>
+</div>
+
+<script>
+const COURSE = {
+  meta: {
+    title: "句型转换、There be、情态动词与祈使句 · 专项突破课",
+    subtitle: "人教版（2024/2025 新课标）七年级英语上/下册 · 5 讲精讲 + 10 道母题 + 15 道梯度巩固题 + 基础/进阶双诊断测",
+    audience: "专为“句型转换忘还原动词、There be 错用 have、Must I...? 错答 mustn't、祈使句漏 be”的七年级同学设计"
+  },
+  labSentences: [
+    {
+      id: "be",
+      tag: "① be 动词 + 第一人称",
+      en: "I am in the school library now.",
+      enMarked: "I am [[in the school library]] now.",
+      zh: "我现在在学校图书馆里。",
+      modes: {
+        neg: {
+          result: "I am not in the school library now.",
+          extra: "提示：am not 绝不能缩写成 amn't！",
+          steps: [
+            "① 找 be / 情态动词：在句中一眼找到 be 动词 **am**！",
+            "② 无则借 do/does/did：已有 be 动词，无需借助动词，直接在 am 后加 **not**。",
+            "③ 动词回原形：本句无实义动词，无需还原。",
+            "④ 人称与 some/any 互换：改否定句保持第一人称 I 不变，句中无 some。"
+          ]
+        },
+        yesno: {
+          result: "Are you in the school library now?",
+          extra: "简略回答：Yes, I am.（不可缩写为 I'm！） / No, I'm not.",
+          steps: [
+            "① 找 be / 情态动词：找到 be 动词 **am**，准备提到句首。",
+            "② 无则借 do/does/did：已有 be 动词，不借 do/does/did。",
+            "③ 动词回原形：无实义动词需还原。",
+            "④ 人称与 some/any 互换：第一人称 **I → you**，句首 be 动词必须同步改配 **Are**！"
+          ]
+        },
+        wh: {
+          result: "Where are you now?",
+          extra: "划线部分 in the school library 表示地点 → 疑问词用 Where。",
+          steps: [
+            "① 确定特殊疑问词：划线部分 **in the school library** 表地点，锁定 **Where** 放句首。",
+            "② 找 be / 借助动词：剩余部分有 be 动词 am，直接提至主语前。",
+            "③ 动词回原形：去掉划线部分，其余词照抄（now 保留）。",
+            "④ 人称与 some/any 互换：**I → you**，be 动词同步改为 **are** → Where are you now?"
+          ]
+        }
+      }
+    },
+    {
+      id: "modal",
+      tag: "② 情态动词 can",
+      en: "She can play the piano.",
+      enMarked: "She can [[play the piano]].",
+      zh: "她会弹钢琴。",
+      modes: {
+        neg: {
+          result: "She can't play the piano.",
+          extra: "提示：can't = cannot；西洋乐器前必须保留 the。",
+          steps: [
+            "① 找 be / 情态动词：立刻找到情态动词 **can**！",
+            "② 无则借 do/does/did：有情态动词绝不借 does！直接在 can 后加 not 变为 **can't**。",
+            "③ 动词回原形：情态动词后紧跟动词原形 **play**（保持不变）。",
+            "④ 人称与 some/any 互换：第三人称 she 与句中词均无需转换。"
+          ]
+        },
+        yesno: {
+          result: "Can she play the piano?",
+          extra: "简略回答：Yes, she can. / No, she can't.",
+          steps: [
+            "① 找 be / 情态动词：找到情态动词 **can**，直接提到句首并大写 **Can**。",
+            "② 无则借 do/does/did：已有情态动词，切忌在句首乱加 Does！",
+            "③ 动词回原形：主语 she 后仍跟动词原形 **play**。",
+            "④ 人称与 some/any 互换：无第一人称和 some，句末句号改问号。"
+          ]
+        },
+        wh: {
+          result: "What can she do?",
+          extra: "对“会做的具体动作”提问，需用占位动词 do 顶替划线动作！",
+          steps: [
+            "① 确定特殊疑问词：划线部分 **play the piano** 是动作，用 **What** 放句首。",
+            "② 找 be / 借助动词：把情态动词 **can** 提到主语 she 前面。",
+            "③ 动词回原形：划线动作被问走后，句尾必须补上动词原形 **do** 占位！",
+            "④ 人称与 some/any 互换：核对主语 she 与标点，合成 **What can she do?**"
+          ]
+        }
+      }
+    },
+    {
+      id: "s3",
+      tag: "③ 一般现在时三单 likes",
+      en: "Mike likes playing chess on weekends.",
+      enMarked: "Mike likes playing chess [[on weekends]].",
+      zh: "迈克喜欢在周末下象棋。",
+      modes: {
+        neg: {
+          result: "Mike doesn't like playing chess on weekends.",
+          extra: "⚠️ 高频坑：借了 doesn't 后，likes 必须立刻还原成 like！",
+          steps: [
+            "① 找 be / 情态动词：全句无 be 动词、无情态动词，谓语是三单实义动词 **likes**。",
+            "② 无则借 do/does/did：一般现在时 + 三单主语 Mike → 借助动词 **does**，加 not 构成 **doesn't**。",
+            "③ 动词回原形：三单照妖镜生效！**likes → like**（绝不能写 doesn't likes！）。",
+            "④ 人称与 some/any 互换：非动词 playing chess 与时间状语 on weekends 照抄。"
+          ]
+        },
+        yesno: {
+          result: "Does Mike like playing chess on weekends?",
+          extra: "简略回答：Yes, he does. / No, he doesn't.（回答用代词 he 指代 Mike）",
+          steps: [
+            "① 找 be / 情态动词：无 be 动词、无情态动词。",
+            "② 无则借 do/does/did：主语 Mike 为三单，在句首借 **Does**！",
+            "③ 动词回原形：**likes → like**，动名词 playing chess 保持不变。",
+            "④ 人称与 some/any 互换：句末改为问号，检查无 some 需改。"
+          ]
+        },
+        wh: {
+          result: "When does Mike like playing chess?",
+          extra: "问“在周末”这种泛时间用 When（问具体几点几分才用 What time）。",
+          steps: [
+            "① 确定特殊疑问词：划线部分 **on weekends** 表时间段，用 **When** 放句首。",
+            "② 无则借 do/does/did：剩余部分主语 Mike 为三单，借助动词 **does** 放 Mike 前。",
+            "③ 动词回原形：**likes → like**，并删去划线部分 on weekends。",
+            "④ 人称与 some/any 互换：合成 **When does Mike like playing chess?**"
+          ]
+        }
+      }
+    },
+    {
+      id: "past",
+      tag: "④ 一般过去时 went",
+      en: "Emma went to the museum by bus.",
+      enMarked: "Emma went to the museum [[by bus]].",
+      zh: "艾玛乘公交车去了博物馆。",
+      modes: {
+        neg: {
+          result: "Emma didn't go to the museum by bus.",
+          extra: "⚠️ 高频坑：不规则过去式 went 遇到 didn't 必须变回原形 go！",
+          steps: [
+            "① 找 be / 情态动词：无 be、无情态动词，谓语是过去式 **went**。",
+            "② 无则借 do/does/did：一般过去时一律借 **did**，变否定为 **didn't**。",
+            "③ 动词回原形：重中之重！**went → go**（绝不能写 didn't went！）。",
+            "④ 人称与 some/any 互换：其余地点与方式状语照抄不变。"
+          ]
+        },
+        yesno: {
+          result: "Did Emma go to the museum by bus?",
+          extra: "简略回答：Yes, she did. / No, she didn't.",
+          steps: [
+            "① 找 be / 情态动词：无 be、无情态动词。",
+            "② 无则借 do/does/did：一般过去时句首借 **Did**！",
+            "③ 动词回原形：Did 已经扛起过去时，**went 立刻变回 go**。",
+            "④ 人称与 some/any 互换：句末改问号，核对无误。"
+          ]
+        },
+        wh: {
+          result: "How did Emma go to the museum?",
+          extra: "询问交通方式（by bus / by bike / on foot）一律用 How！",
+          steps: [
+            "① 确定特殊疑问词：划线部分 **by bus** 表交通方式，锁定 **How** 放句首。",
+            "② 无则借 do/does/did：原句为一般过去时，借 **did** 放主语 Emma 前。",
+            "③ 动词回原形：**went → go**，同时删去划线部分 by bus。",
+            "④ 人称与 some/any 互换：核对语序得 **How did Emma go to the museum?**"
+          ]
+        }
+      }
+    },
+    {
+      id: "there",
+      tag: "⑤ There are some...",
+      en: "There are some lockers in our classroom.",
+      enMarked: "There are [[some lockers]] in our classroom.",
+      zh: "我们教室里有一些储物柜。",
+      modes: {
+        neg: {
+          result: "There aren't any lockers in our classroom.",
+          extra: "⚠️ 黄金双步：are → aren't，同时别忘了 some → any！",
+          steps: [
+            "① 找 be / 情态动词：一眼找到 be 动词 **are**！",
+            "② 无则借 do/does/did：无需借助动词，直接在 are 后加 not 缩为 **aren't**。",
+            "③ 动词回原形：本句无实义动词。",
+            "④ 人称与 some/any 互换：肯定句中的 **some → any**，our 在否定句中保持不变。"
+          ]
+        },
+        yesno: {
+          result: "Are there any lockers in your classroom?",
+          extra: "简略回答：Yes, there are. / No, there aren't.（注意 our→your 且 some→any！）",
+          steps: [
+            "① 找 be / 情态动词：把 be 动词 **are** 提到 there 前面并大写 **Are**。",
+            "② 无则借 do/does/did：不借 do/does。",
+            "③ 动词回原形：无实义动词。",
+            "④ 人称与 some/any 互换：双重变身——**some → any**，且 **our → your**！"
+          ]
+        },
+        wh: {
+          result: "What is in your classroom?",
+          extra: "⚠️ 压轴特例：对 There be 句型的主语提问，统一用 What is (= What's) + 地点，不再出现 there！",
+          steps: [
+            "① 确定特殊疑问词：划线部分 **some lockers** 是存在的“物”（主语），用 **What**。",
+            "② 找 be / 借助动词：对 There be 句型主语提问固定用单数 **What is (What's)**，省略 there！",
+            "③ 动词回原形：删去划线部分 some lockers，保留地点状语。",
+            "④ 人称与 some/any 互换：**our → your** → **What is in your classroom?**"
+          ]
+        }
+      }
+    },
+    {
+      id: "haveto",
+      tag: "⑥ 半情态动词 have to",
+      en: "She has to wear her uniform at school.",
+      enMarked: "She has to [[wear her uniform]] at school.",
+      zh: "她在学校不得不穿校服。",
+      modes: {
+        neg: {
+          result: "She doesn't have to wear her uniform at school.",
+          extra: "⚠️ 必考陷阱：绝不能写 hasn't to！doesn't have to 意思是“不必”。",
+          steps: [
+            "① 找 be / 情态动词：警惕！**has to** 不是纯粹的情态动词，要按实义动词处理！",
+            "② 无则借 do/does/did：三单主语 She → 借 **does**，构成否定 **doesn't**。",
+            "③ 动词回原形：**has to → have to**（动词 wear 紧跟 to 后本来就是原形）。",
+            "④ 人称与 some/any 互换：核对含义——“她不必在学校穿校服”。"
+          ]
+        },
+        yesno: {
+          result: "Does she have to wear her uniform at school?",
+          extra: "简略回答：Yes, she does. / No, she doesn't.",
+          steps: [
+            "① 找 be / 情态动词：**has to** 不能直接提句首（绝不能写 Has she to...）。",
+            "② 无则借 do/does/did：主语 She 为三单，句首借助动词 **Does**！",
+            "③ 动词回原形：**has to** 立刻还原为 **have to**。",
+            "④ 人称与 some/any 互换：其余照抄，句末改问号。"
+          ]
+        },
+        wh: {
+          result: "What does she have to do at school?",
+          extra: "对动作 wear her uniform 提问，have to 后必须补占位原形动词 do！",
+          steps: [
+            "① 确定特殊疑问词：划线部分 **wear her uniform** 是要做的事，用 **What**。",
+            "② 无则借 do/does/did：主语 She 为三单，借 **does** 放主语前。",
+            "③ 动词回原形：**has to → have to**，并在后面补 **do** 顶替被问走的动作！",
+            "④ 人称与 some/any 互换：保留地点 at school → **What does she have to do at school?**"
+          ]
+        }
+      }
+    }
+  ],
+  translatorCards: [
+    {
+      cn: "句型转换“一找二借三还原”四步总口诀是什么？",
+      key: "①找 be/情态 → ②无则借 do/does/did → ③动词回原形 → ④人称与 some/any 互换",
+      tip: "90% 的失分都栽在第③步忘还原（如 Does he likes? / Did she went?）！",
+      speak: "Does he like playing chess? Did she go to the museum?"
+    },
+    {
+      cn: "some 变 any 的铁律与“唯一高频例外”是什么？",
+      key: "普通否定/疑问句 some 变 any；但 Would you like some...? 等客气请求仍用 some！",
+      tip: "希望得到对方肯定回答（如 Would you like some tea? / Can I have some water?）保留 some。",
+      speak: "Would you like some tea? Are there any lockers in your classroom?"
+    },
+    {
+      cn: "There be 句型的核心原则？能否与 have/has 混用？",
+      key: "就近原则（看紧跟 be 的第一个名词）；严禁写 There have/has！",
+      tip: "There be 表“某地存在”，have/has 表“某人拥有”，绝不混搭！",
+      speak: "There is a smart whiteboard and two bookcases in our classroom."
+    },
+    {
+      cn: "头号中考坑：Must I finish it today? 的否定回答是什么？",
+      key: "No, you needn't. 或 No, you don't have to.（绝不能答 No, you mustn't!）",
+      tip: "mustn't = 严禁/不许，don't have to / needn't = 不必/不需要，语义天差地别！",
+      speak: "Must I finish it today? No, you needn't. You don't have to."
+    },
+    {
+      cn: "祈使句变否定和写警示标语的三大固定公式？",
+      key: "Don't + 动词原形 ｜ Don't be + 形容词 ｜ No + V-ing / 名词",
+      tip: "⚠️ 看到形容词（late, noisy, afraid）千万别漏 be：Don't be late for school!",
+      speak: "Don't be late for school! No littering in the classroom!"
+    },
+    {
+      cn: "选择疑问句（... A or B?）回答时的铁律是什么？",
+      key: "绝不能用 Yes 或 No 回答！必须直接二选一（或 Both / Neither）",
+      tip: "例：Would you like rice or noodles? — Noodles, please.（不能答 Yes, noodles!）",
+      speak: "Would you like rice or noodles? Noodles, please."
+    }
+  ],
+  lessons: [
+    {
+      id: 1,
+      badge: "第 1 讲 · 句型总纲",
+      shortTitle: "一找二借三还原",
+      title: "肯定句变否定句与一般疑问句：“一找二借三还原”万能四步法",
+      goal: "打通 be 动词、情态动词与实义动词（一般现在时/过去时）的转换底层逻辑，彻底杜绝“忘还原”和“漏改 some/人称”",
+      painPoint: "很多同学一做句型转换就凭语感乱拼，常常写出 **Does he likes...?**、**Did she went...?**、**I doesn't...** 或 **Yes, I'm.** 这样的典型错句！其实所有英文句子变否定、变一般疑问句都只遵循同一套“四步手术流程”——按顺序一步步走，想写错都难！",
+      svg: "svg_transform",
+      keyPoints: [
+        "**第①步·找 be 或情态动词**：先扫描全句有没有 `am / is / are / was / were` 或 `can / must`。有的话最省事——变否定直接后加 `not`（注意 `am not` 不缩写），变疑问直接提到句首！",
+        "**第②步·无则借三兄弟 do / does / did**：句中只有实义动词时，按时态和主语借助动词——一般现在时非三单借 **do**，三单借 **does**，一般过去时一律借 **did**（变否定用 `don't / doesn't / didn't`，变疑问放句首）。",
+        "**第③步·动词立刻回原形（照妖镜铁律）**：只要句中请出了 **do / does / did** 或情态动词，后面的实义动词必须变回原形（`likes → like`，`has → have`，`does → do`，`went → go`）！",
+        "**第④步·人称、some 与简略回答收尾**：变疑问句时 `I / we → you`、`my / our → your`；一般肯定句中的 `some` 变否定/疑问改 `any`（但 `Would you like some...?` 礼貌提议仍用 `some`）；肯定简略回答绝不能缩写（如 `Yes, I am.` 不能写 `Yes, I'm.`）。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 三单实义动词 has + some + 第一人称物主代词",
+          q: "原句：My sister has some nice photos in her room.\n要求：(1) 改为否定句；(2) 改为一般疑问句，并作肯定回答。",
+          speak: "Does your sister have any nice photos in her room? Yes, she does.",
+          detective: [
+            "① 扫雷：句中的 has 是实义动词“有”（没有 be 动词，也没有情态动词），且主语 My sister 是第三人称单数！",
+            "② 借助动词 + 还原：借三单助动词 does（否定 doesn't / 疑问 Does），同时立刻把 has 还原为原形 have！",
+            "③ 收尾双变：否定和疑问句中 some → any；一般疑问句中 My sister → your sister，肯定回答用代词 she 指代（Yes, she does.）。"
+          ],
+          solution: "(1) 否定句：\nMy sister doesn't have any nice photos in her room.\n\n(2) 一般疑问句及肯定回答：\nDoes your sister have any nice photos in her room?\n— Yes, she does.",
+          ans: "My sister doesn't have any nice photos in her room. / Does your sister have any nice photos in her room? Yes, she does."
+        },
+        {
+          title: "母题 2 · 一般过去时不规则动词 + 第一人称 I → you",
+          q: "原句：I went to the park with my cousin yesterday.\n要求：(1) 改为否定句；(2) 改为一般疑问句，并作否定回答。",
+          speak: "Did you go to the park with your cousin yesterday? No, I didn't.",
+          detective: [
+            "① 扫雷：无 be / 情态动词，时间词 yesterday + 动词 went 明确指向一般过去时。",
+            "② 借助动词 + 还原：一般过去时一律借 did（否定 didn't / 疑问 Did），不规则动词 went 必须还原为 go！",
+            "③ 人称互换：变一般疑问句时，第一人称 I → you，my → your；否定回答还原第一人称：No, I didn't."
+          ],
+          solution: "(1) 否定句：\nI didn't go to the park with my cousin yesterday.\n\n(2) 一般疑问句及否定回答：\nDid you go to the park with your cousin yesterday?\n— No, I didn't.",
+          ans: "I didn't go to the park with my cousin yesterday. / Did you go to the park with your cousin yesterday? No, I didn't."
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "将句子 \"I am good at playing the guitar.\" 改为一般疑问句，并写出肯定简略回答。",
+          hint1: "句中有 be 动词 am，变疑问句直接把 be 动词提句首，但要注意第一人称 I 要变成 you！",
+          hint2: "I → you 时，句首的 am 必须随之变成 Are；另外别忘了肯定简略回答绝不能缩写！",
+          solution: "Are you good at playing the guitar?\n— Yes, I am.\n（⚠️ 避坑：绝不能写成 Yes, I'm.！）"
+        },
+        {
+          level: "核心变式",
+          q: "将句子 \"He does his homework after dinner.\" 分别改为否定句和一般疑问句。",
+          hint1: "小心大坑！原句中的 does 不是助动词，而是实义动词“做”（do 的三单形式）。",
+          hint2: "需要再借一个助动词 does（构成 doesn't 或句首 Does），再把原来的实义动词 does 变回原形 do！",
+          solution: "否定句：He doesn't do his homework after dinner.\n一般疑问句：Does he do his homework after dinner?\n（⚠️ 避坑：千万不要漏掉实义动词 do！）"
+        },
+        {
+          level: "能力提升",
+          q: "将句子 \"We bought some fresh strawberries on the farm.\" 分别改为否定句和一般疑问句。",
+          hint1: "先识别动词 bought 是 buy 的过去式，句中无 be/情态，所以要借 did，并且 bought 要回原形！",
+          hint2: "别忘了第④步：some 变 any；改为一般疑问句时，还要把 We 变成 you。",
+          solution: "否定句：We didn't buy any fresh strawberries on the farm.\n一般疑问句：Did you buy any fresh strawberries on the farm?"
+        }
+      ]
+    },
+    {
+      id: 2,
+      badge: "第 2 讲 · 特殊疑问句",
+      shortTitle: "特殊疑问词与划线提问",
+      title: "特殊疑问词全家桶与“对划线部分提问”黄金公式",
+      goal: "精准区分 10 大高频特殊疑问词（重点攻克 what time/when、how many/how much/how often），秒杀“对划线部分提问”",
+      painPoint: "做“对划线部分提问”时，最常犯三大错误：① 选错疑问词（把问频率的 `twice a week` 用 `How many` 来问，把泛时间 `on weekends` 用 `What time` 来问）；② 写了疑问词后忘了把后面改成**一般疑问句语序**；③ `How many` 后面忘了把**可数名词复数**一起拉到句首！",
+      svg: "svg_wh",
+      keyPoints: [
+        "**万能拼接公式**：对划线部分提问 = **选准特殊疑问词(组) + 一般疑问句语序（删去划线部分）**。记牢：第 1 讲的“一找二借三还原”直接复用在后半句！",
+        "**时间双雄辨析**：`what time` 专门问**具体钟点**（如 `at 6:30`）；`when` 范围更广，可问日期、星期、年份、时间段（如 `on October 12th`、`on weekends`），也能问具体钟点。",
+        "**How 家族三剑客**：`how`（方式/身体/天气）；`how many + 可数名词复数`（问数量，**必须带着复数名词一起提前**）；`how much`（问价格或不可数名词数量）；`how often`（问频率，答句常见 `once/twice a week`、`seldom`、`hardly ever`）。",
+        "**两大高频特例**：① 对**主语**提问，语序不变（如 `[[Tom]] is in the library.` → `Who is in the library?`）；② 对**具体动作**提问，用 `What + 助动词/情态 + 主语 + do...?`（必须补占位动词 `do`！）。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · what time vs. when 与三单助动词",
+          q: "对下列句子的划线部分提问：\n(1) My father usually gets up [[at 6:30]].\n(2) Her birthday is [[on October 12th]].",
+          speak: "What time does your father usually get up? When is her birthday?",
+          detective: [
+            "① 定疑问词：(1) at 6:30 是具体时刻，用 What time（也可 When，优先 What time）；(2) on October 12th 是具体日期，只能用 When！",
+            "② 变一般疑问句：(1) 谓语 gets 为三单实义动词，借 does 并把 gets 还原为 get，同时 My → your；(2) 有 be 动词 is，直接提到 Her birthday 前。",
+            "③ 删去划线部分并查标点：分别删除 at 6:30 和 on October 12th，句末加问号。"
+          ],
+          solution: "(1) What time does your father usually get up?\n(2) When is her birthday?",
+          ans: "What time does your father usually get up? / When is her birthday?"
+        },
+        {
+          title: "母题 2 · how often（频率）与 how much（价格）",
+          q: "对下列句子的划线部分提问：\n(1) Tom jogs in the park [[twice a week]].\n(2) These red apples are [[twelve yuan a kilo]].",
+          speak: "How often does Tom jog in the park? How much are these red apples?",
+          detective: [
+            "① 定疑问词：(1) twice a week 表示“一周两次”的频率 → 必须用 How often；(2) twelve yuan a kilo 表示价格 → 用 How much！",
+            "② 变一般疑问句：(1) jogs 是三单实义动词 → 借 does，jogs 回原形 jog；(2) 句中有 be 动词 are → 直接提到 these red apples 前面。",
+            "③ 检查遗漏：确认划线部分已完全删净，无重复内容。"
+          ],
+          solution: "(1) How often does Tom jog in the park?\n(2) How much are these red apples?",
+          ans: "How often does Tom jog in the park? / How much are these red apples?"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "对划线部分提问：I like penguins [[because they are very cute]].",
+          hint1: "划线部分以 because 开头表示原因，选哪个特殊疑问词？",
+          hint2: "疑问词用 Why；剩余部分 I like penguins 无 be/情态，借 do 并把 I 换成 you！",
+          solution: "Why do you like penguins?"
+        },
+        {
+          level: "核心变式",
+          q: "对划线部分提问：There are [[forty]] desks in our classroom.",
+          hint1: "对可数名词 desks 的数量 forty 提问用 How many，注意：紧跟在数量后的复数名词要一起提前！",
+          hint2: "How many desks + 一般疑问句语序（are there）+ in your classroom?（别忘 our → your）",
+          solution: "How many desks are there in your classroom?"
+        },
+        {
+          level: "能力提升",
+          q: "对划线部分提问：Emma [[visited her grandparents]] last weekend.",
+          hint1: "划线部分是具体动作（过去式 visited），对“做了什么”提问用 What，并需要占位动词 do！",
+          hint2: "过去时借 did 放主语 Emma 前，动词原形 do 放在 Emma 后代替划线动作，保留时间 last weekend。",
+          solution: "What did Emma do last weekend?"
+        }
+      ]
+    },
+    {
+      id: 3,
+      badge: "第 3 讲 · There be 专攻",
+      shortTitle: "There be 就近与辨析",
+      title: "There be 句型就近原则、肯否疑变换及与 have/has 辨析",
+      goal: "牢记“只看最近第一个名词”的就近原则，熟练完成 There be 肯否疑转换，彻底杜绝中式病句 There have",
+      painPoint: "受中文“那里有……”影响，七年级同学最容易写出 **There have two trees...**（把 There be 和 have 混在一块！），或者看到后面有复数名词就顺手写 **There are a pen and two books...**。其实记住一句话就全通了：**There be 只管“某地存在”，且 be 动词像近视眼，只看紧挨着它的第一个名词！**",
+      svg: "svg_there_be",
+      keyPoints: [
+        "**There be 基本结构**：表示“某地存在某人/某物”。`There is + 单数可数名词 / 不可数名词`；`There are + 复数可数名词`。",
+        "**就近原则（近视眼法则）**：当 `and` 连接多个并列名词时，`be` 动词的单复数**只由离它最近的第一个名词决定**！例：`There **is** a pen and two books.` ↔ `There **are** two books and a pen.`",
+        "**肯否疑转换与 some→any**：否定直接 `There isn't / aren't ...`，疑问 `Is / Are there ...?`（答 `Yes, there is/are. / No, there isn't/aren't.`），别忘把 `some` 改为 `any`！对主语提问固定用 `What is (What's) + 地点?`（不带 `there`）。",
+        "**There be vs. have/has 划清界线**：`There be` 强调“某处存在”（客观存在），`have/has` 强调“某人/某物拥有”（所属关系）。**两者绝对不能同时出现在同一句中**，严禁写 `There have / There has`！"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 就近原则与不可数名词双杀",
+          q: "用 is 或 are 填空，并说明理由：\n(1) There ___ a smart whiteboard and two bookcases in our classroom.\n(2) There ___ some milk and three eggs on the table.\n(3) There ___ three eggs and some milk on the table.",
+          speak: "There is a smart whiteboard and two bookcases in our classroom.",
+          detective: [
+            "① 锁定最近名词：(1) 紧跟空白处的是单数 a smart whiteboard（别被后面的 two bookcases 骗了！）→ 填 is。",
+            "② 辨别不可数名词：(2) 紧跟空白处的是不可数名词 milk（牛奶无复数，按单数处理）→ 填 is。",
+            "③ 互换顺序再看：(3) 紧跟空白处变成了复数 three eggs → 立刻改填 are！"
+          ],
+          solution: "(1) is（离 be 最近的是单数 a smart whiteboard）\n(2) is（离 be 最近的是不可数名词 milk）\n(3) are（离 be 最近的是复数 three eggs）",
+          ans: "(1) is；(2) is；(3) are"
+        },
+        {
+          title: "母题 2 · There be 肯否疑转换与“There have”排雷",
+          q: "(1) 将 \"There are some trees in front of the library.\" 改为否定句和一般疑问句，并作否定回答。\n(2) 改正病句：There have a modern gym in our school.",
+          speak: "Are there any trees in front of the library? No, there aren't.",
+          detective: [
+            "① 变否定与疑问：are 直接变 aren't / 提句首变 Are there；千万别漏掉把 some 变成 any！",
+            "② 规范简略回答：Are there 开头，否定回答仍是 there 作主语：No, there aren't.（不能答 No, they aren't.）。",
+            "③ 改错排雷：There be 不能和 have 混用，要么改成标准 There is，要么换主语用 Our school has..."
+          ],
+          solution: "(1) 否定句：There aren't any trees in front of the library.\n    一般疑问句：Are there any trees in front of the library?\n    否定回答：No, there aren't.\n\n(2) 改法一（There be）：There is a modern gym in our school.\n    改法二（have/has）：Our school has a modern gym.",
+          ans: "There aren't any trees... / Are there any trees...? No, there aren't. / There is a modern gym in our school."
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "用 is 或 are 填空：\n(1) There ___ two bookcases and a desk in the corner.\n(2) There ___ some porridge and two dumplings in the bowl.",
+          hint1: "牢记“近视眼法则”：只看紧挨着空白处的第一个名词！",
+          hint2: "(1) 第一个名词是复数 two bookcases；(2) 第一个名词 porridge（粥）是不可数名词！",
+          solution: "(1) are（离 be 最近的是复数 two bookcases）\n(2) is（离 be 最近的是不可数名词 porridge）"
+        },
+        {
+          level: "核心变式",
+          q: "将句子 \"There is some orange juice in the glass.\" 改为否定句和一般疑问句，并作否定回答。",
+          hint1: "orange juice 是不可数名词，be 动词继续用 is；别忘了把肯定句中的 some 改成 any！",
+          hint2: "否定用 There isn't any...；疑问把 Is 提句首 Is there any...?",
+          solution: "否定句：There isn't any orange juice in the glass.\n一般疑问句：Is there any orange juice in the glass?\n否定回答：No, there isn't."
+        },
+        {
+          level: "能力提升",
+          q: "将句子 \"Our school has a large dining hall and two libraries.\" 改为同义的 There be 句型，再对新句中的 \"a large dining hall and two libraries\" 提问。",
+          hint1: "先改 There be：把地点 in our school 放句尾，紧跟 be 动词的是单数 a large dining hall，所以用 There is！",
+          hint2: "对 There be 句型主语提问，固定用 What is (= What's) + 地点？（不再出现 there，且 our → your）",
+          solution: "同义句：There is a large dining hall and two libraries in our school.\n对划线提问：What is in your school?（或 What's in your school?）"
+        }
+      ]
+    },
+    {
+      id: 4,
+      badge: "第 4 讲 · 情态动词",
+      shortTitle: "can / must / have to",
+      title: "情态动词 can / must / have to 核心辨析与高频避坑",
+      goal: "彻底理清 mustn't（严禁）与 don't have to（不必）的语义红线，熟练掌握 have to 变形与 Must I...? 规范回答",
+      painPoint: "七年级下册 Unit 9 考完试，全班一半人都栽在两道题上：① 看到 `Must I ...?` 下意识答 `No, you mustn't.`（大错！）；② 看到 `She has to ...` 变否定随手写成 `She hasn't to ...`（大错！）。只要分清“纯情态动词”和“半情态动词 have to”，这些送分题一题都不会丢！",
+      svg: "svg_modals",
+      keyPoints: [
+        "**can（能力 / 允许）**：纯情态动词，无三单变化（绝无 `cans`！），后接动词原形；否定 `can't`，疑问 `Can + 主语 + 动词原形?`。",
+        "**must（主观必须）vs. mustn't（严禁、不许）**：`must` 也是纯情态动词，无三单变化；但它的否定式 **`mustn't` 表示“绝对禁止、千万不许”**（如 `You mustn't play with phones in class.`），绝不表示“不必”！",
+        "**have to（客观不得不）vs. don't have to（不必）**：`have to` 是“半情态动词”，**有人称和时态变化**（三单 `has to`，过去 `had to`），变否定和疑问必须借 `do / does / did`；其否定 **`don't / doesn't have to` 表示“不必、无需”**！",
+        "**中考级必考问答**：`Must I / we ...?` 肯定回答用 **`Yes, you must.`**；否定回答必须用 **`No, you needn't.`** 或 **`No, you don't have to.`**（严禁答 `No, you mustn't.`！）。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · Must I...? 回答与 mustn't / don't have to 语境辨析",
+          q: "根据语境填入最恰当的情态动词或短语（mustn't / needn't / don't have to）：\n(1) — Must I finish my homework right now?\n    — No, you ___. You can finish it after dinner.\n(2) You ___ run in the hallways. It's very dangerous.",
+          speak: "Must I finish my homework right now? No, you needn't. You mustn't run in the hallways.",
+          detective: [
+            "① 判语义：(1) 妈妈说“晚饭后完成也可以”，所以意思是“不必马上完成”——对应 Must I...? 的否定回答，填 needn't 或 don't have to！",
+            "② 判语义：(2) 走廊里奔跑“非常危险”，校规明确“严禁、绝不许”——必须填 mustn't！",
+            "③ 二次核验：把中文套回检查——“不必”用 needn't / don't have to，“禁止”用 mustn't，完全吻合！"
+          ],
+          solution: "(1) needn't（或 don't have to）\n(2) mustn't",
+          ans: "(1) needn't / don't have to；(2) mustn't"
+        },
+        {
+          title: "母题 2 · have to 的三单否定与一般疑问句",
+          q: "原句：Peter has to practise the piano every evening.\n要求：(1) 改为否定句；(2) 改为一般疑问句，并作否定回答。",
+          speak: "Does Peter have to practise the piano every evening? No, he doesn't.",
+          detective: [
+            "① 识别陷阱：has to 不是纯情态动词，绝对不能直接写 hasn't to 或把 Has 提句首！",
+            "② 借助动词 + 还原：主语 Peter 是第三人称单数，借助动词 does（否定 doesn't / 疑问 Does），同时 has to 必须还原为 have to！",
+            "③ 简略回答：Does 开头问，回答也用 does/doesn't，且主语 Peter 换代词 he。"
+          ],
+          solution: "(1) 否定句：\nPeter doesn't have to practise the piano every evening.\n\n(2) 一般疑问句及否定回答：\nDoes Peter have to practise the piano every evening?\n— No, he doesn't.",
+          ans: "Peter doesn't have to practise the piano every evening. / Does Peter have to practise the piano every evening? No, he doesn't."
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "将句子 \"My cousin can play the violin well.\" 分别改为否定句和一般疑问句。",
+          hint1: "句中有纯情态动词 can，不需要借 do/does！",
+          hint2: "否定把 can 变 can't；疑问把 Can 提句首，注意 My cousin 改为 your cousin。",
+          solution: "否定句：My cousin can't play the violin well.\n一般疑问句：Can your cousin play the violin well?"
+        },
+        {
+          level: "核心变式",
+          q: "用 mustn't 或 don't have to 填空：\n(1) Today is Sunday. We ___ go to school.\n(2) Look at the sign! You ___ take photos in the museum.",
+          hint1: "先翻成中文判断：哪一句是“不必”，哪一句是“严禁、不许”？",
+          hint2: "(1) 周日“不必”上学 → don't have to；(2) 博物馆标牌“严禁”拍照 → mustn't。",
+          solution: "(1) don't have to\n(2) mustn't"
+        },
+        {
+          level: "能力提升",
+          q: "按要求完成句子：\n(1) — Must we wear uniforms at school?\n    — Yes, we ___. / No, we ___（写出两种规范否定回答）.\n(2) Yesterday it rained heavily, so Tom ___ (have to) stay at home.",
+          hint1: "(1) Must 开头肯定答 must，否定答“不必”；(2) Yesterday 提示一般过去时，have to 要变过去式！",
+          hint2: "(1) needn't 或 don't have to；(2) have 的过去式是 had，后接 to stay。",
+          solution: "(1) must；needn't / don't have to\n(2) had to"
+        }
+      ]
+    },
+    {
+      id: 5,
+      badge: "第 5 讲 · 祈使与选择",
+      shortTitle: "祈使句与选择疑问句",
+      title: "祈使句五大句式（Do / Don't / Be / Let's / No+doing）与选择疑问句应答铁律",
+      goal: "熟练切换祈使句肯定/否定与公共标语，牢记“Don't be + 形容词”防漏 be，攻克选择疑问句“绝不答 Yes/No”铁律",
+      painPoint: "两大高频丢分点：① 写“别迟到”时直接按中文逐字翻译成 **Don't late!**（漏了动词原形 `be`！）；② 看到选择疑问句 `Would you like tea or coffee?` 顺手答 **Yes, tea.**（大忌！选择疑问句只能直接二选一，绝对不能出现 `Yes / No`！）。",
+      svg: "svg_imp_alt",
+      keyPoints: [
+        "**祈使句核心特征**：省略主语 `you`，永远以**动词原形**（或 `Don't` / `Let's` / `No`）开头，用于表达命令、请求、建议或规章制度；句首/句尾加 `please` 更礼貌。",
+        "**祈使句五大句式**：① Do 型（`Follow the rules.`）；② Be 型（`Be polite!`）；③ Let 型（`Let's join the club!` 否定 `Let's not + 动词原形`）；④ 否定型（`Don't + 动词原形` / **`Don't be + 形容词`**）；⑤ 标语型（**`No + V-ing / 复数或不可数名词`**，如 `No littering! / No photos!`）。",
+        "**规则同义三连转换**：`You mustn't / can't run in the hallways.` ↔ `Don't run in the hallways.` ↔ `No running in the hallways.`（考试最爱互换！）。",
+        "**选择疑问句（... A or B?）铁律**：用 `or` 连接两个并列选项（A 读升调，B 读降调）；**回答绝对不能用 `Yes` 或 `No`**，必须直接选一项（如 `Tea, please.`）或答 `Both.` / `Neither.`！"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 祈使句否定改写与“漏 be”防雷",
+          q: "按要求改写下列规则句：\n(1) You can't arrive late for class.（改为祈使句）\n(2) You mustn't be noisy in the library.（改为祈使句）\n(3) Don't take photos here.（改为 No 开头的警示标语）",
+          speak: "Don't arrive late for class. Don't be noisy in the library. No photos here.",
+          detective: [
+            "① 辨别动词类型：(1) arrive 是实义动词，直接去掉 You can't 换成 Don't arrive...",
+            "② 盯紧形容词：(2) noisy（吵闹的）是形容词！改否定祈使句必须在 Don't 后保留 be，写成 Don't be noisy...",
+            "③ 标语转换：(3) No 后只能接名词或 V-ing，所以可写成 No photos here. 或 No taking photos here.（绝不能写 No take photos!）。"
+          ],
+          solution: "(1) Don't arrive late for class.\n(2) Don't be noisy in the library.\n(3) No photos here.（或 No taking photos here.）",
+          ans: "Don't arrive late for class. / Don't be noisy in the library. / No photos here."
+        },
+        {
+          title: "母题 2 · 选择疑问句辨析与规范应答",
+          q: "判断下列选择疑问句的回答是否正确，并写出规范答句：\n(1) — Would you like mutton noodles or beef noodles?\n    — 错答：Yes, beef noodles.\n(2) — Is your new classmate from China or the UK?\n    — 错答：No, he is from China.",
+          speak: "Would you like mutton noodles or beef noodles? Beef noodles, please.",
+          detective: [
+            "① 抓标志词 or：两题句中都有 A or B，属于典型选择疑问句，不是一般疑问句！",
+            "② 排错：选择疑问句严禁使用 Yes 或 No 开头，因此两句错答都多出了多余的 Yes / No。",
+            "③ 规范作答：直接说出所选项目即可——点餐礼貌用 Beef noodles, please.，回答国籍直接答 He is from China.（或 China.）。"
+          ],
+          solution: "(1) 规范回答：Beef noodles, please.（或 I'd like beef noodles, please.）\n(2) 规范回答：He is from China.（或 China.）",
+          ans: "Beef noodles, please. / He is from China."
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "将下列肯定祈使句改为否定祈使句：\n(1) Listen to music in class.\n(2) Be afraid of making mistakes.",
+          hint1: "肯定祈使句改否定，只需在句首加 Don't！",
+          hint2: "特别注意第 (2) 句原有的 Be 必须保留，写成 Don't be afraid...",
+          solution: "(1) Don't listen to music in class.\n(2) Don't be afraid of making mistakes."
+        },
+        {
+          level: "核心变式",
+          q: "将规则句 \"You mustn't swim in this river.\" 分别用 Don't... 和 No... 两种祈使句形式改写。",
+          hint1: "第一种：Don't + 动词原形；第二种：No + 动词-ing（注意 swim 双写 m 加 ing！）。",
+          hint2: "Don't swim...；swim 的 -ing 形式是 swimming。",
+          solution: "改法一：Don't swim in this river.\n改法二：No swimming in this river."
+        },
+        {
+          level: "能力提升",
+          q: "用 football 将句子 \"He plays basketball on Sundays.\" 改为选择疑问句，并写出一个完全合乎语法的回答。",
+          hint1: "先把原句按第 1 讲四步法变成一般疑问句（Does he play...），再用 or 连接 basketball 和 football！",
+          hint2: "注意 plays 必须还原为 play；回答时绝不能带 Yes 或 No，直接选其一即可。",
+          solution: "选择疑问句：Does he play basketball or football on Sundays?\n参考回答：He plays basketball.（或 Basketball. / Both.）"
+        }
+      ]
+    }
+  ],
+  quiz: [
+    {
+      num: 1,
+      lesson: 1,
+      q: "把句子 \"He does his homework at seven every evening.\" 改为否定句，正确的一项是？",
+      options: [
+        "He doesn't his homework at seven every evening.",
+        "He doesn't do his homework at seven every evening.",
+        "He don't do his homework at seven every evening.",
+        "He doesn't does his homework at seven every evening."
+      ],
+      answer: 1,
+      explain: "原句中的 does 是实义动词（“做”），主语 He 为第三人称单数，变否定须借助动词 doesn't，并把实义动词 does 还原为原形 do！⚠️ 避坑：不可漏掉实义动词 do（误选 A），也不可保留三单 does（误选 D）。"
+    },
+    {
+      num: 2,
+      lesson: 2,
+      q: "— ___ do you jog in the park?  — Twice a week. It helps me keep fit.",
+      options: ["How many", "How much", "How often", "What time"],
+      answer: 2,
+      explain: "答句 Twice a week（一周两次）表示频率，询问频率必须用 How often！How many 问可数名词数量，How much 问价格或不可数名词数量，What time 问具体钟点。"
+    },
+    {
+      num: 3,
+      lesson: 3,
+      q: "There ___ a library and two dining halls across from the sports field.",
+      options: ["is", "are", "have", "has"],
+      answer: 0,
+      explain: "There be 句型严格遵循“就近原则”：离 be 动词最近的名词是单数 a library，因此填 is！⚠️ 避坑：绝不能与 have/has 混用（排除 C、D），也不能因为后面有 two dining halls 就误选 are。"
+    },
+    {
+      num: 4,
+      lesson: 4,
+      q: "— Must I finish all the homework before dinner, Mum?  — No, you ___. You can finish it after dinner.",
+      options: ["mustn't", "can't", "must", "needn't"],
+      answer: 3,
+      explain: "Must I...? 的否定回答表示“不必、不需要”，必须用 No, you needn't. 或 No, you don't have to.！⚠️ 头号易错坑：mustn't 意思是“绝对禁止、不许”，绝不能用来作 Must I...? 的否定回答！"
+    },
+    {
+      num: 5,
+      lesson: 5,
+      q: "— Would you like a bowl of beef noodles or porridge for breakfast?  — ___",
+      options: ["Yes, beef noodles.", "Porridge, please.", "No, I wouldn't.", "Yes, I'd like."],
+      answer: 1,
+      explain: "本题是选择疑问句（... A or B?），回答时绝对不能用 Yes 或 No，必须直接从两个选项中选择其一（如 Porridge, please. 或 Beef noodles, please.）。"
+    }
+  ],
+  quizAdv: [
+    {
+      num: 1,
+      lesson: 1,
+      tag: "过去时还原 · 人称与some互换",
+      q: "把句子 \"We bought some apples for our teacher yesterday.\" 改为一般疑问句，完全正确的一项是？",
+      options: [
+        "Did you bought any apples for your teacher yesterday?",
+        "Did you buy some apples for your teacher yesterday?",
+        "Did you buy any apples for your teacher yesterday?",
+        "Do you buy any apples for your teacher yesterday?"
+      ],
+      answer: 2,
+      explain: "四步全中压轴题：①无 be/情态动词，且 yesterday 提示一般过去时 → ②借 Did 放句首（排除 D）；③不规则过去式 bought 必须回原形 buy（排除 A）；④人称 we/our 改为 you/your，且一般疑问句中 some 改为 any（排除 B）。故选 C！"
+    },
+    {
+      num: 2,
+      lesson: 2,
+      tag: "对划线部分提问 · 语序陷阱",
+      q: "对句子 \"There are [[forty-five]] students in our class.\" 中的划线部分提问，正确的一项是？",
+      options: [
+        "How many students are there in your class?",
+        "How many are there students in your class?",
+        "How much students are there in your class?",
+        "How many students there are in your class?"
+      ],
+      answer: 0,
+      explain: "询问可数名词复数数量用 How many，且必须紧跟复数名词 students 一同提到句首（排除 B、C）；后面须接一般疑问句语序 are there（排除 D），并把 our 改为 your！故选 A。"
+    },
+    {
+      num: 3,
+      lesson: 3,
+      tag: "There be 不可数 · 综合排雷",
+      q: "下列关于 There be 句型的表达，完全正确的一项是？",
+      options: [
+        "There are some milk and two apples on the table.",
+        "There have a modern library across from the gym.",
+        "Are there any milk in the bottle? — No, there isn't.",
+        "There is some porridge and three eggs on the table."
+      ],
+      answer: 3,
+      explain: "A 错：离 be 最近的 milk 是不可数名词，应按就近原则用 is；B 错：There be 绝不能与 have 混用，应改为 There is；C 错：milk 为不可数名词，疑问句应为 Is there any milk...；D 正确：离 be 最近的 porridge 是不可数名词，用 is！"
+    },
+    {
+      num: 4,
+      lesson: 4,
+      tag: "have to 变形 · mustn't 辨析",
+      q: "Today is Saturday, so Tom ___ get up early, and he ___ play chess with his grandpa.",
+      options: [
+        "mustn't; can",
+        "doesn't have to; can",
+        "hasn't to; can",
+        "don't have to; cans"
+      ],
+      answer: 1,
+      explain: "周六“不必”早起应用 doesn't have to（主语 Tom 为三单，借 doesn't 后 has 还原为 have，排除 C、D）；“可以/能够”下象棋用纯情态动词 can（绝无三单 cans）。⚠️ 避坑：mustn't 表示“严禁、不许”，周六不早起是“不必”而非“严禁”，切勿误选 A！"
+    },
+    {
+      num: 5,
+      lesson: 5,
+      tag: "祈使句漏be · 标语转换",
+      q: "下列表示“上学不要迟到，教室里禁止乱扔垃圾”的英文表达中，完全正确的一项是？",
+      options: [
+        "Don't be late for school, and no littering in the classroom.",
+        "Don't late for school, and not littering in the classroom.",
+        "Be not late for school, and no litter in the classroom.",
+        "Don't be late for school, and don't littering in the classroom."
+      ],
+      answer: 0,
+      explain: "① late 是形容词，否定祈使句必须在 Don't 后补动词原形 be（Don't be late for school，排除 B、C）；② 警示标语“禁止做某事”用 No + V-ing（No littering!），而 Don't 后只能接动词原形（Don't litter），不能接 littering（排除 D）。故选 A！"
+    }
+  ]
+};
+
+const SVGS = {
+  svg_transform: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="句型转换一找二借三还原四步流程图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <text x="20" y="23" font-size="12" fill="#be566d" font-weight="800">句型转换“一找二借三还原”万能四步手术图</text>
+    <rect x="18" y="38" width="118" height="78" rx="11" fill="#fcf1f4" stroke="#d97288" stroke-width="1.6"/>
+    <text x="77" y="59" font-size="11.5" fill="#be566d" text-anchor="middle" font-weight="800">① 找 be / 情态</text>
+    <text x="77" y="77" font-size="10" fill="#2c262d" text-anchor="middle">am/is/are/can</text>
+    <text x="77" y="93" font-size="9.5" fill="#5f5563" text-anchor="middle">有→直接加not</text>
+    <text x="77" y="107" font-size="9.5" fill="#5f5563" text-anchor="middle">或直接提句首</text>
+    <line x1="138" y1="77" x2="152" y2="77" stroke="#d97288" stroke-width="2"/>
+    <polygon points="156,77 149,72 149,82" fill="#d97288"/>
+
+    <rect x="158" y="38" width="122" height="78" rx="11" fill="#f5f3fb" stroke="#8879c4" stroke-width="1.6"/>
+    <text x="219" y="59" font-size="11.5" fill="#6b5cae" text-anchor="middle" font-weight="800">② 无则借助动词</text>
+    <text x="219" y="77" font-size="10" fill="#2c262d" text-anchor="middle">非三单借 do</text>
+    <text x="219" y="93" font-size="10" fill="#2c262d" text-anchor="middle">三单借 does</text>
+    <text x="219" y="107" font-size="10" fill="#2c262d" text-anchor="middle">过去时借 did</text>
+    <line x1="282" y1="77" x2="296" y2="77" stroke="#8879c4" stroke-width="2"/>
+    <polygon points="300,77 293,72 293,82" fill="#8879c4"/>
+
+    <rect x="302" y="38" width="114" height="78" rx="11" fill="#f0f9f5" stroke="#4a9d7c" stroke-width="1.6"/>
+    <text x="359" y="59" font-size="11.5" fill="#377f63" text-anchor="middle" font-weight="800">③ 动词回原形</text>
+    <text x="359" y="77" font-size="10" fill="#2c262d" text-anchor="middle">likes → like</text>
+    <text x="359" y="93" font-size="10" fill="#2c262d" text-anchor="middle">has → have</text>
+    <text x="359" y="107" font-size="10" fill="#2c262d" text-anchor="middle">went → go</text>
+    <line x1="418" y1="77" x2="432" y2="77" stroke="#4a9d7c" stroke-width="2"/>
+    <polygon points="436,77 429,72 429,82" fill="#4a9d7c"/>
+
+    <rect x="438" y="38" width="104" height="78" rx="11" fill="#fdf9f0" stroke="#c9863c" stroke-width="1.6"/>
+    <text x="490" y="59" font-size="11.5" fill="#9c6222" text-anchor="middle" font-weight="800">④ 收尾互换</text>
+    <text x="490" y="77" font-size="10" fill="#2c262d" text-anchor="middle">I / we → you</text>
+    <text x="490" y="93" font-size="10" fill="#2c262d" text-anchor="middle">my → your</text>
+    <text x="490" y="107" font-size="10" fill="#be566d" text-anchor="middle" font-weight="700">some → any</text>
+
+    <rect x="18" y="130" width="524" height="38" rx="9" fill="#f2f8fc" stroke="#d5e7f2"/>
+    <text x="280" y="147" font-size="10.5" fill="#3a6e8f" text-anchor="middle" font-weight="700">⚠️ 两大铁律：肯定简略回答绝不缩写（Yes, I am. ≠ Yes, I'm.）</text>
+    <text x="280" y="162" font-size="10" fill="#5f5563" text-anchor="middle">客气提议/请求（Would you like some tea?）中 some 保持不变，不改 any！</text>
+  </svg>`,
+
+  svg_wh: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="特殊疑问词全家桶与划线提问公式图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <text x="20" y="23" font-size="12" fill="#6b5cae" font-weight="800">对划线部分提问黄金公式 = 特殊疑问词(组) + 一般疑问句语序（删划线）</text>
+    <rect x="18" y="36" width="100" height="52" rx="9" fill="#fcf1f4" stroke="#f3d6de"/>
+    <text x="68" y="57" font-size="11.5" fill="#be566d" text-anchor="middle" font-weight="800">What / Who</text>
+    <text x="68" y="76" font-size="9.5" fill="#5f5563" text-anchor="middle">事物·动作 / 人</text>
+
+    <rect x="124" y="36" width="100" height="52" rx="9" fill="#f2f8fc" stroke="#d5e7f2"/>
+    <text x="174" y="57" font-size="11.5" fill="#3a6e8f" text-anchor="middle" font-weight="800">Where / Why</text>
+    <text x="174" y="76" font-size="9.5" fill="#5f5563" text-anchor="middle">地点 / 原因</text>
+
+    <rect x="230" y="36" width="106" height="52" rx="9" fill="#f5f3fb" stroke="#e3ddf4"/>
+    <text x="283" y="57" font-size="11" fill="#6b5cae" text-anchor="middle" font-weight="800">When/What time</text>
+    <text x="283" y="76" font-size="9.5" fill="#5f5563" text-anchor="middle">泛时间 / 具体钟点</text>
+
+    <rect x="342" y="36" width="96" height="52" rx="9" fill="#f0f9f5" stroke="#cdeae0"/>
+    <text x="390" y="57" font-size="11" fill="#377f63" text-anchor="middle" font-weight="800">How many/much</text>
+    <text x="390" y="76" font-size="9.5" fill="#5f5563" text-anchor="middle">复数 / 不可数·价</text>
+
+    <rect x="444" y="36" width="98" height="52" rx="9" fill="#fdf9f0" stroke="#f3e4c6"/>
+    <text x="493" y="57" font-size="11" fill="#9c6222" text-anchor="middle" font-weight="800">How / How often</text>
+    <text x="493" y="76" font-size="9.5" fill="#5f5563" text-anchor="middle">方式 / 频率</text>
+
+    <rect x="18" y="102" width="524" height="66" rx="11" fill="#f8f6fb" stroke="#e3ddf4"/>
+    <text x="34" y="124" font-size="11" fill="#2c262d" font-weight="700">示范：Tom jogs in the park <tspan fill="#be566d" text-decoration="underline">twice a week</tspan>. → <tspan fill="#377f63" font-weight="800">How often does Tom jog in the park?</tspan></text>
+    <text x="34" y="143" font-size="10.5" fill="#3a6e8f" font-weight="700">📌 易错①：How many 必须把复数名词一起提前（How many desks are there...?）</text>
+    <text x="34" y="160" font-size="10.5" fill="#9c6222" font-weight="700">📌 易错②：问具体动作必须补占位词 do（What did Emma do last weekend?）</text>
+  </svg>`,
+
+  svg_there_be: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="There be 就近原则与 have has 辨析图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <rect x="18" y="14" width="276" height="156" rx="12" fill="#f0f9f5" stroke="#cdeae0"/>
+    <text x="156" y="36" font-size="12" fill="#377f63" text-anchor="middle" font-weight="800">① 就近原则（近视眼：只看紧邻第一名词）</text>
+    <rect x="32" y="48" width="248" height="36" rx="8" fill="#ffffff" stroke="#4a9d7c"/>
+    <text x="156" y="70" font-size="11" fill="#2c262d" text-anchor="middle">There <tspan fill="#be566d" font-weight="800">is</tspan> <tspan fill="#377f63" font-weight="800" text-decoration="underline">a pen</tspan> and two books.</text>
+    <rect x="32" y="92" width="248" height="36" rx="8" fill="#ffffff" stroke="#8879c4"/>
+    <text x="156" y="114" font-size="11" fill="#2c262d" text-anchor="middle">There <tspan fill="#6b5cae" font-weight="800">are</tspan> <tspan fill="#6b5cae" font-weight="800" text-decoration="underline">two books</tspan> and a pen.</text>
+    <text x="156" y="152" font-size="10.5" fill="#377f63" text-anchor="middle" font-weight="700">不可数名词（milk / porridge）一律配 is！</text>
+
+    <rect x="308" y="14" width="234" height="156" rx="12" fill="#fcf1f4" stroke="#f3d6de"/>
+    <text x="425" y="36" font-size="12" fill="#be566d" text-anchor="middle" font-weight="800">② There be vs. have / has</text>
+    <rect x="322" y="48" width="206" height="34" rx="8" fill="#ffffff" stroke="#d5e7f2"/>
+    <text x="425" y="69" font-size="10.5" fill="#3a6e8f" text-anchor="middle" font-weight="700">There be = 某地存在某物</text>
+    <rect x="322" y="88" width="206" height="34" rx="8" fill="#ffffff" stroke="#e3ddf4"/>
+    <text x="425" y="109" font-size="10.5" fill="#6b5cae" text-anchor="middle" font-weight="700">have / has = 某人拥有某物</text>
+    <rect x="322" y="130" width="206" height="28" rx="8" fill="#fef5f6" stroke="#d97288"/>
+    <text x="425" y="148" font-size="10.5" fill="#c94a5e" text-anchor="middle" font-weight="800">⚠️ 严禁混写：There have/has！</text>
+  </svg>`,
+
+  svg_modals: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="情态动词 can must have to 辨析与 Must I 回答图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <text x="20" y="22" font-size="12" fill="#be566d" font-weight="800">三大情态动词对照表 + Must I...? 回答红绿灯</text>
+    <rect x="18" y="34" width="166" height="78" rx="11" fill="#f2f8fc" stroke="#d5e7f2"/>
+    <text x="101" y="54" font-size="12" fill="#3a6e8f" text-anchor="middle" font-weight="800">can（能力/允许）</text>
+    <text x="101" y="73" font-size="10" fill="#2c262d" text-anchor="middle">无三单（无 cans）</text>
+    <text x="101" y="90" font-size="10" fill="#2c262d" text-anchor="middle">否定：can't + 原形</text>
+    <text x="101" y="105" font-size="9.5" fill="#5f5563" text-anchor="middle">疑问：Can + 主语 + 原形</text>
+
+    <rect x="196" y="34" width="168" height="78" rx="11" fill="#fcf1f4" stroke="#f3d6de"/>
+    <text x="280" y="54" font-size="12" fill="#be566d" text-anchor="middle" font-weight="800">must（主观必须）</text>
+    <text x="280" y="73" font-size="10" fill="#2c262d" text-anchor="middle">无三单，后接动词原形</text>
+    <text x="280" y="90" font-size="10.5" fill="#c94a5e" text-anchor="middle" font-weight="800">mustn't = 严禁/不许！</text>
+    <text x="280" y="105" font-size="9.5" fill="#5f5563" text-anchor="middle">（不是“不必”！）</text>
+
+    <rect x="376" y="34" width="166" height="78" rx="11" fill="#f0f9f5" stroke="#cdeae0"/>
+    <text x="459" y="54" font-size="12" fill="#377f63" text-anchor="middle" font-weight="800">have to（客观不得不）</text>
+    <text x="459" y="73" font-size="10" fill="#2c262d" text-anchor="middle">会变形：has to / had to</text>
+    <text x="459" y="90" font-size="10.5" fill="#377f63" text-anchor="middle" font-weight="800">don't have to = 不必</text>
+    <text x="459" y="105" font-size="9.5" fill="#5f5563" text-anchor="middle">否定疑问须借 do/does/did</text>
+
+    <rect x="18" y="124" width="524" height="46" rx="10" fill="#fdf9f0" stroke="#f3e4c6"/>
+    <text x="280" y="143" font-size="11.5" fill="#9c6222" text-anchor="middle" font-weight="800">🚦 中考必考红绿灯：Must I finish it today?</text>
+    <text x="280" y="161" font-size="10.5" fill="#2c262d" text-anchor="middle">✅ Yes, you must. ｜ ✅ No, you <tspan fill="#377f63" font-weight="800">needn't / don't have to</tspan>. ｜ ❌ <tspan fill="#c94a5e" text-decoration="line-through">No, you mustn't.</tspan></text>
+  </svg>`,
+
+  svg_imp_alt: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="祈使句五大句式与选择疑问句禁答YesNo图示">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <rect x="18" y="14" width="286" height="156" rx="12" fill="#f5f3fb" stroke="#e3ddf4"/>
+    <text x="161" y="36" font-size="12" fill="#6b5cae" text-anchor="middle" font-weight="800">① 祈使句五大句式（动词原形打头阵）</text>
+    <text x="32" y="59" font-size="10.5" fill="#2c262d">• Do 型：<tspan fill="#6b5cae" font-weight="700">Follow</tspan> the rules!</text>
+    <text x="32" y="80" font-size="10.5" fill="#2c262d">• Be 型：<tspan fill="#6b5cae" font-weight="700">Be</tspan> polite and quiet!</text>
+    <text x="32" y="101" font-size="10.5" fill="#2c262d">• Let 型：<tspan fill="#6b5cae" font-weight="700">Let's</tspan> join the club! / Let's not...</text>
+    <text x="32" y="122" font-size="10.5" fill="#be566d" font-weight="700">• 否定型：Don't run! / Don't be late!</text>
+    <text x="32" y="143" font-size="10.5" fill="#377f63" font-weight="700">• 标语型：No littering! / No photos!</text>
+    <text x="161" y="162" font-size="9.5" fill="#c94a5e" text-anchor="middle" font-weight="700">⚠️ 形容词前绝不漏 be（Don't be late!）</text>
+
+    <rect x="318" y="14" width="224" height="156" rx="12" fill="#fcf1f4" stroke="#f3d6de"/>
+    <text x="430" y="36" font-size="12" fill="#be566d" text-anchor="middle" font-weight="800">② 选择疑问句铁律（A or B?）</text>
+    <rect x="332" y="48" width="196" height="36" rx="8" fill="#ffffff" stroke="#d97288"/>
+    <text x="430" y="64" font-size="10.5" fill="#2c262d" text-anchor="middle" font-weight="700">Would you like tea <tspan fill="#be566d">or</tspan> coffee?</text>
+    <text x="430" y="79" font-size="9.5" fill="#5f5563" text-anchor="middle">前升调 ↗，后降调 ↘</text>
+    <rect x="332" y="94" width="196" height="30" rx="8" fill="#fef5f6" stroke="#d97288"/>
+    <text x="430" y="113" font-size="10.5" fill="#c94a5e" text-anchor="middle" font-weight="800">🚫 严禁回答 Yes / No！</text>
+    <rect x="332" y="132" width="196" height="28" rx="8" fill="#f0f9f5" stroke="#cdeae0"/>
+    <text x="430" y="150" font-size="10.5" fill="#377f63" text-anchor="middle" font-weight="800">✅ 直接二选一：Tea, please.</text>
+  </svg>`
+};
+
+const ACCENTS = ['#d97288', '#8879c4', '#4a9d7c', '#c9863c', '#5593b8'];
+
+const STORE_KEY = 'grade7_eng_sentences_course_v1';
+let progress = { done: {}, quizBest: null, quizAdvBest: null };
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+  if (saved && typeof saved === 'object') progress = Object.assign({ done: {}, quizBest: null, quizAdvBest: null }, saved);
+} catch (e) {}
+function saveProg() { try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch (e) {} }
+
+let activeView = 'overview'; // 'overview' | 1..5 | 'quiz' | 'quiz-adv'
+let quizStates = {
+  basic: { answers: {}, submitted: false },
+  adv: { answers: {}, submitted: false }
+};
+let labState = { sentIdx: 0, mode: 'neg', step: 4 };
+
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function fmt(s) {
+  return esc(s)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[\[(.+?)\]\]/g, '<span class="ul-part">$1</span>')
+    .replace(/`([^`]+)`/g, '<code class="en-code">$1</code>');
+}
+
+function speakEn(text, btn) {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
+  try {
+    window.speechSynthesis.cancel();
+    const clean = String(text || '').replace(/\[\[|\]\]/g, '').replace(/\.\.\./g, ' ');
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = 'en-US';
+    u.rate = 0.78;
+    const voices = (window.speechSynthesis.getVoices && window.speechSynthesis.getVoices()) || [];
+    const preferred = ['Samantha', 'Ava', 'Allison', 'Google US English', 'Microsoft Aria', 'Microsoft Jenny', 'Zira'];
+    let best = null;
+    for (const name of preferred) {
+      best = voices.find(v => v.lang && v.lang.startsWith('en') && v.name && v.name.includes(name));
+      if (best) break;
+    }
+    if (!best) best = voices.find(v => v.lang === 'en-US') || voices.find(v => v.lang && v.lang.startsWith('en')) || null;
+    if (best) u.voice = best;
+    document.querySelectorAll('.speaking').forEach(el => el.classList.remove('speaking'));
+    if (btn) {
+      btn.classList.add('speaking');
+      u.onend = () => btn.classList.remove('speaking');
+      u.onerror = () => btn.classList.remove('speaking');
+    }
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function toggleSidebar(open) {
+  document.getElementById('sidebar').classList.toggle('open', open);
+  document.getElementById('backdrop').classList.toggle('show', open);
+}
+
+function goView(view, pushHash = true) {
+  activeView = view;
+  toggleSidebar(false);
+  if (pushHash) {
+    const h = view === 'overview' ? '#overview' : (view === 'quiz' ? '#quiz' : (view === 'quiz-adv' ? '#quiz-adv' : `#lesson/${view}`));
+    if (location.hash !== h) history.pushState(null, '', h);
+  }
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function syncHash() {
+  const h = location.hash || '';
+  if (h === '#quiz') activeView = 'quiz';
+  else if (h === '#quiz-adv') activeView = 'quiz-adv';
+  else if (h.startsWith('#lesson/')) {
+    const n = Number(h.slice(8));
+    activeView = COURSE.lessons.some(l => l.id === n) ? n : 'overview';
+  } else {
+    activeView = 'overview';
+  }
+  renderAll();
+}
+window.addEventListener('hashchange', syncHash);
+
+function totalPractices() {
+  return COURSE.lessons.reduce((a, l) => a + l.practices.length, 0);
+}
+function donePracticesInLesson(lessonId) {
+  const l = COURSE.lessons.find(x => x.id === lessonId);
+  if (!l) return 0;
+  return l.practices.filter((_, i) => progress.done[`L${lessonId}P${i}`]).length;
+}
+function togglePracticeDone(lessonId, pIdx) {
+  const k = `L${lessonId}P${pIdx}`;
+  if (progress.done[k]) delete progress.done[k]; else progress.done[k] = true;
+  saveProg();
+  renderSidebar();
+  const btn = document.getElementById(`chk-${k}`);
+  const card = document.getElementById(`pcard-${k}`);
+  const isDone = !!progress.done[k];
+  if (btn) {
+    btn.classList.toggle('checked', isDone);
+    btn.textContent = isDone ? '✓ 已掌握此题' : '○ 标记已掌握';
+  }
+  if (card) card.classList.toggle('done', isDone);
+}
+
+function toggleHint(id, btn) {
+  const panel = document.getElementById(id);
+  if (!panel) return;
+  const open = panel.classList.toggle('open');
+  btn.classList.toggle('active', open);
+}
+
+function toggleTransCard(el) {
+  el.classList.toggle('open');
+  const cta = el.querySelector('.trans-cta');
+  if (cta) cta.textContent = el.classList.contains('open') ? '点击收起答案' : '先自己口答，点击核对 →';
+}
+
+/* Interactive Sentence Surgery Lab */
+function setLabSent(idx) {
+  if (idx < 0 || idx >= COURSE.labSentences.length) return;
+  labState.sentIdx = idx;
+  labState.step = 4;
+  renderLab();
+}
+function setLabMode(mode) {
+  if (!['neg', 'yesno', 'wh'].includes(mode)) return;
+  labState.mode = mode;
+  labState.step = 4;
+  renderLab();
+}
+function setLabStep(step) {
+  labState.step = Math.max(1, Math.min(4, Number(step) || 4));
+  renderLab();
+}
+function renderLab() {
+  const box = document.getElementById('sentLabBox');
+  if (!box) return;
+  const s = COURSE.labSentences[labState.sentIdx] || COURSE.labSentences[0];
+  const m = s.modes[labState.mode] || s.modes.neg;
+  const modeLabel = labState.mode === 'neg' ? '变否定句' : (labState.mode === 'yesno' ? '变一般疑问句' : '对划线部分提问');
+  const origHtml = labState.mode === 'wh' ? fmt(s.enMarked) : esc(s.en);
+
+  box.innerHTML = `
+    <div style="font-size:0.78rem;color:var(--text-muted);font-weight:700;margin-bottom:7px;">第 1 步：选择 1 句七年级经典原句（覆盖 be / 情态 / 三单 / 过去时 / There be / have to）</div>
+    <div class="lab-sent-grid">
+      ${COURSE.labSentences.map((item, i) => `
+        <button type="button" class="lab-sent-btn ${i === labState.sentIdx ? 'active' : ''}" onclick="setLabSent(${i})">
+          <span class="lab-sent-tag">${esc(item.tag)}</span>
+          <span class="lab-sent-en">${esc(item.en)}</span>
+        </button>`).join('')}
+    </div>
+
+    <div class="lab-ctrl-row">
+      <div class="lab-mode-row">
+        <button type="button" class="lab-mode-btn ${labState.mode === 'neg' ? 'active' : ''}" onclick="setLabMode('neg')">变否定句</button>
+        <button type="button" class="lab-mode-btn ${labState.mode === 'yesno' ? 'active' : ''}" onclick="setLabMode('yesno')">变一般疑问句</button>
+        <button type="button" class="lab-mode-btn ${labState.mode === 'wh' ? 'active' : ''}" onclick="setLabMode('wh')">对划线部分提问</button>
+      </div>
+      <div class="lab-step-ctrl">
+        <span style="font-size:0.74rem;color:var(--text-muted);font-weight:700;">步进演示：</span>
+        ${[1, 2, 3, 4].map(n => `
+          <button type="button" class="step-chip ${labState.step === n ? 'active' : ''}" onclick="setLabStep(${n})">${n === 4 ? '全 4 步' : '到第' + n + '步'}</button>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="lab-orig-bar">
+      <div>
+        <div style="font-size:0.74rem;font-weight:700;color:var(--rose-deep);">原句（当前目标：${esc(modeLabel)}）</div>
+        <div class="lab-orig-en">${origHtml}</div>
+        <div class="lab-orig-zh">${esc(s.zh)}</div>
+      </div>
+      <button type="button" class="speak-btn" data-say="${esc(s.en)}" onclick="speakEn(this.dataset.say, this)">🔊 慢读原句</button>
+    </div>
+
+    <div class="lab-steps" id="sentLabSteps">
+      ${m.steps.map((st, idx) => {
+        const cls = idx + 1 < labState.step ? '' : (idx + 1 === labState.step ? 'current' : 'muted');
+        return `<div class="lab-step-item ${cls}">${fmt(st)}</div>`;
+      }).join('')}
+      ${labState.step >= 4 ? `
+        <div class="lab-res-box">
+          <div>
+            <div class="lab-res-text">✅ 手术完成：${esc(m.result)}</div>
+            <div class="lab-res-extra">${esc(m.extra)}</div>
+          </div>
+          <button type="button" class="speak-btn" data-say="${esc(m.result)}" onclick="speakEn(this.dataset.say, this)">🔊 慢读改写句</button>
+        </div>` : `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:4px;">
+          <span style="font-size:0.82rem;color:var(--text-muted);">已执行到第 ${labState.step} / 4 步，先自己想下一步，再点右侧推进！</span>
+          <button type="button" class="step-chip active" onclick="setLabStep(${labState.step + 1})">下一步（第 ${labState.step + 1} 步）→</button>
+        </div>`}
+    </div>
+  `;
+}
+
+function renderSidebar() {
+  const total = totalPractices();
+  const doneCnt = Object.keys(progress.done).filter(k => progress.done[k]).length;
+  const pct = total ? Math.round((doneCnt / total) * 100) : 0;
+  document.getElementById('sidebarProgText').textContent = `${doneCnt} / ${total}`;
+  document.getElementById('sidebarProgFill').style.width = pct + '%';
+  document.getElementById('mobileProg').textContent = `${pct}%`;
+
+  document.getElementById('sidebarNav').innerHTML = `
+    <button class="nav-btn ${activeView === 'overview' ? 'active' : ''}" onclick="goView('overview')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--rose);"></span><span class="nav-text">课程导学与句型手术台</span></span>
+      <span class="nav-badge">导学</span>
+    </button>
+    <div class="nav-sep"></div>
+    ${COURSE.lessons.map((l, idx) => {
+      const done = donePracticesInLesson(l.id);
+      const tot = l.practices.length;
+      const color = ACCENTS[idx % ACCENTS.length];
+      return `
+        <button class="nav-btn ${activeView === l.id ? 'active' : ''}" onclick="goView(${l.id})">
+          <span class="nav-left">
+            <span class="nav-dot" style="background:${color};"></span>
+            <span class="nav-text">第${l.id}讲 · ${esc(l.shortTitle)}</span>
+          </span>
+          <span class="nav-badge ${done === tot ? 'done' : ''}">${done}/${tot}</span>
+        </button>`;
+    }).join('')}
+    <div class="nav-sep"></div>
+    <button class="nav-btn ${activeView === 'quiz' ? 'active' : ''}" onclick="goView('quiz')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--rose);"></span><span class="nav-text">综合诊断测 · 基础（5题）</span></span>
+      <span class="nav-badge ${progress.quizBest === COURSE.quiz.length ? 'done' : ''}">${progress.quizBest !== null ? progress.quizBest + '/' + COURSE.quiz.length : '基础'}</span>
+    </button>
+    <button class="nav-btn ${activeView === 'quiz-adv' ? 'active' : ''}" onclick="goView('quiz-adv')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--amber);"></span><span class="nav-text">综合诊断测 · 进阶（5题）</span></span>
+      <span class="nav-badge ${progress.quizAdvBest === COURSE.quizAdv.length ? 'done' : ''}">${progress.quizAdvBest !== null ? progress.quizAdvBest + '/' + COURSE.quizAdv.length : '进阶'}</span>
+    </button>
+    <a class="back-eng-link" href="grade7-english.html#grammar/all">← 返回人教版英语同步语法</a>
+  `;
+}
+
+function renderOverview() {
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card">
+        <div class="tag-row">
+          <span class="tag tag-rose">人教版（2024/2025 新课标）七年级上/下册</span>
+          <span class="tag tag-lilac">专治“忘还原、乱用 have、错答 mustn't”</span>
+          <span class="tag tag-mint">5 讲精讲 + 10 母题 + 15 巩固题 + 双诊断测</span>
+        </div>
+        <h1>${esc(COURSE.meta.title)}</h1>
+        <p class="hero-sub">${esc(COURSE.meta.subtitle)}</p>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin-top:6px;">学习建议：先在下方「句型转换分步手术台」亲手把 6 句经典原句逐 step 拆解，再用「6 张口诀翻翻卡」热身，接着按第 1→5 讲顺序通关并完成基础/进阶诊断测！</p>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🔬 互动实验室：句型转换“一找二借三还原”分步手术台</h2>
+          <span class="sec-badge">6 句经典原句 × 3 种变身 × 慢速朗读</span>
+        </div>
+        <div class="sent-lab" id="sentLabBox"></div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🎯 课前热身：核心避坑口诀「翻翻卡」</h2>
+          <span class="sec-badge">点击卡片自测</span>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-sub);margin-bottom:12px;">把这 6 条七年级句型高频必考铁律记熟，期中/期末选择题和句型转换题直接少丢一半分！</p>
+        <div class="trans-grid">
+          ${COURSE.translatorCards.map(c => `
+            <div class="trans-card" onclick="toggleTransCard(this)">
+              <div class="trans-cn">${esc(c.cn)}</div>
+              <div class="trans-cta">先自己口答，点击核对 →</div>
+              <div class="trans-ans">
+                <div class="trans-key">${esc(c.key)}</div>
+                <div class="trans-tip">${esc(c.tip)}</div>
+                ${c.speak ? `<div style="margin-top:6px;"><button type="button" class="speak-btn" data-say="${esc(c.speak)}" onclick="event.stopPropagation(); speakEn(this.dataset.say, this)">🔊 听示范例句</button></div>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">📚 5 讲从易到难阶梯突破课程表</h2>
+          <button class="primary-btn" style="padding:7px 15px;font-size:0.82rem;" onclick="goView(1)">从第 1 讲开始学 →</button>
+        </div>
+        <div class="lesson-grid">
+          ${COURSE.lessons.map((l, idx) => {
+            const done = donePracticesInLesson(l.id);
+            const tot = l.practices.length;
+            return `
+              <article class="lesson-tile" style="--accent:${ACCENTS[idx % ACCENTS.length]};" onclick="goView(${l.id})">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <span class="tag tag-rose">${esc(l.badge)}</span>
+                  <span class="nav-badge ${done === tot ? 'done' : ''}">巩固 ${done}/${tot}</span>
+                </div>
+                <div class="lesson-tile-title">${esc(l.title)}</div>
+                <div class="lesson-tile-goal">${esc(l.goal)}</div>
+                <div class="lesson-tile-foot">
+                  <span style="color:var(--text-muted);">2 道精讲母题 · 3 道梯度巩固</span>
+                  <span style="color:var(--rose-deep);font-weight:700;">进入学习 →</span>
+                </div>
+              </article>`;
+          }).join('')}
+        </div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🧪 综合诊断过关测（基础 + 进阶双卷）</h2>
+          <span class="sec-badge">每卷 5 题 · 精准定位薄弱讲</span>
+        </div>
+        <div class="quiz-entry-grid">
+          <article class="quiz-entry-card" style="--entry-accent:var(--rose);" onclick="goView('quiz')">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span class="tag tag-rose">基础过关测 · 5 题</span>
+              <span class="nav-badge ${progress.quizBest === COURSE.quiz.length ? 'done' : ''}">${progress.quizBest !== null ? '最高 ' + progress.quizBest + '/' + COURSE.quiz.length : '未测'}</span>
+            </div>
+            <div class="lesson-tile-title">五大核心句型基本功自检</div>
+            <div class="lesson-tile-goal">检验 5 讲基础规则是否扎实，每题对应 1 讲，交卷后自动定位薄弱讲次。</div>
+            <div class="lesson-tile-foot">
+              <span style="color:var(--text-muted);">推荐：学完 5 讲后先测基础版</span>
+              <span style="color:var(--rose-deep);font-weight:700;">开始自测 →</span>
+            </div>
+          </article>
+          <article class="quiz-entry-card" style="--entry-accent:var(--amber);" onclick="goView('quiz-adv')">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span class="tag tag-amber">进阶过关测 · 5 题</span>
+              <span class="nav-badge ${progress.quizAdvBest === COURSE.quizAdv.length ? 'done' : ''}">${progress.quizAdvBest !== null ? '最高 ' + progress.quizAdvBest + '/' + COURSE.quizAdv.length : '未测'}</span>
+            </div>
+            <div class="lesson-tile-title">期中/期末拔高与易错压轴挑战</div>
+            <div class="lesson-tile-goal">直击过去时还原+some互换、How many 语序、There be 不可数、have to 变形与祈使句漏 be。</div>
+            <div class="lesson-tile-foot">
+              <span style="color:var(--text-muted);">推荐：基础满贯后冲刺高分</span>
+              <span style="color:#9c6222;font-weight:700;">挑战进阶 →</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>`;
+  renderLab();
+}
+
+function renderLesson(lessonId) {
+  const l = COURSE.lessons.find(x => x.id === lessonId);
+  if (!l) { goView('overview'); return; }
+  const idx = COURSE.lessons.findIndex(x => x.id === lessonId);
+  const prev = idx > 0 ? COURSE.lessons[idx - 1] : null;
+  const next = idx < COURSE.lessons.length - 1 ? COURSE.lessons[idx + 1] : null;
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card">
+        <div class="tag-row">
+          <span class="tag tag-rose">${esc(l.badge)}</span>
+          <span class="tag tag-mint">目标：${esc(l.goal)}</span>
+        </div>
+        <h1>${esc(l.title)}</h1>
+      </section>
+
+      <div class="pain-box"><strong>🧭 老师点拨（为什么以前总容易丢分）：</strong>${fmt(l.painPoint)}</div>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">🗺️ 思维工具图与核心铁律</h2><span class="sec-badge">先看图记公式</span></div>
+        ${l.svg && SVGS[l.svg] ? `<div class="svg-frame" style="margin-bottom:14px;">${SVGS[l.svg]}</div>` : ''}
+        <ul class="kp-list">
+          ${l.keyPoints.map(k => `<li>${fmt(k)}</li>`).join('')}
+        </ul>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">🔍 详细母题精讲（跟着“思路侦探”一步步避坑）</h2><span class="sec-badge">共 ${l.examples.length} 道母题</span></div>
+        ${l.examples.map(ex => `
+          <div class="ex-card">
+            <div class="ex-head-row">
+              <div class="ex-title">${esc(ex.title)}</div>
+              ${ex.speak ? `<button type="button" class="speak-btn" data-say="${esc(ex.speak)}" onclick="speakEn(this.dataset.say, this)">🔊 慢速朗读例句</button>` : ''}
+            </div>
+            <div class="ex-q">【题目】${fmt(ex.q)}</div>
+            <div class="detective-box">
+              <div class="detective-head">🕵️ 思路侦探三步拆解（怎么想到这样改的？）</div>
+              <ul class="detective-list">
+                ${ex.detective.map(d => `<li>${fmt(d)}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="sol-box"><strong>【规范解答】</strong>\n${esc(ex.solution)}<div class="sol-ans">✅ 参考答案：${esc(ex.ans)}</div></div>
+          </div>
+        `).join('')}
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">✏️ 从易到难巩固训练（先动笔，卡壳再逐级点提示！）</h2><span class="sec-badge">共 ${l.practices.length} 题</span></div>
+        ${l.practices.map((p, pi) => {
+          const k = `L${l.id}P${pi}`;
+          const isDone = !!progress.done[k];
+          return `
+            <div class="prac-card ${isDone ? 'done' : ''}" id="pcard-${k}">
+              <div class="prac-top">
+                <span class="tag tag-amber">巩固 ${pi + 1} · ${esc(p.level)}</span>
+                <button type="button" class="done-chk ${isDone ? 'checked' : ''}" id="chk-${k}" onclick="togglePracticeDone(${l.id}, ${pi})">${isDone ? '✓ 已掌握此题' : '○ 标记已掌握'}</button>
+              </div>
+              <div class="prac-q">${fmt(p.q)}</div>
+              <div class="hint-bar">
+                <button type="button" class="hint-btn" onclick="toggleHint('h1-${k}', this)">💡 提示 1：帮我找切入点</button>
+                <button type="button" class="hint-btn" onclick="toggleHint('h2-${k}', this)">🧩 提示 2：关键变形提醒</button>
+                <button type="button" class="hint-btn btn-sol" onclick="toggleHint('h3-${k}', this)">✅ 查看完整答案</button>
+              </div>
+              <div class="hint-panel hp-1" id="h1-${k}"><strong>切入点提示：</strong>${fmt(p.hint1)}</div>
+              <div class="hint-panel hp-2" id="h2-${k}"><strong>关键变形提示：</strong>${fmt(p.hint2)}</div>
+              <div class="hint-panel hp-3" id="h3-${k}"><strong>完整解答：</strong>\n${esc(p.solution)}</div>
+            </div>`;
+        }).join('')}
+      </section>
+
+      <div class="pager">
+        <button class="pager-btn prev" onclick="goView(${prev ? prev.id : "'overview'"})">
+          <div class="pager-dir">← ${prev ? '上一讲' : '返回导学'}</div>
+          <div class="pager-name">${prev ? `第${prev.id}讲 · ${esc(prev.shortTitle)}` : '课程导学与句型手术台'}</div>
+        </button>
+        <button class="pager-btn next" onclick="goView(${next ? next.id : "'quiz'"})">
+          <div class="pager-dir">${next ? '下一讲' : '去测一测'} →</div>
+          <div class="pager-name">${next ? `第${next.id}讲 · ${esc(next.shortTitle)}` : '综合诊断过关测（基础 5 题）'}</div>
+        </button>
+      </div>
+    </div>`;
+}
+
+function getQuizConfig(mode) {
+  if (mode === 'adv') {
+    return {
+      mode: 'adv',
+      items: COURSE.quizAdv,
+      bestKey: 'quizAdvBest',
+      title: '句型转换与情态动词 · 进阶综合诊断测',
+      sub: '聚焦人教版七年级期中/期末高频拔高与易错压轴题，每题对应 1 讲核心考点，交卷后自动判分并精准定位薄弱讲次！',
+      tags: [
+        { cls: 'tag-amber', text: '5 题进阶拔高诊断' },
+        { cls: 'tag-rose', text: '过去时还原 / How many 语序 / There be 不可数 / have to / 祈使句漏 be' }
+      ],
+      passMsg: '太强了！全部 5 道进阶拔高关口一次通关，七年级核心句型转换与情态动词已经稳稳拿捏！'
+    };
+  }
+  return {
+    mode: 'basic',
+    items: COURSE.quiz,
+    bestKey: 'quizBest',
+    title: '句型转换与情态动词 · 基础综合诊断测',
+    sub: '检验 5 讲核心语法基本功，每题对应 1 讲，交卷后自动定位薄弱讲次；通关后可继续挑战进阶过关测！',
+    tags: [
+      { cls: 'tag-rose', text: '5 题精准诊断' },
+      { cls: 'tag-lilac', text: '每题对应 1 讲核心法则' }
+    ],
+    passMsg: '太棒了！全部 5 个基础核心关口一次通关，基本功已经非常扎实！'
+  };
+}
+
+function pickQuizOpt(mode, num, oi) {
+  const st = quizStates[mode];
+  if (!st || st.submitted) return;
+  st.answers[num] = oi;
+  renderQuiz(mode);
+}
+function submitQuiz(mode) {
+  const cfg = getQuizConfig(mode);
+  const st = quizStates[mode];
+  st.submitted = true;
+  let score = 0;
+  cfg.items.forEach(q => { if (st.answers[q.num] === q.answer) score++; });
+  if (progress[cfg.bestKey] === null || score > progress[cfg.bestKey]) {
+    progress[cfg.bestKey] = score;
+    saveProg();
+    renderSidebar();
+  }
+  renderQuiz(mode);
+}
+function resetQuiz(mode) {
+  quizStates[mode] = { answers: {}, submitted: false };
+  renderQuiz(mode);
+}
+
+function renderQuiz(mode = 'basic') {
+  const cfg = getQuizConfig(mode);
+  const st = quizStates[mode];
+  const isAdv = mode === 'adv';
+  const letters = ['A', 'B', 'C', 'D'];
+  let score = 0;
+  const weakLessons = [];
+  if (st.submitted) {
+    cfg.items.forEach(q => {
+      if (st.answers[q.num] === q.answer) score++;
+      else weakLessons.push(q.lesson);
+    });
+  }
+  const bestVal = progress[cfg.bestKey];
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card ${isAdv ? 'adv-hero' : ''}">
+        <div class="tag-row">
+          ${cfg.tags.map(t => `<span class="tag ${t.cls}">${esc(t.text)}</span>`).join('')}
+          ${bestVal !== null ? `<span class="tag tag-mint">历史最高：${bestVal} / ${cfg.items.length}</span>` : ''}
+        </div>
+        <h1>${esc(cfg.title)}</h1>
+        <p class="hero-sub">${esc(cfg.sub)}</p>
+        <div class="quiz-tabs">
+          <button type="button" class="quiz-tab ${!isAdv ? 'active' : ''}" onclick="goView('quiz')">
+            <span>基础过关测（5题）</span>
+            <span class="quiz-tab-badge">${progress.quizBest !== null ? progress.quizBest + '/' + COURSE.quiz.length : '未测'}</span>
+          </button>
+          <button type="button" class="quiz-tab adv ${isAdv ? 'active' : ''}" onclick="goView('quiz-adv')">
+            <span>进阶过关测（5题）</span>
+            <span class="quiz-tab-badge">${progress.quizAdvBest !== null ? progress.quizAdvBest + '/' + COURSE.quizAdv.length : '未测'}</span>
+          </button>
+        </div>
+      </section>
+
+      ${st.submitted ? `
+      <section class="section-box" style="background:linear-gradient(120deg,#f0f9f5,#fcf1f4);border-color:var(--mint-border);">
+        <h2 style="font-size:1.35rem;color:var(--mint-deep);margin-bottom:6px;">本次${isAdv ? '进阶' : '基础'}诊断得分：${score} / ${cfg.items.length}</h2>
+        ${weakLessons.length === 0
+          ? `<p style="font-size:0.92rem;color:var(--text);">${esc(cfg.passMsg)}</p>`
+          : `<p style="font-size:0.9rem;color:var(--text-sub);margin-bottom:10px;">系统定位出需要重点回看的薄弱讲次（点击按钮直接跳回对应讲解）：</p>
+             <div style="display:flex;flex-wrap:wrap;gap:8px;">
+               ${weakLessons.map(lid => {
+                 const l = COURSE.lessons.find(x => x.id === lid);
+                 return `<button type="button" class="hint-btn active" onclick="goView(${lid})">回看第 ${lid} 讲：${esc(l.badge)} →</button>`;
+               }).join('')}
+             </div>`}
+        ${!isAdv ? `<div style="margin-top:12px;"><button type="button" class="primary-btn" style="background:var(--amber);" onclick="goView('quiz-adv')">继续挑战进阶过关测（5题） →</button></div>` : ''}
+      </section>` : ''}
+
+      ${cfg.items.map(q => {
+        const chosen = st.answers[q.num];
+        return `
+          <div class="quiz-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="tag ${isAdv ? 'tag-amber' : 'tag-rose'}">第 ${q.num} 题 · 对应第 ${q.lesson} 讲</span>
+                ${q.tag ? `<span class="tag tag-lilac">${esc(q.tag)}</span>` : ''}
+              </div>
+              ${st.submitted ? `<span class="tag ${chosen === q.answer ? 'tag-mint' : 'tag-rose'}">${chosen === q.answer ? '✓ 正确' : '✗ 需巩固'}</span>` : ''}
+            </div>
+            <div style="font-size:0.95rem;font-weight:700;color:var(--text);">${fmt(q.q)}</div>
+            <div class="quiz-opts">
+              ${q.options.map((opt, oi) => {
+                let cls = '';
+                if (st.submitted) {
+                  if (oi === q.answer) cls = 'right';
+                  else if (oi === chosen) cls = 'wrong';
+                } else if (oi === chosen) {
+                  cls = 'sel';
+                }
+                return `
+                  <button type="button" class="q-opt ${cls}" ${st.submitted ? 'disabled' : ''} onclick="pickQuizOpt('${mode}', ${q.num}, ${oi})">
+                    <span class="q-key">${letters[oi]}</span>
+                    <span>${esc(opt)}</span>
+                  </button>`;
+              }).join('')}
+            </div>
+            ${st.submitted ? `<div class="hint-panel hp-3 open" style="margin-top:10px;"><strong>解析（正确答案 ${letters[q.answer]}）：</strong>${esc(q.explain)}</div>` : ''}
+          </div>`;
+      }).join('')}
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+        ${!st.submitted ? `<button type="button" class="primary-btn" onclick="submitQuiz('${mode}')">提交${isAdv ? '进阶' : '基础'}诊断判分</button>` : ''}
+        <button type="button" class="ghost-btn" onclick="resetQuiz('${mode}')">重新测一次</button>
+        <button type="button" class="ghost-btn" onclick="goView('${isAdv ? 'quiz' : 'quiz-adv'}')">${isAdv ? '切换基础过关测（5题）' : '切换进阶过关测（5题）'}</button>
+        <button type="button" class="ghost-btn" onclick="goView('overview')">返回课程导学</button>
+      </div>
+    </div>`;
+}
+
+function renderAll() {
+  renderSidebar();
+  if (activeView === 'overview') renderOverview();
+  else if (activeView === 'quiz') renderQuiz('basic');
+  else if (activeView === 'quiz-adv') renderQuiz('adv');
+  else renderLesson(activeView);
+}
+
+document.addEventListener('keydown', (e) => {
+  if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  if (typeof activeView === 'number') {
+    if (e.key === 'ArrowLeft' && activeView > 1) goView(activeView - 1);
+    else if (e.key === 'ArrowRight' && activeView < COURSE.lessons.length) goView(activeView + 1);
+    else if (e.key === 'Escape') goView('overview');
+  } else if ((activeView === 'quiz' || activeView === 'quiz-adv') && e.key === 'Escape') {
+    goView('overview');
+  }
+});
+
+syncHash();
+</script>
+</body>
+</html>

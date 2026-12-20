@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>广袤浩瀚的宇宙 · 专项教辅课（浙教版七上第3章）· Grade 7 Science</title>
+<style>
+  :root {
+    --bg: #faf8f7;
+    --surface: #ffffff;
+    --sidebar-bg: #ffffff;
+    --subtle-bg: #f6f2f3;
+    --text: #2c262d;
+    --text-sub: #5f5563;
+    --text-muted: #938896;
+
+    --rose: #d97288;
+    --rose-deep: #be566d;
+    --rose-soft: #fcf1f4;
+    --rose-border: #f3d6de;
+
+    --lilac: #8879c4;
+    --lilac-deep: #6b5cae;
+    --lilac-soft: #f5f3fb;
+    --lilac-border: #e3ddf4;
+
+    --mint: #4a9d7c;
+    --mint-deep: #377f63;
+    --mint-soft: #f0f9f5;
+    --mint-border: #cdeae0;
+
+    --amber: #c9863c;
+    --amber-soft: #fdf9f0;
+    --amber-border: #f3e4c6;
+
+    --sky: #5593b8;
+    --sky-soft: #f2f8fc;
+    --sky-border: #d5e7f2;
+
+    --border: #ede7e9;
+    --border-hover: #dfc9d0;
+    --shadow-sm: 0 1px 3px rgba(60, 40, 50, 0.04);
+    --shadow-md: 0 6px 20px rgba(60, 40, 50, 0.06);
+    --sidebar-w: 276px;
+    --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.72; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+  button, input, select { font-family: inherit; color: inherit; }
+  a { text-decoration: none; color: inherit; }
+
+  .app-layout { display: flex; min-height: 100vh; }
+
+  /* Sidebar */
+  .sidebar {
+    width: var(--sidebar-w); flex-shrink: 0; background: var(--sidebar-bg);
+    border-right: 1px solid var(--border); height: 100vh; position: sticky; top: 0;
+    display: flex; flex-direction: column; z-index: 50; transition: transform 0.24s ease;
+  }
+  .sidebar-brand {
+    padding: 18px 16px 16px;
+    background: linear-gradient(150deg, #f0f9f5 0%, #f2f8fc 55%, #f5f3fb 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .subject-tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-bottom: 14px;
+    background: rgba(255, 255, 255, 0.85); border: 1px solid var(--border); padding: 3px; border-radius: 10px;
+  }
+  .subject-tab { text-align: center; font-size: 0.75rem; font-weight: 600; padding: 5px 2px; border-radius: 7px; color: var(--text-sub); transition: all 0.16s; }
+  .subject-tab:hover { color: var(--mint-deep); background: rgba(74, 157, 124, 0.1); }
+  .subject-tab.current { background: var(--mint); color: #ffffff; font-weight: 700; }
+
+  .brand-title { font-size: 1.04rem; font-weight: 700; color: var(--text); }
+  .brand-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+  .sidebar-progress { margin-top: 12px; background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+  .sp-top { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 600; color: var(--text-sub); }
+  .sp-top span:last-child { color: var(--mint-deep); font-weight: 700; }
+  .sp-bar { height: 5px; background: #edf3f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .sp-fill { height: 100%; background: linear-gradient(90deg, var(--mint), var(--sky), var(--lilac)); border-radius: 999px; transition: width 0.3s ease; }
+
+  .sidebar-scroll { flex: 1; overflow-y: auto; padding: 14px 12px 24px; display: flex; flex-direction: column; gap: 5px; }
+  .nav-btn {
+    width: 100%; border: 1px solid transparent; background: transparent; border-radius: 10px;
+    padding: 9px 11px; text-align: left; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    transition: all 0.14s ease;
+  }
+  .nav-btn:hover { background: var(--subtle-bg); }
+  .nav-btn.active { background: var(--mint-soft); border-color: var(--mint-border); }
+  .nav-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .nav-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .nav-text { font-size: 0.83rem; font-weight: 600; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nav-btn.active .nav-text { color: var(--mint-deep); font-weight: 700; }
+  .nav-badge { font-size: 0.7rem; font-weight: 700; background: var(--subtle-bg); color: var(--text-muted); padding: 1px 7px; border-radius: 999px; flex-shrink: 0; }
+  .nav-badge.done { background: var(--mint-soft); color: var(--mint-deep); }
+  .nav-sep { height: 1px; background: var(--border); margin: 8px 4px; }
+  .back-sci-link {
+    display: block; text-align: center; margin-top: 8px; padding: 8px 10px;
+    border-radius: 10px; border: 1px dashed var(--border-hover); background: var(--bg);
+    font-size: 0.8rem; font-weight: 600; color: var(--text-sub); transition: all 0.14s;
+  }
+  .back-sci-link:hover { border-color: var(--mint); color: var(--mint-deep); background: var(--mint-soft); }
+
+  /* Mobile bar */
+  .mobile-bar {
+    display: none; position: sticky; top: 0; z-index: 40;
+    background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border); padding: 11px 16px;
+    align-items: center; justify-content: space-between;
+  }
+  .menu-toggle { border: 1px solid var(--border); background: var(--bg); font-weight: 600; font-size: 0.82rem; padding: 5px 12px; border-radius: 8px; cursor: pointer; }
+  .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(44, 38, 45, 0.28); z-index: 45; }
+  .sidebar-backdrop.show { display: block; }
+
+  /* Main */
+  .main-area { flex: 1; min-width: 0; padding: 26px 32px 72px; max-width: 1040px; margin: 0 auto; width: 100%; }
+  .fade-in { animation: fadeSlide 0.2s ease; }
+  @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero-card {
+    background: linear-gradient(135deg, #f0f9f5 0%, #f2f8fc 52%, #f6f3fc 100%);
+    border: 1px solid var(--border); border-radius: 20px; padding: 24px 26px;
+    box-shadow: var(--shadow-sm); margin-bottom: 20px; position: relative; overflow: hidden;
+  }
+  .hero-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--mint), var(--sky), var(--lilac)); }
+  .hero-card h1 { font-size: clamp(1.3rem, 2.5vw, 1.72rem); font-weight: 800; color: var(--text); line-height: 1.3; }
+  .hero-sub { font-size: 0.9rem; color: var(--text-sub); margin-top: 6px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+  .tag { font-size: 0.74rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .tag-lilac { background: var(--lilac-soft); color: var(--lilac-deep); border: 1px solid var(--lilac-border); }
+  .tag-rose { background: var(--rose-soft); color: var(--rose-deep); border: 1px solid var(--rose-border); }
+  .tag-mint { background: var(--mint-soft); color: var(--mint-deep); border: 1px solid var(--mint-border); }
+  .tag-amber { background: var(--amber-soft); color: #9c6222; border: 1px solid var(--amber-border); }
+  .tag-sky { background: var(--sky-soft); color: #3a6e8f; border: 1px solid var(--sky-border); }
+
+  /* Panels */
+  .section-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 20px 22px; box-shadow: var(--shadow-sm); margin-bottom: 16px;
+  }
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .sec-h2 { font-size: 1.04rem; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 8px; }
+  .sec-badge { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--mint-soft); color: var(--mint-deep); }
+
+  .pain-box {
+    background: var(--amber-soft); border: 1px solid var(--amber-border); border-left: 4px solid var(--amber);
+    border-radius: 12px; padding: 13px 16px; font-size: 0.92rem; color: #7a4f1f; margin-bottom: 16px;
+  }
+  .svg-frame { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 8px; overflow: hidden; }
+  .svg-frame svg { display: block; width: 100%; height: auto; max-height: 225px; }
+
+  .kp-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .kp-list li {
+    background: var(--mint-soft); border: 1px solid var(--mint-border); border-radius: 11px;
+    padding: 10px 14px; font-size: 0.93rem; color: var(--text);
+  }
+
+  /* Interactive Geo Lab */
+  .geo-lab { background: var(--bg); border: 1px solid var(--mint-border); border-radius: 14px; padding: 15px 16px; }
+  .lab-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .lab-group { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .lab-label { font-size: 0.85rem; font-weight: 700; color: var(--text-sub); }
+  .lab-field { display: inline-flex; align-items: center; gap: 5px; background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 5px 10px; }
+  .lab-field input {
+    width: 72px; border: none; outline: none; font-family: var(--mono); font-size: 0.96rem; font-weight: 700; color: var(--text); text-align: right; background: transparent;
+  }
+  .lab-unit { font-weight: 800; color: var(--mint-deep); font-size: 0.95rem; }
+  .dir-toggle { display: inline-flex; background: #ffffff; border: 1px solid var(--border); border-radius: 9px; padding: 2px; gap: 2px; }
+  .dir-btn {
+    border: none; background: transparent; color: var(--text-sub);
+    font-size: 0.8rem; font-weight: 700; padding: 4px 10px; border-radius: 7px; cursor: pointer; transition: all 0.14s;
+  }
+  .dir-btn.active { background: var(--mint); color: #ffffff; }
+  .dir-btn:hover:not(.active) { background: var(--mint-soft); color: var(--mint-deep); }
+  .lab-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; align-items: center; }
+  .preset-chip {
+    border: 1px solid var(--mint-border); background: #ffffff; color: var(--mint-deep);
+    font-size: 0.77rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; cursor: pointer; transition: all 0.14s;
+  }
+  .preset-chip:hover { background: var(--mint); color: #ffffff; border-color: var(--mint); }
+  .preset-chip.trap { border-color: var(--rose-border); color: var(--rose-deep); background: var(--rose-soft); }
+  .preset-chip.trap:hover { background: var(--rose); color: #ffffff; border-color: var(--rose); }
+
+  .lab-steps {
+    margin-top: 12px; background: #ffffff; border: 1px solid var(--sky-border); border-left: 3.5px solid var(--mint);
+    border-radius: 10px; padding: 12px 14px; font-size: 0.89rem; color: var(--text); display: flex; flex-direction: column; gap: 8px;
+  }
+  .lab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 9px; }
+  .lab-metric { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; }
+  .lab-metric-k { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+  .lab-metric-v { font-size: 0.98rem; font-weight: 800; color: var(--text); margin-top: 2px; }
+  .lab-metric.east { background: var(--mint-soft); border-color: var(--mint-border); }
+  .lab-metric.east .lab-metric-v { color: var(--mint-deep); }
+  .lab-metric.west { background: var(--lilac-soft); border-color: var(--lilac-border); }
+  .lab-metric.west .lab-metric-v { color: var(--lilac-deep); }
+  .lab-metric.trap-hit { background: var(--rose-soft); border-color: var(--rose); box-shadow: 0 0 0 2px rgba(217, 114, 136, 0.14); }
+  .lab-metric.trap-hit .lab-metric-v { color: var(--rose-deep); }
+  .lab-trap-alert {
+    background: var(--rose-soft); border: 1px solid var(--rose-border); border-left: 3.5px solid var(--rose);
+    border-radius: 9px; padding: 8px 12px; font-size: 0.85rem; color: var(--rose-deep); font-weight: 600;
+  }
+  .lab-ruler-wrap { margin-top: 4px; }
+  .lab-ruler-wrap svg { display: block; width: 100%; height: auto; max-height: 82px; }
+
+  /* Translator flashcards */
+  .trans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 11px; }
+  .trans-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 13px;
+    padding: 13px 15px; cursor: pointer; transition: all 0.16s ease;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .trans-card:hover { border-color: var(--mint); background: #ffffff; box-shadow: var(--shadow-sm); }
+  .trans-cn { font-size: 0.91rem; font-weight: 700; color: var(--text); }
+  .trans-ans {
+    display: none; background: var(--mint-soft); border: 1px solid var(--mint-border);
+    border-radius: 9px; padding: 8px 11px;
+  }
+  .trans-card.open .trans-ans { display: block; }
+  .trans-math { font-family: var(--mono); font-size: 0.95rem; font-weight: 800; color: var(--mint-deep); }
+  .trans-tip { font-size: 0.8rem; color: var(--text-sub); margin-top: 3px; }
+  .trans-cta { font-size: 0.76rem; font-weight: 700; color: var(--mint-deep); }
+
+  /* Worked Examples */
+  .ex-card {
+    background: var(--bg); border: 1px solid var(--mint-border); border-radius: 15px;
+    padding: 17px 19px; margin-bottom: 14px;
+  }
+  .ex-card:last-child { margin-bottom: 0; }
+  .ex-title { font-size: 0.94rem; font-weight: 800; color: var(--mint-deep); margin-bottom: 6px; }
+  .ex-q { font-size: 0.97rem; font-weight: 700; color: var(--text); background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; margin-bottom: 11px; }
+  .detective-box {
+    background: var(--sky-soft); border: 1px solid var(--sky-border); border-radius: 11px;
+    padding: 11px 14px; margin-bottom: 10px;
+  }
+  .detective-head { font-size: 0.82rem; font-weight: 800; color: #3a6e8f; margin-bottom: 6px; }
+  .detective-list { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 0.89rem; color: var(--text); }
+  .sol-box {
+    background: #ffffff; border: 1px solid var(--mint-border); border-left: 3.5px solid var(--mint);
+    border-radius: 10px; padding: 11px 14px; font-size: 0.9rem; white-space: pre-line; color: var(--text);
+  }
+  .sol-ans { margin-top: 8px; font-weight: 800; color: var(--mint-deep); font-size: 0.93rem; }
+
+  /* Practice Problems with Progressive Hints */
+  .prac-card {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 15px;
+    padding: 16px 18px; margin-bottom: 12px; transition: border-color 0.15s;
+  }
+  .prac-card.done { border-color: var(--mint-border); background: #fbfefd; }
+  .prac-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .prac-q { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 11px; }
+  .hint-bar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .hint-btn {
+    border: 1px solid var(--border); background: var(--bg); color: var(--text-sub);
+    font-size: 0.8rem; font-weight: 600; padding: 5px 12px; border-radius: 8px;
+    cursor: pointer; transition: all 0.14s;
+  }
+  .hint-btn:hover { border-color: var(--mint); color: var(--mint-deep); background: var(--mint-soft); }
+  .hint-btn.active { background: var(--sky); color: #ffffff; border-color: var(--sky); }
+  .hint-btn.btn-sol.active { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+  .done-chk {
+    border: 1px solid var(--border); background: #ffffff; color: var(--text-sub);
+    font-size: 0.78rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; cursor: pointer;
+    transition: all 0.14s;
+  }
+  .done-chk.checked { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+
+  .hint-panel { display: none; margin-top: 9px; padding: 10px 13px; border-radius: 10px; font-size: 0.88rem; }
+  .hint-panel.open { display: block; }
+  .hp-1 { background: var(--amber-soft); border: 1px solid var(--amber-border); color: #7a4f1f; }
+  .hp-2 { background: var(--sky-soft); border: 1px solid var(--sky-border); color: #2b5470; }
+  .hp-3 { background: var(--mint-soft); border: 1px solid var(--mint-border); color: var(--text); white-space: pre-line; }
+
+  /* Overview Grid */
+  .lesson-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .lesson-tile {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px; box-shadow: var(--shadow-sm); cursor: pointer;
+    display: flex; flex-direction: column; gap: 8px; position: relative; overflow: hidden;
+    transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+  }
+  .lesson-tile::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: var(--accent, var(--mint)); }
+  .lesson-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--border-hover); }
+  .lesson-tile-title { font-size: 1rem; font-weight: 800; color: var(--text); line-height: 1.4; }
+  .lesson-tile-goal { font-size: 0.84rem; color: var(--text-sub); }
+  .lesson-tile-foot { margin-top: auto; padding-top: 8px; border-top: 1px solid #f4eff1; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; }
+
+  /* Quiz */
+  .hero-card.adv-hero { background: linear-gradient(135deg, #fdf8f0 0%, #fdf2f5 55%, #f6f3fc 100%); }
+  .hero-card.adv-hero::before { background: linear-gradient(90deg, var(--amber), var(--rose), var(--lilac)); }
+  .quiz-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .quiz-tab {
+    border: 1px solid var(--border); background: rgba(255, 255, 255, 0.9); color: var(--text-sub);
+    font-size: 0.84rem; font-weight: 700; padding: 7px 14px; border-radius: 999px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: all 0.15s ease;
+  }
+  .quiz-tab:hover { border-color: var(--mint); color: var(--mint-deep); background: #ffffff; }
+  .quiz-tab.active { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+  .quiz-tab.adv.active { background: var(--amber); border-color: var(--amber); color: #ffffff; }
+  .quiz-tab-badge { font-size: 0.72rem; padding: 1px 7px; border-radius: 999px; background: rgba(44, 38, 45, 0.08); }
+  .quiz-tab.active .quiz-tab-badge { background: rgba(255, 255, 255, 0.24); color: #ffffff; }
+
+  .quiz-entry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+  .quiz-entry-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 15px;
+    padding: 16px 18px; cursor: pointer; display: flex; flex-direction: column; gap: 7px;
+    position: relative; overflow: hidden; transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+  }
+  .quiz-entry-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: var(--entry-accent, var(--mint)); }
+  .quiz-entry-card:hover { transform: translateY(-2px); background: #ffffff; box-shadow: var(--shadow-md); border-color: var(--border-hover); }
+
+  .quiz-card { background: #ffffff; border: 1px solid var(--border); border-radius: 15px; padding: 16px 18px; margin-bottom: 12px; }
+  .quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-top: 10px; }
+  .q-opt {
+    border: 1px solid var(--border); background: var(--bg); border-radius: 10px;
+    padding: 9px 12px; font-size: 0.9rem; font-weight: 600; text-align: left; cursor: pointer;
+    display: flex; align-items: center; gap: 8px; transition: all 0.14s;
+  }
+  .q-opt:hover:not(:disabled) { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-deep); }
+  .q-opt.sel { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-deep); }
+  .q-opt.right { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-deep); }
+  .q-opt.wrong { border-color: #d65a6e; background: #fdf0f2; color: #b83b50; }
+  .q-key { width: 22px; height: 22px; border-radius: 6px; background: #ffffff; border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; flex-shrink: 0; }
+  .primary-btn { border: none; background: var(--mint); color: #ffffff; font-size: 0.92rem; font-weight: 700; padding: 10px 22px; border-radius: 10px; cursor: pointer; transition: background 0.15s; }
+  .primary-btn:hover { background: var(--mint-deep); }
+  .ghost-btn { border: 1px solid var(--border); background: #ffffff; color: var(--text-sub); font-size: 0.86rem; font-weight: 600; padding: 9px 16px; border-radius: 10px; cursor: pointer; }
+  .ghost-btn:hover { border-color: var(--mint); color: var(--mint-deep); background: var(--mint-soft); }
+
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .pager-btn { border: 1px solid var(--border); background: #ffffff; border-radius: 13px; padding: 13px 16px; cursor: pointer; text-align: left; box-shadow: var(--shadow-sm); transition: all 0.14s; }
+  .pager-btn.next { text-align: right; }
+  .pager-btn:hover:not(:disabled) { border-color: var(--mint); background: var(--mint-soft); }
+  .pager-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .pager-dir { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+  .pager-name { font-size: 0.94rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+
+  @media (max-width: 900px) {
+    .mobile-bar { display: flex; }
+    .sidebar { position: fixed; left: 0; top: 0; bottom: 0; transform: translateX(-100%); box-shadow: 8px 0 28px rgba(44, 38, 45, 0.14); }
+    .sidebar.open { transform: translateX(0); }
+    .main-area { padding: 18px 14px 56px; }
+    .pager { grid-template-columns: 1fr; }
+    .pager-btn.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-toggle" onclick="toggleSidebar(true)">课程目录</button>
+  <strong style="font-size:0.94rem;">广袤浩瀚的宇宙 · 专项课</strong>
+  <span id="mobileProg" style="font-size:0.8rem;color:var(--mint-deep);font-weight:700;">0%</span>
+</div>
+<div class="sidebar-backdrop" id="backdrop" onclick="toggleSidebar(false)"></div>
+
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="subject-tabs">
+        <a class="subject-tab" href="index.html">首页</a>
+        <a class="subject-tab" href="grade7-english.html">英语</a>
+        <a class="subject-tab" href="grade7-math.html">数学</a>
+        <a class="subject-tab current" href="grade7-science.html">科学</a>
+      </div>
+      <div class="brand-title">广袤浩瀚的宇宙 · 专项课</div>
+      <div class="brand-sub">浙教版七上第3章 · 4讲阶梯教辅</div>
+      <div class="sidebar-progress">
+        <div class="sp-top">
+          <span>巩固题通关进度</span>
+          <span id="sidebarProgText">0 / 12</span>
+        </div>
+        <div class="sp-bar"><div class="sp-fill" id="sidebarProgFill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="sidebar-scroll" id="sidebarNav"></div>
+  </aside>
+
+  <main class="main-area" id="mainArea"></main>
+</div>
+
+<script>
+const COURSE = {
+  meta: {
+    title: "广袤浩瀚的宇宙 · 从“经纬迷糊”到“天文满贯”专项教辅课",
+    subtitle: "浙教版七年级上册第3章 · 4 讲系统拆解 + 8 道精讲母题 + 12 道分级巩固题 + 基础/进阶双诊断测",
+    audience: "专为“20°W/160°E 东西半球老踩坑、比例尺大小总记反、太阳大气层与行星混不清、总把光年当时间”的七年级同学设计"
+  },
+  translatorCards: [
+    {
+      cn: "地球的真实形状与“两大核心数字”（赤道半径、赤道周长）？",
+      math: "两极稍扁、赤道略鼓的不规则球体；赤道半径 6378 km，赤道周长约 4 万 km",
+      tip: "极半径约 6357 km，赤道半径仅比极半径长 21 km，所以从太空看几乎是正球体。"
+    },
+    {
+      cn: "经纬网读数“万能递增规律”：怎么一眼分清 E/W 和 N/S？",
+      math: "东增东经（E）、西增西经（W）；北增北纬（N）、南增南纬（S）",
+      tip: "看度数往哪边变大就写哪边！记住 8 字口诀：东增东经，北增北纬。"
+    },
+    {
+      cn: "东西半球分界线是什么？“头号陷阱题”怎么 1 秒秒杀？",
+      math: "20°W 和 160°E 经线圈｜口诀：小小为东（<20°），大大为西（>160°）",
+      tip: "⚠️ 15°W < 20° 在东半球，170°E > 160° 在西半球；20°~160° 之间直接看字母（E 东 W 西）！"
+    },
+    {
+      cn: "图幅相同时，比例尺大小、实地范围与内容详略怎么对应？",
+      math: "分母越小 → 比例尺越大 → 表示范围越小 → 内容越详细",
+      tip: "比如校园平面图（1:1000）比例尺大、细节全；中国地图（1:10000000）比例尺小、范围广。"
+    },
+    {
+      cn: "太阳系八大行星按距日由近及远排列，小行星带夹在哪两颗之间？",
+      math: "水、金、地、火 ｜ [小行星带] ｜ 木、土、天王、海王",
+      tip: "前四颗是固体表面的类地行星，木土是气态巨行星，天王/海王是远日行星。"
+    },
+    {
+      cn: "天体系统从小到大的包含层次是什么？河外星系放哪里？",
+      math: "地月系 ⊂ 太阳系 ⊂ 银河系（与河外星系并列）⊂ 可观测宇宙",
+      tip: "⚠️ 银河系 ≠ 宇宙！仙女座星系等河外星系与银河系是同级并列关系，不在银河系里。"
+    }
+  ],
+  lessons: [
+    {
+      id: 1,
+      badge: "第 1 讲 · 经纬定位",
+      shortTitle: "地球与经纬网判读",
+      title: "地球的形状、大小与经纬网坐标判读（经纬线差异与方向判定）",
+      goal: "彻底区分经线与纬线特征，熟练利用递增规律读出经纬度、判定低中高纬与两点相对方向",
+      painPoint: "很多同学一看到经纬网图就头晕：要么把**经线指示南北**和**纬线指示东西**记反，要么忘了**纬线长度会随纬度升高而变短**。记住一个画面：把地球仪想象成剥开的橘子——**竖着的橘子瓣缝是经线（等长半圆，指东西方向移动？错，沿着它走是指南北！）**，**横着切的圆环是纬线（赤道最大、两极缩成点，沿着它走指东西）**！",
+      svg: "earth_grid_guide",
+      keyPoints: [
+        "**地球形状与经典证据**：地球是**两极稍扁、赤道略鼓的不规则球体**；赤道半径 **6378 km**，极半径 **6357 km**（相差 21 km），赤道周长约 **4 万 km**。证据：麦哲伦环球航行、海边看远航帆船先见桅杆后见船身、月食时地球阴影边缘呈圆弧、卫星照片。",
+        "**经线 vs 纬线核心差异**：① **纬线**是圆圈（长度由赤道向两极递减，赤道 0° 最长），**指示东西方向**；② **经线**是半圆（所有经线等长且交于南北极点，两条相对经线如 20°W 与 160°E 组成经线圈），**指示南北方向**。",
+        "**经纬度递增与纬度带**：向北增大为北纬（N）、向南增大为南纬（S），最大 90°；向东增大为东经（E）、向西增大为西经（W），最大 180°。**低纬度 0°~30°、中纬度 30°~60°、高纬度 60°~90°**。",
+        "**经纬网定向两步法**：① 先定南北：北纬越大越北、南纬越大越南，北纬永远在南纬之北；② 再定东西（劣弧定向）：同为东经越大越东、同为西经越大越西；一东一西若经度和 < 180°，东经在东、西经在西（若和 > 180°，则反向！）。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 递增规律读坐标与相对方向综合",
+          q: "某局部经纬网图中，水平纬线度数自上而下依次为 20°、30°、40°，竖直经线度数自右向左依次为 60°、80°、100°。已知点 A 位于 20° 与 80° 交点，点 B 位于 40° 与 100° 交点。求 A、B 坐标，判断各自纬度带及 B 在 A 的什么方向。",
+          detective: [
+            "① 先用“递增方向”定字母：纬度向下（向南）增大 → 南纬（S）；经度向左（向西）增大 → 西经（W）。",
+            "② 写出准确坐标并判纬度带：A(20°S, 80°W) 中 20° 介于 0°~30° 属低纬度；B(40°S, 100°W) 中 40° 介于 30°~60° 属中纬度。",
+            "③ 两步定相对方向（以 A 为参照看 B）：南北上 40°S 比 20°S 更偏南；东西上同为西经，100°W 比 80°W 更偏西 → 合成“西南方向”。"
+          ],
+          solution: "解：\n(1) 纬度向南增大为南纬（S），经度向西增大为西经（W），\n    故点 A 坐标为 (20°S, 80°W)，点 B 坐标为 (40°S, 100°W)。\n(2) 纬度带判定：A 为 20°S（0°~30°），属低纬度；\n    B 为 40°S（30°~60°），属中纬度。\n(3) 相对方向：40°S 位于 20°S 之南，100°W 位于 80°W 之西，\n    故点 B 位于点 A 的西南方向。",
+          ans: "A(20°S, 80°W) 低纬；B(40°S, 100°W) 中纬；B 在 A 的西南方向"
+        },
+        {
+          title: "母题 2 · 经纬网定向与纬线长度对比（杭州 vs 北京）",
+          q: "杭州大约位于 M(30°N, 120°E)，北京大约位于 N(40°N, 116°E)。① 判断北京位于杭州的什么方向？② 若两架飞机分别从 M、N 出发，沿各自所在纬线向正东各飞行 10° 经度，哪架飞机飞行的实地路程更长？说明理由。",
+          detective: [
+            "① 判南北：北京 40°N 比杭州 30°N 更靠近北极，故偏北。",
+            "② 判东西：同为东经，北京 116°E < 杭州 120°E，东经越小越偏西，故偏西 → 合成“西北方向”。",
+            "③ 比纬线长度：纬线长度由赤道（0°）向两极递减，30°N 比 40°N 纬度更低、更靠近赤道，所以跨越同样 10° 经度时，30°N 上的一段纬线更长！"
+          ],
+          solution: "解：\n(1) 南北方向：40°N 在 30°N 的北方；\n    东西方向：同为东经，116°E 在 120°E 的西方；\n    综上，北京位于杭州的西北方向。\n(2) 从杭州 M(30°N) 出发的飞机飞行路程更长。\n    理由：纬线长度从赤道向两极逐渐缩短，30°N 比 40°N 更靠近赤道，\n    因此同样跨过 10° 经度，30°N 纬线上的实地弧长更长。",
+          ans: "西北方向；从杭州 M 出发的飞机路程更长"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "某经纬网图中，纬线度数自下而上由 10° 增至 30°，经线度数自左向右由 100° 增至 120°。写出 20° 纬线与 110° 经线交点 P 的经纬度，并判断其所属纬度带。",
+          hint1: "用“北增北纬、东增东经”口诀先给 20° 和 110° 贴上正确的方向字母。",
+          hint2: "纬度自下而上（向北）增大 → 20°N；经度自左向右（向东）增大 → 110°E；再对照 0°~30° 低纬区间。",
+          solution: "因为纬度向北增大为北纬（N），经度向东增大为东经（E），\n所以点 P 的坐标为 (20°N, 110°E)。\n又因为 0° < 20° < 30°，所以点 P 属于低纬度地区。"
+        },
+        {
+          level: "核心变式",
+          q: "已知点甲坐标为 (35°S, 40°E)，点乙坐标为 (15°N, 20°W)，判断点乙位于点甲的什么方向？",
+          hint1: "一东一西判断东西方向时，先算两地经度之和是否小于 180°（劣弧定向）。",
+          hint2: "南北：15°N 在 35°S 的正北；东西：40° + 20° = 60° < 180°，劣弧上西经（20°W）在东经（40°E）的西方。",
+          solution: "南北方向：点乙（15°N）在北半球，点甲（35°S）在南半球，故点乙在点甲的北方；\n东西方向：40°E 与 20°W 经度之和为 40° + 20° = 60° < 180°，按劣弧定向，20°W 位于 40°E 的西方；\n综合可得：点乙位于点甲的西北方向。"
+        },
+        {
+          level: "能力提升",
+          q: "一架飞机从赤道某点 (0°, 60°E) 起飞，依次向正北飞 1000 km、正东飞 1000 km、正南飞 1000 km、正西飞 1000 km。最终飞机落在出发点的正东、正西还是原出发点？为什么？",
+          hint1: "分别比较“南北两段（沿经线）”和“东西两段（沿不同纬线）”所跨过的经纬度是否相等！",
+          hint2: "所有经线等长，向北、向南各飞 1000 km 会正好回到赤道；但高纬度纬线比赤道短，同样飞 1000 km 在高纬跨过的经度数更大。",
+          solution: "最终飞机落在出发点的正东方向，不能回到原点。\n理由：\n① 所有经线等长，向北飞 1000 km 再向南飞 1000 km，跨过的纬度相等，飞机恰好回到赤道（0°）；\n② 纬线从赤道向两极逐渐变短，因此在较高纬度向东飞 1000 km 跨过的经度数，大于在赤道向西飞 1000 km 跨过的经度数，故最终落点在出发点正东方向。"
+        }
+      ]
+    },
+    {
+      id: 2,
+      badge: "第 2 讲 · 半球与地图",
+      shortTitle: "东西半球与比例尺",
+      title: "东西南北半球划分（20°W/160°E 陷阱突破）与地图三要素、比例尺计算",
+      goal: "用“小小为东、大大为西”100% 避开 20°W–0° 和 160°E–180° 陷阱，精通地图定向与比例尺单位换算",
+      painPoint: "全章考试失分率最高的“头号地雷”就是**把东西经分界线（0°/180°）当成了东西半球分界线（20°W/160°E）**！只要题目里出现 **15°W** 或 **170°E**，凭直觉看字母 W/E 必踩坑！另一个高频失分点是**比例尺单位换算漏数 0**——记住 **1 km = 100,000 cm（整整 5 个零）**，千米变厘米添 5 个零，厘米变千米去 5 个零！",
+      svg: "hemisphere_scale",
+      keyPoints: [
+        "**南北半球划分**：以 **赤道（0° 纬线）** 为界，北纬（N）在北半球，南纬（S）在南半球，赤道本身不属于任何一方。",
+        "**东西半球“小小为东、大大为西”铁律**：分界线是 **20°W 和 160°E** 组成的经线圈（避开欧非大陆，主要经过海洋）。① 经度 **< 20°**（无论 E/W）全在**东半球**（陷阱区：20°W–0°）；② 经度 **> 160°**（无论 E/W）全在**西半球**（陷阱区：160°E–180°）；③ **20°~160°** 直接看字母（E 东半球，W 西半球）。",
+        "**地图三要素与定向优先级**：要素为 **比例尺、方向、图例与注记**。定向顺序：① 有指向标看指向标（箭头一般指北）；② 有经纬网按经纬网定向；③ 既无指向标也无经纬网，用“上北下南，左西右东”。",
+        "**比例尺计算与详略规律**：**比例尺 = 图上距离 / 实地距离**（必须统一单位，**1 km = 1000 m = 100,000 cm**）。分母越小比例尺越大；图幅相同时，**比例尺越大 → 实地范围越小 → 内容越详细**。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 东西南北半球“陷阱点”逐一秒杀",
+          q: "请准确判断下列四个地点分别位于哪个东西半球、哪个南北半球：A(15°W, 25°S)、B(170°E, 40°N)、C(25°W, 10°N)、D(0°, 0°)。",
+          detective: [
+            "① 判南北只看纬度字母：S 南半球、N 北半球、0° 在赤道分界线上。",
+            "② 判东西先套口诀再看字母：A 的 15° < 20°（小小为东 → 东半球！）；B 的 170° > 160°（大大为西 → 西半球！）。",
+            "③ 处理中间区间与 0°：C 的 25° 在 20°~160° 之间，看字母 W → 西半球；D 的 0° 经度 < 20° → 东半球，0° 纬线在南北半球分界线上。"
+          ],
+          solution: "解：\n• A(15°W, 25°S)：15° < 20°（小小为东）→ 东半球；25°S → 南半球。\n• B(170°E, 40°N)：170° > 160°（大大为西）→ 西半球；40°N → 北半球。\n• C(25°W, 10°N)：25° 在 20°~160° 之间看字母 W → 西半球；10°N → 北半球。\n• D(0°, 0°)：0° 经线 < 20° → 东半球；0° 纬线即赤道，位于南北半球分界线上。",
+          ans: "A 东/南；B 西/北；C 西/北；D 东半球、南北半球分界线上"
+        },
+        {
+          title: "母题 2 · 比例尺计算与图幅详略综合",
+          q: "在一幅比例尺为 1:250000 的浙江省局部地图上，量得甲、乙两镇图上距离为 6 cm。① 求两镇实地距离是多少千米？② 若改画在图幅相同、比例尺为 1:50000 的新地图上，新图比例尺变大还是变小？内容更详细还是更简略？",
+          detective: [
+            "① 写公式：实地距离 = 图上距离 ÷ 比例尺 = 图上距离 × 分母 = 6 cm × 250000。",
+            "② 单位换算（去 5 个零）：1500000 cm ÷ 100000 = 15 km（检查：1 cm 代表 2.5 km，6 cm 即 6 × 2.5 = 15 km，秒验算！）。",
+            "③ 比大小判详略：分母 50000 < 250000 → 新图比例尺变大 → 图幅相同时，范围变小、内容更详细。"
+          ],
+          solution: "解：\n(1) 实地距离 = 6 cm × 250000 = 1500000 cm\n    = 15000 m = 15 km。\n(2) 因为 1/50000 > 1/250000（分母越小，比例尺越大），\n    所以新图比例尺变大；图幅相同时，比例尺越大，\n    表示的实地范围越小，内容越详细。",
+          ans: "实地距离 15 km；新图比例尺变大，内容更详细"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "有同学认为：“18°W 带有字母 W，所以一定在西半球；165°E 带有字母 E，所以一定在东半球。”请判断对错，并用东西半球判定口诀纠正。",
+          hint1: "东西半球的分界线不是 0° 和 180°，而是 20°W 和 160°E！",
+          hint2: "套用“小小为东（<20°），大大为西（>160°）”：18° 与 20° 比谁小？165° 与 160° 比谁大？",
+          solution: "该说法完全错误！\n东西半球以 20°W 和 160°E 为界，按“小小为东，大大为西”判定：\n① 18°W 的经度 18° < 20°，落入 20°W–0° 区间，实际位于东半球；\n② 165°E 的经度 165° > 160°，落入 160°E–180° 区间，实际位于西半球。"
+        },
+        {
+          level: "核心变式",
+          q: "已知 A、B 两地实地距离为 12 km，在比例尺为 1:400000 的地图上，A、B 两地的图上距离应画多少厘米？",
+          hint1: "先把实地距离 12 km 化成厘米（添 5 个零），再乘以比例尺 1/400000。",
+          hint2: "12 km = 1200000 cm；图上距离 = 1200000 ÷ 400000。",
+          solution: "统一单位：12 km = 12 × 100000 cm = 1200000 cm。\n图上距离 = 实地距离 × 比例尺 = 1200000 × (1 / 400000) = 3 cm。\n（速算验证：1:400000 表示图上 1 cm 代表实地 4 km，12 ÷ 4 = 3 cm。）"
+        },
+        {
+          level: "能力提升",
+          q: "现有图幅相同的三幅地图：① 1:5000；② 图上 1 cm 代表实地距离 50 km；③ 1/500000。请将三幅地图按比例尺从大到小排序，并指出哪一幅表示的实地范围最大、内容最简略？",
+          hint1: "先把文字式 ② 化成统一的“1:分母”数字式（1 km = 100000 cm，添 5 个零），再比较分母大小！",
+          hint2: "② 50 km = 5000000 cm → 1:5000000；再比较 5000、500000、5000000 的大小。",
+          solution: "统一化成数字式比例尺：\n① 1:5000；\n② 50 km = 5000000 cm，即 1:5000000；\n③ 1:500000。\n因为分母越小比例尺越大（5000 < 500000 < 5000000），\n所以比例尺从大到小排序为：① > ③ > ②。\n图幅相同时，比例尺最小的 ② 表示的实地范围最大、内容最简略。"
+        }
+      ]
+    },
+    {
+      id: 3,
+      badge: "第 3 讲 · 太阳系全貌",
+      shortTitle: "太阳活动与八大行星",
+      title: "太阳结构（光球/色球/日冕与太阳活动）与八大行星分类特征",
+      goal: "理清太阳大气三层及对应太阳活动，掌握八大行星顺序、分类、小行星带位置与地球宜居条件",
+      painPoint: "同学们最容易把太阳大气层的**黑子、耀斑、太阳风**张冠李戴，或者误以为“黑子温度很高才发黑”“小行星带在地球和火星之间”。只要把太阳大气由内向外记成**“光黑—色耀—冕风”**（光球层黑子、色球层耀斑日珥、日冕层太阳风），再记牢**“火星与木星之间夹着小行星带”**，选择填空就能稳稳拿满分！",
+      svg: "sun_planets_map",
+      keyPoints: [
+        "**太阳大气层（由内到外）与活动**：① **光球层**（平时肉眼所见）→ **太阳黑子**（温度约 4500℃，比周围约 6000℃ 略低而显得暗；周期约 **11 年**，是太阳活动强弱的主要标志）；② **色球层** → **耀斑、日珥**（耀斑是最剧烈的太阳活动）；③ **日冕层** → **太阳风**。",
+        "**太阳活动对地球的影响**：干扰地球电离层影响**短波无线电通信**、扰乱地球磁场引发**磁暴**（指南针失灵）、在南北两极高空产生绚丽**极光**。",
+        "**八大行星与分类（距日由近及远）**：**水星、金星、地球、火星**（类地行星，体积质量较小、固体表面）｜**小行星带（位于火星与木星轨道之间！）**｜**木星、土星**（巨行星，木星体积质量最大且有大红斑，土星光环最壮观）、**天王星、海王星**（远日行星）。夜空最亮的行星是**金星**。",
+        "**公转共同特征、地球生命与月球常识**：八大行星公转具有**同向性（自西向东）、共面性、近圆性**；太阳占太阳系总质量 **99.86%**。地球有生命得益于**日地距离适中**（适宜温度与液态水）及**质量体积适中**（留住大气层）。月球本身不发光、无空气和水、表面布满陨石撞击形成的**环形山**。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 太阳大气三层结构与太阳活动影响",
+          q: "某年天文台观测到太阳黑子数量进入极大期。① 太阳黑子位于太阳大气的哪一层？为什么看起来“发黑”？② 黑子活动周期约为多少年？同时在色球层常伴随哪两种太阳活动？③ 说出太阳活动剧烈对地球的 2 条典型影响。",
+          detective: [
+            "① 套口诀“光黑—色耀—冕风”：黑子在最内层“光球层”，耀斑与日珥在中间“色球层”。",
+            "② 破除误区：黑子温度高达约 4500℃，并非不发光，只是比周围 6000℃ 的光球温度低，对比之下显得较暗！",
+            "③ 记周期与影响：太阳黑子平均活动周期约 11 年；对地球影响优先答“干扰短波无线电通信、引发磁暴、产生极光”。"
+          ],
+          solution: "解：\n(1) 太阳黑子位于光球层。黑子本身温度约 4500℃，并不真黑，\n    只是比周围约 6000℃ 的光球层温度略低，在照片和观测中显得较暗。\n(2) 太阳黑子活动周期约为 11 年；色球层常见太阳活动为耀斑和日珥。\n(3) 典型影响：干扰短波无线电通信；引发地球磁暴（影响导航与指南针）；\n    在两极地区高空出现极光（任答 2 条即可）。",
+          ans: "光球层（温度相对较低显得暗）；约 11 年，耀斑与日珥；干扰短波通信/磁暴/极光"
+        },
+        {
+          title: "母题 2 · 八大行星分类、小行星带与地球宜居条件",
+          q: "结合太阳系组成回答：① 小行星带位于哪两颗行星轨道之间？② 将水星、木星、地球、土星、天王星按“类地行星、巨行星、远日行星”分类；③ 简述地球成为目前太阳系已知唯一存在生命行星的两个核心自身条件。",
+          detective: [
+            "① 背顺口溜定位小行星带：水、金、地、火 ｜ 小行星带 ｜ 木、土、天王、海王 → 火星与木星之间！",
+            "② 对应三类行星：水金地火（类地）、木土（巨行星）、天王海王（远日行星）。",
+            "③ 归纳生命条件：水（液态水）+ 温（适宜温度）← 来自日地距离适中；气（适宜呼吸的大气层）← 来自地球质量与体积适中。"
+          ],
+          solution: "解：\n(1) 小行星带位于火星轨道与木星轨道之间。\n(2) 分类如下：\n    • 类地行星：水星、地球；\n    • 巨行星：木星、土星；\n    • 远日行星：天王星。\n(3) 地球存在生命的核心自身条件：\n    ① 日地距离适中，表面温度适宜，存在液态水；\n    ② 地球质量和体积适中，能吸引并留住适宜生物呼吸的大气层。",
+          ans: "火星与木星之间；类地(水、地)、巨(木、土)、远日(天王)；日地距离适中+质量体积适中"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "按距日由近及远依次写出太阳系八大行星的名称，并指出体积最大的行星和光环最显著的行星分别是哪一颗？",
+          hint1: "记住八字口诀：水、金、地、火、木、土、天、海。",
+          hint2: "体积最大且有“大红斑”的是第五颗行星；拥有最壮观冰尘光环的是第六颗行星。",
+          solution: "按距日由近及远依次为：水星、金星、地球、火星、木星、土星、天王星、海王星。\n体积最大的行星是木星；光环最显著的行星是土星。"
+        },
+        {
+          level: "核心变式",
+          q: "判断下列说法正误，并将错误之处改正：① 太阳黑子和耀斑都发生在色球层；② 月球本身能发出柔和的淡黄光芒；③ 航天员在月球表面可以不借助无线电直接面对面说话。",
+          hint1: "逐条核对太阳大气分层（光黑、色耀）与月球表面环境特征（无发光、无大气）。",
+          hint2: "声音传播需要介质（如空气），月球表面接近真空；月球靠反射太阳光才显得明亮。",
+          solution: "三条均错误，改正如下：\n① 错：太阳黑子发生在光球层，耀斑发生在色球层；\n② 错：月球是卫星，本身不发光，我们看到的月光是它反射的太阳光；\n③ 错：月球表面没有空气（处于真空状态），声音无法传播，航天员必须借助无线电交谈。"
+        },
+        {
+          level: "能力提升",
+          q: "太阳系八大行星绕太阳公转具有哪三大共同特征？为什么太阳能够成为整个太阳系的中心天体？",
+          hint1: "从公转“方向、轨道平面、轨道形状”三个角度概括八大行星的公转特征。",
+          hint2: "三大特征分别是同向性（自西向东）、共面性、近圆性；中心天体地位由质量占比决定（99.86%）。",
+          solution: "① 八大行星绕日公转的三大共同特征：同向性（均自西向东公转）、共面性（轨道几乎在同一平面内）、近圆性（轨道近似圆形的椭圆）。\n② 原因：太阳是一颗炽热的气体恒星，其质量占整个太阳系总质量的 99.86%，巨大的引力使八大行星及其他太阳系天体都围绕它公转。"
+        }
+      ]
+    },
+    {
+      id: 4,
+      badge: "第 4 讲 · 浩瀚星河",
+      shortTitle: "银河系与宇宙探索",
+      title: "银河系、河外星系、光年单位与人类宇宙探索历程",
+      goal: "彻底扭转“光年是时间单位”的误区，建立四级天体系统结构观，掌握北斗寻北极星与中国航天成就",
+      painPoint: "同学们学到这一节最容易踩两个概念大坑：① 看到“光**年**”里带个“年”字，下意识选成**时间单位**——大错特错！**光年是长度（距离）单位**，是光跑 1 年走过的路程！② 误以为“太阳系在银河系中心”或“银河系就是整个宇宙”——其实太阳系在银河系的**猎户座旋臂**上，银河系之外还有数以千亿计的**河外星系**！",
+      svg: "universe_hierarchy",
+      keyPoints: [
+        "**光年（l.y.）本质**：**光年是天文学中的长度（距离）单位，不是时间单位！** 1 光年指光在真空中传播 1 年走过的距离，约等于 **9.46 × 10¹² km**。看到距地球 n 光年的星光，就是它 n 年前发出的光。",
+        "**银河系与河外星系**：银河系包含 **2000 亿颗以上恒星**，直径约 **10 万光年**；正面像**漩涡**、侧面像中间厚边缘薄的**铁饼**；太阳系位于猎户座旋臂上，距银心约 **2.6 万光年**。银河系之外还有无数与它同级的**河外星系**（如仙女座星系）。",
+        "**天体系统四级层次（从小到大）**：**地月系 ⊂ 太阳系 ⊂ 银河系（与河外星系并列）⊂ 可观测宇宙**。",
+        "**星空辨向与中国航天**：国际天文学联合会划分全天为 **88 个星座**；利用大熊座中**北斗七星**勺口两星连线延长约 **5 倍**可找到小熊座的**北极星**（指示正北）；季节斗柄口诀：“**斗柄东指，天下皆春；南夏西秋北冬**”（由地球公转引起）。中国里程碑：**东方红一号、神舟载人飞船、天宫空间站、嫦娥探月、天问一号火星探测、“中国天眼”FAST**。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 光年单位辨析与星光传播时间",
+          q: "织女星距离地球约 25 光年，牛郎星距离地球约 16 光年。① “光年”是什么物理量的单位？1 光年约等于多少千米？② 今晚我们在夜空中看到的织女星光芒，大约是它什么时候发出的？③ 牛郎星和织女星属于哪一个星系？",
+          detective: [
+            "① 抓本质：光年 = 光速 × 1 年 = 距离（长度）单位，数值牢记 9.46 × 10¹² km。",
+            "② 算传播时间：光 1 年走 1 光年，走过 25 光年恰好需要 25 年，所以我们看到的是它 25 年前的样子。",
+            "③ 判所属星系：银河系直径约 10 万光年，16 光年与 25 光年远小于 10 万光年，它们都是银河系里的恒星。"
+          ],
+          solution: "解：\n(1) “光年”是长度（距离）单位，不是时间单位；\n    1 光年 ≈ 9.46 × 10¹² km。\n(2) 光走过 25 光年的距离需要 25 年，\n    因此今晚看到的织女星光芒大约是它 25 年前发出的。\n(3) 牛郎星与织女星都属于银河系。",
+          ans: "长度（距离）单位，约 9.46×10¹² km；约 25 年前；银河系"
+        },
+        {
+          title: "母题 2 · 天体系统层次与北斗寻北极星",
+          q: "① 请用“⊂”将“太阳系、银河系、地月系、可观测宇宙”按从小到大的顺序连接，并说明仙女座星系与银河系是什么关系？② 野外夜晚迷路时，如何借助北斗七星快速找到北极星来辨别正北方向？",
+          detective: [
+            "① 画同心圆排层次：最小是地球+月球（地月系），往外依次太阳系 → 银河系 → 可观测宇宙。",
+            "② 防陷阱：仙女座星系是距离我们最近的河外星系之一，与银河系同级并列，绝不能写进银河系里面！",
+            "③ 记找北极星步骤：先认大熊座的“勺子”北斗七星，把勺口两星向勺口外延伸约 5 倍距离，遇到较亮的星就是小熊座的北极星。"
+          ],
+          solution: "解：\n(1) 天体系统从小到大：地月系 ⊂ 太阳系 ⊂ 银河系 ⊂ 可观测宇宙。\n    仙女座星系属于河外星系，与银河系是同级并列关系，\n    共同包含在可观测宇宙之中。\n(2) 辨向方法：找到大熊座中的北斗七星，将勺口两颗星的连线\n    向勺口外侧延长约 5 倍距离，即可找到位于小熊座的北极星；\n    面向北极星所指的方向即为正北方向。",
+          ans: "地月系⊂太阳系⊂银河系⊂可观测宇宙；并列关系；北斗勺口延长约5倍找北极星"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "判断下列说法是否正确，并说明理由：“太阳系位于银河系的正中心，而且银河系就是整个宇宙。”",
+          hint1: "这句话藏着两处高频错误：太阳系在银河系的位置，以及银河系和宇宙的关系。",
+          hint2: "回忆两个数据：太阳系距银心约 2.6 万光年（猎户座旋臂）；银河系外还有千亿计河外星系。",
+          solution: "错误！有两处明显错误：\n① 太阳系并不在银河系中心，而是位于猎户座旋臂上，距离银河系中心约 2.6 万光年；\n② 银河系只是可观测宇宙中千亿个星系之一，银河系之外还有大量河外星系，不能把银河系等同于整个宇宙。"
+        },
+        {
+          level: "核心变式",
+          q: "银河系直径约 10 万光年。① 一束光沿直径从银河系一端直线传到另一端，大约需要多少万年？② 若 1 光年按 9.46 × 10¹² km 估算，距地球 4 光年的恒星大约距离地球多少千米？（结果用科学记数法表示，保留 2 位小数）",
+          hint1: "光在真空中每 1 年走 1 光年，所以走过 10 万光年正好需要 10 万年！",
+          hint2: "4 × 9.46 × 10¹² = 37.84 × 10¹²，再把 37.84 写成 3.784 × 10¹ 并与 10¹² 合并指数。",
+          solution: "① 因为光每年行进 1 光年，沿直径走完 10 万光年大约需要 10 万年。\n② 距离 = 4 × 9.46 × 10¹² km\n        = 37.84 × 10¹² km\n        = 3.784 × 10¹³ km ≈ 3.78 × 10¹³ km。"
+        },
+        {
+          level: "能力提升",
+          q: "我国古人总结了“斗柄东指，天下皆春；斗柄南指，天下皆夏；斗柄西指，天下皆秋；斗柄北指，天下皆冬”的规律。① 造成不同季节傍晚斗柄朝向不同的主要原因是什么？② 列举两项中国在探月、火星探测或深空观测领域的重大工程名称。",
+          hint1: "四季更替、不同季节同一时刻看到的星空朝向变化，是由地球哪种运动引起的？",
+          hint2: "结合本节知识回忆：地球公转；中国航天代表工程有嫦娥、天问一号、天宫、神舟、FAST“中国天眼”等。",
+          solution: "① 主要原因是地球围绕太阳的公转运动。\n② 中国重大航天/深空观测工程（任答两项即可）：嫦娥探月工程、天问一号火星探测任务、天宫空间站、神舟载人飞船、“中国天眼”FAST 500 米口径球面射电望远镜。"
+        }
+      ]
+    }
+  ],
+  quiz: [
+    {
+      num: 1,
+      lesson: 1,
+      q: "关于地球仪上的经线和纬线，下列说法完全正确的是？",
+      options: [
+        "所有纬线长度都相等，且指示南北方向",
+        "所有经线都是等长的半圆，且指示南北方向",
+        "0° 纬线又称本初子午线，是东西经的分界线",
+        "纬度自赤道向两极逐渐减小，最大为 90°"
+      ],
+      answer: 1,
+      explain: "所有经线都是等长的半圆，交于南北极点，指示南北方向（B 对）。纬线长度由赤道向两极递减且指示东西方向（A 错）；本初子午线是 0° 经线，0° 纬线是赤道（C 错）；纬度自赤道（0°）向两极逐渐增大至 90°（D 错）。"
+    },
+    {
+      num: 2,
+      lesson: 2,
+      q: "下列四个地点中，既位于东半球、又位于北半球的是？",
+      options: [
+        "(170°E, 30°N)",
+        "(25°W, 40°N)",
+        "(15°W, 20°N)",
+        "(120°E, 10°S)"
+      ],
+      answer: 2,
+      explain: "套用“小小为东，大大为西”：15°W 的经度 15° < 20° 位于东半球，20°N 位于北半球，故 C 正确！A 中 170°E > 160° 属西半球；B 中 25°W 属西半球；D 中 10°S 属南半球。"
+    },
+    {
+      num: 3,
+      lesson: 3,
+      q: "太阳大气层中，太阳黑子主要出现在哪一层？小行星带位于哪两颗行星轨道之间？",
+      options: [
+        "光球层；火星与木星之间",
+        "色球层；地球与火星之间",
+        "光球层；木星与土星之间",
+        "日冕层；火星与木星之间"
+      ],
+      answer: 0,
+      explain: "牢记“光黑—色耀—冕风”：太阳黑子出现在最内层的光球层；八大行星按距日由近及远为“水金地火｜小行星带｜木土天海”，故小行星带位于火星与木星轨道之间，选 A。"
+    },
+    {
+      num: 4,
+      lesson: 4,
+      q: "关于天体系统与宇宙尺度，下列说法正确的是？",
+      options: [
+        "光年是天文学中用来计量恒星演化时间的单位",
+        "银河系包含太阳系和仙女座星系等河外星系",
+        "太阳系位于银河系的正中心位置",
+        "天体系统从小到大依次为：地月系 ⊂ 太阳系 ⊂ 银河系 ⊂ 可观测宇宙"
+      ],
+      answer: 3,
+      explain: "天体系统四级层次为地月系 ⊂ 太阳系 ⊂ 银河系 ⊂ 可观测宇宙（D 对）。光年是距离（长度）单位（A 错）；河外星系与银河系并列（B 错）；太阳系位于猎户座旋臂上，距银心约 2.6 万光年（C 错）。"
+    }
+  ],
+  quizAdv: [
+    {
+      num: 1,
+      lesson: 1,
+      tag: "经纬网相对方向与高/中/低纬综合",
+      q: "已知点 P 位于 (65°S, 150°E)，点 Q 位于 (25°N, 170°E)。关于 P、Q 两点的纬度带及相对位置，判断完全正确的是？",
+      options: [
+        "P 属中纬度、Q 属低纬度；P 在 Q 的东南方向",
+        "P 属高纬度、Q 属中纬度；P 在 Q 的西南方向",
+        "P 属高纬度、Q 属低纬度；P 在 Q 的西南方向",
+        "P 属高纬度、Q 属低纬度；P 在 Q 的东南方向"
+      ],
+      answer: 2,
+      explain: "① 纬度带：65°S 落在 60°~90° 属高纬度，25°N 落在 0°~30° 属低纬度；② 相对方向（以 Q 为参照看 P）：南北上 65°S 在 25°N 的南方；东西上同为东经，150°E < 170°E，东经越小越偏西，故 P 在 Q 的西方。合起来 P 在 Q 的西南方向，选 C！"
+    },
+    {
+      num: 2,
+      lesson: 2,
+      tag: "20°W~160°E跨界点与比例尺换算计算",
+      q: "在一幅比例尺为 1:500000 的地图上，量得甲地 (18°W, 32°N) 与乙地之间的图上距离为 4.5 cm。关于甲地所在半球及甲、乙两地实地距离，正确的是？",
+      options: [
+        "东半球、北半球；22.5 km",
+        "西半球、北半球；22.5 km",
+        "东半球、北半球；225 km",
+        "西半球、北半球；2.25 km"
+      ],
+      answer: 0,
+      explain: "① 半球陷阱突破：18°W 的经度 18° < 20°（小小为东！），虽带 W 却位于东半球，32°N 为北半球；② 比例尺计算：实地距离 = 4.5 cm × 500000 = 2250000 cm，去掉 5 个零得 22.5 km（也可直接用 1 cm 代表 5 km × 4.5 = 22.5 km）。故选 A！"
+    },
+    {
+      num: 3,
+      lesson: 3,
+      tag: "太阳活动与类地/巨/远日行星综合辨析",
+      q: "某天文小组整理了关于太阳系特征的 4 条笔记，其中科学表述完全无误的是？",
+      options: [
+        "太阳黑子因温度高达 6000℃ 而发黑，其活动周期约为 11 年",
+        "水星、金星、地球、木星均为具有固体表面的类地行星",
+        "太阳耀斑发生在日冕层，爆发时会直接导致月球表面产生剧烈风暴",
+        "太阳质量占太阳系总质量的 99.86%，八大行星公转具有同向性、共面性和近圆性"
+      ],
+      answer: 3,
+      explain: "D 表述完全准确！避坑辨析：A 错在黑子温度约 4500℃，比周围 6000℃ 低才显得暗；B 错在木星是气态巨行星，第四颗类地行星是火星；C 错在耀斑发生在色球层，且月球没有大气层，不可能产生风暴。"
+    },
+    {
+      num: 4,
+      lesson: 4,
+      tag: "光年长度概念与天体系统包含关系",
+      q: "已知某河外星系距离地球约 250 万光年，下列关于该星系及“光年”的说法中，正确的是？",
+      options: [
+        "我们今晚用望远镜看到的它，正是它此时此刻的真实模样",
+        "该星系与银河系同级并列，光从它传播到地球需要约 250 万年",
+        "该星系包含在银河系内，250 万光年表示它已形成 250 万年",
+        "若 1 光年约 9.46 × 10¹² km，则 250 万光年属于时间长度而非空间距离"
+      ],
+      answer: 1,
+      explain: "河外星系位于银河系之外，与银河系同级并列；光走过 250 万光年的空间距离需要约 250 万年，因此 B 正确！A 错（看到的是它 250 万年前的模样）；C 错（不包含在银河系内，光年不是年龄）；D 错（光年是空间距离/长度单位）。"
+    }
+  ]
+};
+
+const SVGS = {
+  earth_grid_guide: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="地球经纬线特征与递增规律示意图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <text x="20" y="22" font-size="11.5" fill="#377f63" font-weight="800">地球形状数据与经纬网判读口诀（东增东经 · 北增北纬）</text>
+    <!-- Left Earth Globe -->
+    <circle cx="104" cy="102" r="58" fill="#f2f8fc" stroke="#5593b8" stroke-width="2"/>
+    <ellipse cx="104" cy="102" rx="58" ry="15" fill="none" stroke="#d97288" stroke-width="2"/>
+    <ellipse cx="104" cy="76" rx="51" ry="11" fill="none" stroke="#d97288" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <ellipse cx="104" cy="128" rx="51" ry="11" fill="none" stroke="#d97288" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <path d="M 104 44 L 104 160" stroke="#4a9d7c" stroke-width="1.8"/>
+    <path d="M 104 44 Q 68 102 104 160" fill="none" stroke="#4a9d7c" stroke-width="1.3"/>
+    <path d="M 104 44 Q 140 102 104 160" fill="none" stroke="#4a9d7c" stroke-width="1.3"/>
+    <text x="104" y="39" font-size="10" fill="#2c262d" text-anchor="middle" font-weight="800">北极 N (90°N)</text>
+    <text x="104" y="174" font-size="10" fill="#2c262d" text-anchor="middle" font-weight="800">南极 S (90°S)</text>
+    <text x="167" y="106" font-size="9.5" fill="#be566d" font-weight="800">赤道 0°</text>
+    <text x="22" y="106" font-size="9" fill="#377f63" font-weight="700">经线</text>
+
+    <!-- Middle Comparison Box -->
+    <rect x="212" y="34" width="166" height="136" rx="10" fill="#f0f9f5" stroke="#cdeae0"/>
+    <text x="295" y="54" font-size="11" fill="#377f63" text-anchor="middle" font-weight="800">经线 vs 纬线 核心对比</text>
+    <text x="224" y="75" font-size="10" fill="#be566d" font-weight="700">● 纬线：圆圈 · 指示东西</text>
+    <text x="234" y="90" font-size="9.5" fill="#5f5563">赤道最长，向两极递减</text>
+    <text x="224" y="110" font-size="10" fill="#377f63" font-weight="700">● 经线：半圆 · 指示南北</text>
+    <text x="234" y="125" font-size="9.5" fill="#5f5563">所有经线等长，交于两极</text>
+    <rect x="222" y="136" width="146" height="24" rx="6" fill="#ffffff" stroke="#cdeae0"/>
+    <text x="295" y="152" font-size="9.5" fill="#2c262d" text-anchor="middle" font-weight="700">R赤=6378km · 周长≈4万km</text>
+
+    <!-- Right Increment & Bands -->
+    <rect x="390" y="34" width="152" height="136" rx="10" fill="#f5f3fb" stroke="#e3ddf4"/>
+    <text x="466" y="54" font-size="11" fill="#6b5cae" text-anchor="middle" font-weight="800">递增口诀 &amp; 纬度带</text>
+    <text x="466" y="75" font-size="10" fill="#2c262d" text-anchor="middle" font-weight="700">↑ 向北增大 → 北纬 (N)</text>
+    <text x="466" y="92" font-size="10" fill="#2c262d" text-anchor="middle" font-weight="700">→ 向东增大 → 东经 (E)</text>
+    <line x1="404" y1="103" x2="528" y2="103" stroke="#e3ddf4" stroke-width="1.2"/>
+    <text x="466" y="120" font-size="9.8" fill="#377f63" text-anchor="middle" font-weight="700">低纬度：0° ~ 30°</text>
+    <text x="466" y="137" font-size="9.8" fill="#3a6e8f" text-anchor="middle" font-weight="700">中纬度：30° ~ 60°</text>
+    <text x="466" y="154" font-size="9.8" fill="#be566d" text-anchor="middle" font-weight="700">高纬度：60° ~ 90°</text>
+  </svg>`,
+
+  hemisphere_scale: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="20°W与160°E东西半球数轴陷阱区及比例尺对比图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <text x="20" y="21" font-size="11.5" fill="#be566d" font-weight="800">① 东西半球数轴（20°W ~ 160°E 为东半球；红框为 2 大必考陷阱区！）</text>
+    <!-- Ruler base: 180W (24) to 180E (536), width=512 => 1.4222 px per deg; 0° is at 280 -->
+    <!-- West: 180W..20W (24..251.5) -->
+    <rect x="24" y="32" width="227.5" height="28" rx="4" fill="#f5f3fb" stroke="#8879c4" stroke-width="1.2"/>
+    <text x="137" y="50" font-size="10.5" fill="#6b5cae" text-anchor="middle" font-weight="800">西半球（180° ~ 20°W）</text>
+    <!-- Trap 1: 20W..0 (251.5..280) -->
+    <rect x="251.5" y="32" width="28.5" height="28" fill="#fcf1f4" stroke="#d97288" stroke-width="1.8"/>
+    <!-- East main: 0..160E (280..507.5) -->
+    <rect x="280" y="32" width="227.5" height="28" fill="#f0f9f5" stroke="#4a9d7c" stroke-width="1.2"/>
+    <text x="394" y="50" font-size="10.5" fill="#377f63" text-anchor="middle" font-weight="800">东半球（0° ~ 160°E）</text>
+    <!-- Trap 2: 160E..180E (507.5..536) -->
+    <rect x="507.5" y="32" width="28.5" height="28" rx="2" fill="#fcf1f4" stroke="#d97288" stroke-width="1.8"/>
+
+    <!-- Axis ticks -->
+    <text x="24" y="73" font-size="9.5" fill="#5f5563" font-weight="700">180°</text>
+    <text x="248" y="73" font-size="9.5" fill="#be566d" text-anchor="middle" font-weight="800">20°W</text>
+    <text x="280" y="73" font-size="9.5" fill="#2c262d" text-anchor="middle" font-weight="700">0°</text>
+    <text x="506" y="73" font-size="9.5" fill="#be566d" text-anchor="middle" font-weight="800">160°E</text>
+    <text x="536" y="73" font-size="9.5" fill="#5f5563" text-anchor="end" font-weight="700">180°</text>
+    <text x="266" y="88" font-size="9.2" fill="#be566d" text-anchor="middle" font-weight="700">⚠ 陷阱1：15°W在东半球</text>
+    <text x="478" y="88" font-size="9.2" fill="#be566d" text-anchor="middle" font-weight="700">⚠ 陷阱2：170°E在西半球</text>
+
+    <!-- Bottom: Map scale -->
+    <rect x="20" y="100" width="252" height="72" rx="10" fill="#f2f8fc" stroke="#d5e7f2"/>
+    <text x="146" y="120" font-size="11" fill="#3a6e8f" text-anchor="middle" font-weight="800">② 比例尺公式与单位换算</text>
+    <text x="146" y="140" font-size="10.5" fill="#2c262d" text-anchor="middle" font-weight="700">比例尺 = 图上距离 / 实地距离</text>
+    <text x="146" y="159" font-size="10" fill="#377f63" text-anchor="middle" font-weight="800">1 km = 100,000 cm（添/去 5 个零！）</text>
+
+    <rect x="284" y="100" width="256" height="72" rx="10" fill="#fdf9f0" stroke="#f3e4c6"/>
+    <text x="412" y="120" font-size="11" fill="#9c6222" text-anchor="middle" font-weight="800">③ 同图幅比例尺大小与详略</text>
+    <text x="412" y="140" font-size="10" fill="#377f63" text-anchor="middle" font-weight="700">分母小 → 比例尺大 → 范围小 → 内容详</text>
+    <text x="412" y="159" font-size="10" fill="#6b5cae" text-anchor="middle" font-weight="700">分母大 → 比例尺小 → 范围大 → 内容略</text>
+  </svg>`,
+
+  sun_planets_map: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="太阳大气三层结构与太阳系八大行星顺序图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <!-- Left: Sun layers -->
+    <rect x="14" y="12" width="194" height="160" rx="11" fill="#fdf9f0" stroke="#f3e4c6"/>
+    <text x="111" y="30" font-size="11" fill="#9c6222" text-anchor="middle" font-weight="800">太阳大气三层（由内到外）</text>
+    <circle cx="80" cy="96" r="50" fill="#fff3d6" stroke="#c9863c" stroke-width="1.2" stroke-dasharray="4,2"/>
+    <circle cx="80" cy="96" r="35" fill="#fde3e8" stroke="#d97288" stroke-width="1.5"/>
+    <circle cx="80" cy="96" r="21" fill="#f7c868" stroke="#c9863c" stroke-width="1.5"/>
+    <circle cx="74" cy="92" r="2.6" fill="#2c262d"/>
+    <text x="134" y="64" font-size="9.5" fill="#9c6222" font-weight="800">日冕层</text>
+    <text x="134" y="76" font-size="8.8" fill="#5f5563">太阳风</text>
+    <text x="134" y="96" font-size="9.5" fill="#be566d" font-weight="800">色球层</text>
+    <text x="134" y="108" font-size="8.8" fill="#5f5563">耀斑·日珥</text>
+    <text x="134" y="128" font-size="9.5" fill="#c9863c" font-weight="800">光球层</text>
+    <text x="134" y="140" font-size="8.8" fill="#5f5563">黑子(11年)</text>
+    <text x="111" y="162" font-size="9.2" fill="#9c6222" text-anchor="middle" font-weight="700">口诀：光黑 — 色耀 — 冕风</text>
+
+    <!-- Right: 8 Planets -->
+    <rect x="218" y="12" width="328" height="160" rx="11" fill="#f2f8fc" stroke="#d5e7f2"/>
+    <text x="382" y="30" font-size="11" fill="#3a6e8f" text-anchor="middle" font-weight="800">太阳系八大行星（距日由近及远 · 太阳占总质量 99.86%）</text>
+    <!-- Bracket groups -->
+    <rect x="228" y="40" width="128" height="20" rx="5" fill="#f0f9f5" stroke="#cdeae0"/>
+    <text x="292" y="54" font-size="9.2" fill="#377f63" text-anchor="middle" font-weight="700">类地行星（固体）</text>
+    <rect x="382" y="40" width="76" height="20" rx="5" fill="#fcf1f4" stroke="#f3d6de"/>
+    <text x="420" y="54" font-size="9.2" fill="#be566d" text-anchor="middle" font-weight="700">巨行星</text>
+    <rect x="464" y="40" width="74" height="20" rx="5" fill="#f5f3fb" stroke="#e3ddf4"/>
+    <text x="501" y="54" font-size="9.2" fill="#6b5cae" text-anchor="middle" font-weight="700">远日行星</text>
+
+    <!-- Planet dots -->
+    <line x1="236" y1="96" x2="532" y2="96" stroke="#c8dbe8" stroke-width="1.5"/>
+    <circle cx="244" cy="96" r="5" fill="#938896"/><text x="244" y="118" font-size="9.5" fill="#2c262d" text-anchor="middle" font-weight="700">水</text>
+    <circle cx="274" cy="96" r="7" fill="#c9863c"/><text x="274" y="118" font-size="9.5" fill="#2c262d" text-anchor="middle" font-weight="700">金</text>
+    <circle cx="306" cy="96" r="7.5" fill="#4a9d7c"/><text x="306" y="118" font-size="9.5" fill="#377f63" text-anchor="middle" font-weight="800">地</text>
+    <circle cx="338" cy="96" r="6" fill="#d97288"/><text x="338" y="118" font-size="9.5" fill="#2c262d" text-anchor="middle" font-weight="700">火</text>
+
+    <!-- Asteroid belt -->
+    <line x1="368" y1="68" x2="368" y2="124" stroke="#c9863c" stroke-width="2" stroke-dasharray="3,3"/>
+    <text x="368" y="136" font-size="8.6" fill="#9c6222" text-anchor="middle" font-weight="800">小行星带</text>
+
+    <circle cx="400" cy="96" r="14" fill="#d9a06c"/><text x="400" y="122" font-size="9.5" fill="#be566d" text-anchor="middle" font-weight="800">木(最大)</text>
+    <ellipse cx="442" cy="96" rx="18" ry="5" fill="none" stroke="#c9863c" stroke-width="1.6"/>
+    <circle cx="442" cy="96" r="10.5" fill="#e2c288"/><text x="442" y="122" font-size="9.5" fill="#9c6222" text-anchor="middle" font-weight="800">土(光环)</text>
+    <circle cx="484" cy="96" r="8.5" fill="#5593b8"/><text x="484" y="118" font-size="9.5" fill="#2c262d" text-anchor="middle" font-weight="700">天王</text>
+    <circle cx="520" cy="96" r="8.5" fill="#8879c4"/><text x="520" y="118" font-size="9.5" fill="#2c262d" text-anchor="middle" font-weight="700">海王</text>
+
+    <rect x="230" y="144" width="304" height="20" rx="5" fill="#ffffff" stroke="#d5e7f2"/>
+    <text x="382" y="158" font-size="9.5" fill="#3a6e8f" text-anchor="middle" font-weight="700">公转共性：同向性（自西向东）· 共面性 · 近圆性</text>
+  </svg>`,
+
+  universe_hierarchy: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="天体系统四级层次与光年距离概念示意图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <!-- Left: Hierarchy nested boxes -->
+    <rect x="14" y="12" width="308" height="160" rx="12" fill="#f5f3fb" stroke="#8879c4" stroke-width="1.6"/>
+    <text x="26" y="30" font-size="11" fill="#6b5cae" font-weight="800">可观测宇宙（最高层次）</text>
+
+    <rect x="24" y="38" width="194" height="124" rx="10" fill="#f2f8fc" stroke="#5593b8" stroke-width="1.5"/>
+    <text x="34" y="55" font-size="10.5" fill="#3a6e8f" font-weight="800">银河系（直径≈10万光年）</text>
+
+    <rect x="226" y="38" width="88" height="124" rx="10" fill="#fcf1f4" stroke="#d97288" stroke-width="1.4" stroke-dasharray="4,2"/>
+    <text x="270" y="88" font-size="10" fill="#be566d" text-anchor="middle" font-weight="800">河外星系</text>
+    <text x="270" y="105" font-size="9" fill="#5f5563" text-anchor="middle">如仙女座星系</text>
+    <text x="270" y="122" font-size="9" fill="#be566d" text-anchor="middle" font-weight="700">(与银河系并列)</text>
+
+    <rect x="34" y="64" width="174" height="88" rx="9" fill="#f0f9f5" stroke="#4a9d7c" stroke-width="1.5"/>
+    <text x="44" y="81" font-size="10" fill="#377f63" font-weight="800">太阳系（距银心≈2.6万光年）</text>
+
+    <rect x="48" y="92" width="146" height="48" rx="8" fill="#ffffff" stroke="#c9863c" stroke-width="1.5"/>
+    <text x="121" y="113" font-size="10.5" fill="#9c6222" text-anchor="middle" font-weight="800">地月系（地球 + 月球）</text>
+    <text x="121" y="130" font-size="9" fill="#5f5563" text-anchor="middle">地月系 ⊂ 太阳系 ⊂ 银河系</text>
+
+    <!-- Right: Light-year & China Space -->
+    <rect x="334" y="12" width="212" height="76" rx="11" fill="#fdf9f0" stroke="#f3e4c6"/>
+    <text x="440" y="31" font-size="11" fill="#9c6222" text-anchor="middle" font-weight="800">⚠ 光年（l.y.）是距离单位！</text>
+    <text x="440" y="50" font-size="10" fill="#2c262d" text-anchor="middle" font-weight="700">1 光年 ≈ 9.46 × 10¹² km</text>
+    <text x="440" y="68" font-size="9.3" fill="#be566d" text-anchor="middle" font-weight="700">光在真空中 1 年走过的路程（非时间）</text>
+
+    <rect x="334" y="96" width="212" height="76" rx="11" fill="#f0f9f5" stroke="#cdeae0"/>
+    <text x="440" y="115" font-size="10.8" fill="#377f63" text-anchor="middle" font-weight="800">星空辨向 &amp; 中国航天</text>
+    <text x="440" y="134" font-size="9.5" fill="#2c262d" text-anchor="middle">北斗勺口延 5 倍 → 小熊座北极星</text>
+    <text x="440" y="151" font-size="9.5" fill="#3a6e8f" text-anchor="middle" font-weight="700">嫦娥 · 天问 · 天宫 · 神舟 · FAST</text>
+  </svg>`
+};
+
+const ACCENTS = ['#4a9d7c', '#5593b8', '#c9863c', '#8879c4'];
+
+const STORE_KEY = 'grade7_sci_ch3_course_v1';
+let progress = { done: {}, quizBest: null, quizAdvBest: null };
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+  if (saved && typeof saved === 'object') progress = Object.assign({ done: {}, quizBest: null, quizAdvBest: null }, saved);
+} catch (e) {}
+function saveProg() { try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch (e) {} }
+
+let activeView = 'overview'; // 'overview' | 1..4 | 'quiz' | 'quiz-adv'
+let quizStates = {
+  basic: { answers: {}, submitted: false },
+  adv: { answers: {}, submitted: false }
+};
+let geoLabState = { lat: '30', ns: 'N', lon: '120', ew: 'E' };
+
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function fmt(s) {
+  return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+}
+function cleanNum(n, digits = 2) {
+  return Number(n.toFixed(digits)).toString();
+}
+function toggleSidebar(open) {
+  document.getElementById('sidebar').classList.toggle('open', open);
+  document.getElementById('backdrop').classList.toggle('show', open);
+}
+
+function goView(view, pushHash = true) {
+  activeView = view;
+  toggleSidebar(false);
+  if (pushHash) {
+    const h = view === 'overview' ? '#overview' : (view === 'quiz' ? '#quiz' : (view === 'quiz-adv' ? '#quiz-adv' : `#lesson/${view}`));
+    if (location.hash !== h) history.pushState(null, '', h);
+  }
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function syncHash() {
+  const h = location.hash || '';
+  if (h === '#quiz') activeView = 'quiz';
+  else if (h === '#quiz-adv') activeView = 'quiz-adv';
+  else if (h.startsWith('#lesson/')) {
+    const n = Number(h.slice(8));
+    activeView = COURSE.lessons.some(l => l.id === n) ? n : 'overview';
+  } else {
+    activeView = 'overview';
+  }
+  renderAll();
+}
+window.addEventListener('hashchange', syncHash);
+
+function totalPractices() {
+  return COURSE.lessons.reduce((a, l) => a + l.practices.length, 0);
+}
+function donePracticesInLesson(lessonId) {
+  const l = COURSE.lessons.find(x => x.id === lessonId);
+  if (!l) return 0;
+  return l.practices.filter((_, i) => progress.done[`L${lessonId}P${i}`]).length;
+}
+function togglePracticeDone(lessonId, pIdx) {
+  const k = `L${lessonId}P${pIdx}`;
+  if (progress.done[k]) delete progress.done[k]; else progress.done[k] = true;
+  saveProg();
+  renderSidebar();
+  const btn = document.getElementById(`chk-${k}`);
+  const card = document.getElementById(`pcard-${k}`);
+  const isDone = !!progress.done[k];
+  if (btn) {
+    btn.classList.toggle('checked', isDone);
+    btn.textContent = isDone ? '✓ 已掌握此题' : '○ 标记已掌握';
+  }
+  if (card) card.classList.toggle('done', isDone);
+}
+
+function toggleHint(id, btn) {
+  const panel = document.getElementById(id);
+  if (!panel) return;
+  const open = panel.classList.toggle('open');
+  btn.classList.toggle('active', open);
+}
+
+function toggleTransCard(el) {
+  el.classList.toggle('open');
+  const cta = el.querySelector('.trans-cta');
+  if (cta) cta.textContent = el.classList.contains('open') ? '点击收起答案' : '先自己默背，点击核对 →';
+}
+
+/* Interactive Latitude/Longitude & Hemisphere Classifier Lab */
+function setGeoDir(axis, dir) {
+  geoLabState[axis] = dir;
+  renderGeoLab();
+}
+function applyGeoPreset(lat, ns, lon, ew) {
+  geoLabState = { lat: String(lat), ns, lon: String(lon), ew };
+  renderGeoLab();
+}
+function onGeoInput(field, val) {
+  geoLabState[field] = val;
+  updateGeoLabOutput();
+}
+function analyzeGeo(latVal, ns, lonVal, ew) {
+  let nsHemi = '', nsDetail = '';
+  if (latVal === 0) {
+    nsHemi = '南北半球分界线（赤道）';
+    nsDetail = '0° 纬线即赤道，既不属于北半球也不属于南半球';
+  } else if (ns === 'N') {
+    nsHemi = '北半球';
+    nsDetail = `北纬 ${cleanNum(latVal)}°N 位于赤道以北`;
+  } else {
+    nsHemi = '南半球';
+    nsDetail = `南纬 ${cleanNum(latVal)}°S 位于赤道以南`;
+  }
+
+  let ewHemi = '', ewClass = '', trapZone = '', ewRule = '';
+  const is20W = (lonVal === 20 && ew === 'W');
+  const is160E = (lonVal === 160 && ew === 'E');
+  if (is20W || is160E) {
+    ewHemi = '东西半球分界线';
+    ewClass = '';
+    ewRule = `${is20W ? '20°W' : '160°E'} 正好落在东西半球分界经线圈上，既不属于东半球也不属于西半球。`;
+  } else if (lonVal < 20) {
+    ewHemi = '东半球';
+    ewClass = 'east';
+    if (lonVal === 0) {
+      ewRule = '0°（本初子午线）经度 < 20°，按“小小为东”位于东半球！';
+    } else if (ew === 'W') {
+      trapZone = '20W-0';
+      ewClass = 'trap-hit';
+      ewRule = `⚠️ 落入 20°W–0° 陷阱区！${cleanNum(lonVal)}°W 虽带字母 W，但经度 ${cleanNum(lonVal)}° < 20°（“小小为东”），实际位于东半球！`;
+    } else {
+      ewRule = `${cleanNum(lonVal)}°E 经度 < 20°，按“小小为东”位于东半球。`;
+    }
+  } else if (lonVal > 160) {
+    ewHemi = '西半球';
+    ewClass = 'west';
+    if (lonVal === 180) {
+      ewRule = '180° 经线经度 > 160°，按“大大为西”位于西半球！';
+    } else if (ew === 'E') {
+      trapZone = '160E-180';
+      ewClass = 'trap-hit';
+      ewRule = `⚠️ 落入 160°E–180° 陷阱区！${cleanNum(lonVal)}°E 虽带字母 E，但经度 ${cleanNum(lonVal)}° > 160°（“大大为西”），实际位于西半球！`;
+    } else {
+      ewRule = `${cleanNum(lonVal)}°W 经度 > 160°，按“大大为西”位于西半球。`;
+    }
+  } else {
+    if (ew === 'E') {
+      ewHemi = '东半球';
+      ewClass = 'east';
+      ewRule = `${cleanNum(lonVal)}°E 介于 20°~160° 之间，直接看字母 E → 东半球。`;
+    } else {
+      ewHemi = '西半球';
+      ewClass = 'west';
+      ewRule = `${cleanNum(lonVal)}°W 介于 20°~160° 之间，直接看字母 W → 西半球。`;
+    }
+  }
+
+  let latBand = '', latBandTip = '';
+  if (latVal < 30) {
+    latBand = '低纬度（0°~30°）';
+    latBandTip = `${cleanNum(latVal)}° < 30°，属于低纬度地区`;
+  } else if (latVal === 30) {
+    latBand = '低纬与中纬分界线（30°）';
+    latBandTip = '30° 纬线正好位于低纬度（0°~30°）与中纬度（30°~60°）的分界线上';
+  } else if (latVal < 60) {
+    latBand = '中纬度（30°~60°）';
+    latBandTip = `30° < ${cleanNum(latVal)}° < 60°，属于中纬度地区`;
+  } else if (latVal === 60) {
+    latBand = '中纬与高纬分界线（60°）';
+    latBandTip = '60° 纬线正好位于中纬度（30°~60°）与高纬度（60°~90°）的分界线上';
+  } else {
+    latBand = '高纬度（60°~90°）';
+    latBandTip = `60° < ${cleanNum(latVal)}° ≤ 90°，属于高纬度地区`;
+  }
+
+  const latText = latVal === 0 ? '0°' : `${cleanNum(latVal)}°${ns}`;
+  const lonText = (lonVal === 0 || lonVal === 180) ? `${cleanNum(lonVal)}°` : `${cleanNum(lonVal)}°${ew}`;
+  const signedLon = lonVal === 0 ? 0 : (lonVal === 180 ? (ew === 'W' ? -180 : 180) : (ew === 'W' ? -lonVal : lonVal));
+
+  return { latText, lonText, nsHemi, nsDetail, ewHemi, ewClass, trapZone, ewRule, latBand, latBandTip, signedLon };
+}
+
+function buildGeoRulerSvg(signedLon, lonText, trapZone) {
+  // Map -180..+180 to x = 20..540 (width 520)
+  const toX = d => (20 + ((d + 180) / 360) * 520).toFixed(1);
+  const x20W = toX(-20);
+  const x0 = toX(0);
+  const x160E = toX(160);
+  const xPin = toX(signedLon);
+  return `<svg viewBox="0 0 560 76" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="经度在东西半球数轴上的实时落点">
+    <rect x="20" y="26" width="${(Number(x20W) - 20).toFixed(1)}" height="22" rx="4" fill="#f5f3fb" stroke="#8879c4"/>
+    <rect x="${x20W}" y="26" width="${(Number(x0) - Number(x20W)).toFixed(1)}" height="22" fill="${trapZone === '20W-0' ? '#f8cfd8' : '#fcf1f4'}" stroke="#d97288" stroke-width="${trapZone === '20W-0' ? '2.2' : '1.4'}"/>
+    <rect x="${x0}" y="26" width="${(Number(x160E) - Number(x0)).toFixed(1)}" height="22" fill="#f0f9f5" stroke="#4a9d7c"/>
+    <rect x="${x160E}" y="26" width="${(540 - Number(x160E)).toFixed(1)}" height="22" rx="2" fill="${trapZone === '160E-180' ? '#f8cfd8' : '#fcf1f4'}" stroke="#d97288" stroke-width="${trapZone === '160E-180' ? '2.2' : '1.4'}"/>
+    <text x="135" y="41" font-size="9.5" fill="#6b5cae" text-anchor="middle" font-weight="700">西半球</text>
+    <text x="395" y="41" font-size="9.5" fill="#377f63" text-anchor="middle" font-weight="700">东半球</text>
+    <text x="20" y="63" font-size="9" fill="#5f5563" font-weight="700">180°</text>
+    <text x="${x20W}" y="63" font-size="9" fill="#be566d" text-anchor="middle" font-weight="800">20°W</text>
+    <text x="${x0}" y="63" font-size="9" fill="#2c262d" text-anchor="middle" font-weight="700">0°</text>
+    <text x="${x160E}" y="63" font-size="9" fill="#be566d" text-anchor="middle" font-weight="800">160°E</text>
+    <text x="540" y="63" font-size="9" fill="#5f5563" text-anchor="end" font-weight="700">180°</text>
+    <line x1="${xPin}" y1="15" x2="${xPin}" y2="50" stroke="#2c262d" stroke-width="2"/>
+    <circle cx="${xPin}" cy="37" r="5" fill="${trapZone ? '#d97288' : '#4a9d7c'}" stroke="#ffffff" stroke-width="1.6"/>
+    <text x="${Math.min(510, Math.max(50, Number(xPin))).toFixed(1)}" y="12" font-size="9.5" fill="#2c262d" text-anchor="middle" font-weight="800">当前：${esc(lonText)}</text>
+  </svg>`;
+}
+
+function computeGeoLabHtml() {
+  const latVal = parseFloat(geoLabState.lat);
+  const lonVal = parseFloat(geoLabState.lon);
+  if (!Number.isFinite(latVal) || latVal < 0 || latVal > 90) {
+    return `<div>请输入有效的纬度数值：<strong>0° ~ 90°</strong> 之间（例如 30）。</div>`;
+  }
+  if (!Number.isFinite(lonVal) || lonVal < 0 || lonVal > 180) {
+    return `<div>请输入有效的经度数值：<strong>0° ~ 180°</strong> 之间（例如 120）。</div>`;
+  }
+  const r = analyzeGeo(latVal, geoLabState.ns, lonVal, geoLabState.ew);
+  return `
+    <div style="font-size:0.9rem;font-weight:700;color:var(--text);">📍 当前坐标：<span style="font-family:var(--mono);color:var(--mint-deep);">(${esc(r.latText)}, ${esc(r.lonText)})</span></div>
+    <div class="lab-grid">
+      <div class="lab-metric">
+        <div class="lab-metric-k">南北半球判定（赤道 0° 为界）</div>
+        <div class="lab-metric-v">${esc(r.nsHemi)}</div>
+        <div style="font-size:0.78rem;color:var(--text-sub);margin-top:2px;">${esc(r.nsDetail)}</div>
+      </div>
+      <div class="lab-metric ${r.ewClass}">
+        <div class="lab-metric-k">东西半球判定（20°W / 160°E 为界）</div>
+        <div class="lab-metric-v">${esc(r.ewHemi)}</div>
+        <div style="font-size:0.78rem;color:var(--text-sub);margin-top:2px;">${esc(r.trapZone ? '已触发跨界陷阱提醒' : '按 20°W–160°E 经线圈判定')}</div>
+      </div>
+      <div class="lab-metric">
+        <div class="lab-metric-k">低 / 中 / 高纬度带</div>
+        <div class="lab-metric-v">${esc(r.latBand)}</div>
+        <div style="font-size:0.78rem;color:var(--text-sub);margin-top:2px;">${esc(r.latBandTip)}</div>
+      </div>
+    </div>
+    ${r.trapZone
+      ? `<div class="lab-trap-alert">${esc(r.ewRule)}</div>`
+      : `<div style="font-size:0.85rem;color:var(--text-sub);"><strong>口诀推理：</strong>${esc(r.ewRule)}</div>`}
+    <div class="lab-ruler-wrap">${buildGeoRulerSvg(r.signedLon, r.lonText, r.trapZone)}</div>
+  `;
+}
+
+function updateGeoLabOutput() {
+  const el = document.getElementById('geoLabSteps');
+  if (el) el.innerHTML = computeGeoLabHtml();
+}
+
+function renderGeoLab() {
+  const box = document.getElementById('geoLabBox');
+  if (!box) return;
+  box.innerHTML = `
+    <div class="lab-controls">
+      <div class="lab-group">
+        <span class="lab-label">纬度 (0~90)：</span>
+        <label class="lab-field">
+          <input type="number" step="0.5" min="0" max="90" value="${esc(geoLabState.lat)}" oninput="onGeoInput('lat', this.value)" />
+          <span class="lab-unit">°</span>
+        </label>
+        <div class="dir-toggle">
+          <button type="button" class="dir-btn ${geoLabState.ns === 'N' ? 'active' : ''}" onclick="setGeoDir('ns','N')">北纬 N</button>
+          <button type="button" class="dir-btn ${geoLabState.ns === 'S' ? 'active' : ''}" onclick="setGeoDir('ns','S')">南纬 S</button>
+        </div>
+      </div>
+      <div class="lab-group">
+        <span class="lab-label">经度 (0~180)：</span>
+        <label class="lab-field">
+          <input type="number" step="0.5" min="0" max="180" value="${esc(geoLabState.lon)}" oninput="onGeoInput('lon', this.value)" />
+          <span class="lab-unit">°</span>
+        </label>
+        <div class="dir-toggle">
+          <button type="button" class="dir-btn ${geoLabState.ew === 'E' ? 'active' : ''}" onclick="setGeoDir('ew','E')">东经 E</button>
+          <button type="button" class="dir-btn ${geoLabState.ew === 'W' ? 'active' : ''}" onclick="setGeoDir('ew','W')">西经 W</button>
+        </div>
+      </div>
+    </div>
+    <div class="lab-presets">
+      <span style="font-size:0.76rem;color:var(--text-muted);font-weight:600;">一键切换经典坐标：</span>
+      <button type="button" class="preset-chip" onclick="applyGeoPreset(30,'N',120,'E')">杭州 30°N, 120°E</button>
+      <button type="button" class="preset-chip trap" onclick="applyGeoPreset(25,'S',15,'W')">⚠ 陷阱点 15°W, 25°S</button>
+      <button type="button" class="preset-chip trap" onclick="applyGeoPreset(40,'N',170,'E')">⚠ 陷阱点 170°E, 40°N</button>
+      <button type="button" class="preset-chip" onclick="applyGeoPreset(0,'N',0,'E')">原点 0°, 0°</button>
+      <button type="button" class="preset-chip" onclick="applyGeoPreset(66.5,'N',20,'W')">分界线 20°W, 66.5°N</button>
+    </div>
+    <div class="lab-steps" id="geoLabSteps">${computeGeoLabHtml()}</div>
+  `;
+}
+
+function renderSidebar() {
+  const total = totalPractices();
+  const doneCnt = Object.keys(progress.done).filter(k => progress.done[k]).length;
+  const pct = total ? Math.round((doneCnt / total) * 100) : 0;
+  document.getElementById('sidebarProgText').textContent = `${doneCnt} / ${total}`;
+  document.getElementById('sidebarProgFill').style.width = pct + '%';
+  document.getElementById('mobileProg').textContent = `${pct}%`;
+
+  document.getElementById('sidebarNav').innerHTML = `
+    <button class="nav-btn ${activeView === 'overview' ? 'active' : ''}" onclick="goView('overview')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--mint);"></span><span class="nav-text">课程导学与经纬实验室</span></span>
+      <span class="nav-badge">导学</span>
+    </button>
+    <div class="nav-sep"></div>
+    ${COURSE.lessons.map((l, idx) => {
+      const done = donePracticesInLesson(l.id);
+      const tot = l.practices.length;
+      const color = ACCENTS[idx % ACCENTS.length];
+      return `
+        <button class="nav-btn ${activeView === l.id ? 'active' : ''}" onclick="goView(${l.id})">
+          <span class="nav-left">
+            <span class="nav-dot" style="background:${color};"></span>
+            <span class="nav-text">第${l.id}讲 · ${esc(l.shortTitle)}</span>
+          </span>
+          <span class="nav-badge ${done === tot ? 'done' : ''}">${done}/${tot}</span>
+        </button>`;
+    }).join('')}
+    <div class="nav-sep"></div>
+    <button class="nav-btn ${activeView === 'quiz' ? 'active' : ''}" onclick="goView('quiz')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--rose);"></span><span class="nav-text">综合诊断测 · 基础（${COURSE.quiz.length}题）</span></span>
+      <span class="nav-badge ${progress.quizBest === COURSE.quiz.length ? 'done' : ''}">${progress.quizBest !== null ? progress.quizBest + '/' + COURSE.quiz.length : '基础'}</span>
+    </button>
+    <button class="nav-btn ${activeView === 'quiz-adv' ? 'active' : ''}" onclick="goView('quiz-adv')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--amber);"></span><span class="nav-text">综合诊断测 · 进阶（${COURSE.quizAdv.length}题）</span></span>
+      <span class="nav-badge ${progress.quizAdvBest === COURSE.quizAdv.length ? 'done' : ''}">${progress.quizAdvBest !== null ? progress.quizAdvBest + '/' + COURSE.quizAdv.length : '进阶'}</span>
+    </button>
+    <a class="back-sci-link" href="grade7-science.html#chapter/3">← 返回浙教版科学第3章笔记</a>
+  `;
+}
+
+function renderOverview() {
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card">
+        <div class="tag-row">
+          <span class="tag tag-mint">浙教版七年级上册 · 第3章</span>
+          <span class="tag tag-rose">专治“东西半球踩坑、太阳行星混淆、光年错当时间”</span>
+          <span class="tag tag-sky">4 讲精讲 + 8 母题 + 12 巩固题 + 双诊断测</span>
+        </div>
+        <h1>${esc(COURSE.meta.title)}</h1>
+        <p class="hero-sub">${esc(COURSE.meta.subtitle)}</p>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin-top:6px;">学习建议：先玩转下方「经纬度与东西南北半球判定器」亲手测一测 15°W / 170°E 陷阱区，再用「核心口诀翻翻卡」热身，随后按第 1→4 讲阶梯突破！</p>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🧭 互动实验室：经纬度定位 &amp; 东西南北半球判定器</h2>
+          <span class="sec-badge">高亮 20°W–0° / 160°E–180° 两大陷阱区</span>
+        </div>
+        <div class="geo-lab" id="geoLabBox"></div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🎯 课前热身：宇宙与地学高频口诀「秒译翻翻卡」</h2>
+          <span class="sec-badge">点击卡片自测</span>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-sub);margin-bottom:12px;">把这 6 张最常考的数值、口诀与层次关系记熟，整章选择与填空题稳稳提速！</p>
+        <div class="trans-grid">
+          ${COURSE.translatorCards.map(c => `
+            <div class="trans-card" onclick="toggleTransCard(this)">
+              <div class="trans-cn">${esc(c.cn)}</div>
+              <div class="trans-cta">先自己默背，点击核对 →</div>
+              <div class="trans-ans">
+                <div class="trans-math">${esc(c.math)}</div>
+                <div class="trans-tip">${esc(c.tip)}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">📚 4 讲从地球到浩瀚宇宙阶梯突破课程表</h2>
+          <button class="primary-btn" style="padding:7px 15px;font-size:0.82rem;" onclick="goView(1)">从第 1 讲开始学 →</button>
+        </div>
+        <div class="lesson-grid">
+          ${COURSE.lessons.map((l, idx) => {
+            const done = donePracticesInLesson(l.id);
+            const tot = l.practices.length;
+            return `
+              <article class="lesson-tile" style="--accent:${ACCENTS[idx % ACCENTS.length]};" onclick="goView(${l.id})">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <span class="tag tag-mint">${esc(l.badge)}</span>
+                  <span class="nav-badge ${done === tot ? 'done' : ''}">巩固 ${done}/${tot}</span>
+                </div>
+                <div class="lesson-tile-title">${esc(l.title)}</div>
+                <div class="lesson-tile-goal">${esc(l.goal)}</div>
+                <div class="lesson-tile-foot">
+                  <span style="color:var(--text-muted);">2 道精讲母题 · 3 道梯度巩固</span>
+                  <span style="color:var(--mint-deep);font-weight:700;">进入学习 →</span>
+                </div>
+              </article>`;
+          }).join('')}
+        </div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🧪 综合诊断过关测（基础 + 进阶双卷）</h2>
+          <span class="sec-badge">每卷 ${COURSE.quiz.length} 题 · 精准定位薄弱讲</span>
+        </div>
+        <div class="quiz-entry-grid">
+          <article class="quiz-entry-card" style="--entry-accent:var(--mint);" onclick="goView('quiz')">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span class="tag tag-mint">基础过关测 · ${COURSE.quiz.length} 题</span>
+              <span class="nav-badge ${progress.quizBest === COURSE.quiz.length ? 'done' : ''}">${progress.quizBest !== null ? '最高 ' + progress.quizBest + '/' + COURSE.quiz.length : '未测'}</span>
+            </div>
+            <div class="lesson-tile-title">地学与天文主干概念基础自检</div>
+            <div class="lesson-tile-goal">检验 4 讲基本功是否扎实，每题对应 1 讲，交卷后自动定位薄弱讲次。</div>
+            <div class="lesson-tile-foot">
+              <span style="color:var(--text-muted);">推荐：学完 4 讲后先测基础版</span>
+              <span style="color:var(--mint-deep);font-weight:700;">开始自测 →</span>
+            </div>
+          </article>
+          <article class="quiz-entry-card" style="--entry-accent:var(--amber);" onclick="goView('quiz-adv')">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span class="tag tag-amber">进阶过关测 · ${COURSE.quizAdv.length} 题</span>
+              <span class="nav-badge ${progress.quizAdvBest === COURSE.quizAdv.length ? 'done' : ''}">${progress.quizAdvBest !== null ? '最高 ' + progress.quizAdvBest + '/' + COURSE.quizAdv.length : '未测'}</span>
+            </div>
+            <div class="lesson-tile-title">期中/期末拔高与易错综合挑战</div>
+            <div class="lesson-tile-goal">覆盖经纬网相对方向、20°W~160°E 跨界点+比例尺换算、太阳与行星辨析、光年与星系层次。</div>
+            <div class="lesson-tile-foot">
+              <span style="color:var(--text-muted);">推荐：基础满贯后冲刺高分</span>
+              <span style="color:#9c6222;font-weight:700;">挑战进阶 →</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>`;
+  renderGeoLab();
+}
+
+function renderLesson(lessonId) {
+  const l = COURSE.lessons.find(x => x.id === lessonId);
+  if (!l) { goView('overview'); return; }
+  const idx = COURSE.lessons.findIndex(x => x.id === lessonId);
+  const prev = idx > 0 ? COURSE.lessons[idx - 1] : null;
+  const next = idx < COURSE.lessons.length - 1 ? COURSE.lessons[idx + 1] : null;
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card">
+        <div class="tag-row">
+          <span class="tag tag-mint">${esc(l.badge)}</span>
+          <span class="tag tag-sky">目标：${esc(l.goal)}</span>
+        </div>
+        <h1>${esc(l.title)}</h1>
+      </section>
+
+      <div class="pain-box"><strong>🧭 老师点拨（为什么以前总容易踩坑）：</strong>${fmt(l.painPoint)}</div>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">🗺️ 思维工具图与核心要点</h2><span class="sec-badge">先看图记规律</span></div>
+        ${l.svg && SVGS[l.svg] ? `<div class="svg-frame" style="margin-bottom:14px;">${SVGS[l.svg]}</div>` : ''}
+        <ul class="kp-list">
+          ${l.keyPoints.map(k => `<li>${fmt(k)}</li>`).join('')}
+        </ul>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">🔍 详细母题精讲（跟着“思路侦探”一步步避坑）</h2><span class="sec-badge">共 ${l.examples.length} 道母题</span></div>
+        ${l.examples.map(ex => `
+          <div class="ex-card">
+            <div class="ex-title">${esc(ex.title)}</div>
+            <div class="ex-q">【题目】${esc(ex.q)}</div>
+            <div class="detective-box">
+              <div class="detective-head">🕵️ 思路侦探三步拆解（怎么想到这样答的？）</div>
+              <ul class="detective-list">
+                ${ex.detective.map(d => `<li>${esc(d)}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="sol-box"><strong>【规范解答】</strong>\n${esc(ex.solution)}<div class="sol-ans">✅ 最终答案：${esc(ex.ans)}</div></div>
+          </div>
+        `).join('')}
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">✏️ 从易到难巩固训练（先思考，卡壳再逐级点提示！）</h2><span class="sec-badge">共 ${l.practices.length} 题</span></div>
+        ${l.practices.map((p, pi) => {
+          const k = `L${l.id}P${pi}`;
+          const isDone = !!progress.done[k];
+          return `
+            <div class="prac-card ${isDone ? 'done' : ''}" id="pcard-${k}">
+              <div class="prac-top">
+                <span class="tag tag-amber">巩固 ${pi + 1} · ${esc(p.level)}</span>
+                <button type="button" class="done-chk ${isDone ? 'checked' : ''}" id="chk-${k}" onclick="togglePracticeDone(${l.id}, ${pi})">${isDone ? '✓ 已掌握此题' : '○ 标记已掌握'}</button>
+              </div>
+              <div class="prac-q">${esc(p.q)}</div>
+              <div class="hint-bar">
+                <button type="button" class="hint-btn" onclick="toggleHint('h1-${k}', this)">💡 提示 1：帮我找切入点</button>
+                <button type="button" class="hint-btn" onclick="toggleHint('h2-${k}', this)">🧩 提示 2：关键步骤拆解</button>
+                <button type="button" class="hint-btn btn-sol" onclick="toggleHint('h3-${k}', this)">✅ 查看完整解答</button>
+              </div>
+              <div class="hint-panel hp-1" id="h1-${k}"><strong>思路提示：</strong>${esc(p.hint1)}</div>
+              <div class="hint-panel hp-2" id="h2-${k}"><strong>步骤提示：</strong>${esc(p.hint2)}</div>
+              <div class="hint-panel hp-3" id="h3-${k}"><strong>完整解答：</strong>\n${esc(p.solution)}</div>
+            </div>`;
+        }).join('')}
+      </section>
+
+      <div class="pager">
+        <button class="pager-btn prev" onclick="goView(${prev ? prev.id : "'overview'"})">
+          <div class="pager-dir">← ${prev ? '上一讲' : '返回导学'}</div>
+          <div class="pager-name">${prev ? `第${prev.id}讲 · ${esc(prev.shortTitle)}` : '课程导学与经纬实验室'}</div>
+        </button>
+        <button class="pager-btn next" onclick="goView(${next ? next.id : "'quiz'"})">
+          <div class="pager-dir">${next ? '下一讲' : '去测一测'} →</div>
+          <div class="pager-name">${next ? `第${next.id}讲 · ${esc(next.shortTitle)}` : `综合诊断过关测（基础 ${COURSE.quiz.length} 题）`}</div>
+        </button>
+      </div>
+    </div>`;
+}
+
+function getQuizConfig(mode) {
+  if (mode === 'adv') {
+    return {
+      mode: 'adv',
+      items: COURSE.quizAdv,
+      bestKey: 'quizAdvBest',
+      title: '广袤浩瀚的宇宙 · 进阶综合诊断过关测',
+      sub: '聚焦浙教版七上期中/期末高频拔高与易错综合题，每题对应 1 讲核心思维，交卷后自动判分并精准定位薄弱讲次！',
+      tags: [
+        { cls: 'tag-amber', text: `${COURSE.quizAdv.length} 题进阶综合诊断` },
+        { cls: 'tag-rose', text: '经纬定向 / 跨界陷阱+比例尺 / 太阳与行星 / 光年与星系' }
+      ],
+      passMsg: '太强了！全部 4 道第 3 章进阶压轴关口一次通关，地学与天文综合题已经稳居高分段！'
+    };
+  }
+  return {
+    mode: 'basic',
+    items: COURSE.quiz,
+    bestKey: 'quizBest',
+    title: '广袤浩瀚的宇宙 · 基础综合诊断过关测',
+    sub: '检验 4 讲核心概念与读图基本功，交卷后自动定位薄弱讲次；通关后可继续挑战进阶过关测！',
+    tags: [
+      { cls: 'tag-mint', text: `${COURSE.quiz.length} 题精准诊断` },
+      { cls: 'tag-sky', text: '每题对应 1 讲核心考点' }
+    ],
+    passMsg: '太棒了！全部 4 个基础核心关口一次通关，第 3 章基本功已经稳稳拿捏！'
+  };
+}
+
+function pickQuizOpt(mode, num, oi) {
+  const st = quizStates[mode];
+  if (!st || st.submitted) return;
+  st.answers[num] = oi;
+  renderQuiz(mode);
+}
+function submitQuiz(mode) {
+  const cfg = getQuizConfig(mode);
+  const st = quizStates[mode];
+  st.submitted = true;
+  let score = 0;
+  cfg.items.forEach(q => { if (st.answers[q.num] === q.answer) score++; });
+  if (progress[cfg.bestKey] === null || score > progress[cfg.bestKey]) {
+    progress[cfg.bestKey] = score;
+    saveProg();
+    renderSidebar();
+  }
+  renderQuiz(mode);
+}
+function resetQuiz(mode) {
+  quizStates[mode] = { answers: {}, submitted: false };
+  renderQuiz(mode);
+}
+
+function renderQuiz(mode = 'basic') {
+  const cfg = getQuizConfig(mode);
+  const st = quizStates[mode];
+  const isAdv = mode === 'adv';
+  const letters = ['A', 'B', 'C', 'D'];
+  let score = 0;
+  const weakLessons = [];
+  if (st.submitted) {
+    cfg.items.forEach(q => {
+      if (st.answers[q.num] === q.answer) score++;
+      else weakLessons.push(q.lesson);
+    });
+  }
+  const bestVal = progress[cfg.bestKey];
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card ${isAdv ? 'adv-hero' : ''}">
+        <div class="tag-row">
+          ${cfg.tags.map(t => `<span class="tag ${t.cls}">${esc(t.text)}</span>`).join('')}
+          ${bestVal !== null ? `<span class="tag tag-mint">历史最高：${bestVal} / ${cfg.items.length}</span>` : ''}
+        </div>
+        <h1>${esc(cfg.title)}</h1>
+        <p class="hero-sub">${esc(cfg.sub)}</p>
+        <div class="quiz-tabs">
+          <button type="button" class="quiz-tab ${!isAdv ? 'active' : ''}" onclick="goView('quiz')">
+            <span>基础过关测（${COURSE.quiz.length}题）</span>
+            <span class="quiz-tab-badge">${progress.quizBest !== null ? progress.quizBest + '/' + COURSE.quiz.length : '未测'}</span>
+          </button>
+          <button type="button" class="quiz-tab adv ${isAdv ? 'active' : ''}" onclick="goView('quiz-adv')">
+            <span>进阶过关测（${COURSE.quizAdv.length}题）</span>
+            <span class="quiz-tab-badge">${progress.quizAdvBest !== null ? progress.quizAdvBest + '/' + COURSE.quizAdv.length : '未测'}</span>
+          </button>
+        </div>
+      </section>
+
+      ${st.submitted ? `
+      <section class="section-box" style="background:linear-gradient(120deg,#f0f9f5,#f2f8fc);border-color:var(--mint-border);">
+        <h2 style="font-size:1.35rem;color:var(--mint-deep);margin-bottom:6px;">本次${isAdv ? '进阶' : '基础'}诊断得分：${score} / ${cfg.items.length}</h2>
+        ${weakLessons.length === 0
+          ? `<p style="font-size:0.92rem;color:var(--text);">${esc(cfg.passMsg)}</p>`
+          : `<p style="font-size:0.9rem;color:var(--text-sub);margin-bottom:10px;">系统定位出需要重点回看的薄弱讲次（点击按钮直接跳回对应讲解）：</p>
+             <div style="display:flex;flex-wrap:wrap;gap:8px;">
+               ${weakLessons.map(lid => {
+                 const l = COURSE.lessons.find(x => x.id === lid);
+                 return `<button type="button" class="hint-btn active" onclick="goView(${lid})">回看第 ${lid} 讲：${esc(l.badge)} →</button>`;
+               }).join('')}
+             </div>`}
+        ${!isAdv ? `<div style="margin-top:12px;"><button type="button" class="primary-btn" style="background:var(--amber);" onclick="goView('quiz-adv')">继续挑战进阶过关测（${COURSE.quizAdv.length}题） →</button></div>` : ''}
+      </section>` : ''}
+
+      ${cfg.items.map(q => {
+        const chosen = st.answers[q.num];
+        return `
+          <div class="quiz-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="tag ${isAdv ? 'tag-amber' : 'tag-mint'}">第 ${q.num} 题 · 对应第 ${q.lesson} 讲</span>
+                ${q.tag ? `<span class="tag tag-sky">${esc(q.tag)}</span>` : ''}
+              </div>
+              ${st.submitted ? `<span class="tag ${chosen === q.answer ? 'tag-mint' : 'tag-rose'}">${chosen === q.answer ? '✓ 正确' : '✗ 需巩固'}</span>` : ''}
+            </div>
+            <div style="font-size:0.95rem;font-weight:700;color:var(--text);">${esc(q.q)}</div>
+            <div class="quiz-opts">
+              ${q.options.map((opt, oi) => {
+                let cls = '';
+                if (st.submitted) {
+                  if (oi === q.answer) cls = 'right';
+                  else if (oi === chosen) cls = 'wrong';
+                } else if (oi === chosen) {
+                  cls = 'sel';
+                }
+                return `
+                  <button type="button" class="q-opt ${cls}" ${st.submitted ? 'disabled' : ''} onclick="pickQuizOpt('${mode}', ${q.num}, ${oi})">
+                    <span class="q-key">${letters[oi]}</span>
+                    <span>${esc(opt)}</span>
+                  </button>`;
+              }).join('')}
+            </div>
+            ${st.submitted ? `<div class="hint-panel hp-3 open" style="margin-top:10px;"><strong>解析（正确答案 ${letters[q.answer]}）：</strong>${esc(q.explain)}</div>` : ''}
+          </div>`;
+      }).join('')}
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+        ${!st.submitted ? `<button type="button" class="primary-btn" onclick="submitQuiz('${mode}')">提交${isAdv ? '进阶' : '基础'}诊断判分</button>` : ''}
+        <button type="button" class="ghost-btn" onclick="resetQuiz('${mode}')">重新测一次</button>
+        <button type="button" class="ghost-btn" onclick="goView('${isAdv ? 'quiz' : 'quiz-adv'}')">${isAdv ? `切换基础过关测（${COURSE.quiz.length}题）` : `切换进阶过关测（${COURSE.quizAdv.length}题）`}</button>
+        <button type="button" class="ghost-btn" onclick="goView('overview')">返回课程导学</button>
+      </div>
+    </div>`;
+}
+
+function renderAll() {
+  renderSidebar();
+  if (activeView === 'overview') renderOverview();
+  else if (activeView === 'quiz') renderQuiz('basic');
+  else if (activeView === 'quiz-adv') renderQuiz('adv');
+  else renderLesson(activeView);
+}
+
+document.addEventListener('keydown', (e) => {
+  if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+  if (typeof activeView === 'number') {
+    if (e.key === 'ArrowLeft' && activeView > 1) goView(activeView - 1);
+    else if (e.key === 'ArrowRight' && activeView < COURSE.lessons.length) goView(activeView + 1);
+    else if (e.key === 'Escape') goView('overview');
+  } else if ((activeView === 'quiz' || activeView === 'quiz-adv') && e.key === 'Escape') {
+    goView('overview');
+  }
+});
+
+syncHash();
+</script>
+</body>
+</html>

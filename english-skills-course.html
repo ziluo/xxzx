@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>英语综合提分专项突破课（人教版七年级上/下）· Grade 7 English</title>
+<style>
+  :root {
+    --bg: #faf8f7;
+    --surface: #ffffff;
+    --sidebar-bg: #ffffff;
+    --subtle-bg: #f6f2f3;
+    --text: #2c262d;
+    --text-sub: #5f5563;
+    --text-muted: #938896;
+
+    --rose: #d97288;
+    --rose-deep: #be566d;
+    --rose-soft: #fcf1f4;
+    --rose-border: #f3d6de;
+
+    --lilac: #8879c4;
+    --lilac-deep: #6b5cae;
+    --lilac-soft: #f5f3fb;
+    --lilac-border: #e3ddf4;
+
+    --mint: #4a9d7c;
+    --mint-deep: #377f63;
+    --mint-soft: #f0f9f5;
+    --mint-border: #cdeae0;
+
+    --amber: #c9863c;
+    --amber-soft: #fdf9f0;
+    --amber-border: #f3e4c6;
+
+    --sky: #5593b8;
+    --sky-soft: #f2f8fc;
+    --sky-border: #d5e7f2;
+
+    --border: #ede7e9;
+    --border-hover: #dfc9d0;
+    --shadow-sm: 0 1px 3px rgba(60, 40, 50, 0.04);
+    --shadow-md: 0 6px 20px rgba(60, 40, 50, 0.06);
+    --sidebar-w: 276px;
+    --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.72; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+  button, input { font-family: inherit; color: inherit; }
+  a { text-decoration: none; color: inherit; }
+
+  .app-layout { display: flex; min-height: 100vh; }
+
+  /* Sidebar */
+  .sidebar {
+    width: var(--sidebar-w); flex-shrink: 0; background: var(--sidebar-bg);
+    border-right: 1px solid var(--border); height: 100vh; position: sticky; top: 0;
+    display: flex; flex-direction: column; z-index: 50; transition: transform 0.24s ease;
+  }
+  .sidebar-brand {
+    padding: 18px 16px 16px;
+    background: linear-gradient(150deg, #fdf3f6 0%, #f8f3fb 55%, #f2f8fc 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .subject-tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-bottom: 14px;
+    background: rgba(255, 255, 255, 0.88); border: 1px solid var(--border); padding: 3px; border-radius: 10px;
+  }
+  .subject-tab { text-align: center; font-size: 0.75rem; font-weight: 600; padding: 5px 2px; border-radius: 7px; color: var(--text-sub); transition: all 0.16s; }
+  .subject-tab:hover { color: var(--rose-deep); background: rgba(217, 114, 136, 0.1); }
+  .subject-tab.current { background: var(--rose); color: #ffffff; font-weight: 700; }
+
+  .brand-title { font-size: 1.03rem; font-weight: 700; color: var(--text); }
+  .brand-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+  .sidebar-progress { margin-top: 12px; background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+  .sp-top { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 600; color: var(--text-sub); }
+  .sp-top span:last-child { color: var(--rose-deep); font-weight: 700; }
+  .sp-bar { height: 5px; background: #f3ebee; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .sp-fill { height: 100%; background: linear-gradient(90deg, var(--rose), var(--lilac), var(--mint)); border-radius: 999px; transition: width 0.3s ease; }
+
+  .sidebar-scroll { flex: 1; overflow-y: auto; padding: 14px 12px 24px; display: flex; flex-direction: column; gap: 5px; }
+  .nav-btn {
+    width: 100%; border: 1px solid transparent; background: transparent; border-radius: 10px;
+    padding: 9px 11px; text-align: left; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    transition: all 0.14s ease;
+  }
+  .nav-btn:hover { background: var(--subtle-bg); }
+  .nav-btn.active { background: var(--rose-soft); border-color: var(--rose-border); }
+  .nav-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .nav-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .nav-text { font-size: 0.83rem; font-weight: 600; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nav-btn.active .nav-text { color: var(--rose-deep); font-weight: 700; }
+  .nav-badge { font-size: 0.7rem; font-weight: 700; background: var(--subtle-bg); color: var(--text-muted); padding: 1px 7px; border-radius: 999px; flex-shrink: 0; }
+  .nav-badge.done { background: var(--mint-soft); color: var(--mint-deep); }
+  .nav-sep { height: 1px; background: var(--border); margin: 8px 4px; }
+  .back-eng-link {
+    display: block; text-align: center; margin-top: 8px; padding: 8px 10px;
+    border-radius: 10px; border: 1px dashed var(--border-hover); background: var(--bg);
+    font-size: 0.8rem; font-weight: 600; color: var(--text-sub); transition: all 0.14s;
+  }
+  .back-eng-link:hover { border-color: var(--rose); color: var(--rose-deep); background: var(--rose-soft); }
+
+  /* Mobile bar */
+  .mobile-bar {
+    display: none; position: sticky; top: 0; z-index: 40;
+    background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border); padding: 11px 16px;
+    align-items: center; justify-content: space-between;
+  }
+  .menu-toggle { border: 1px solid var(--border); background: var(--bg); font-weight: 600; font-size: 0.82rem; padding: 5px 12px; border-radius: 8px; cursor: pointer; }
+  .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(44, 38, 45, 0.28); z-index: 45; }
+  .sidebar-backdrop.show { display: block; }
+
+  /* Main */
+  .main-area { flex: 1; min-width: 0; padding: 26px 32px 72px; max-width: 1040px; margin: 0 auto; width: 100%; }
+  .fade-in { animation: fadeSlide 0.2s ease; }
+  @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero-card {
+    background: linear-gradient(135deg, #fdf3f6 0%, #f7f4fd 52%, #f2f8fc 100%);
+    border: 1px solid var(--border); border-radius: 20px; padding: 24px 26px;
+    box-shadow: var(--shadow-sm); margin-bottom: 20px; position: relative; overflow: hidden;
+  }
+  .hero-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--rose), var(--lilac), var(--sky)); }
+  .hero-card h1 { font-size: clamp(1.28rem, 2.5vw, 1.7rem); font-weight: 800; color: var(--text); line-height: 1.32; }
+  .hero-sub { font-size: 0.9rem; color: var(--text-sub); margin-top: 6px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+  .tag { font-size: 0.74rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .tag-lilac { background: var(--lilac-soft); color: var(--lilac-deep); border: 1px solid var(--lilac-border); }
+  .tag-rose { background: var(--rose-soft); color: var(--rose-deep); border: 1px solid var(--rose-border); }
+  .tag-mint { background: var(--mint-soft); color: var(--mint-deep); border: 1px solid var(--mint-border); }
+  .tag-amber { background: var(--amber-soft); color: #9c6222; border: 1px solid var(--amber-border); }
+  .tag-sky { background: var(--sky-soft); color: #3a6e8f; border: 1px solid var(--sky-border); }
+
+  /* Panels */
+  .section-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 20px 22px; box-shadow: var(--shadow-sm); margin-bottom: 16px;
+  }
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .sec-h2 { font-size: 1.04rem; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 8px; }
+  .sec-badge { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--rose-soft); color: var(--rose-deep); }
+
+  .pain-box {
+    background: var(--amber-soft); border: 1px solid var(--amber-border); border-left: 4px solid var(--amber);
+    border-radius: 12px; padding: 13px 16px; font-size: 0.92rem; color: #7a4f1f; margin-bottom: 16px;
+  }
+  .svg-frame { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 8px; overflow: hidden; }
+  .svg-frame svg { display: block; width: 100%; height: auto; max-height: 225px; }
+
+  .kp-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .kp-list li {
+    background: var(--mint-soft); border: 1px solid var(--mint-border); border-radius: 11px;
+    padding: 10px 14px; font-size: 0.93rem; color: var(--text);
+  }
+
+  /* Speak button */
+  .speak-btn {
+    border: 1px solid var(--rose-border); background: var(--rose-soft); color: var(--rose-deep);
+    font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.14s;
+    flex-shrink: 0;
+  }
+  .speak-btn:hover { background: var(--rose); color: #ffffff; border-color: var(--rose); }
+  .speak-btn.speaking { background: var(--mint); color: #ffffff; border-color: var(--mint); }
+
+  /* Interactive Skills Lab */
+  .skills-lab { background: var(--bg); border: 1px solid var(--rose-border); border-radius: 14px; padding: 15px 16px; }
+  .lab-mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 13px; }
+  .lab-mode-btn {
+    border: 1px solid var(--border); background: #ffffff; color: var(--text-sub);
+    font-size: 0.83rem; font-weight: 700; padding: 6px 14px; border-radius: 999px; cursor: pointer; transition: all 0.14s;
+  }
+  .lab-mode-btn.active { background: var(--rose); border-color: var(--rose); color: #ffffff; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .lab-chip {
+    border: 1px solid var(--lilac-border); background: #ffffff; color: var(--lilac-deep);
+    font-size: 0.8rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; transition: all 0.14s;
+  }
+  .lab-chip:hover { border-color: var(--rose); color: var(--rose-deep); background: var(--rose-soft); }
+  .lab-chip.active { background: var(--lilac); border-color: var(--lilac); color: #ffffff; }
+
+  .flow-box {
+    background: #ffffff; border: 1px solid var(--sky-border); border-left: 3.5px solid var(--sky);
+    border-radius: 11px; padding: 12px 14px; margin-bottom: 12px;
+  }
+  .flow-title { font-size: 0.86rem; font-weight: 800; color: #3a6e8f; margin-bottom: 6px; }
+  .flow-steps { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 0.88rem; color: var(--text); }
+
+  .mini-ex-box {
+    background: #ffffff; border: 1px solid var(--rose-border); border-radius: 11px; padding: 13px 14px;
+  }
+  .mini-ex-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .mini-ex-sent {
+    font-size: 0.96rem; font-weight: 700; color: var(--text); background: var(--bg);
+    border: 1px solid var(--border); border-radius: 9px; padding: 9px 12px; margin-bottom: 10px;
+  }
+  .mini-input-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .mini-input {
+    border: 1px solid var(--border-hover); background: #ffffff; border-radius: 9px;
+    padding: 7px 12px; font-size: 0.92rem; font-weight: 700; width: 185px; outline: none;
+  }
+  .mini-input:focus { border-color: var(--rose); box-shadow: 0 0 0 2px rgba(217, 114, 136, 0.15); }
+  .mini-fb { margin-top: 9px; padding: 9px 12px; border-radius: 9px; font-size: 0.86rem; }
+  .mini-fb.ok { background: var(--mint-soft); border: 1px solid var(--mint-border); color: var(--mint-deep); }
+  .mini-fb.err { background: var(--amber-soft); border: 1px solid var(--amber-border); color: #8c5519; }
+
+  .upgrade-list { display: flex; flex-direction: column; gap: 11px; }
+  .upgrade-card {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .upg-row {
+    border-radius: 9px; padding: 9px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .upg-basic { background: var(--subtle-bg); border: 1px solid var(--border); }
+  .upg-high { background: var(--mint-soft); border: 1px solid var(--mint-border); }
+  .upg-label { font-size: 0.74rem; font-weight: 800; display: inline-block; margin-bottom: 2px; }
+  .upg-text { font-size: 0.93rem; font-weight: 700; color: var(--text); }
+  .upg-hl {
+    font-size: 0.82rem; color: var(--lilac-deep); background: var(--lilac-soft);
+    border: 1px solid var(--lilac-border); border-radius: 8px; padding: 6px 10px;
+  }
+
+  /* Translator flashcards */
+  .trans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 11px; }
+  .trans-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 13px;
+    padding: 13px 15px; cursor: pointer; transition: all 0.16s ease;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .trans-card:hover { border-color: var(--rose); background: #ffffff; box-shadow: var(--shadow-sm); }
+  .trans-cn { font-size: 0.91rem; font-weight: 700; color: var(--text); }
+  .trans-ans {
+    display: none; background: var(--rose-soft); border: 1px solid var(--rose-border);
+    border-radius: 9px; padding: 8px 11px;
+  }
+  .trans-card.open .trans-ans { display: block; }
+  .trans-math { font-size: 0.93rem; font-weight: 800; color: var(--rose-deep); }
+  .trans-tip { font-size: 0.8rem; color: var(--text-sub); margin-top: 4px; }
+  .trans-cta { font-size: 0.76rem; font-weight: 700; color: var(--rose-deep); }
+
+  /* Worked Examples */
+  .ex-card {
+    background: var(--bg); border: 1px solid var(--rose-border); border-radius: 15px;
+    padding: 17px 19px; margin-bottom: 14px;
+  }
+  .ex-card:last-child { margin-bottom: 0; }
+  .ex-head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .ex-title { font-size: 0.94rem; font-weight: 800; color: var(--rose-deep); }
+  .ex-q { font-size: 0.96rem; font-weight: 700; color: var(--text); background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; margin-bottom: 11px; white-space: pre-line; }
+  .detective-box {
+    background: var(--sky-soft); border: 1px solid var(--sky-border); border-radius: 11px;
+    padding: 11px 14px; margin-bottom: 10px;
+  }
+  .detective-head { font-size: 0.82rem; font-weight: 800; color: #3a6e8f; margin-bottom: 6px; }
+  .detective-list { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 0.89rem; color: var(--text); }
+  .sol-box {
+    background: #ffffff; border: 1px solid var(--mint-border); border-left: 3.5px solid var(--mint);
+    border-radius: 10px; padding: 11px 14px; font-size: 0.9rem; white-space: pre-line; color: var(--text);
+  }
+  .sol-ans { margin-top: 8px; font-weight: 800; color: var(--mint-deep); font-size: 0.93rem; }
+
+  /* Practice Problems with Progressive Hints */
+  .prac-card {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 15px;
+    padding: 16px 18px; margin-bottom: 12px; transition: border-color 0.15s;
+  }
+  .prac-card.done { border-color: var(--mint-border); background: #fbfefd; }
+  .prac-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .prac-q { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 11px; white-space: pre-line; }
+  .hint-bar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .hint-btn {
+    border: 1px solid var(--border); background: var(--bg); color: var(--text-sub);
+    font-size: 0.8rem; font-weight: 600; padding: 5px 12px; border-radius: 8px;
+    cursor: pointer; transition: all 0.14s;
+  }
+  .hint-btn:hover { border-color: var(--rose); color: var(--rose-deep); background: var(--rose-soft); }
+  .hint-btn.active { background: var(--rose); color: #ffffff; border-color: var(--rose); }
+  .hint-btn.btn-sol.active { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+  .done-chk {
+    border: 1px solid var(--border); background: #ffffff; color: var(--text-sub);
+    font-size: 0.78rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; cursor: pointer;
+    transition: all 0.14s;
+  }
+  .done-chk.checked { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+
+  .hint-panel { display: none; margin-top: 9px; padding: 10px 13px; border-radius: 10px; font-size: 0.88rem; }
+  .hint-panel.open { display: block; }
+  .hp-1 { background: var(--amber-soft); border: 1px solid var(--amber-border); color: #7a4f1f; }
+  .hp-2 { background: var(--sky-soft); border: 1px solid var(--sky-border); color: #2b5470; }
+  .hp-3 { background: var(--mint-soft); border: 1px solid var(--mint-border); color: var(--text); white-space: pre-line; }
+
+  /* Overview Grid */
+  .lesson-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .lesson-tile {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px; box-shadow: var(--shadow-sm); cursor: pointer;
+    display: flex; flex-direction: column; gap: 8px; position: relative; overflow: hidden;
+    transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+  }
+  .lesson-tile::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: var(--accent, var(--rose)); }
+  .lesson-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--border-hover); }
+  .lesson-tile-title { font-size: 1rem; font-weight: 800; color: var(--text); line-height: 1.4; }
+  .lesson-tile-goal { font-size: 0.84rem; color: var(--text-sub); }
+  .lesson-tile-foot { margin-top: auto; padding-top: 8px; border-top: 1px solid #f4eff1; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; }
+
+  /* Quiz */
+  .hero-card.adv-hero { background: linear-gradient(135deg, #fdf8f0 0%, #fdf2f5 55%, #f6f3fc 100%); }
+  .hero-card.adv-hero::before { background: linear-gradient(90deg, var(--amber), var(--rose), var(--lilac)); }
+  .quiz-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .quiz-tab {
+    border: 1px solid var(--border); background: rgba(255, 255, 255, 0.9); color: var(--text-sub);
+    font-size: 0.84rem; font-weight: 700; padding: 7px 14px; border-radius: 999px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: all 0.15s ease;
+  }
+  .quiz-tab:hover { border-color: var(--rose); color: var(--rose-deep); background: #ffffff; }
+  .quiz-tab.active { background: var(--rose); border-color: var(--rose); color: #ffffff; }
+  .quiz-tab.adv.active { background: var(--amber); border-color: var(--amber); color: #ffffff; }
+  .quiz-tab-badge { font-size: 0.72rem; padding: 1px 7px; border-radius: 999px; background: rgba(44, 38, 45, 0.08); }
+  .quiz-tab.active .quiz-tab-badge { background: rgba(255, 255, 255, 0.24); color: #ffffff; }
+
+  .quiz-entry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+  .quiz-entry-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 15px;
+    padding: 16px 18px; cursor: pointer; display: flex; flex-direction: column; gap: 7px;
+    position: relative; overflow: hidden; transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+  }
+  .quiz-entry-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: var(--entry-accent, var(--rose)); }
+  .quiz-entry-card:hover { transform: translateY(-2px); background: #ffffff; box-shadow: var(--shadow-md); border-color: var(--border-hover); }
+
+  .quiz-card { background: #ffffff; border: 1px solid var(--border); border-radius: 15px; padding: 16px 18px; margin-bottom: 12px; }
+  .quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 8px; margin-top: 10px; }
+  .q-opt {
+    border: 1px solid var(--border); background: var(--bg); border-radius: 10px;
+    padding: 9px 12px; font-size: 0.9rem; font-weight: 600; text-align: left; cursor: pointer;
+    display: flex; align-items: center; gap: 8px; transition: all 0.14s;
+  }
+  .q-opt:hover:not(:disabled) { border-color: var(--rose); background: var(--rose-soft); color: var(--rose-deep); }
+  .q-opt.sel { border-color: var(--rose); background: var(--rose-soft); color: var(--rose-deep); }
+  .q-opt.right { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-deep); }
+  .q-opt.wrong { border-color: #d65a6e; background: #fdf0f2; color: #b83b50; }
+  .q-key { width: 22px; height: 22px; border-radius: 6px; background: #ffffff; border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; flex-shrink: 0; }
+  .primary-btn { border: none; background: var(--rose); color: #ffffff; font-size: 0.92rem; font-weight: 700; padding: 10px 22px; border-radius: 10px; cursor: pointer; transition: background 0.15s; }
+  .primary-btn:hover { background: var(--rose-deep); }
+  .ghost-btn { border: 1px solid var(--border); background: #ffffff; color: var(--text-sub); font-size: 0.86rem; font-weight: 600; padding: 9px 16px; border-radius: 10px; cursor: pointer; }
+  .ghost-btn:hover { border-color: var(--rose); color: var(--rose-deep); background: var(--rose-soft); }
+
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .pager-btn { border: 1px solid var(--border); background: #ffffff; border-radius: 13px; padding: 13px 16px; cursor: pointer; text-align: left; box-shadow: var(--shadow-sm); transition: all 0.14s; }
+  .pager-btn.next { text-align: right; }
+  .pager-btn:hover:not(:disabled) { border-color: var(--rose); background: var(--rose-soft); }
+  .pager-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .pager-dir { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+  .pager-name { font-size: 0.94rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+
+  @media (max-width: 900px) {
+    .mobile-bar { display: flex; }
+    .sidebar { position: fixed; left: 0; top: 0; bottom: 0; transform: translateX(-100%); box-shadow: 8px 0 28px rgba(44, 38, 45, 0.14); }
+    .sidebar.open { transform: translateX(0); }
+    .main-area { padding: 18px 14px 56px; }
+    .pager { grid-template-columns: 1fr; }
+    .pager-btn.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-toggle" onclick="toggleSidebar(true)">课程目录</button>
+  <strong style="font-size:0.94rem;">英语综合提分 · 专项课</strong>
+  <span id="mobileProg" style="font-size:0.8rem;color:var(--rose-deep);font-weight:700;">0%</span>
+</div>
+<div class="sidebar-backdrop" id="backdrop" onclick="toggleSidebar(false)"></div>
+
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="subject-tabs">
+        <a class="subject-tab" href="index.html">首页</a>
+        <a class="subject-tab current" href="grade7-english.html">英语</a>
+        <a class="subject-tab" href="grade7-math.html">数学</a>
+        <a class="subject-tab" href="grade7-science.html">科学</a>
+      </div>
+      <div class="brand-title">综合提分 · 专项突破课</div>
+      <div class="brand-sub">人教版七上/下 · 连词/语填/读写4讲</div>
+      <div class="sidebar-progress">
+        <div class="sp-top">
+          <span>巩固题通关进度</span>
+          <span id="sidebarProgText">0 / 12</span>
+        </div>
+        <div class="sp-bar"><div class="sp-fill" id="sidebarProgFill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="sidebar-scroll" id="sidebarNav"></div>
+  </aside>
+
+  <main class="main-area" id="mainArea"></main>
+</div>
+
+<script>
+const COURSE = {
+  meta: {
+    title: "综合提分：连词、语法填空、阅读解题与写作句式专项突破课",
+    subtitle: "人教版（2024/2025 新课标）七年级英语上/下册 · 4 讲考场方法论 + 8 道精讲母题 + 12 道分级巩固题 + 基础/进阶双诊断测",
+    audience: "专为“单词都认识但语法填空总丢分、阅读定位慢、作文只会写碎片短句”的浙江七年级同学打造"
+  },
+  labClues: [
+    {
+      id: "verb",
+      label: "给动词",
+      flowTitle: "浙江卷「给动词」三步破题流",
+      steps: [
+        "① 先判身份：数一下本句有没有别的谓语动词（且没有连词并列）？没有 → 填谓语；已有 → 填非谓语。",
+        "② 作谓语看“时态 + 主谓一致”：usually/every day 用一般现在时（he/she/it 变三单）；Look!/now 用现在进行时；yesterday/last week 用一般过去时。",
+        "③ 作非谓语套固定搭配：want / would like / decide / hope + to do；enjoy / practise / finish / 介词 + doing；let / make sb. + do。"
+      ],
+      examples: [
+        {
+          prompt: "My sister enjoys ______ (paint) pictures of nature in her free time.",
+          answer: "painting",
+          fullSay: "My sister enjoys painting pictures of nature in her free time.",
+          explain: "句中已有谓语 enjoys，括号里的 paint 作宾语（非谓语），套用固定搭配 enjoy doing sth.，故填 painting。"
+        },
+        {
+          prompt: "Last Sunday, we ______ (visit) the science museum and took many photos.",
+          answer: "visited",
+          fullSay: "Last Sunday, we visited the science museum and took many photos.",
+          explain: "时间标志 Last Sunday 与并列过去式 took 提示一般过去时，visit 为规则动词，加 -ed 变为 visited。"
+        }
+      ]
+    },
+    {
+      id: "noun",
+      label: "给名词",
+      flowTitle: "浙江卷「给名词」三步破题流",
+      steps: [
+        "① 先看单复数信号：many / some / a few / two / these / all kinds of / one of 后，可数名词必变复数。",
+        "② 盯防高频不规则与特殊变复数：tooth→teeth、leaf→leaves、hobby→hobbies、diary→diaries、child→children。",
+        "③ 若表示“某人的……”，改为名词所有格 's（以 s 结尾的复数名词只加 '）。"
+      ],
+      examples: [
+        {
+          prompt: "We should brush our ______ (tooth) twice a day to keep healthy.",
+          answer: "teeth",
+          fullSay: "We should brush our teeth twice a day to keep healthy.",
+          explain: "our 后刷牙不止一颗，需用复数；tooth 属于不规则复数变化，变为 teeth。"
+        },
+        {
+          prompt: "This new violin is my ______ (cousin). He practises it every evening.",
+          answer: "cousin's",
+          fullSay: "This new violin is my cousin's. He practises it every evening.",
+          explain: "句意“这把新小提琴是我表哥的”，表示所属关系且为单数，名词后加 's → cousin's。"
+        }
+      ]
+    },
+    {
+      id: "pron",
+      label: "给代词",
+      flowTitle: "浙江卷「给代词」三步破题流",
+      steps: [
+        "① 动词或介词后面作宾语 → 用人称代词宾格（me / him / her / us / them）。",
+        "② 名词前面表“某人的” → 形容词性物主代词（my / his / her / our / their）；后面没有名词 → 名词性物主代词（mine / yours / hers / theirs）。",
+        "③ 动作回到主语自己身上（teach / enjoy / dress oneself）→ 用反身代词（myself / himself / themselves）。"
+      ],
+      examples: [
+        {
+          prompt: "Our geography teacher is kind, and we all like ______ (she).",
+          answer: "her",
+          fullSay: "Our geography teacher is kind, and we all like her.",
+          explain: "空格位于动词 like 后作宾语，人称代词主格 she 应变为宾格 her。"
+        },
+        {
+          prompt: "That football isn't yours; it is ______ (I).",
+          answer: "mine",
+          fullSay: "That football isn't yours; it is mine.",
+          explain: "空格后没有名词，表示“我的（足球）”，需用名词性物主代词 mine（= my football）。"
+        }
+      ]
+    },
+    {
+      id: "adj",
+      label: "给形容词",
+      flowTitle: "浙江卷「给形容词」三步破题流",
+      steps: [
+        "① 修饰动词、形容词或放句首修饰整句 → 变副词（通常加 -ly，如 quick→quickly、heavy→heavily、sudden→suddenly、polite→politely）。",
+        "② 遇到情感类形容词 → 辨析 -ing（修饰物/事）与 -ed（修饰人），如 exciting/excited、interesting/interested。",
+        "③ 看是否有反义语境或比较语境（如 polite→impolite、health→healthy）。"
+      ],
+      examples: [
+        {
+          prompt: "It is raining ______ (heavy) outside, so please take an umbrella.",
+          answer: "heavily",
+          fullSay: "It is raining heavily outside, so please take an umbrella.",
+          explain: "空格修饰动词 raining（雨下得很大），形容词 heavy 需变副词，去 y 改 i 加 -ly → heavily。"
+        },
+        {
+          prompt: "We are all ______ (interest) in the science club at school.",
+          answer: "interested",
+          fullSay: "We are all interested in the science club at school.",
+          explain: "主语是人 We，套用固定搭配 be interested in（对……感兴趣），用 -ed 形式 interested。"
+        }
+      ]
+    },
+    {
+      id: "blank",
+      label: "无提示词",
+      flowTitle: "浙江卷「无提示词」四大金刚速查流",
+      steps: [
+        "① 冠词：单数可数名词前先查 a / an（看音标不看字母）或 the（特指 / 乐器 / 序数词）。",
+        "② 介词：看时间（in/on/at）、方位（across from / in front of）和固定短语（focus on / take care of / be late for）。",
+        "③ 连词 & 代词：前后都是完整句子填 and / but / because / so / or；形式主语填 It，存在句填 There。"
+      ],
+      examples: [
+        {
+          prompt: "Wait ______ hour, and we will finish our group project.",
+          answer: "an",
+          fullSay: "Wait an hour, and we will finish our group project.",
+          explain: "单数可数名词 hour 前缺不定冠词；hour 首字母 h 不发音，以元音音素 /aʊ/ 开头，故填 an。"
+        },
+        {
+          prompt: "Biology is a little difficult, ______ it is really useful.",
+          answer: "but",
+          fullSay: "Biology is a little difficult, but it is really useful.",
+          explain: "前分句“有点难”与后分句“非常有用”语义转折，填入并列连词 but。"
+        }
+      ]
+    }
+  ],
+  writingThemes: [
+    {
+      id: "intro",
+      label: "自我介绍",
+      unitTag: "七上 Unit 1",
+      pairs: [
+        {
+          basic: "I am Li Hua. I like playing basketball. I can play it well.",
+          upgraded: "My name is Li Hua, and I am good at playing basketball in my free time.",
+          highlight: "用 and 合并碎句 + be good at doing（U4）替换单调的 like / play well，补充时间状语 in my free time。"
+        },
+        {
+          basic: "I want to make friends with you. I like sharing hobbies.",
+          upgraded: "I would like to get to know you and make friends, because sharing hobbies makes us happy.",
+          highlight: "would like to + get to know（U1 高频词组）+ because 因果自然升华交友理由。"
+        }
+      ]
+    },
+    {
+      id: "school",
+      label: "我的校园",
+      unitTag: "七上 Unit 3",
+      pairs: [
+        {
+          basic: "Our school has a library. It is big and modern. It is behind the classroom building.",
+          upgraded: "There is a large and modern library across from the sports field and behind the classroom building.",
+          highlight: "用 There be 存在句（U3）+ 精准方位介词 across from / behind，一次交代大小、风格与方位。"
+        },
+        {
+          basic: "I like the library. It is quiet. It has many useful books.",
+          upgraded: "The library is my favourite corner at school, because it is quiet and full of useful books.",
+          highlight: "favourite corner（U3 核心词）+ because 原因从句 + be full of 提分短语。"
+        }
+      ]
+    },
+    {
+      id: "subject",
+      label: "最喜欢的学科",
+      unitTag: "七上 Unit 4",
+      pairs: [
+        {
+          basic: "I like biology. It is difficult. It is useful.",
+          upgraded: "Biology is a little difficult, but I love it because it helps me discover nature.",
+          highlight: "but 转折 + because 原因双连词联动（U4）+ 动词短语 discover nature（U5）展现词汇量。"
+        },
+        {
+          basic: "My maths teacher is nice. She helps me with maths problems.",
+          upgraded: "Our maths teacher is excellent and always helps us work out hard problems in class.",
+          highlight: "用 excellent 替换 nice，用 work out（U4 算出/解决）替换简单介词搭配，地道又精炼。"
+        }
+      ]
+    },
+    {
+      id: "weekend",
+      label: "我的周末",
+      unitTag: "七上 U6 / 七下 U10",
+      pairs: [
+        {
+          basic: "On Sunday I do homework first. Then I jog with my dad.",
+          upgraded: "On Sunday morning, I usually finish my homework first, and then I go jogging with my father to keep fit.",
+          highlight: "时间具体到 morning + 频度副词 usually（U6）+ 动词不定式 to keep fit（U10）表目的。"
+        },
+        {
+          basic: "I don't watch TV. I read an interesting book at home.",
+          upgraded: "Instead of watching TV all day, I spend an hour reading an interesting book at home.",
+          highlight: "instead of doing（U11）放句首亮眼加分 + spend time doing（U2）经典结构。"
+        }
+      ]
+    },
+    {
+      id: "rules",
+      label: "校规建议",
+      unitTag: "七下 Unit 9",
+      pairs: [
+        {
+          basic: "Don't be late for class. Don't make noise in class.",
+          upgraded: "We must arrive on time and keep quiet in class, so everyone can focus on learning.",
+          highlight: "用正面表达 arrive on time / keep quiet 替换生硬祈使句 + so 引出规则价值 + focus on（U9）。"
+        },
+        {
+          basic: "School rules are strict. They are good for us.",
+          upgraded: "Although some school rules seem strict, they really help us build good habits and respect each other.",
+          highlight: "Although 让步句（U12，严禁加 but！）+ build good habits / respect each other 拔高格局。"
+        }
+      ]
+    },
+    {
+      id: "trip",
+      label: "难忘的研学",
+      unitTag: "七下 Unit 13",
+      pairs: [
+        {
+          basic: "Last Friday we went to a museum. We saw old machines. We were happy.",
+          upgraded: "Last Friday, our class took a school trip to the science museum, and we were all excited to explore many special machines.",
+          highlight: "一般过去时全程一致（took / were）+ be excited to do（-ed 形容词饰人）+ explore（U13）。"
+        },
+        {
+          basic: "It was a good trip. I wrote a diary about it.",
+          upgraded: "It was a truly meaningful experience, so I wrote everything down in my diary and looked forward to our next trip.",
+          highlight: "meaningful experience（U7/U12）+ so 因果衔接 + write down（U13）与 look forward to（U12）双杀。"
+        }
+      ]
+    }
+  ],
+  translatorCards: [
+    {
+      cn: "中式英语头号铁律：表达“因为……所以……”或“虽然……但是……”怎么写？",
+      math: "because / so 二选一；although / but 二选一（绝不同句连用！）",
+      tip: "❌ Because he was ill, so he was absent. → ✅ Because he was ill, he was absent. 或 He was ill, so he was absent."
+    },
+    {
+      cn: "冠词避坑：hour、useful book、exciting match 前面分别填 a 还是 an？",
+      math: "an hour / a useful book / an exciting match",
+      tip: "只看读音的第一个音素，不看字母！hour /aʊə(r)/、exciting 以元音音素开头用 an；useful /ˈjuːsfl/ 以辅音音素 /j/ 开头用 a。"
+    },
+    {
+      cn: "语法填空送分题：be good at / thanks for / what about / instead of 后动词怎么变？",
+      math: "介词 + V-ing（动名词）：good at swimming / thanks for helping / instead of watching",
+      tip: "牢记：look forward to doing 里的 to 也是介词，后面同样跟 doing，不要误填动词原形！"
+    },
+    {
+      cn: "形容词辨析：exciting vs excited、interesting vs interested 怎么区分？",
+      math: "-ing 修饰“物 / 事”（令人……的）；-ed 修饰“人”（感到……的）",
+      tip: "例：The football match is exciting, so we are all excited about it.（比赛令人兴奋 → 我们感到兴奋）"
+    },
+    {
+      cn: "语法填空“无提示词”时，优先从哪四大金刚里锁定答案？",
+      math: "四大金刚：冠词 (a/an/the) · 介词 (in/on/at/for/of) · 连词 (and/but/because/so/or) · 代词 (it/there/one)",
+      tip: "浙江七年级语法填空中，95% 以上无提示词空格都出自“冠、介、连、代”四类高频虚词！"
+    },
+    {
+      cn: "考场书面表达写完最后 2 分钟，按哪 5 项清单快速排雷？",
+      math: "五查清单：① 人称 ② 时态 ③ 单复数/三单 ④ 拼写与大小写 ⑤ 词数与要点",
+      tip: "高危自查：一般现在时 he/she/it 动词加 -s/-es 了吗？写“上周研学”全篇都改过去式了吗？要点漏了吗？"
+    }
+  ],
+  lessons: [
+    {
+      id: 1,
+      badge: "第 1 讲 · 逻辑桥梁",
+      shortTitle: "连词逻辑与中式避坑",
+      title: "连词 and / but / because / or / so 核心逻辑与“告别中式英语”句式避坑",
+      goal: "精准判断顺承、转折、因果、选择四种逻辑关系，彻底戒掉 because...so 与 although...but 等中式硬伤",
+      painPoint: "中文里我们天天说“因为下雨，**所以**我没去”“虽然很难，**但是**我喜欢”，一写英语就习惯性把 **because 和 so**、**although 和 but** 成对写进同一个句子！记住：**英语连词像独木桥，两头只能放一座桥**；同时还要盯紧否定句里 **and 变 or** 的隐蔽扣分点！",
+      svg: "eng_conj",
+      keyPoints: [
+        "**五大高频连词逻辑定位**：**and** 表并列或顺承（和、并且）；**but** 表转折对比（但是）；**because** 接原因（回答 Why...?）；**so** 接结果（所以）；**or** 表选择（或者）或用于**否定句并列**（也不）。",
+        "**双杀铁律（绝不连用）**：**because 与 so 只能留一个**，**although / though 与 but 也只能留一个**！看到前句有 Because 或 Although，逗号后直接写主语，严禁再补 so 或 but。",
+        "**否定句并列变身**：肯定句列举用 **and**（I can sing and dance.），变成否定句必须把 **and 改成 or**（I can't sing or dance.）。",
+        "**祈使句 + and / or 黄金句型**：祈使句 + **and** + 好结果（做……就会……）；祈使句 + **or** + 坏结果（快做……否则……，如 Hurry up, or you will be late for class.）。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 否定并列与因果转折综合判断",
+          q: "用 and / but / because / or / so 填空：\n(1) Tom doesn't like history ______ geography, ______ he loves biology very much.\n(2) ______ my cousin practises the piano every day, he plays it really well.",
+          say: "Tom doesn't like history or geography, but he loves biology very much. Because my cousin practises the piano every day, he plays it really well.",
+          detective: [
+            "① 看第(1)句第一空：前面有否定词 doesn't，连接两个不喜欢的学科，“否定句中的并列”绝不能用 and，必须用 or！",
+            "② 看第(1)句第二空：前半句“不喜欢历史和地理”，后半句“非常喜欢生物”，语义明显转折，填 but。",
+            "③ 看第(2)句：前半句“每天练琴”是原因，后半句“弹得很好”是结果，且后半句前没有 so，句首填 Because（注意首字母大写！）。"
+          ],
+          solution: "(1) 第一空在否定句中并列 history 与 geography，故填 or；\n    前后两分句构成转折对比，故第二空填 but。\n(2) 前分句表示原因，后分句表示结果，且句中未出现 so，故句首填 Because。\n完整句：\n(1) Tom doesn't like history or geography, but he loves biology very much.\n(2) Because my cousin practises the piano every day, he plays it really well.",
+          ans: "(1) or; but　(2) Because"
+        },
+        {
+          title: "母题 2 · 诊治“中式英语”经典错句（改错与同义转换）",
+          q: "找出下列两句中的语法错误并改写为正确的英语表达：\n(1) Although the maths problem is difficult, but we work it out together.\n(2) Because it is raining heavily outside, so we stay at home.",
+          say: "Although the maths problem is difficult, we work it out together. Because it is raining heavily outside, we stay at home.",
+          detective: [
+            "① 扫描违禁组合：第(1)句同时出现 Although 和 but，触犯“让步 + 转折不连用”红线！",
+            "② 同理扫第(2)句：同时出现 Because 和 so，触犯“原因 + 结果不连用”红线！",
+            "③ 两种规范改法任选其一：删去句首的 Although / Because，或删去后半句的 but / so。"
+          ],
+          solution: "(1) 错误：Although 与 but 不能在同一句中连用。\n    改法一（去 but）：Although the maths problem is difficult, we work it out together.\n    改法二（去 Although）：The maths problem is difficult, but we work it out together.\n\n(2) 错误：Because 与 so 不能在同一句中连用。\n    改法一（去 so）：Because it is raining heavily outside, we stay at home.\n    改法二（去 Because）：It is raining heavily outside, so we stay at home.",
+          ans: "(1) 删去 but（或 Although）　(2) 删去 so（或 Because）"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "用适当的连词（and / but / because / or / so）填空：\nI want to join the music club, ______ I can't play the piano ______ the violin.",
+          hint1: "先判断前后分句逻辑：“想加入音乐社”和“不会弹乐器”是顺接还是转折？第二空前面有否定词 can't 哦！",
+          hint2: "第一空表转折填 but；第二空处于否定句并列结构，把 and 换成 or。",
+          solution: "答案：but; or\n解析：前句“想加入音乐社”与后句“不会弹钢琴或小提琴”构成转折，故第一空填 but；后句含否定词 can't，并列两个宾语须用 or。"
+        },
+        {
+          level: "核心变式",
+          q: "用适当的连词填空：\nPut on your warm coat, ______ you may catch a cold in this freezing weather.",
+          hint1: "前半句是祈使句“穿上暖和的外套”，后半句“可能会感冒”是没照做的坏结果，表示“否则”用哪个连词？",
+          hint2: "套用黄金句型“祈使句 + or + 坏结果”，表示“否则、要不然”。",
+          solution: "答案：or\n解析：“祈使句 + or + 陈述句”意为“做某事，否则……”。句意：穿上暖和的外套，否则在这样严寒的天气里你可能会感冒。"
+        },
+        {
+          level: "能力提升",
+          q: "按要求改写句子，保持句意不变（每空一词）：\nBecause the library is quiet and modern, many students like reading there.\n= The library is quiet and modern, ______ many students like reading there.",
+          hint1: "原句用 Because 引导原因，改写后去掉了 Because，把结果放在逗号后面，需要哪个表结果的连词？",
+          hint2: "原因在前、结果在后且没有 Because 时，用 so 连接结果分句。",
+          solution: "答案：so\n解析：去掉句首的 Because 后，在结果分句前加 so 即可保持原意不变，且不违反“because / so 不连用”铁律。"
+        }
+      ]
+    },
+    {
+      id: 2,
+      badge: "第 2 讲 · 词形破题",
+      shortTitle: "有提示词五步破题法",
+      title: "语法填空“有提示词”五步法：动、名、代、形副精准变形",
+      goal: "拿到括号里的提示词，3 秒内锁定词性考点，准确完成时态/非谓语、单复数/所有格、代词格与形副转换",
+      painPoint: "很多同学做语法填空全靠“读着顺口猜”，看见括号里的动词就乱加 -s 或 -ing！其实浙江七年级语法填空**有提示词只考四大词性：动词、名词、代词、形容词**——按词性走决策流，每一步都有硬证据，根本不用瞎猜！",
+      svg: "eng_given_word",
+      keyPoints: [
+        "**给动词（第一高频考点）**：先查句子里**有没有别的谓语动词**！① **作谓语**：看时间标志定**时态**（usually/every day 一般现在时注意三单；Look!/now 现在进行时；yesterday/last week 一般过去时）；② **作非谓语**：背牢搭配——**want / would like / decide / hope + to do**，**enjoy / practise / finish / 介词 + doing**，**let / make sb. + do**。",
+        "**给名词（第二高频考点）**：先判**单复数**——看到 many / some / a few / all kinds of / two / these / one of 立刻变复数，盯防 **tooth→teeth、leaf→leaves、hobby→hobbies、diary→diaries**；若表“……的”则变**所有格 's**。",
+        "**给代词（送分必拿）**：动词/介词后用**宾格**（him / her / us / them）；名词前用**形物代**（my / our / their）；后无名词用**名物代**（mine / yours / hers / theirs）；动作回到主语自身用**反身代词**（myself / himself / themselves）。",
+        "**给形容词（词性升级）**：① 修饰**动词或整句**变**副词**（quick→quickly、heavy→heavily、sudden→suddenly、polite→politely）；② 区分 **-ing（饰物）与 -ed（饰人）**（exciting/excited、interesting/interested）。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 动词“谓语 vs 非谓语”实战拆解",
+          q: "用括号内所给动词的适当形式填空：\n(1) Look! The students ______ (clean) the classroom carefully.\n(2) Emma practises ______ (play) the violin for half an hour every evening.\n(3) My father ______ (teach) me how to ride a bike last summer.",
+          say: "Look! The students are cleaning the classroom carefully. Emma practises playing the violin for half an hour every evening. My father taught me how to ride a bike last summer.",
+          detective: [
+            "① 第(1)题：句首出现标志词 Look!，且句中无其他谓语 → 用现在进行时 be + V-ing；主语 The students 是复数 → are cleaning。",
+            "② 第(2)题：句中已有谓语 practises，空格作宾语（非谓语）；套用固定搭配 practise doing sth. → playing。",
+            "③ 第(3)题：句尾有过去时间标志 last summer → 谓语用一般过去时；teach 是不规则动词，过去式为 taught！"
+          ],
+          solution: "(1) are cleaning（Look! 标志现在进行时，复数主语配 are）\n(2) playing（固定搭配 practise doing sth. 练习做某事）\n(3) taught（last summer 标志一般过去时，teach 的不规则过去式是 taught）",
+          ans: "(1) are cleaning　(2) playing　(3) taught"
+        },
+        {
+          title: "母题 2 · 名词、代词与形容词“三连变”综合",
+          q: "用括号内所给词的适当形式填空：\n(1) There are many colorful ______ (leaf) under the trees in autumn.\n(2) The boy can dress ______ (he) now, and his parents are very proud.\n(3) ______ (sudden), a cute penguin jumped into the cold water.",
+          say: "There are many colorful leaves under the trees in autumn. The boy can dress himself now, and his parents are very proud. Suddenly, a cute penguin jumped into the cold water.",
+          detective: [
+            "① 第(1)题：前面有 many 且 be 动词是 are，可数名词 leaf 变复数，以 f 结尾改 f 为 v 加 -es → leaves！",
+            "② 第(2)题：主语 The boy 和宾语是同一个人（自己穿衣服），套用短语 dress oneself → himself（七下 Unit 14 核心词）。",
+            "③ 第(3)题：空格位于句首且有逗号隔开，修饰整个句子“突然地”，形容词 sudden 变副词 → Suddenly（句首大写！）。"
+          ],
+          solution: "(1) leaves（many 后接复数，leaf 变 f 为 v 加 -es）\n(2) himself（固定搭配 dress oneself，主语 The boy 对应反身代词 himself）\n(3) Suddenly（修饰整个句子用副词 suddenly，句首首字母大写）",
+          ans: "(1) leaves　(2) himself　(3) Suddenly"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "用括号内词的适当形式填空：\nElla wants ______ (join) the art club because she has many ______ (hobby).",
+          hint1: "第一空套固定搭配 want + 动词什么形式？第二空看 many 后面，以“辅音字母 + y”结尾的 hobby 怎么变复数？",
+          hint2: "want to do sth. → to join；hobby 变 y 为 i 加 -es → hobbies。",
+          solution: "答案：to join; hobbies\n解析：want to do sth. 意为“想要做某事”，第一空填 to join；many 后接可数名词复数，hobby 去 y 改 i 加 -es 变为 hobbies。"
+        },
+        {
+          level: "核心变式",
+          q: "用括号内词的适当形式填空：\nThis dictionary is not ______ (I). Please give it back to ______ (she).",
+          hint1: "第一空后面没有名词，表示“我的（词典）”，该用形容词性还是名词性物主代词？第二空在介词 to 后用什么格？",
+          hint2: "名词性物主代词 mine（= my dictionary）；介词 to 后接人称代词宾格 her。",
+          solution: "答案：mine; her\n解析：空格后无名词表示“我的词典”，填名词性物主代词 mine；介词 to 后接人称代词宾格，故填 her。"
+        },
+        {
+          level: "能力提升",
+          q: "用括号内词的适当形式填空：\nThanks for ______ (help) me with my English! Now I can speak much more ______ (polite) than before.",
+          hint1: "第一空前是介词 for，“介词后动词一律用 doing”！第二空修饰动词 speak，形容词 polite 怎么变副词？",
+          hint2: "for + helping；polite 变副词直接加 -ly（不要去掉末尾的 e！）。",
+          solution: "答案：helping; politely\n解析：Thanks for doing sth. 中 for 是介词，后接动名词 helping；修饰动词 speak 需用副词，polite 直接加 -ly 变为 politely。"
+        }
+      ]
+    },
+    {
+      id: 3,
+      badge: "第 3 讲 · 无词破局",
+      shortTitle: "无提示词四大金刚",
+      title: "语法填空“无提示词”四大金刚：冠、介、连、代一网打尽",
+      goal: "遇到括号里“啥也不给”的纯空格不再发懵，按照“冠 → 介 → 连 → 代”四步快速锁定唯一虚词",
+      painPoint: "不少同学一看见语法填空里**没有括号提示词的纯空格**就大脑一片空白！其实无提示词题反而是最容易拿满分的——它不考生僻大词，几乎全在 **冠词、介词、连词、代词** 这“四大金刚”里打转，按顺序一排查，10 秒出答案！",
+      svg: "eng_blank_four",
+      keyPoints: [
+        "**金刚 1 · 冠词（单数可数名词前最先想）**：泛指“一个”用 **a / an**（**看音标不看字母**：an hour / an exciting trip / an art club；a useful book / a uniform）；特指、序数词（the first）、西洋乐器（play the piano）前用 **the**。",
+        "**金刚 2 · 介词（时间 + 方位 + 课标搭配）**：时间 **in 年月季 / on 具体某天与星期 / at 时刻点**；必背短语：**be good at**（擅长）、**be late for**（迟到）、**focus on**（专注）、**look forward to**（期待）、**take care of**（照顾）、**across from**（在……对面）、**instead of**（代替）。",
+        "**金刚 3 · 连词（逗号前后找逻辑）**：空格前后都是完整句子或并列成分时，迅速判断顺接 **and**、转折 **but**、原因 **because**、结果 **so**、选择/否定并列 **or**。",
+        "**金刚 4 · 语境代词与结构词**：形式主语 **It**（It is important to follow the rules.）、存在句 **There**（There is a library...）、以及回指前文单复数名词的 **it / they / them / one**。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 冠词音标陷阱 + 高频时间/短语介词",
+          q: "在空白处填入一个适当的词（每空一词）：\n(1) Reading is ______ useful habit, and we should read for half ______ hour every day.\n(2) Don't be late ______ school! Our first lesson starts ______ 8:00 ______ Monday morning.",
+          say: "Reading is a useful habit, and we should read for half an hour every day. Don't be late for school! Our first lesson starts at 8:00 on Monday morning.",
+          detective: [
+            "① 第(1)句看名词前缺冠词：useful /ˈjuːsfl/ 以辅音音素 /j/ 开头 → 填 a；hour /ˈaʊə(r)/ 首字母 h 不发音，以元音音素开头 → 填 an！",
+            "② 第(2)句第一空套固定短语：be late for（迟到）→ 填 for。",
+            "③ 第(2)句后两空看时间介词：8:00 是具体时刻点 → at；Monday morning 是“具体某一天的上午” → 必须用 on（绝不能用 in！）。"
+          ],
+          solution: "(1) a; an（useful 以辅音音素 /j/ 开头用 a；hour 以元音音素 /aʊ/ 开头用 an）\n(2) for; at; on（be late for 迟到；具体时刻前用 at；具体某一天的早/午/晚必须用 on）",
+          ans: "(1) a; an　(2) for; at; on"
+        },
+        {
+          title: "母题 2 · 短文语境中的“冠、介、连、代”综合实战",
+          q: "阅读短文片段，在空白处填入一个适当的词（每空一词）：\nPandas are very cute, (1) ______ they are still in danger because people cut down too many bamboo forests. (2) ______ is our duty to take care (3) ______ them and protect nature.",
+          say: "Pandas are very cute, but they are still in danger because people cut down too many bamboo forests. It is our duty to take care of them and protect nature.",
+          detective: [
+            "① 第(1)空前后都是完整分句：“熊猫很可爱” vs “它们仍处于危险中”，语义明显转折 → 连词 but！",
+            "② 第(2)空看结构：“______ is + 名词 + to do sth.”，经典形式主语句型 → 代词 It（句首首字母大写）！",
+            "③ 第(3)空扫固定搭配：take care ______ them，“照顾”的课标短语是 take care of → 介词 of！"
+          ],
+          solution: "(1) but（前后两分句语义转折，填并列连词 but）\n(2) It（固定句型 It is one's duty to do sth.，It 作形式主语，位于句首大写）\n(3) of（固定短语 take care of 照顾、照料，源自七下 Unit 8）",
+          ans: "(1) but　(2) It　(3) of"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "在空白处填入一个适当的词（每空一词）：\nMy brother plays ______ piano very well, and he wants to join ______ art club this term.",
+          hint1: "第一空在西洋乐器 piano 前面该加什么冠词？第二空 art /ɑːt/ 以元音音素开头，泛指“一个美术社”填什么？",
+          hint2: "play the piano（西洋乐器前加 the）；an art club（art 以元音音素开头用 an）。",
+          solution: "答案：the; an\n解析：演奏西洋乐器前须加定冠词 the（play the piano）；泛指“一个美术社”且 art 以元音音素 /ɑː/ 开头，故填 an。"
+        },
+        {
+          level: "核心变式",
+          q: "在空白处填入一个适当的词（每空一词）：\nThanks for your advice. I will focus ______ my studies instead ______ playing computer games.",
+          hint1: "都是七下 Unit 9 和 Unit 11 的高频介词短语！“专注于……”和“代替、而不是……”分别配哪个介词？",
+          hint2: "focus on（专注于）+ instead of（代替、而不是）。",
+          solution: "答案：on; of\n解析：focus on 意为“集中精力于、专注于”（七下 U9）；instead of 意为“代替、而不是”，后接动名词 playing（七下 U11）。"
+        },
+        {
+          level: "能力提升",
+          q: "在空白处填入一个适当的词（每空一词）：\n______ is an interesting science museum across ______ our school, ______ we often go there on weekends.",
+          hint1: "第一空表“某地有某物”用什么词开头？第二空“在……对面”是 across 配哪个介词？第三空前因后果填什么连词？",
+          hint2: "There is...（存在句）+ across from（在……对面）+ so（所以）。",
+          solution: "答案：There; from; so\n解析：There be 句型表存在，句首大写填 There；across from 意为“在……对面”（七上 U3）；前后句为因果关系（博物馆就在对面，所以我们常去），填连词 so。"
+        }
+      ]
+    },
+    {
+      id: 4,
+      badge: "第 4 讲 · 读写提分",
+      shortTitle: "阅读定位与高分写作",
+      title: "阅读理解“圈词定位四步法”与七年级高分作文“三段式 + 句式升级”",
+      goal: "掌握细节/推理/猜词/主旨四大阅读题型破题策略，学会用“三段式 + 句式升级 + 五查清单”稳拿书面表达高分",
+      painPoint: "考场时间紧，很多同学阅读从头逐字翻译导致后面做不完，写作文又满篇都是 **I like... / I go... / It is good.** 的碎短句！其实**阅读靠“先题后文圈词定位”，写作靠“三段骨架 + 句式升级 + 五查排雷”**，掌握套路后提分立竿见影！",
+      svg: "eng_read_write",
+      keyPoints: [
+        "**阅读“圈词定位四步法”（先题后文）**：① 先读题干圈**人名、时间、数字、大写词、核心动词**；② 回原文快速定位对应句；③ 重点识别**同义替换**（如 Every Saturday → Once a week，not cheap → expensive）；④ 排除**张冠李戴、绝对化（all/only/never）、无中生有**三类干扰项。",
+        "**阅读四大题型绝招**：**细节题**紧扣原句比对；**推理题**不选照抄句，顺事实推一步；**猜词题**盯生词前后的解释、并列或转折词（like / and / but / because）；**主旨标题题**抓**首段 + 每段首句 + 尾段**，绝不以偏概全。",
+        "**高分作文“三段式”骨架**：**开头段（1–2 句）**直接点题；**主体段（4–6 句）**用 **First / Second / What's more** 分层展开，每点加一句 because/so 细节；**结尾段（1–2 句）**总结感受或展望（In a word / I look forward to...）。",
+        "**句式升级 + 五查排雷**：巧用连词长句、高频课标短语（be good at / spend time doing / instead of）与 It is + adj. + to do；交卷前 2 分钟必过**五查清单（人称、时态、单复数、拼写大小写、词数要点）**！"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 阅读理解：细节同义替换 + 语境猜词实战",
+          q: "阅读短文，完成两道小题：\nEvery Saturday morning, Leo goes to the city park to pick up rubbish with a group of volunteers. \"At first, I felt a bit shy,\" Leo says. \"But working together made me cheerful and active. Now I have many new friends there, and the park looks much cleaner!\"\n(1) [细节理解] How often does Leo do volunteer work in the city park?\n    A. Every day.　B. Once a week.　C. Twice a month.\n(2) [词义猜测] What does the word \"cheerful\" probably mean?\n    A. Happy.　B. Angry.　C. Sleepy.",
+          say: "Every Saturday morning, Leo goes to the city park to pick up rubbish with a group of volunteers. Working together made me cheerful and active.",
+          detective: [
+            "① 破第(1)题（圈词定位 + 同义替换）：题干问 How often（频率），回文定位首句 \"Every Saturday morning\"（每周六上午）→ 等价于 Once a week（一周一次），选 B！",
+            "② 破第(2)题（语境猜词）：看前句 \"felt a bit shy\"（起初有点害羞），紧接着出现转折词 But，且 cheerful 与积极词 active（活跃的）用 and 并列！",
+            "③ 逻辑锁定：与害羞形成对比、且与 active 并列的正向情绪形容词，必为 Happy（开心的），轻松秒选 A！"
+          ],
+          solution: "(1) 选 B。原文 \"Every Saturday morning\" 同义替换为 \"Once a week\"（每周一次），是七年级阅读最经典的频率转换细节题。\n(2) 选 A。根据转折词 But（与前文 shy 对比）及并列词 active（积极的），结合后句“交了很多新朋友”，可推出 cheerful 意为“开心的、愉快的”，与 Happy 同义。",
+          ans: "(1) B　(2) A"
+        },
+        {
+          title: "母题 2 · 七年级书面表达：“流水账”升格“中考风高分段落”",
+          q: "请将下面这段偏平淡的自我介绍升级为高分段落（涵盖爱好、学科与交友愿望）：\n【原稿】I am Lin Tao. I like sports. I play football after school. I like geography. It is fun. I want to be your friend.",
+          say: "Hello, everyone! My name is Lin Tao, a friendly boy in Grade 7. First, I am really interested in sports, and I often play football with my classmates after school to keep fit. Second, my favourite subject is geography because it is useful and helps me learn about different countries around the world. I would like to make friends with you, and I look forward to sharing our hobbies together!",
+          detective: [
+            "① 告别满篇 I 开头：合并“喜欢运动”与“放学踢球”，引入 First + be interested in + 目的不定式 to keep fit。",
+            "② 升级学科描述：换用 favourite subject + because 因果说明理由，并用 useful / around the world 丰富细节。",
+            "③ 亮眼收尾：用 would like to make friends + look forward to doing，整段自然流畅、扣题满分！"
+          ],
+          solution: "【高分升级范文】\nHello, everyone! My name is Lin Tao, a friendly boy in Grade 7. First, I am really interested in sports, and I often play football with my classmates after school to keep fit. Second, my favourite subject is geography because it is useful and helps me learn about different countries around the world. I would like to make friends with you, and I look forward to sharing our hobbies together!\n\n【提分点拆解】\n• 结构层次：First / Second 逻辑清晰；\n• 课标短语：be interested in / keep fit / around the world / would like to / look forward to doing；\n• 句式多样：简单句与 and / because 复合句交错，零语法错误！",
+          ans: "分层衔接词 + 课标短语 + 因果并列句式升级"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "【阅读猜词】阅读下面两句话，猜测划线词 \"helpful\" 的意思并写出原文线索：\nTom always lends his notes to absent classmates and helps us work out difficult maths problems. Everyone in our class thinks he is very helpful.",
+          hint1: "看前一句列举了 Tom 的哪两件具体行为？lends his notes（借笔记）和 helps us work out problems（帮忙解难题）。",
+          hint2: "结合构词法（help + 后缀 -ful）与前文“乐于助人”的具体事例即可准确猜出词义。",
+          solution: "答案：乐于助人的 / 有帮助的。\n解析：线索一（语境例证）：前句写 Tom 常把笔记借给缺课同学、帮忙解数学难题；线索二（构词法）：help + 形容词后缀 -ful = helpful。"
+        },
+        {
+          level: "核心变式",
+          q: "【作文句式升级】请把下面两个简单句合并升级为一个含 because 或 so 的高分句（保留完整意思）：\nWe must follow the library rules. Everyone can read quietly there.",
+          hint1: "判断因果方向：“遵守规则”带来“大家都能安静阅读”的结果，可以用 so 连接；也可以用 It is important to... because... 改写。",
+          hint2: "参考骨架：We must follow the library rules, so everyone can read quietly there.",
+          solution: "参考升级句（任选其一）：\n① We must follow the library rules, so everyone can read quietly there.\n② It is important to follow the library rules because they help everyone read quietly there."
+        },
+        {
+          level: "能力提升",
+          q: "【作文“五查排雷”】下面是一位同学写的“我的上周日”片段，共有 3 处典型语法错误，请逐一找出并改正：\nLast Sunday, I go to the park with my parents. We saw many beautiful flower there. Although I was a little tired, but I felt very happy.",
+          hint1: "套用“五查清单”逐句扫描：① 时态（看第一句的时间词 Last Sunday）；② 单复数（看第二句 many 后面）；③ 连词铁律（看第三句 Although 和 but）。",
+          hint2: "① go 应改为过去式 went；② flower 应改为复数 flowers；③ 删掉第三句中的 but（或删掉 Although）。",
+          solution: "3 处错误及改正：\n① 时态错：Last Sunday 表过去，go → went；\n② 单复数错：many 后接可数名词复数，flower → flowers；\n③ 连词错：Although 与 but 不能连用，删去 but。\n正确全文：Last Sunday, I went to the park with my parents. We saw many beautiful flowers there. Although I was a little tired, I felt very happy."
+        }
+      ]
+    }
+  ],
+  quiz: [
+    {
+      num: 1,
+      lesson: 1,
+      q: "I don't like scary movies ______ noisy music, ______ I really enjoy quiet books.",
+      options: ["and; but", "or; but", "or; so", "and; because"],
+      answer: 1,
+      explain: "前半句含否定词 don't，否定句中并列两个宾语必须用 or（绝不能用 and）；前后分句语义转折（不喜欢吵闹的，但喜欢安静的书），第二空填 but，故选 B。"
+    },
+    {
+      num: 2,
+      lesson: 2,
+      q: "My cousin is good at ______ (draw), and he wants ______ (be) an artist in the future.",
+      options: ["draw; being", "to draw; to be", "drawing; to be", "drawing; being"],
+      answer: 2,
+      explain: "be good at 中 at 是介词，介词后动词一律用动名词 drawing；固定搭配 want to do sth.（想要做某事），第二空填 to be，故选 C。"
+    },
+    {
+      num: 3,
+      lesson: 3,
+      q: "We have ______ art lesson on Tuesday, and it is ______ useful class for us.",
+      options: ["an; a", "a; an", "an; an", "a; a"],
+      answer: 0,
+      explain: "不定冠词 a / an 看读音音标不看字母！art /ɑːt/ 以元音音素开头，用 an；useful /ˈjuːsfl/ 虽然以字母 u 开头，但第一个音素是辅音 /j/，必须用 a！故选 A。"
+    },
+    {
+      num: 4,
+      lesson: 4,
+      q: "阅读短句：\"Lucy usually walks to school, because her house is only five minutes away. However, it rained heavily yesterday, so her dad drove her there.\" 请问 Lucy 昨天是怎么去上学的？",
+      options: ["On foot.", "By bike.", "By bus.", "By car."],
+      answer: 3,
+      explain: "圈词定位关键词 \"yesterday\"（昨天），回文锁定最后一句 \"her dad drove her there\"（爸爸开车送她去），同义替换为 By car，故选 D。⚠️ 避坑：不要被首句 \"usually walks\" 干扰而误选 A！"
+    }
+  ],
+  quizAdv: [
+    {
+      num: 1,
+      lesson: 1,
+      tag: "中式英语排雷 · 选正确句",
+      q: "下列四个句子中，完全没有语法错误的一项是？",
+      options: [
+        "Because he got up late, so he missed the early bus.",
+        "Although biology is a little difficult, but I still love it.",
+        "Hurry up, or you will be late for the morning class.",
+        "She can't play the piano and the violin."
+      ],
+      answer: 2,
+      explain: "逐项排雷：A 项犯了 because 与 so 连用大忌；B 项犯了 although 与 but 连用大忌；D 项在否定句中误用 and（应改为 or）；C 项符合“祈使句 + or + 坏结果（否则……）”黄金句型，完全正确，故选 C！"
+    },
+    {
+      num: 2,
+      lesson: 2,
+      tag: "语法填空 · 时态与 -ing/-ed 综合",
+      q: "Last week, our class ______ (have) an ______ (excite) trip to the nature park, and we all felt very ______ (excite).",
+      options: [
+        "had; exciting; excited",
+        "has; exciting; excited",
+        "had; excited; exciting",
+        "having; exciting; excited"
+      ],
+      answer: 0,
+      explain: "三连考点精准拆解：① 时间词 Last week 标志一般过去时，谓语 have 变过去式 had；② 第二空修饰物 trip（旅行），用 -ing 形容词 exciting（令人兴奋的）；③ 第三空修饰人 we（感到兴奋），用 -ed 形容词 excited。故选 A！⚠️ 避坑：千万不要把 -ing 与 -ed 颠倒而误选 C！"
+    },
+    {
+      num: 3,
+      lesson: 3,
+      tag: "无提示词 · 介词与代词综合",
+      q: "无提示词语法填空：My little brother is looking forward ______ visiting the zoo ______ Sunday morning. ______ is his favourite place in the city.",
+      options: [
+        "for; on; It",
+        "to; in; It",
+        "at; on; They",
+        "to; on; It"
+      ],
+      answer: 3,
+      explain: "三步锁定四大金刚：① 固定短语 look forward to doing（期待做某事，to 为介词）；② 具体某一天的上午（Sunday morning）前必须用介词 on，绝不能用 in；③ 指代前文单数名词 the zoo 且配单数动词 is，用代词 It。故选 D！"
+    },
+    {
+      num: 4,
+      lesson: 4,
+      tag: "阅读理解 · 主旨标题判断",
+      q: "阅读短文：\"In our school, students do not just sit in the classroom. On Wednesdays, we grow vegetables in the school garden. On Fridays, we learn to cook simple dishes. Many students say these lessons teach them useful life skills.\" 这段话最适合的标题（Best Title）是？",
+      options: [
+        "How to Grow Vegetables",
+        "Special Life-Skill Lessons at School",
+        "My Favourite Vegetable",
+        "Cooking Dishes at Home"
+      ],
+      answer: 1,
+      explain: "主旨标题题切忌“以偏概全”和“张冠李戴”！原文既写了周三种菜，又写了周五学做菜，尾句总领全文“these lessons teach them useful life skills”。A 项只覆盖种菜（以偏概全）；C、D 偏离原文（在学校而非在家）。只有 B 项精准概括全文主旨，故选 B！"
+    }
+  ]
+};
+
+const SVGS = {
+  eng_conj: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="连词五大逻辑桥梁与中式英语红线图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <text x="20" y="23" font-size="12" fill="#be566d" font-weight="800">连词五大逻辑桥梁（先判两句关系，再选唯一桥梁）</text>
+    <rect x="20" y="34" width="122" height="72" rx="10" fill="#f0f9f5" stroke="#4a9d7c" stroke-width="1.5"/>
+    <text x="81" y="55" font-size="13" fill="#377f63" text-anchor="middle" font-weight="800">and</text>
+    <text x="81" y="74" font-size="10.5" fill="#2c262d" text-anchor="middle">并列 / 顺承</text>
+    <text x="81" y="92" font-size="9.5" fill="#5f5563" text-anchor="middle">sing and dance</text>
+
+    <rect x="152" y="34" width="122" height="72" rx="10" fill="#fcf1f4" stroke="#d97288" stroke-width="1.5"/>
+    <text x="213" y="55" font-size="13" fill="#be566d" text-anchor="middle" font-weight="800">but</text>
+    <text x="213" y="74" font-size="10.5" fill="#2c262d" text-anchor="middle">转折 / 对比</text>
+    <text x="213" y="92" font-size="9.5" fill="#5f5563" text-anchor="middle">hard, but useful</text>
+
+    <rect x="284" y="34" width="126" height="72" rx="10" fill="#f5f3fb" stroke="#8879c4" stroke-width="1.5"/>
+    <text x="347" y="55" font-size="12.5" fill="#6b5cae" text-anchor="middle" font-weight="800">because / so</text>
+    <text x="347" y="74" font-size="10.5" fill="#2c262d" text-anchor="middle">原因 / 结果</text>
+    <text x="347" y="92" font-size="9.5" fill="#5f5563" text-anchor="middle">二选一，不碰面</text>
+
+    <rect x="420" y="34" width="120" height="72" rx="10" fill="#f2f8fc" stroke="#5593b8" stroke-width="1.5"/>
+    <text x="480" y="55" font-size="13" fill="#3a6e8f" text-anchor="middle" font-weight="800">or</text>
+    <text x="480" y="74" font-size="10.5" fill="#2c262d" text-anchor="middle">选择 / 否定并列</text>
+    <text x="480" y="92" font-size="9.5" fill="#5f5563" text-anchor="middle">否句 and → or</text>
+
+    <rect x="20" y="118" width="520" height="52" rx="10" fill="#fdf9f0" stroke="#c9863c" stroke-width="1.5"/>
+    <text x="280" y="139" font-size="11.5" fill="#9c6222" text-anchor="middle" font-weight="800">⚠️ 告别中式英语两大铁律</text>
+    <text x="280" y="158" font-size="10.5" fill="#7a4f1f" text-anchor="middle">① because 与 so 绝不连用 ｜ ② although / though 与 but 绝不连用 ｜ ③ 祈使句 + or = 否则</text>
+  </svg>`,
+
+  eng_given_word: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="语法填空有提示词四大词性破题决策树">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <text x="20" y="23" font-size="12" fill="#6b5cae" font-weight="800">有提示词五步破题图：先看括号词性，再走对应分支</text>
+
+    <rect x="20" y="36" width="124" height="132" rx="10" fill="#fcf1f4" stroke="#d97288" stroke-width="1.5"/>
+    <text x="82" y="56" font-size="12" fill="#be566d" text-anchor="middle" font-weight="800">① 给动词 (v.)</text>
+    <line x1="34" y1="64" x2="130" y2="64" stroke="#f3d6de"/>
+    <text x="82" y="83" font-size="10" fill="#2c262d" text-anchor="middle" font-weight="700">作谓语：查时态/三单</text>
+    <text x="82" y="100" font-size="9.5" fill="#5f5563" text-anchor="middle">does / is doing / did</text>
+    <text x="82" y="123" font-size="10" fill="#2c262d" text-anchor="middle" font-weight="700">非谓语：背搭配</text>
+    <text x="82" y="140" font-size="9.5" fill="#5f5563" text-anchor="middle">want to do</text>
+    <text x="82" y="156" font-size="9.5" fill="#5f5563" text-anchor="middle">enjoy / 介词 + doing</text>
+
+    <rect x="152" y="36" width="124" height="132" rx="10" fill="#f0f9f5" stroke="#4a9d7c" stroke-width="1.5"/>
+    <text x="214" y="56" font-size="12" fill="#377f63" text-anchor="middle" font-weight="800">② 给名词 (n.)</text>
+    <line x1="166" y1="64" x2="262" y2="64" stroke="#cdeae0"/>
+    <text x="214" y="83" font-size="10" fill="#2c262d" text-anchor="middle" font-weight="700">先判单复数</text>
+    <text x="214" y="100" font-size="9.5" fill="#5f5563" text-anchor="middle">tooth→teeth</text>
+    <text x="214" y="116" font-size="9.5" fill="#5f5563" text-anchor="middle">leaf→leaves</text>
+    <text x="214" y="136" font-size="10" fill="#2c262d" text-anchor="middle" font-weight="700">表所属变所有格</text>
+    <text x="214" y="154" font-size="9.5" fill="#5f5563" text-anchor="middle">cousin's / Teachers'</text>
+
+    <rect x="284" y="36" width="124" height="132" rx="10" fill="#f5f3fb" stroke="#8879c4" stroke-width="1.5"/>
+    <text x="346" y="56" font-size="12" fill="#6b5cae" text-anchor="middle" font-weight="800">③ 给代词 (pron.)</text>
+    <line x1="298" y1="64" x2="394" y2="64" stroke="#e3ddf4"/>
+    <text x="346" y="83" font-size="10" fill="#2c262d" text-anchor="middle" font-weight="700">动介后 → 宾格</text>
+    <text x="346" y="100" font-size="9.5" fill="#5f5563" text-anchor="middle">him / her / them</text>
+    <text x="346" y="120" font-size="10" fill="#2c262d" text-anchor="middle" font-weight="700">物主代词看后词</text>
+    <text x="346" y="137" font-size="9.5" fill="#5f5563" text-anchor="middle">有名 my / 无名 mine</text>
+    <text x="346" y="156" font-size="9.5" fill="#6b5cae" text-anchor="middle" font-weight="700">反身：himself</text>
+
+    <rect x="416" y="36" width="124" height="132" rx="10" fill="#f2f8fc" stroke="#5593b8" stroke-width="1.5"/>
+    <text x="478" y="56" font-size="12" fill="#3a6e8f" text-anchor="middle" font-weight="800">④ 给形副 (adj.)</text>
+    <line x1="430" y1="64" x2="526" y2="64" stroke="#d5e7f2"/>
+    <text x="478" y="83" font-size="10" fill="#2c262d" text-anchor="middle" font-weight="700">修动/整句 → 副词</text>
+    <text x="478" y="100" font-size="9.5" fill="#5f5563" text-anchor="middle">heavy→heavily</text>
+    <text x="478" y="116" font-size="9.5" fill="#5f5563" text-anchor="middle">polite→politely</text>
+    <text x="478" y="136" font-size="10" fill="#2c262d" text-anchor="middle" font-weight="700">辨析 -ing / -ed</text>
+    <text x="478" y="154" font-size="9.5" fill="#5f5563" text-anchor="middle">物 exciting / 人 excited</text>
+  </svg>`,
+
+  eng_blank_four: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="语法填空无提示词四大金刚速查板">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <text x="20" y="23" font-size="12" fill="#377f63" font-weight="800">无提示词纯空格：按“冠 → 介 → 连 → 代”顺序 10 秒锁定答案</text>
+
+    <rect x="20" y="36" width="252" height="62" rx="10" fill="#fcf1f4" stroke="#d97288" stroke-width="1.5"/>
+    <text x="34" y="56" font-size="11.5" fill="#be566d" font-weight="800">1. 冠词 (a / an / the)</text>
+    <text x="34" y="74" font-size="10" fill="#2c262d">a/an 看音标：an hour · a useful book</text>
+    <text x="34" y="89" font-size="10" fill="#5f5563">the 表特指 / 序数词 / 西洋乐器 (play the piano)</text>
+
+    <rect x="288" y="36" width="252" height="62" rx="10" fill="#f2f8fc" stroke="#5593b8" stroke-width="1.5"/>
+    <text x="302" y="56" font-size="11.5" fill="#3a6e8f" font-weight="800">2. 介词 (in / on / at / for / of)</text>
+    <text x="302" y="74" font-size="10" fill="#2c262d">时间：in 月季 · on 具体某天上午 · at 点钟</text>
+    <text x="302" y="89" font-size="10" fill="#5f5563">搭配：focus on · take care of · look forward to</text>
+
+    <rect x="20" y="108" width="252" height="62" rx="10" fill="#f5f3fb" stroke="#8879c4" stroke-width="1.5"/>
+    <text x="34" y="128" font-size="11.5" fill="#6b5cae" font-weight="800">3. 连词 (and / but / because / so / or)</text>
+    <text x="34" y="146" font-size="10" fill="#2c262d">前后均为完整句子时，立判顺接/转折/因果</text>
+    <text x="34" y="161" font-size="10" fill="#5f5563">高频陷阱：否定句并列用 or，非 and</text>
+
+    <rect x="288" y="108" width="252" height="62" rx="10" fill="#f0f9f5" stroke="#4a9d7c" stroke-width="1.5"/>
+    <text x="302" y="128" font-size="11.5" fill="#377f63" font-weight="800">4. 代词与结构词 (It / There / one)</text>
+    <text x="302" y="146" font-size="10" fill="#2c262d">形式主语：It is important to follow rules.</text>
+    <text x="302" y="161" font-size="10" fill="#5f5563">存在句：There is... ｜ 回指前文：it / them</text>
+  </svg>`,
+
+  eng_read_write: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="阅读圈词定位四步法与七年级作文三段式结构图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <rect x="18" y="14" width="254" height="156" rx="12" fill="#f2f8fc" stroke="#d5e7f2"/>
+    <text x="145" y="35" font-size="11.5" fill="#3a6e8f" text-anchor="middle" font-weight="800">📖 阅读“圈词定位四步法”</text>
+    <rect x="32" y="45" width="226" height="24" rx="6" fill="#ffffff" stroke="#d5e7f2"/>
+    <text x="145" y="61" font-size="10.2" fill="#2c262d" text-anchor="middle">① 先读题干：圈人名/时间/数字/动词</text>
+    <rect x="32" y="75" width="226" height="24" rx="6" fill="#ffffff" stroke="#d5e7f2"/>
+    <text x="145" y="91" font-size="10.2" fill="#2c262d" text-anchor="middle">② 扫读定位：直奔原文对应句</text>
+    <rect x="32" y="105" width="226" height="24" rx="6" fill="#ffffff" stroke="#d5e7f2"/>
+    <text x="145" y="121" font-size="10.2" fill="#377f63" text-anchor="middle" font-weight="700">③ 同义替换：Every Sat. = Once a week</text>
+    <rect x="32" y="135" width="226" height="24" rx="6" fill="#fcf1f4" stroke="#f3d6de"/>
+    <text x="145" y="151" font-size="10" fill="#be566d" text-anchor="middle" font-weight="700">④ 排错项：忌以偏概全 / 无中生有</text>
+
+    <rect x="288" y="14" width="254" height="156" rx="12" fill="#fcf1f4" stroke="#f3d6de"/>
+    <text x="415" y="35" font-size="11.5" fill="#be566d" text-anchor="middle" font-weight="800">✍️ 作文“三段式 + 五查排雷”</text>
+    <rect x="302" y="45" width="226" height="26" rx="6" fill="#ffffff" stroke="#f3d6de"/>
+    <text x="415" y="62" font-size="10.2" fill="#2c262d" text-anchor="middle">开头段(1-2句)：直接点题亮身份</text>
+    <rect x="302" y="77" width="226" height="28" rx="6" fill="#f5f3fb" stroke="#e3ddf4"/>
+    <text x="415" y="95" font-size="10.2" fill="#6b5cae" text-anchor="middle" font-weight="700">主体段：First / Second + because 升级</text>
+    <rect x="302" y="111" width="226" height="24" rx="6" fill="#f0f9f5" stroke="#cdeae0"/>
+    <text x="415" y="127" font-size="10.2" fill="#377f63" text-anchor="middle">结尾段：感受升华 + look forward to</text>
+    <rect x="302" y="141" width="226" height="20" rx="6" fill="#fdf9f0" stroke="#f3e4c6"/>
+    <text x="415" y="155" font-size="9.8" fill="#9c6222" text-anchor="middle" font-weight="700">五查：人称 · 时态 · 单复 · 拼写 · 词数</text>
+  </svg>`
+};
+
+const ACCENTS = ['#d97288', '#8879c4', '#4a9d7c', '#5593b8'];
+
+const STORE_KEY = 'grade7_eng_skills_course_v1';
+let progress = { done: {}, quizBest: null, quizAdvBest: null };
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+  if (saved && typeof saved === 'object') progress = Object.assign({ done: {}, quizBest: null, quizAdvBest: null }, saved);
+} catch (e) {}
+function saveProg() { try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch (e) {} }
+
+let activeView = 'overview'; // 'overview' | 1..4 | 'quiz' | 'quiz-adv'
+let quizStates = {
+  basic: { answers: {}, submitted: false },
+  adv: { answers: {}, submitted: false }
+};
+let labState = {
+  tab: 'clue', // 'clue' | 'writing'
+  clueId: 'verb',
+  exIdx: 0,
+  userAns: '',
+  checked: false,
+  themeId: 'intro'
+};
+
+function esc(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+function fmt(s) {
+  return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+}
+
+function speakEn(text, btn) {
+  if (!text) return;
+  if (typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
+  try {
+    window.speechSynthesis.cancel();
+    const clean = String(text).replace(/sb\./g, 'somebody').replace(/sth\./g, 'something').replace(/_{2,}/g, ' blank ');
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = 'en-US';
+    u.rate = 0.78;
+    const voices = (window.speechSynthesis.getVoices && window.speechSynthesis.getVoices()) || [];
+    const preferred = ['Samantha', 'Ava', 'Allison', 'Google US English', 'Microsoft Aria', 'Microsoft Jenny', 'Zira'];
+    let picked = null;
+    for (const name of preferred) {
+      picked = voices.find(v => v && v.lang && v.lang.startsWith('en') && v.name && v.name.includes(name));
+      if (picked) break;
+    }
+    if (!picked) picked = voices.find(v => v && v.lang === 'en-US') || voices.find(v => v && v.lang && v.lang.startsWith('en')) || null;
+    if (picked) u.voice = picked;
+    if (document.querySelectorAll) {
+      document.querySelectorAll('.speaking').forEach(el => el.classList.remove('speaking'));
+    }
+    if (btn && btn.classList) {
+      btn.classList.add('speaking');
+      u.onend = () => btn.classList.remove('speaking');
+      u.onerror = () => btn.classList.remove('speaking');
+    }
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function toggleSidebar(open) {
+  document.getElementById('sidebar').classList.toggle('open', open);
+  document.getElementById('backdrop').classList.toggle('show', open);
+}
+
+function goView(view, pushHash = true) {
+  activeView = view;
+  toggleSidebar(false);
+  if (pushHash) {
+    const h = view === 'overview' ? '#overview' : (view === 'quiz' ? '#quiz' : (view === 'quiz-adv' ? '#quiz-adv' : `#lesson/${view}`));
+    if (location.hash !== h) history.pushState(null, '', h);
+  }
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function syncHash() {
+  const h = location.hash || '';
+  if (h === '#quiz') activeView = 'quiz';
+  else if (h === '#quiz-adv') activeView = 'quiz-adv';
+  else if (h.startsWith('#lesson/')) {
+    const n = Number(h.slice(8));
+    activeView = COURSE.lessons.some(l => l.id === n) ? n : 'overview';
+  } else {
+    activeView = 'overview';
+  }
+  renderAll();
+}
+window.addEventListener('hashchange', syncHash);
+
+function totalPractices() {
+  return COURSE.lessons.reduce((a, l) => a + l.practices.length, 0);
+}
+function donePracticesInLesson(lessonId) {
+  const l = COURSE.lessons.find(x => x.id === lessonId);
+  if (!l) return 0;
+  return l.practices.filter((_, i) => progress.done[`L${lessonId}P${i}`]).length;
+}
+function togglePracticeDone(lessonId, pIdx) {
+  const k = `L${lessonId}P${pIdx}`;
+  if (progress.done[k]) delete progress.done[k]; else progress.done[k] = true;
+  saveProg();
+  renderSidebar();
+  const btn = document.getElementById(`chk-${k}`);
+  const card = document.getElementById(`pcard-${k}`);
+  const isDone = !!progress.done[k];
+  if (btn) {
+    btn.classList.toggle('checked', isDone);
+    btn.textContent = isDone ? '✓ 已掌握此题' : '○ 标记已掌握';
+  }
+  if (card) card.classList.toggle('done', isDone);
+}
+
+function toggleHint(id, btn) {
+  const panel = document.getElementById(id);
+  if (!panel) return;
+  const open = panel.classList.toggle('open');
+  btn.classList.toggle('active', open);
+}
+
+function toggleTransCard(el) {
+  el.classList.toggle('open');
+  const cta = el.querySelector('.trans-cta');
+  if (cta) cta.textContent = el.classList.contains('open') ? '点击收起答案' : '先自己默答，点击核对 →';
+}
+
+/* Interactive Skills Lab: Grammar-Fill Decision Helper + Grade 7 Writing Upgrader */
+function setLabTab(tab) {
+  labState.tab = tab;
+  renderLab();
+}
+function selectClueType(clueId) {
+  labState.clueId = clueId;
+  labState.exIdx = 0;
+  labState.userAns = '';
+  labState.checked = false;
+  renderLab();
+}
+function nextClueExample() {
+  const clue = COURSE.labClues.find(c => c.id === labState.clueId) || COURSE.labClues[0];
+  labState.exIdx = (labState.exIdx + 1) % clue.examples.length;
+  labState.userAns = '';
+  labState.checked = false;
+  renderLab();
+}
+function onMiniAnsInput(val) {
+  labState.userAns = val;
+}
+function checkMiniAns() {
+  labState.checked = true;
+  renderLab();
+}
+function selectWritingTheme(themeId) {
+  labState.themeId = themeId;
+  renderLab();
+}
+
+function renderLab() {
+  const box = document.getElementById('skillsLabBox');
+  if (!box) return;
+  const isClue = labState.tab === 'clue';
+
+  let bodyHtml = '';
+  if (isClue) {
+    const clue = COURSE.labClues.find(c => c.id === labState.clueId) || COURSE.labClues[0];
+    const ex = clue.examples[labState.exIdx % clue.examples.length];
+    const norm = (s) => String(s || '').trim().toLowerCase().replace(/’/g, "'").replace(/\s+/g, ' ');
+    const isCorrect = labState.checked && norm(labState.userAns) === norm(ex.answer);
+    bodyHtml = `
+      <div class="chip-row">
+        ${COURSE.labClues.map(c => `
+          <button type="button" class="lab-chip ${c.id === clue.id ? 'active' : ''}" onclick="selectClueType('${c.id}')">${esc(c.label)}</button>
+        `).join('')}
+      </div>
+      <div class="flow-box">
+        <div class="flow-title">🧭 ${esc(clue.flowTitle)}</div>
+        <ul class="flow-steps">
+          ${clue.steps.map(s => `<li>${esc(s)}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="mini-ex-box">
+        <div class="mini-ex-head">
+          <span class="tag tag-rose">即时微练（${labState.exIdx + 1}/${clue.examples.length}）· ${esc(clue.label)}</span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button type="button" class="speak-btn" data-say="${esc(ex.fullSay)}" onclick="speakEn(this.getAttribute('data-say'), this)">🔊 听完整句</button>
+            <button type="button" class="hint-btn" onclick="nextClueExample()">换一题 ↻</button>
+          </div>
+        </div>
+        <div class="mini-ex-sent">${esc(ex.prompt)}</div>
+        <div class="mini-input-row">
+          <input type="text" class="mini-input" id="miniAnsInput" placeholder="输入所填英文词..." value="${esc(labState.userAns)}" oninput="onMiniAnsInput(this.value)" onkeydown="if(event.key==='Enter'){checkMiniAns();}" />
+          <button type="button" class="primary-btn" style="padding:7px 16px;font-size:0.84rem;" onclick="checkMiniAns()">核对答案</button>
+        </div>
+        ${labState.checked ? `
+          <div class="mini-fb ${isCorrect ? 'ok' : 'err'}">
+            <strong>${isCorrect ? '✅ 太棒了，回答正确！' : `💡 正确答案是：${esc(ex.answer)}`}</strong>
+            <div style="margin-top:3px;">解析：${esc(ex.explain)}</div>
+          </div>` : ''}
+      </div>`;
+  } else {
+    const theme = COURSE.writingThemes.find(t => t.id === labState.themeId) || COURSE.writingThemes[0];
+    bodyHtml = `
+      <div class="chip-row">
+        ${COURSE.writingThemes.map(t => `
+          <button type="button" class="lab-chip ${t.id === theme.id ? 'active' : ''}" onclick="selectWritingTheme('${t.id}')">${esc(t.label)}</button>
+        `).join('')}
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+        <span class="tag tag-lilac">高频话题：${esc(theme.label)}（对应 ${esc(theme.unitTag)}）</span>
+        <span style="font-size:0.78rem;color:var(--text-muted);">点击 🔊 慢速跟读，把高分句型练成考场肌肉记忆</span>
+      </div>
+      <div class="upgrade-list">
+        ${theme.pairs.map((p, idx) => `
+          <div class="upgrade-card">
+            <div class="upg-row upg-basic">
+              <div>
+                <span class="upg-label" style="color:var(--text-muted);">普通基础句 ${idx + 1}</span>
+                <div class="upg-text">${esc(p.basic)}</div>
+              </div>
+              <button type="button" class="speak-btn" data-say="${esc(p.basic)}" onclick="speakEn(this.getAttribute('data-say'), this)">🔊 听基础句</button>
+            </div>
+            <div class="upg-row upg-high">
+              <div>
+                <span class="upg-label" style="color:var(--mint-deep);">✨ 中考风高分升级句 ${idx + 1}</span>
+                <div class="upg-text">${esc(p.upgraded)}</div>
+              </div>
+              <button type="button" class="speak-btn" data-say="${esc(p.upgraded)}" onclick="speakEn(this.getAttribute('data-say'), this)">🔊 慢速跟读</button>
+            </div>
+            <div class="upg-hl"><strong>🎯 语法提分亮点：</strong>${esc(p.highlight)}</div>
+          </div>
+        `).join('')}
+      </div>`;
+  }
+
+  box.innerHTML = `
+    <div class="lab-mode-row">
+      <button type="button" class="lab-mode-btn ${isClue ? 'active' : ''}" onclick="setLabTab('clue')">Tab 1 · 语法填空破题决策器</button>
+      <button type="button" class="lab-mode-btn ${!isClue ? 'active' : ''}" onclick="setLabTab('writing')">Tab 2 · 七年级写作句式升级台</button>
+    </div>
+    ${bodyHtml}
+  `;
+}
+
+function renderSidebar() {
+  const total = totalPractices();
+  const doneCnt = Object.keys(progress.done).filter(k => progress.done[k]).length;
+  const pct = total ? Math.round((doneCnt / total) * 100) : 0;
+  document.getElementById('sidebarProgText').textContent = `${doneCnt} / ${total}`;
+  document.getElementById('sidebarProgFill').style.width = pct + '%';
+  document.getElementById('mobileProg').textContent = `${pct}%`;
+
+  document.getElementById('sidebarNav').innerHTML = `
+    <button class="nav-btn ${activeView === 'overview' ? 'active' : ''}" onclick="goView('overview')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--rose);"></span><span class="nav-text">课程导学与提分实验室</span></span>
+      <span class="nav-badge">导学</span>
+    </button>
+    <div class="nav-sep"></div>
+    ${COURSE.lessons.map((l, idx) => {
+      const done = donePracticesInLesson(l.id);
+      const tot = l.practices.length;
+      const color = ACCENTS[idx % ACCENTS.length];
+      return `
+        <button class="nav-btn ${activeView === l.id ? 'active' : ''}" onclick="goView(${l.id})">
+          <span class="nav-left">
+            <span class="nav-dot" style="background:${color};"></span>
+            <span class="nav-text">第${l.id}讲 · ${esc(l.shortTitle)}</span>
+          </span>
+          <span class="nav-badge ${done === tot ? 'done' : ''}">${done}/${tot}</span>
+        </button>`;
+    }).join('')}
+    <div class="nav-sep"></div>
+    <button class="nav-btn ${activeView === 'quiz' ? 'active' : ''}" onclick="goView('quiz')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--rose);"></span><span class="nav-text">综合诊断测 · 基础（4题）</span></span>
+      <span class="nav-badge ${progress.quizBest === COURSE.quiz.length ? 'done' : ''}">${progress.quizBest !== null ? progress.quizBest + '/' + COURSE.quiz.length : '基础'}</span>
+    </button>
+    <button class="nav-btn ${activeView === 'quiz-adv' ? 'active' : ''}" onclick="goView('quiz-adv')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--amber);"></span><span class="nav-text">综合诊断测 · 进阶（4题）</span></span>
+      <span class="nav-badge ${progress.quizAdvBest === COURSE.quizAdv.length ? 'done' : ''}">${progress.quizAdvBest !== null ? progress.quizAdvBest + '/' + COURSE.quizAdv.length : '进阶'}</span>
+    </button>
+    <a class="back-eng-link" href="grade7-english.html#cloze/all">← 返回人教版英语同步完形与词库</a>
+  `;
+}
+
+function renderOverview() {
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card">
+        <div class="tag-row">
+          <span class="tag tag-rose">人教版（2024/2025 新课标）七年级上/下</span>
+          <span class="tag tag-lilac">专治“语填瞎猜、阅读定位慢、作文碎短句”</span>
+          <span class="tag tag-mint">4 讲精讲 + 8 母题 + 12 巩固题 + 双诊断测</span>
+        </div>
+        <h1>${esc(COURSE.meta.title)}</h1>
+        <p class="hero-sub">${esc(COURSE.meta.subtitle)}</p>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin-top:6px;">学习建议：先玩一遍下方「语法填空破题决策器 &amp; 写作句式升级台」和「高频避坑翻翻卡」，再按第 1→4 讲逐讲突破，最后用基础 + 进阶双卷精准查漏补缺！</p>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🔬 互动实验室：语法填空破题决策器 &amp; 写作句式升级台</h2>
+          <span class="sec-badge">浙江七年级考场实战工具</span>
+        </div>
+        <div class="skills-lab" id="skillsLabBox"></div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🎯 课前热身：综合提分高频「避坑翻翻卡」</h2>
+          <span class="sec-badge">点击卡片自测</span>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-sub);margin-bottom:12px;">把这 6 条期中期末最高频的英语铁律与排雷清单印进脑子，语法填空与书面表达直接少丢 10 分！</p>
+        <div class="trans-grid">
+          ${COURSE.translatorCards.map(c => `
+            <div class="trans-card" onclick="toggleTransCard(this)">
+              <div class="trans-cn">${esc(c.cn)}</div>
+              <div class="trans-cta">先自己默答，点击核对 →</div>
+              <div class="trans-ans">
+                <div class="trans-math">${esc(c.math)}</div>
+                <div class="trans-tip">${esc(c.tip)}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">📚 4 讲从基础到考场高分阶梯课程表</h2>
+          <button class="primary-btn" style="padding:7px 15px;font-size:0.82rem;" onclick="goView(1)">从第 1 讲开始学 →</button>
+        </div>
+        <div class="lesson-grid">
+          ${COURSE.lessons.map((l, idx) => {
+            const done = donePracticesInLesson(l.id);
+            const tot = l.practices.length;
+            return `
+              <article class="lesson-tile" style="--accent:${ACCENTS[idx % ACCENTS.length]};" onclick="goView(${l.id})">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <span class="tag tag-rose">${esc(l.badge)}</span>
+                  <span class="nav-badge ${done === tot ? 'done' : ''}">巩固 ${done}/${tot}</span>
+                </div>
+                <div class="lesson-tile-title">${esc(l.title)}</div>
+                <div class="lesson-tile-goal">${esc(l.goal)}</div>
+                <div class="lesson-tile-foot">
+                  <span style="color:var(--text-muted);">2 道精讲母题 · 3 道梯度巩固</span>
+                  <span style="color:var(--rose-deep);font-weight:700;">进入学习 →</span>
+                </div>
+              </article>`;
+          }).join('')}
+        </div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🧪 综合诊断过关测（基础 + 进阶双卷）</h2>
+          <span class="sec-badge">每卷 4 题 · 精准定位薄弱讲</span>
+        </div>
+        <div class="quiz-entry-grid">
+          <article class="quiz-entry-card" style="--entry-accent:var(--rose);" onclick="goView('quiz')">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span class="tag tag-rose">基础过关测 · 4 题</span>
+              <span class="nav-badge ${progress.quizBest === COURSE.quiz.length ? 'done' : ''}">${progress.quizBest !== null ? '最高 ' + progress.quizBest + '/' + COURSE.quiz.length : '未测'}</span>
+            </div>
+            <div class="lesson-tile-title">连词、词形、冠词与阅读定位基础自检</div>
+            <div class="lesson-tile-goal">检验 4 讲核心方法论是否扎实，每题对应 1 讲，交卷后自动定位薄弱讲次。</div>
+            <div class="lesson-tile-foot">
+              <span style="color:var(--text-muted);">推荐：学完 4 讲后先测基础版</span>
+              <span style="color:var(--rose-deep);font-weight:700;">开始自测 →</span>
+            </div>
+          </article>
+          <article class="quiz-entry-card" style="--entry-accent:var(--amber);" onclick="goView('quiz-adv')">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span class="tag tag-amber">进阶过关测 · 4 题</span>
+              <span class="nav-badge ${progress.quizAdvBest === COURSE.quizAdv.length ? 'done' : ''}">${progress.quizAdvBest !== null ? '最高 ' + progress.quizAdvBest + '/' + COURSE.quizAdv.length : '未测'}</span>
+            </div>
+            <div class="lesson-tile-title">浙江七年级期中/期末真题风拔高挑战</div>
+            <div class="lesson-tile-goal">覆盖中式英语辨错、动词时态与 -ing/-ed 综合、无提示词介代组合及阅读主旨推断。</div>
+            <div class="lesson-tile-foot">
+              <span style="color:var(--text-muted);">推荐：基础满贯后冲刺高分</span>
+              <span style="color:#9c6222;font-weight:700;">挑战进阶 →</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>`;
+  renderLab();
+}
+
+function renderLesson(lessonId) {
+  const l = COURSE.lessons.find(x => x.id === lessonId);
+  if (!l) { goView('overview'); return; }
+  const idx = COURSE.lessons.findIndex(x => x.id === lessonId);
+  const prev = idx > 0 ? COURSE.lessons[idx - 1] : null;
+  const next = idx < COURSE.lessons.length - 1 ? COURSE.lessons[idx + 1] : null;
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card">
+        <div class="tag-row">
+          <span class="tag tag-rose">${esc(l.badge)}</span>
+          <span class="tag tag-mint">目标：${esc(l.goal)}</span>
+        </div>
+        <h1>${esc(l.title)}</h1>
+      </section>
+
+      <div class="pain-box"><strong>🧭 老师点拨（为什么以前这里总容易丢分）：</strong>${fmt(l.painPoint)}</div>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">🗺️ 思维工具图与核心要点</h2><span class="sec-badge">先看图记法则</span></div>
+        ${l.svg && SVGS[l.svg] ? `<div class="svg-frame" style="margin-bottom:14px;">${SVGS[l.svg]}</div>` : ''}
+        <ul class="kp-list">
+          ${l.keyPoints.map(k => `<li>${fmt(k)}</li>`).join('')}
+        </ul>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">🔍 详细母题精讲（跟着“思路侦探”一步步破题）</h2><span class="sec-badge">共 ${l.examples.length} 道母题</span></div>
+        ${l.examples.map(ex => `
+          <div class="ex-card">
+            <div class="ex-head-row">
+              <div class="ex-title">${esc(ex.title)}</div>
+              ${ex.say ? `<button type="button" class="speak-btn" data-say="${esc(ex.say)}" onclick="speakEn(this.getAttribute('data-say'), this)">🔊 慢速朗读范句</button>` : ''}
+            </div>
+            <div class="ex-q">【题目】\n${esc(ex.q)}</div>
+            <div class="detective-box">
+              <div class="detective-head">🕵️ 思路侦探三步拆解（考场上怎么快速想到答案？）</div>
+              <ul class="detective-list">
+                ${ex.detective.map(d => `<li>${esc(d)}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="sol-box"><strong>【规范解析】</strong>\n${esc(ex.solution)}<div class="sol-ans">✅ 参考答案：${esc(ex.ans)}</div></div>
+          </div>
+        `).join('')}
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">✏️ 从易到难巩固训练（先自己想，卡壳再逐级点提示！）</h2><span class="sec-badge">共 ${l.practices.length} 题</span></div>
+        ${l.practices.map((p, pi) => {
+          const k = `L${l.id}P${pi}`;
+          const isDone = !!progress.done[k];
+          return `
+            <div class="prac-card ${isDone ? 'done' : ''}" id="pcard-${k}">
+              <div class="prac-top">
+                <span class="tag tag-amber">巩固 ${pi + 1} · ${esc(p.level)}</span>
+                <button type="button" class="done-chk ${isDone ? 'checked' : ''}" id="chk-${k}" onclick="togglePracticeDone(${l.id}, ${pi})">${isDone ? '✓ 已掌握此题' : '○ 标记已掌握'}</button>
+              </div>
+              <div class="prac-q">${esc(p.q)}</div>
+              <div class="hint-bar">
+                <button type="button" class="hint-btn" onclick="toggleHint('h1-${k}', this)">💡 提示 1：找线索</button>
+                <button type="button" class="hint-btn" onclick="toggleHint('h2-${k}', this)">🧩 提示 2：套规则</button>
+                <button type="button" class="hint-btn btn-sol" onclick="toggleHint('h3-${k}', this)">✅ 查看完整解析</button>
+              </div>
+              <div class="hint-panel hp-1" id="h1-${k}"><strong>线索提示：</strong>${esc(p.hint1)}</div>
+              <div class="hint-panel hp-2" id="h2-${k}"><strong>规则提示：</strong>${esc(p.hint2)}</div>
+              <div class="hint-panel hp-3" id="h3-${k}"><strong>完整解析：</strong>\n${esc(p.solution)}</div>
+            </div>`;
+        }).join('')}
+      </section>
+
+      <div class="pager">
+        <button class="pager-btn prev" onclick="goView(${prev ? prev.id : "'overview'"})">
+          <div class="pager-dir">← ${prev ? '上一讲' : '返回导学'}</div>
+          <div class="pager-name">${prev ? `第${prev.id}讲 · ${esc(prev.shortTitle)}` : '课程导学与提分实验室'}</div>
+        </button>
+        <button class="pager-btn next" onclick="goView(${next ? next.id : "'quiz'"})">
+          <div class="pager-dir">${next ? '下一讲' : '去测一测'} →</div>
+          <div class="pager-name">${next ? `第${next.id}讲 · ${esc(next.shortTitle)}` : '综合诊断过关测（基础 4 题）'}</div>
+        </button>
+      </div>
+    </div>`;
+}
+
+function getQuizConfig(mode) {
+  if (mode === 'adv') {
+    return {
+      mode: 'adv',
+      items: COURSE.quizAdv,
+      bestKey: 'quizAdvBest',
+      title: '英语综合提分 · 进阶综合诊断过关测',
+      sub: '聚焦浙江七年级期中/期末高频拔高题型（辨错、词形综合、无提示词介代组合、阅读主旨），交卷后自动判分并定位薄弱讲次！',
+      tags: [
+        { cls: 'tag-amber', text: '4 题进阶拔高诊断' },
+        { cls: 'tag-rose', text: '中式排雷 / 时态+形副 / 四大金刚 / 阅读主旨' }
+      ],
+      passMsg: '太强了！全部 4 道英语综合提分进阶关口一次满贯，连词、语法填空与读写综合能力已经稳居高分段！'
+    };
+  }
+  return {
+    mode: 'basic',
+    items: COURSE.quiz,
+    bestKey: 'quizBest',
+    title: '英语综合提分 · 基础综合诊断过关测',
+    sub: '检验 4 讲核心方法论是否扎实，每题对应 1 讲，交卷后自动定位薄弱讲次；通关后继续挑战进阶过关测！',
+    tags: [
+      { cls: 'tag-rose', text: '4 题精准诊断' },
+      { cls: 'tag-lilac', text: '每题对应 1 讲核心考点' }
+    ],
+    passMsg: '太棒了！全部 4 个英语综合提分基础关口一次通关，基本功已经稳稳拿捏！'
+  };
+}
+
+function pickQuizOpt(mode, num, oi) {
+  const st = quizStates[mode];
+  if (!st || st.submitted) return;
+  st.answers[num] = oi;
+  renderQuiz(mode);
+}
+function submitQuiz(mode) {
+  const cfg = getQuizConfig(mode);
+  const st = quizStates[mode];
+  st.submitted = true;
+  let score = 0;
+  cfg.items.forEach(q => { if (st.answers[q.num] === q.answer) score++; });
+  if (progress[cfg.bestKey] === null || score > progress[cfg.bestKey]) {
+    progress[cfg.bestKey] = score;
+    saveProg();
+    renderSidebar();
+  }
+  renderQuiz(mode);
+}
+function resetQuiz(mode) {
+  quizStates[mode] = { answers: {}, submitted: false };
+  renderQuiz(mode);
+}
+
+function renderQuiz(mode = 'basic') {
+  const cfg = getQuizConfig(mode);
+  const st = quizStates[mode];
+  const isAdv = mode === 'adv';
+  const letters = ['A', 'B', 'C', 'D'];
+  let score = 0;
+  const weakLessons = [];
+  if (st.submitted) {
+    cfg.items.forEach(q => {
+      if (st.answers[q.num] === q.answer) score++;
+      else weakLessons.push(q.lesson);
+    });
+  }
+  const bestVal = progress[cfg.bestKey];
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card ${isAdv ? 'adv-hero' : ''}">
+        <div class="tag-row">
+          ${cfg.tags.map(t => `<span class="tag ${t.cls}">${esc(t.text)}</span>`).join('')}
+          ${bestVal !== null ? `<span class="tag tag-mint">历史最高：${bestVal} / ${cfg.items.length}</span>` : ''}
+        </div>
+        <h1>${esc(cfg.title)}</h1>
+        <p class="hero-sub">${esc(cfg.sub)}</p>
+        <div class="quiz-tabs">
+          <button type="button" class="quiz-tab ${!isAdv ? 'active' : ''}" onclick="goView('quiz')">
+            <span>基础过关测（4题）</span>
+            <span class="quiz-tab-badge">${progress.quizBest !== null ? progress.quizBest + '/' + COURSE.quiz.length : '未测'}</span>
+          </button>
+          <button type="button" class="quiz-tab adv ${isAdv ? 'active' : ''}" onclick="goView('quiz-adv')">
+            <span>进阶过关测（4题）</span>
+            <span class="quiz-tab-badge">${progress.quizAdvBest !== null ? progress.quizAdvBest + '/' + COURSE.quizAdv.length : '未测'}</span>
+          </button>
+        </div>
+      </section>
+
+      ${st.submitted ? `
+      <section class="section-box" style="background:linear-gradient(120deg,#f0f9f5,#fcf1f4);border-color:var(--mint-border);">
+        <h2 style="font-size:1.35rem;color:var(--mint-deep);margin-bottom:6px;">本次${isAdv ? '进阶' : '基础'}诊断得分：${score} / ${cfg.items.length}</h2>
+        ${weakLessons.length === 0
+          ? `<p style="font-size:0.92rem;color:var(--text);">${esc(cfg.passMsg)}</p>`
+          : `<p style="font-size:0.9rem;color:var(--text-sub);margin-bottom:10px;">系统定位出需要重点回看的薄弱讲次（点击按钮直接跳回对应讲解）：</p>
+             <div style="display:flex;flex-wrap:wrap;gap:8px;">
+               ${weakLessons.map(lid => {
+                 const l = COURSE.lessons.find(x => x.id === lid);
+                 return `<button type="button" class="hint-btn active" onclick="goView(${lid})">回看第 ${lid} 讲：${esc(l.badge)} →</button>`;
+               }).join('')}
+             </div>`}
+        ${!isAdv ? `<div style="margin-top:12px;"><button type="button" class="primary-btn" style="background:var(--amber);" onclick="goView('quiz-adv')">继续挑战进阶过关测（4题） →</button></div>` : ''}
+      </section>` : ''}
+
+      ${cfg.items.map(q => {
+        const chosen = st.answers[q.num];
+        return `
+          <div class="quiz-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="tag ${isAdv ? 'tag-amber' : 'tag-rose'}">第 ${q.num} 题 · 对应第 ${q.lesson} 讲</span>
+                ${q.tag ? `<span class="tag tag-lilac">${esc(q.tag)}</span>` : ''}
+              </div>
+              ${st.submitted ? `<span class="tag ${chosen === q.answer ? 'tag-mint' : 'tag-rose'}">${chosen === q.answer ? '✓ 正确' : '✗ 需巩固'}</span>` : ''}
+            </div>
+            <div style="font-size:0.95rem;font-weight:700;color:var(--text);">${esc(q.q)}</div>
+            <div class="quiz-opts">
+              ${q.options.map((opt, oi) => {
+                let cls = '';
+                if (st.submitted) {
+                  if (oi === q.answer) cls = 'right';
+                  else if (oi === chosen) cls = 'wrong';
+                } else if (oi === chosen) {
+                  cls = 'sel';
+                }
+                return `
+                  <button type="button" class="q-opt ${cls}" ${st.submitted ? 'disabled' : ''} onclick="pickQuizOpt('${mode}', ${q.num}, ${oi})">
+                    <span class="q-key">${letters[oi]}</span>
+                    <span>${esc(opt)}</span>
+                  </button>`;
+              }).join('')}
+            </div>
+            ${st.submitted ? `<div class="hint-panel hp-3 open" style="margin-top:10px;"><strong>解析（正确答案 ${letters[q.answer]}）：</strong>${esc(q.explain)}</div>` : ''}
+          </div>`;
+      }).join('')}
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+        ${!st.submitted ? `<button type="button" class="primary-btn" onclick="submitQuiz('${mode}')">提交${isAdv ? '进阶' : '基础'}诊断判分</button>` : ''}
+        <button type="button" class="ghost-btn" onclick="resetQuiz('${mode}')">重新测一次</button>
+        <button type="button" class="ghost-btn" onclick="goView('${isAdv ? 'quiz' : 'quiz-adv'}')">${isAdv ? '切换基础过关测（4题）' : '切换进阶过关测（4题）'}</button>
+        <button type="button" class="ghost-btn" onclick="goView('overview')">返回课程导学</button>
+      </div>
+    </div>`;
+}
+
+function renderAll() {
+  renderSidebar();
+  if (activeView === 'overview') renderOverview();
+  else if (activeView === 'quiz') renderQuiz('basic');
+  else if (activeView === 'quiz-adv') renderQuiz('adv');
+  else renderLesson(activeView);
+}
+
+document.addEventListener('keydown', (e) => {
+  if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+  if (typeof activeView === 'number') {
+    if (e.key === 'ArrowLeft' && activeView > 1) goView(activeView - 1);
+    else if (e.key === 'ArrowRight' && activeView < COURSE.lessons.length) goView(activeView + 1);
+    else if (e.key === 'Escape') goView('overview');
+  } else if ((activeView === 'quiz' || activeView === 'quiz-adv') && e.key === 'Escape') {
+    goView('overview');
+  }
+});
+
+syncHash();
+</script>
+</body>
+</html>

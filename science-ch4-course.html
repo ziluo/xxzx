@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>多种多样的运动专项教辅课（浙教版七上第4章）· Grade 7 Science</title>
+<style>
+  :root {
+    --bg: #faf8f7;
+    --surface: #ffffff;
+    --sidebar-bg: #ffffff;
+    --subtle-bg: #f6f2f3;
+    --text: #2c262d;
+    --text-sub: #5f5563;
+    --text-muted: #938896;
+
+    --rose: #d97288;
+    --rose-deep: #be566d;
+    --rose-soft: #fcf1f4;
+    --rose-border: #f3d6de;
+
+    --lilac: #8879c4;
+    --lilac-deep: #6b5cae;
+    --lilac-soft: #f5f3fb;
+    --lilac-border: #e3ddf4;
+
+    --mint: #4a9d7c;
+    --mint-deep: #377f63;
+    --mint-soft: #f0f9f5;
+    --mint-border: #cdeae0;
+
+    --amber: #c9863c;
+    --amber-soft: #fdf9f0;
+    --amber-border: #f3e4c6;
+
+    --sky: #5593b8;
+    --sky-soft: #f2f8fc;
+    --sky-border: #d5e7f2;
+
+    --border: #ede7e9;
+    --border-hover: #dfc9d0;
+    --shadow-sm: 0 1px 3px rgba(60, 40, 50, 0.04);
+    --shadow-md: 0 6px 20px rgba(60, 40, 50, 0.06);
+    --sidebar-w: 276px;
+    --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.72; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+  button, input { font-family: inherit; color: inherit; }
+  a { text-decoration: none; color: inherit; }
+
+  .app-layout { display: flex; min-height: 100vh; }
+
+  /* Sidebar */
+  .sidebar {
+    width: var(--sidebar-w); flex-shrink: 0; background: var(--sidebar-bg);
+    border-right: 1px solid var(--border); height: 100vh; position: sticky; top: 0;
+    display: flex; flex-direction: column; z-index: 50; transition: transform 0.24s ease;
+  }
+  .sidebar-brand {
+    padding: 18px 16px 16px;
+    background: linear-gradient(150deg, #f0f9f5 0%, #f2f8fc 55%, #f6f3fc 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .subject-tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-bottom: 14px;
+    background: rgba(255, 255, 255, 0.85); border: 1px solid var(--border); padding: 3px; border-radius: 10px;
+  }
+  .subject-tab { text-align: center; font-size: 0.75rem; font-weight: 600; padding: 5px 2px; border-radius: 7px; color: var(--text-sub); transition: all 0.16s; }
+  .subject-tab:hover { color: var(--mint-deep); background: rgba(74, 157, 124, 0.1); }
+  .subject-tab.current { background: var(--mint); color: #ffffff; font-weight: 700; }
+
+  .brand-title { font-size: 1.04rem; font-weight: 700; color: var(--text); }
+  .brand-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+  .sidebar-progress { margin-top: 12px; background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+  .sp-top { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 600; color: var(--text-sub); }
+  .sp-top span:last-child { color: var(--mint-deep); font-weight: 700; }
+  .sp-bar { height: 5px; background: #eef3f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .sp-fill { height: 100%; background: linear-gradient(90deg, var(--mint), var(--sky), var(--lilac)); border-radius: 999px; transition: width 0.3s ease; }
+
+  .sidebar-scroll { flex: 1; overflow-y: auto; padding: 14px 12px 24px; display: flex; flex-direction: column; gap: 5px; }
+  .nav-btn {
+    width: 100%; border: 1px solid transparent; background: transparent; border-radius: 10px;
+    padding: 9px 11px; text-align: left; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    transition: all 0.14s ease;
+  }
+  .nav-btn:hover { background: var(--subtle-bg); }
+  .nav-btn.active { background: var(--mint-soft); border-color: var(--mint-border); }
+  .nav-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .nav-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .nav-text { font-size: 0.83rem; font-weight: 600; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nav-btn.active .nav-text { color: var(--mint-deep); font-weight: 700; }
+  .nav-badge { font-size: 0.7rem; font-weight: 700; background: var(--subtle-bg); color: var(--text-muted); padding: 1px 7px; border-radius: 999px; flex-shrink: 0; }
+  .nav-badge.done { background: var(--mint-soft); color: var(--mint-deep); }
+  .nav-sep { height: 1px; background: var(--border); margin: 8px 4px; }
+  .back-sci-link {
+    display: block; text-align: center; margin-top: 8px; padding: 8px 10px;
+    border-radius: 10px; border: 1px dashed var(--border-hover); background: var(--bg);
+    font-size: 0.8rem; font-weight: 600; color: var(--text-sub); transition: all 0.14s;
+  }
+  .back-sci-link:hover { border-color: var(--mint); color: var(--mint-deep); background: var(--mint-soft); }
+
+  /* Mobile bar */
+  .mobile-bar {
+    display: none; position: sticky; top: 0; z-index: 40;
+    background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border); padding: 11px 16px;
+    align-items: center; justify-content: space-between;
+  }
+  .menu-toggle { border: 1px solid var(--border); background: var(--bg); font-weight: 600; font-size: 0.82rem; padding: 5px 12px; border-radius: 8px; cursor: pointer; }
+  .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(44, 38, 45, 0.28); z-index: 45; }
+  .sidebar-backdrop.show { display: block; }
+
+  /* Main */
+  .main-area { flex: 1; min-width: 0; padding: 26px 32px 72px; max-width: 1040px; margin: 0 auto; width: 100%; }
+  .fade-in { animation: fadeSlide 0.2s ease; }
+  @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero-card {
+    background: linear-gradient(135deg, #f0f9f5 0%, #f2f8fc 52%, #f7f4fd 100%);
+    border: 1px solid var(--border); border-radius: 20px; padding: 24px 26px;
+    box-shadow: var(--shadow-sm); margin-bottom: 20px; position: relative; overflow: hidden;
+  }
+  .hero-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--mint), var(--sky), var(--lilac)); }
+  .hero-card h1 { font-size: clamp(1.3rem, 2.5vw, 1.72rem); font-weight: 800; color: var(--text); line-height: 1.3; }
+  .hero-sub { font-size: 0.9rem; color: var(--text-sub); margin-top: 6px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+  .tag { font-size: 0.74rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .tag-lilac { background: var(--lilac-soft); color: var(--lilac-deep); border: 1px solid var(--lilac-border); }
+  .tag-rose { background: var(--rose-soft); color: var(--rose-deep); border: 1px solid var(--rose-border); }
+  .tag-mint { background: var(--mint-soft); color: var(--mint-deep); border: 1px solid var(--mint-border); }
+  .tag-amber { background: var(--amber-soft); color: #9c6222; border: 1px solid var(--amber-border); }
+  .tag-sky { background: var(--sky-soft); color: #3a6e8f; border: 1px solid var(--sky-border); }
+
+  /* Panels */
+  .section-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 20px 22px; box-shadow: var(--shadow-sm); margin-bottom: 16px;
+  }
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .sec-h2 { font-size: 1.04rem; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 8px; }
+  .sec-badge { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--mint-soft); color: var(--mint-deep); }
+
+  .pain-box {
+    background: var(--amber-soft); border: 1px solid var(--amber-border); border-left: 4px solid var(--amber);
+    border-radius: 12px; padding: 13px 16px; font-size: 0.92rem; color: #7a4f1f; margin-bottom: 16px;
+  }
+  .svg-frame { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 8px; overflow: hidden; }
+  .svg-frame svg { display: block; width: 100%; height: auto; max-height: 225px; }
+
+  .kp-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .kp-list li {
+    background: var(--mint-soft); border: 1px solid var(--mint-border); border-radius: 11px;
+    padding: 10px 14px; font-size: 0.93rem; color: var(--text);
+  }
+
+  /* Interactive Science Lab */
+  .sci-lab { background: var(--bg); border: 1px solid var(--mint-border); border-radius: 14px; padding: 15px 16px; }
+  .lab-mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .lab-mode-btn {
+    border: 1px solid var(--border); background: #ffffff; color: var(--text-sub);
+    font-size: 0.83rem; font-weight: 700; padding: 7px 15px; border-radius: 999px; cursor: pointer; transition: all 0.14s;
+  }
+  .lab-mode-btn:hover { border-color: var(--mint); color: var(--mint-deep); }
+  .lab-mode-btn.active { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+  .lab-sub-btn {
+    border: 1px solid var(--border); background: #ffffff; color: var(--text-sub);
+    font-size: 0.8rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; transition: all 0.14s;
+  }
+  .lab-sub-btn.active { background: var(--sky); border-color: var(--sky); color: #ffffff; }
+  .lab-sub-btn.moon-active { background: var(--lilac); border-color: var(--lilac); color: #ffffff; }
+
+  .lab-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+  .lab-panel {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .lab-panel-title { font-size: 0.9rem; font-weight: 800; color: var(--text); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .lab-inputs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .lab-field { display: inline-flex; align-items: center; gap: 5px; background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 4px 9px; }
+  .lab-field-lbl { font-size: 0.78rem; font-weight: 700; color: var(--text-sub); }
+  .lab-field input {
+    width: 68px; border: none; outline: none; font-family: var(--mono); font-size: 0.92rem; font-weight: 700; color: var(--text); text-align: right; background: transparent;
+  }
+  .lab-field.wide input { width: 92px; }
+  .lab-unit { font-weight: 700; color: var(--mint-deep); font-size: 0.82rem; }
+  .lab-presets { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .preset-chip {
+    border: 1px solid var(--sky-border); background: var(--sky-soft); color: #3a6e8f;
+    font-family: var(--mono); font-size: 0.74rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; cursor: pointer; transition: all 0.14s;
+  }
+  .preset-chip:hover { background: var(--sky); color: #ffffff; border-color: var(--sky); }
+  .lab-steps {
+    background: var(--bg); border: 1px solid var(--sky-border); border-left: 3.5px solid var(--sky);
+    border-radius: 10px; padding: 10px 13px; font-size: 0.86rem; color: var(--text); display: flex; flex-direction: column; gap: 5px;
+  }
+  .lab-res { font-family: var(--mono); font-size: 0.98rem; font-weight: 800; color: var(--mint-deep); margin-top: 2px; }
+  .lab-warn { font-size: 0.84rem; font-weight: 700; color: var(--rose-deep); background: var(--rose-soft); border: 1px solid var(--rose-border); border-radius: 8px; padding: 6px 10px; margin-top: 3px; }
+
+  .astro-selector { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .astro-pill {
+    border: 1px solid var(--border); background: #ffffff; color: var(--text-sub);
+    font-size: 0.82rem; font-weight: 700; padding: 6px 13px; border-radius: 10px; cursor: pointer; transition: all 0.14s;
+  }
+  .astro-pill:hover { border-color: var(--mint); color: var(--mint-deep); }
+  .astro-pill.active { background: var(--mint-soft); border-color: var(--mint); color: var(--mint-deep); box-shadow: var(--shadow-sm); }
+  .astro-pill.moon-pill.active { background: var(--lilac-soft); border-color: var(--lilac); color: var(--lilac-deep); }
+
+  .astro-card {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+    display: grid; grid-template-columns: 126px 1fr; gap: 16px; align-items: center;
+  }
+  .astro-visual {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 8px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  }
+  .astro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+  .astro-kv { background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; }
+  .astro-k { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); }
+  .astro-v { font-size: 0.88rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+
+  /* Translator flashcards */
+  .trans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 11px; }
+  .trans-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 13px;
+    padding: 13px 15px; cursor: pointer; transition: all 0.16s ease;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .trans-card:hover { border-color: var(--mint); background: #ffffff; box-shadow: var(--shadow-sm); }
+  .trans-cn { font-size: 0.91rem; font-weight: 700; color: var(--text); }
+  .trans-ans {
+    display: none; background: var(--rose-soft); border: 1px solid var(--rose-border);
+    border-radius: 9px; padding: 8px 11px;
+  }
+  .trans-card.open .trans-ans { display: block; }
+  .trans-math { font-family: var(--mono); font-size: 0.94rem; font-weight: 800; color: var(--rose-deep); }
+  .trans-tip { font-size: 0.8rem; color: var(--text-sub); margin-top: 3px; }
+  .trans-cta { font-size: 0.76rem; font-weight: 700; color: var(--mint-deep); }
+
+  /* Worked Examples */
+  .ex-card {
+    background: var(--bg); border: 1px solid var(--mint-border); border-radius: 15px;
+    padding: 17px 19px; margin-bottom: 14px;
+  }
+  .ex-card:last-child { margin-bottom: 0; }
+  .ex-title { font-size: 0.94rem; font-weight: 800; color: var(--mint-deep); margin-bottom: 6px; }
+  .ex-q { font-size: 0.97rem; font-weight: 700; color: var(--text); background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; margin-bottom: 11px; }
+  .detective-box {
+    background: var(--sky-soft); border: 1px solid var(--sky-border); border-radius: 11px;
+    padding: 11px 14px; margin-bottom: 10px;
+  }
+  .detective-head { font-size: 0.82rem; font-weight: 800; color: #3a6e8f; margin-bottom: 6px; }
+  .detective-list { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 0.89rem; color: var(--text); }
+  .sol-box {
+    background: #ffffff; border: 1px solid var(--mint-border); border-left: 3.5px solid var(--mint);
+    border-radius: 10px; padding: 11px 14px; font-size: 0.9rem; white-space: pre-line; color: var(--text);
+  }
+  .sol-ans { margin-top: 8px; font-weight: 800; color: var(--mint-deep); font-size: 0.93rem; }
+
+  /* Practice Problems with Progressive Hints */
+  .prac-card {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 15px;
+    padding: 16px 18px; margin-bottom: 12px; transition: border-color 0.15s;
+  }
+  .prac-card.done { border-color: var(--mint-border); background: #fbfefd; }
+  .prac-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .prac-q { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 11px; }
+  .hint-bar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .hint-btn {
+    border: 1px solid var(--border); background: var(--bg); color: var(--text-sub);
+    font-size: 0.8rem; font-weight: 600; padding: 5px 12px; border-radius: 8px;
+    cursor: pointer; transition: all 0.14s;
+  }
+  .hint-btn:hover { border-color: var(--mint); color: var(--mint-deep); background: var(--mint-soft); }
+  .hint-btn.active { background: var(--sky); color: #ffffff; border-color: var(--sky); }
+  .hint-btn.btn-sol.active { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+  .done-chk {
+    border: 1px solid var(--border); background: #ffffff; color: var(--text-sub);
+    font-size: 0.78rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; cursor: pointer;
+    transition: all 0.14s;
+  }
+  .done-chk.checked { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+
+  .hint-panel { display: none; margin-top: 9px; padding: 10px 13px; border-radius: 10px; font-size: 0.88rem; }
+  .hint-panel.open { display: block; }
+  .hp-1 { background: var(--amber-soft); border: 1px solid var(--amber-border); color: #7a4f1f; }
+  .hp-2 { background: var(--sky-soft); border: 1px solid var(--sky-border); color: #2b5470; }
+  .hp-3 { background: var(--mint-soft); border: 1px solid var(--mint-border); color: var(--text); white-space: pre-line; }
+
+  /* Overview Grid */
+  .lesson-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .lesson-tile {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px; box-shadow: var(--shadow-sm); cursor: pointer;
+    display: flex; flex-direction: column; gap: 8px; position: relative; overflow: hidden;
+    transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+  }
+  .lesson-tile::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: var(--accent, var(--mint)); }
+  .lesson-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--border-hover); }
+  .lesson-tile-title { font-size: 1rem; font-weight: 800; color: var(--text); line-height: 1.4; }
+  .lesson-tile-goal { font-size: 0.84rem; color: var(--text-sub); }
+  .lesson-tile-foot { margin-top: auto; padding-top: 8px; border-top: 1px solid #f4eff1; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; }
+
+  /* Quiz */
+  .hero-card.adv-hero { background: linear-gradient(135deg, #fdf8f0 0%, #fdf2f5 55%, #f6f3fc 100%); }
+  .hero-card.adv-hero::before { background: linear-gradient(90deg, var(--amber), var(--rose), var(--lilac)); }
+  .quiz-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .quiz-tab {
+    border: 1px solid var(--border); background: rgba(255, 255, 255, 0.9); color: var(--text-sub);
+    font-size: 0.84rem; font-weight: 700; padding: 7px 14px; border-radius: 999px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: all 0.15s ease;
+  }
+  .quiz-tab:hover { border-color: var(--mint); color: var(--mint-deep); background: #ffffff; }
+  .quiz-tab.active { background: var(--rose); border-color: var(--rose); color: #ffffff; }
+  .quiz-tab.adv.active { background: var(--amber); border-color: var(--amber); color: #ffffff; }
+  .quiz-tab-badge { font-size: 0.72rem; padding: 1px 7px; border-radius: 999px; background: rgba(44, 38, 45, 0.08); }
+  .quiz-tab.active .quiz-tab-badge { background: rgba(255, 255, 255, 0.24); color: #ffffff; }
+
+  .quiz-entry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+  .quiz-entry-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 15px;
+    padding: 16px 18px; cursor: pointer; display: flex; flex-direction: column; gap: 7px;
+    position: relative; overflow: hidden; transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+  }
+  .quiz-entry-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: var(--entry-accent, var(--rose)); }
+  .quiz-entry-card:hover { transform: translateY(-2px); background: #ffffff; box-shadow: var(--shadow-md); border-color: var(--border-hover); }
+
+  .quiz-card { background: #ffffff; border: 1px solid var(--border); border-radius: 15px; padding: 16px 18px; margin-bottom: 12px; }
+  .quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-top: 10px; }
+  .q-opt {
+    border: 1px solid var(--border); background: var(--bg); border-radius: 10px;
+    padding: 9px 12px; font-size: 0.89rem; font-weight: 600; text-align: left; cursor: pointer;
+    display: flex; align-items: center; gap: 8px; transition: all 0.14s;
+  }
+  .q-opt:hover:not(:disabled) { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-deep); }
+  .q-opt.sel { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-deep); }
+  .q-opt.right { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-deep); }
+  .q-opt.wrong { border-color: #d65a6e; background: #fdf0f2; color: #b83b50; }
+  .q-key { width: 22px; height: 22px; border-radius: 6px; background: #ffffff; border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; flex-shrink: 0; }
+  .primary-btn { border: none; background: var(--mint); color: #ffffff; font-size: 0.92rem; font-weight: 700; padding: 10px 22px; border-radius: 10px; cursor: pointer; transition: background 0.15s; }
+  .primary-btn:hover { background: var(--mint-deep); }
+  .ghost-btn { border: 1px solid var(--border); background: #ffffff; color: var(--text-sub); font-size: 0.86rem; font-weight: 600; padding: 9px 16px; border-radius: 10px; cursor: pointer; }
+  .ghost-btn:hover { border-color: var(--mint); color: var(--mint-deep); background: var(--mint-soft); }
+
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .pager-btn { border: 1px solid var(--border); background: #ffffff; border-radius: 13px; padding: 13px 16px; cursor: pointer; text-align: left; box-shadow: var(--shadow-sm); transition: all 0.14s; }
+  .pager-btn.next { text-align: right; }
+  .pager-btn:hover:not(:disabled) { border-color: var(--mint); background: var(--mint-soft); }
+  .pager-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .pager-dir { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+  .pager-name { font-size: 0.94rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+
+  @media (max-width: 900px) {
+    .mobile-bar { display: flex; }
+    .sidebar { position: fixed; left: 0; top: 0; bottom: 0; transform: translateX(-100%); box-shadow: 8px 0 28px rgba(44, 38, 45, 0.14); }
+    .sidebar.open { transform: translateX(0); }
+    .main-area { padding: 18px 14px 56px; }
+    .pager { grid-template-columns: 1fr; }
+    .pager-btn.next { text-align: left; }
+    .astro-card { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-toggle" onclick="toggleSidebar(true)">课程目录</button>
+  <strong style="font-size:0.94rem;">多种多样的运动 · 专项课</strong>
+  <span id="mobileProg" style="font-size:0.8rem;color:var(--mint-deep);font-weight:700;">0%</span>
+</div>
+<div class="sidebar-backdrop" id="backdrop" onclick="toggleSidebar(false)"></div>
+
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="subject-tabs">
+        <a class="subject-tab" href="index.html">首页</a>
+        <a class="subject-tab" href="grade7-english.html">英语</a>
+        <a class="subject-tab" href="grade7-math.html">数学</a>
+        <a class="subject-tab current" href="grade7-science.html">科学</a>
+      </div>
+      <div class="brand-title">多种多样的运动 · 专项突破课</div>
+      <div class="brand-sub">浙教版七上第4章 · 5讲阶梯教辅</div>
+      <div class="sidebar-progress">
+        <div class="sp-top">
+          <span>巩固题通关进度</span>
+          <span id="sidebarProgText">0 / 15</span>
+        </div>
+        <div class="sp-bar"><div class="sp-fill" id="sidebarProgFill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="sidebar-scroll" id="sidebarNav"></div>
+  </aside>
+
+  <main class="main-area" id="mainArea"></main>
+</div>
+
+<script>
+const COURSE = {
+  meta: {
+    title: "多种多样的运动 · 从“速度/天文易混”到“满分通关”专项教辅课",
+    subtitle: "浙教版七年级上册第4章 · 5 讲手把手拆解 + 10 道精讲母题 + 15 道分级巩固题 + 基础/进阶双诊断测",
+    audience: "专为“平均速度总误算算术平均、极点俯视分不清晨昏线、浙江杆影和月相日食老记混、岩石圈与板块边界常丢分”的七年级同学设计"
+  },
+  translatorCards: [
+    {
+      cn: "速度单位换算秘籍：1 m/s 等于多少 km/h？72 km/h、108 km/h 合多少 m/s？",
+      math: "1 m/s = 3.6 km/h；72 km/h = 20 m/s；108 km/h = 30 m/s",
+      tip: "m/s 化 km/h 乘 3.6，km/h 化 m/s 除以 3.6（记住 36 km/h = 10 m/s，其他按倍数秒算！）。"
+    },
+    {
+      cn: "平均速度头号陷阱：前半程速度 v₁、后半程速度 v₂，全程平均速度是 (v₁+v₂)/2 吗？",
+      math: "绝不是！必须用 v平 = s总 / t总（含中途休息时间）",
+      tip: "两段路程相同但用时不同时，算术平均必错！如上山 1.2 m/s、下山 2 m/s，往返平均速度是 1.5 m/s，不是 1.6 m/s。"
+    },
+    {
+      cn: "地球自转三要素：方向、极点俯视规律、周期，以及昼夜现象 vs 昼夜交替的区别？",
+      math: "自西向东 · 北逆南顺 · 约 24 小时",
+      tip: "地球不发光、不透明 → 昼夜现象；地球不停自转 → 昼夜交替；每相差 15° 经度地方时相差 1 小时（东加西减）。"
+    },
+    {
+      cn: "二分二至太阳直射点与浙江（约 30°N）正午杆影长短及方向规律？",
+      math: "夏至直射 23.5°N 影最短 · 冬至直射 23.5°S 影最长 · 全年正午影朝正北",
+      tip: "浙江在北回归线以北，正午太阳全年在正南方！正午太阳高度 H = 90° − |30° − 直射纬度|，H 越大影子越短。"
+    },
+    {
+      cn: "月相观测万能口诀，以及日食、月食的三球排布与农历日期？",
+      math: "上上上西西 / 下下下东东；初一日—月—地（日食）；十五日—地—月（月食）",
+      tip: "亏蚀顺序同记：日食西亏东复圆（有全/偏/环食），月食东亏西复圆（只有全/偏食，无月环食！）。"
+    },
+    {
+      cn: "构成六大板块的是“地壳”吗？生长边界与消亡边界分别形成什么地形？",
+      math: "岩石圈 = 地壳 + 上地幔顶部；生长(张裂)成裂谷/海洋 · 消亡(碰撞)成高山/海沟",
+      tip: "板块漂浮在“软流层”上！张裂：东非大裂谷、红海/大西洋扩大；碰撞：喜马拉雅山脉隆起、地中海缩小。"
+    }
+  ],
+  lessons: [
+    {
+      id: 1,
+      badge: "第 1 讲 · 物理计算",
+      shortTitle: "参照物与速度计算",
+      title: "机械运动、参照物选取与速度/平均速度计算",
+      goal: "吃透运动相对性、1 m/s = 3.6 km/h、s-t/v-t 图像识别，彻底避开平均速度与过桥计算陷阱",
+      painPoint: "同学们做速度计算题最常栽在三个坑里：① **单位没统一**就把 km/h 和 s 直接相乘；② 算全程平均速度顺手把两段速度加起来除以 2，或**漏算中途休息的时间**；③ 火车完全过桥忘记加上**车身长度**。记住铁律：**先统一单位 → 画行程简图找 s总 与 t总 → 套 v平 = s总 / t总**！",
+      svg: "sci_motion_speed",
+      keyPoints: [
+        "**运动与静止的相对性**：判断物体运动与否必须先选定**参照物**（不能选研究对象自身作参照物）；物体相对参照物位置改变则运动，不变则静止。",
+        "**速度公式与单位换算**：v = s / t（变式 s = vt，t = s / v）；核心换算 **1 m/s = 3.6 km/h**（如 36 km/h = 10 m/s、72 km/h = 20 m/s、90 km/h = 25 m/s、108 km/h = 30 m/s）。",
+        "**s-t 图像与 v-t 图像**：匀速直线运动中，s-t 图像是过原点的倾斜直线（**越陡速度越大**，水平直线表示**静止**）；v-t 图像是平行于时间轴的水平直线（图像与横轴围成的矩形面积等于路程 s）。",
+        "**两大高频模型**：① **平均速度**必须严格用 **v平 = s总 / t总**（总时间务必包含中途停靠/休息时间）；② **火车完全过桥/隧道**时，总路程 **s总 = L桥 + L车**；**同向追及**时间 t = 初始距离差 ÷ 速度差。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 单位换算与高铁完全过桥问题",
+          q: "一列长 240 m 的复兴号高铁以 108 km/h 的速度匀速完全通过一座长 1560 m 的跨江大桥，求高铁完全通过大桥所需的时间。",
+          detective: [
+            "① 先查单位陷阱：桥长和车长是米（m），速度却是 km/h，必须先把 108 km/h 除以 3.6 化成 m/s（108 ÷ 3.6 = 30 m/s）。",
+            "② 辨析“完全通过”含义：从车头上桥开始计时，到车尾离开大桥才算完全通过，所以行驶总路程 s总 = 桥长 + 车长 = 1560 m + 240 m = 1800 m。",
+            "③ 套用变式公式 t = s总 / v，带单位规范写出解题步骤。"
+          ],
+          solution: "解：\n先统一速度单位：\nv = 108 km/h = 108 ÷ 3.6 m/s = 30 m/s\n\n高铁完全通过大桥行驶的总路程：\ns总 = L桥 + L车 = 1560 m + 240 m = 1800 m\n\n由 v = s / t 得所需时间：\nt = s总 / v = 1800 m / (30 m/s) = 60 s",
+          ans: "60 s"
+        },
+        {
+          title: "母题 2 · 分段平均速度（含中途休息）与参照物判断",
+          q: "小明骑自行车从家出发去图书馆，前 600 m 用时 100 s，中途在路口等红灯停留了 20 s，后 900 m 以 7.5 m/s 的速度匀速骑完。求：① 后 900 m 用时多少秒？② 小明全程的平均速度是多少 m/s（合多少 km/h）？③ 骑行过程中以路边静止的路灯为参照物，小明是运动还是静止的？",
+          detective: [
+            "① 先补全未知时间：后半段已知路程 900 m 和速度 7.5 m/s，由 t₂ = s₂ / v₂ = 900 / 7.5 = 120 s。",
+            "② 避开中途休息大坑：计算全程平均速度时，等红灯的 20 s 必须计入总时间！t总 = 100 s + 20 s + 120 s = 240 s，s总 = 600 m + 900 m = 1500 m。",
+            "③ 求得 v平 = 1500 / 240 = 6.25 m/s，再乘 3.6 换算为 km/h；最后根据小明相对路灯的位置变化判定运动状态。"
+          ],
+          solution: "解：\n① 后 900 m 所需时间：\nt₂ = s₂ / v₂ = 900 m / (7.5 m/s) = 120 s\n\n② 全程总路程与总时间（含等红灯 20 s）：\ns总 = 600 m + 900 m = 1500 m\nt总 = 100 s + 20 s + 120 s = 240 s\n全程平均速度：\nv平 = s总 / t总 = 1500 m / 240 s = 6.25 m/s\n换算单位：6.25 × 3.6 km/h = 22.5 km/h\n\n③ 骑行中，小明相对于路灯的位置不断发生变化，因此以路灯为参照物，小明是运动的。",
+          ans: "① 120 s；② 6.25 m/s（合 22.5 km/h）；③ 运动的"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "一辆新能源汽车在杭州绕城高速上匀速行驶，速度表显示为 90 km/h，合多少 m/s？它连续匀速行驶 20 min 通过的路程是多少 km？车内坐着的乘客以车厢为参照物是静止的还是运动的？",
+          hint1: "km/h 换算成 m/s 要除以 3.6；计算路程时把 20 min 换算成小时（20/60 h = 1/3 h）最方便；判断乘客运动状态看相对车厢位置是否变化。",
+          hint2: "v = 90 ÷ 3.6 m/s；s = 90 km/h × (20/60) h。",
+          solution: "① 速度换算：90 km/h = 90 ÷ 3.6 m/s = 25 m/s。\n② 行驶时间：t = 20 min = 1/3 h，通过路程 s = vt = 90 km/h × (1/3) h = 30 km（或 25 m/s × 1200 s = 30000 m = 30 km）。\n③ 乘客相对车厢的位置没有改变，因此以车厢为参照物是静止的。"
+        },
+        {
+          level: "核心变式",
+          q: "小红爬山锻炼，沿同一条长 1200 m 的山路，上山速度为 1.2 m/s，到山顶后立即沿原路下山，下山速度为 2 m/s。求小红往返全程的平均速度是多少 m/s？（想一想：为什么不是 1.6 m/s？）",
+          hint1: "绝对不要把 (1.2 + 2) ÷ 2！必须先分别求出上山时间 t上 和下山时间 t下，再用往返总路程 2400 m 除以总时间。",
+          hint2: "t上 = 1200 / 1.2，t下 = 1200 / 2，v平 = (1200 + 1200) / (t上 + t下)。",
+          solution: "上山时间：t上 = 1200 m / (1.2 m/s) = 1000 s\n下山时间：t下 = 1200 m / (2 m/s) = 600 s\n往返总路程：s总 = 1200 m + 1200 m = 2400 m\n往返总时间：t总 = 1000 s + 600 s = 1600 s\n全程平均速度：v平 = 2400 m / 1600 s = 1.5 m/s。\n（原因：上山速度慢、用时更长，拉低了整体平均速度，故小于算术平均 1.6 m/s。）"
+        },
+        {
+          level: "能力提升",
+          q: "甲、乙两辆玩具小车在同一平直轨道上同向匀速行驶。从 s-t 图像读出：甲车 4 s 内通过 24 m；乙车在甲车前方 16 m 处同时同向出发，5 s 内通过 20 m。求：① 甲、乙两车的速度分别是多少？② 经过几秒甲车恰好追上乙车？",
+          hint1: "先利用图像上的对应数据由 v = s/t 分别求出甲、乙两车速度；同向追及问题中，甲每秒比乙多走 (v甲 − v乙) 米。",
+          hint2: "v甲 = 24 / 4，v乙 = 20 / 5；追及时间 t = 初始距离差 / (v甲 − v乙) = 16 / (v甲 − v乙)。",
+          solution: "① 甲车速度：v甲 = 24 m / 4 s = 6 m/s；乙车速度：v乙 = 20 m / 5 s = 4 m/s。\n② 设经过 t 秒甲车追上乙车，此时甲车比乙车多行驶 16 m：\n(v甲 − v乙) × t = 16 m → (6 − 4) × t = 16 → t = 8 s。\n验算：8 s 内甲走 48 m，乙走 32 m，48 − 32 = 16 m，恰好追上！"
+        }
+      ]
+    },
+    {
+      id: 2,
+      badge: "第 2 讲 · 地球自转",
+      shortTitle: "自转、晨昏线与时差",
+      title: "地球自转、北逆南顺判读、昼夜交替与晨昏线",
+      goal: "精准区分昼夜现象与昼夜交替，掌握北逆南顺俯视图判读晨昏线，以及“15° 差 1 小时”时差计算",
+      painPoint: "一遇到“极点俯视光照图”就头晕，分不清哪里是晨线、哪里是昏线？其实只要牢记**两步法**：第一步先用 **“北逆南顺”** 画出箭头表示地球自转方向；第二步顺着箭头往前走一步——**从黑夜跨进白天就是晨线（日出），从白天跨进黑夜就是昏线（日落）**，百试百灵！",
+      svg: "sci_earth_rotation",
+      keyPoints: [
+        "**自转基本特征**：绕**地轴**旋转，方向**自西向东**，从极点上空俯视呈 **“北逆南顺”**（北极逆时针、南极顺时针），自转周期约 **24 小时（1 日）**。",
+        "**一字之差必考辨析**：地球**不发光、不透明** → 产生**昼夜现象**；地球不停地**自转** → 产生**昼夜交替**（周期约 24 小时）、日月星辰东升西落和地方时差。",
+        "**晨昏线判读铁律**：顺着地球自转方向，由**夜半球 → 昼半球**的是**晨线**（正迎来日出）；由**昼半球 → 夜半球**的是**昏线**（正迎来日落）。",
+        "**地方时与时差计算**：地球自西向东转，**东边总比西边先看到日出**；经度每相差 **15°**，地方时相差 **1 小时**，计算口诀为 **“东加西减”**。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 北极俯视图与晨昏线精准判读",
+          q: "读北极上空俯视图（太阳光从右侧平行射入，右半圆为昼半球，左半圆为夜半球，点 A 位于下方赤道与晨昏线交点，点 B 位于上方赤道与晨昏线交点）：① 地球自转方向是顺时针还是逆时针？② 点 A 和点 B 分别位于晨线还是昏线上，正迎来日出还是日落？",
+          detective: [
+            "① 先定自转方向：题目明确是“北极上空俯视”，按口诀“北逆南顺”可知地球沿逆时针方向自转。",
+            "② 模拟点 A 往前转一小步：点 A 在圆的下方，逆时针转动是从左向右移动，即从左侧夜半球跨入右侧昼半球 → 晨线（日出）！",
+            "③ 模拟点 B 往前转一小步：点 B 在圆的上方，逆时针转动是从右向左移动，即从右侧昼半球跨入左侧夜半球 → 昏线（日落）！"
+          ],
+          solution: "解：\n① 从北极上空俯视，地球呈逆时针方向自转（北逆南顺）。\n② 顺着逆时针方向转动：\n   • 下方点 A 即将由夜半球进入昼半球，因此位于晨线上，正迎来日出；\n   • 上方点 B 即将由昼半球进入夜半球，因此位于昏线上，正迎来日落。",
+          ans: "① 逆时针；② 点 A 在晨线（日出），点 B 在昏线（日落）"
+        },
+        {
+          title: "母题 2 · 昼夜成因辨析与东西经度时差计算",
+          q: "① “昼夜现象”和“昼夜交替”分别是什么原因引起的？② 杭州（约 120°E）在早上 8:00 升旗时，位于同一天的新疆乌鲁木齐（约 90°E）的地方时大约是几点？两地谁先看到日出？",
+          detective: [
+            "① 抓关键词：问“昼夜现象”答地球本身属性（不发光、不透明的球体）；问“昼夜交替”答地球自转。",
+            "② 算经度差：同为东经，经度差 = 120° − 90° = 30°；每 15° 相差 1 小时，时差 = 30° ÷ 15° = 2 小时。",
+            "③ 定加减与日出先后：90°E 在 120°E 的西边，按“东加西减”用 8:00 减去 2 小时得 6:00；东边的杭州先迎来日出。"
+          ],
+          solution: "解：\n① 昼夜现象是因为地球本身是一个不发光、不透明的球体；昼夜交替是因为地球在不停地自转。\n② 两地经度差：120° − 90° = 30°\n   时间差：30° ÷ 15°/小时 = 2 小时\n   乌鲁木齐位于杭州西侧，按“东加西减”：\n   乌鲁木齐地方时 = 8:00 − 2 小时 = 6:00\n   因为地球自西向东自转，位置靠东的杭州先看到日出。",
+          ans: "① 地球不发光不透明 / 地球自转；② 6:00，杭州先看到日出"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "假如地球停止自转，但仍然保持绕太阳公转，地球上还有昼夜现象吗？还有昼夜交替吗？如果有昼夜交替，周期会变成多久？",
+          hint1: "先回想昼夜现象的条件（与是否自转无关），再想象地球不自转只绕太阳转一圈时，背阳面和向阳面会不会轮换。",
+          hint2: "不自转仍有半个球朝向太阳（有昼夜现象）；公转半年后原本背阳的一侧会转到朝向太阳，因此仍有昼夜交替，但周期等于公转周期。",
+          solution: "仍有昼夜现象（地球本身不发光、不透明）；也仍有昼夜交替，但昼夜交替的周期会由约 24 小时（1 日）变成漫长的 1 年（约 365 天，白天半年、黑夜半年）。"
+        },
+        {
+          level: "核心变式",
+          q: "从南极点上空俯视地球，太阳光从右侧平行射入（右半圆为昼半球，左半圆为夜半球）。此时地球呈什么时针方向转动？位于下方分界线上的点 M 正在经历日出还是日落？",
+          hint1: "南极俯视先套口诀“北逆南顺”，再把笔尖放在圆的下方，沿着顺时针方向轻轻划一小段弧，看它是从右往左还是从左往右。",
+          hint2: "南极上空顺时针转动时，圆下方是从右侧（昼半球）向左（夜半球）移动。",
+          solution: "从南极上空俯视，地球呈顺时针方向自转。顺着顺时针方向，下方分界线上的点 M 即将由右侧昼半球转入左侧夜半球，因此点 M 位于昏线上，正在经历日落。"
+        },
+        {
+          level: "能力提升",
+          q: "当东经 120°（北京时间）为上午 9:00 时，① 位于东经 135° 的日本东京地方时是几点？② 位于西经 75° 的美国纽约（与东经 120° 相差多少经度？）地方时是前一天几点？（按“东加西减”，每 15° 差 1 小时）",
+          hint1: "同为东经相减求经度差；一东一西（东经 120° 与西经 75°）则把两数相加求经度差！东侧加时差，西侧减时差。",
+          hint2: "① 135° − 120° = 15° → 加 1 小时；② 120° + 75° = 195°，195° ÷ 15° = 13 小时 → 9:00 减 13 小时。",
+          solution: "① 东京（135°E）与 120°E 相差 15°，时差 15° ÷ 15° = 1 小时；东京在东边，故为 9:00 + 1 小时 = 10:00。\n② 纽约（75°W）与 120°E 经度相差 120° + 75° = 195°，时差为 195° ÷ 15° = 13 小时；纽约在西边，9:00 − 13 小时 = 前一天 20:00（晚上 8:00）。"
+        }
+      ]
+    },
+    {
+      id: 3,
+      badge: "第 3 讲 · 地球公转",
+      shortTitle: "四季与正午太阳高度",
+      title: "地球公转、四季更替、正午太阳高度角与杆影长短变化",
+      goal: "掌握地轴倾斜与公转图夏至/冬至秒判法，熟练计算浙江（约 30°N）正午太阳高度角与杆影/楼间距规律",
+      painPoint: "很多同学误以为“夏天热是因为夏天地球离太阳近”，其实恰恰相反（7 月初地球在远日点）！四季更替的真正总导演是 **地轴倾斜（与公转轨道面成 66.5°）且北端始终指向北极星**。看公转图时抓一招秒杀：**地轴北端“歪向太阳” = 北半球夏至，“背离太阳” = 北半球冬至**！",
+      svg: "sci_earth_revolution",
+      keyPoints: [
+        "**公转基本特征**：自西向东绕太阳公转（北极上空看逆时针），周期约 **365.2422 天（1 年）**；地轴与公转轨道面夹角 **66.5°**，且空间指向不变（北端始终指向北极星附近）。",
+        "**二分二至四节点（北半球）**：春分（3.21）与秋分（9.23）直射**赤道（0°）**，全球昼夜等长；夏至（6.22）直射**北回归线（23.5°N）**，北半球昼最长、正午太阳高度最大、影最短；冬至（12.22）直射**南回归线（23.5°S）**，北半球昼最短、影最长。",
+        "**正午太阳高度角公式**：**H = 90° − |当地纬度 − 太阳直射点纬度|**（北纬取正、南纬取负）。浙江（约 30°N）：夏至 **83.5°**、春秋分 **60°**、冬至 **36.5°**。",
+        "**浙江杆影与采光铁律**：浙江位于北回归线以北，正午太阳全年在正南方，故**正午杆影全年朝向正北**；高度角越大影子越短，因此**小区楼间距设计以冬至日正午楼影为准**。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 浙江（约 30°N）二分二至正午太阳高度角与杆影规律",
+          q: "杭州（约 30°N）某学校操场上竖着一根直立旗杆。已知某地正午太阳高度角公式为 H = 90° − |当地纬度 − 太阳直射点纬度|（北纬取正、南纬取负）。求：① 夏至日（直射 23.5°N）、春/秋分日（直射 0°）、冬至日（直射 23.5°S）杭州正午太阳高度角各是多少？② 全年正午旗杆影子朝什么方向？哪一天影子最长？",
+          detective: [
+            "① 明确正负号代入：杭州在北半球取 +30°；夏至直射点取 +23.5°，春秋分取 0°，冬至南回归线取 −23.5°。",
+            "② 逐一计算纬度差：夏至差 6.5° → H = 83.5°；春秋分差 30° → H = 60°；冬至差 |30° − (−23.5°)| = 53.5° → H = 36.5°。",
+            "③ 判断杆影方向与极值：30°N > 23.5°N，全年正午太阳都在杭州的正南方，影子永远朝正北；高度角越小影子越长，故冬至日影最长。"
+          ],
+          solution: "解：\n① 代入公式 H = 90° − |当地纬度 − 太阳直射点纬度|：\n   • 夏至日（直射 23.5°N）：H夏 = 90° − |30° − 23.5°| = 90° − 6.5° = 83.5°\n   • 春/秋分日（直射 0°）：H分 = 90° − |30° − 0°| = 60°\n   • 冬至日（直射 23.5°S）：H冬 = 90° − |30° − (−23.5°)| = 90° − 53.5° = 36.5°\n\n② 杭州位于北回归线以北，正午太阳全年都在正南方，故旗杆正午影子全年朝向正北；冬至日正午太阳高度角最小（36.5°），旗杆影子全年最长。",
+          ans: "① 夏至 83.5°、春秋分 60°、冬至 36.5°；② 全年朝正北，冬至日最长"
+        },
+        {
+          title: "母题 2 · 跨节气日期的昼夜长短与影长动态变化",
+          q: "从国庆节（10 月 1 日）到次年元旦（1 月 1 日），太阳直射点在哪个半球、如何移动？浙江的白昼长度和正午杆影长度分别怎样变化？",
+          detective: [
+            "① 先在二分二至时间轴上卡点：秋分（9.23）→ 国庆（10.1）→ 冬至（12.22）→ 元旦（1.1），中间跨过了关键转折点——冬至日！",
+            "② 分两段看直射点移动：10.1→12.22 直射点在南半球且向南移到南回归线；12.22→1.1 直射点仍在南半球，但调头向北移动。",
+            "③ 对应推出浙江变化：直射点向南远离浙江时，昼变短、影变长；冬至后向北靠近浙江时，虽然仍昼短夜长，但昼开始变长、影开始变短！"
+          ],
+          solution: "解：\n以冬至日（12 月 22 日前后）为转折点，分两阶段分析：\n① 10 月 1 日 → 12 月 22 日（冬至）：\n   太阳直射点位于南半球并向南移动（至 23.5°S）。浙江处于昼短夜长状态，白昼越来越短，正午太阳高度逐渐减小，正午杆影越来越长。\n\n② 12 月 22 日 → 1 月 1 日（元旦）：\n   太阳直射点仍在南半球，但开始掉头向北移动。浙江仍昼短夜长，但白昼开始逐渐变长，正午太阳高度逐渐增大，正午杆影开始变短。",
+          ans: "直射点一直在南半球，先向南移、冬至后向北移；浙江白昼先变短后变长，正午杆影先变长后变短"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "小明说：“浙江夏天特别热、冬天特别冷，是因为夏天地球公转到离太阳更近的位置。”这句话对吗？请用科学原理解释正确原因。",
+          hint1: "判断对错后，先回忆北半球夏季 7 月初地球位于远日点还是近日点，再指出四季成因的真正原因（地轴倾斜 + 公转）。",
+          hint2: "地轴倾斜使夏至时太阳直射北半球 → 浙江正午太阳高度大 + 白昼长 → 地面获得的太阳光热多。",
+          solution: "不对！北半球夏季（7 月初）地球反而位于公转轨道的远日点。\n四季冷暖变化的真正原因是：地球绕太阳公转时地轴倾斜（与公转轨道面成 66.5°）且空间指向不变，导致夏季太阳直射北半球，浙江正午太阳高度角大、白昼时间长，单位面积获得的太阳光热多，因此气温高。"
+        },
+        {
+          level: "核心变式",
+          q: "浙江（约 30°N）某小区规划南北两排住宅楼间距时，为确保后排一楼住户全年正午都能晒到太阳，应选在一年中的哪一天测算前排楼影？若要在南向屋顶安装太阳能热水器，为了让冬至日正午阳光垂直照射集热板，集热板与水平屋顶的夹角应调成多少度？",
+          hint1: "保证全年采光必须以一年中影子最长的一天为准；阳光垂直照射集热板时，集热板倾角 α 与正午太阳高度角 H 互余（α + H = 90°）。",
+          hint2: "冬至日杭州 H冬 = 90° − |30° − (−23.5°)| = 36.5°；集热板倾角 α = 90° − H冬。",
+          solution: "① 应选在冬至日（12 月 22 日前后）测算前排楼影，因为这一天浙江正午太阳高度角全年最小，前排楼影全年最长。\n② 冬至日杭州正午太阳高度角 H冬 = 90° − |30° − (−23.5°)| = 36.5°。\n为使阳光垂直照射集热板，集热板与水平面的夹角 α = 90° − H冬 = 90° − 36.5° = 53.5°。"
+        },
+        {
+          level: "能力提升",
+          q: "某年 6 月 21 日（夏至日）正午：① 太阳直射哪条纬线？② 北极圈（66.5°N）及其以北地区出现什么现象？③ 此时位于南半球的澳大利亚悉尼处于什么季节，白昼与黑夜哪个更长？",
+          hint1: "夏至日太阳直射北回归线；北半球和南半球的季节、昼夜长短规律正好完全相反！",
+          hint2: "夏至日：23.5°N 直射，北极圈内极昼（南极圈内极夜），南半球处于冬季、昼短夜长。",
+          solution: "① 太阳直射北回归线（23.5°N）。\n② 北极圈及其以北地区出现极昼现象。\n③ 南北半球季节相反，此时澳大利亚悉尼正处于冬季，黑夜比白昼长（昼短夜长，是一年中白昼最短的一天）。"
+        }
+      ]
+    },
+    {
+      id: 4,
+      badge: "第 4 讲 · 日地月运动",
+      shortTitle: "月相、日食与月食",
+      title: "月相变化周期（朔望月）、日食与月食形成条件与发生农历日期",
+      goal: "靠口诀秒辨上/下弦月与农历节日，精准区分日食与月食的三球排布、类型差异与东西亏蚀顺序",
+      painPoint: "上弦月和下弦月到底哪边亮？日食和月食哪个从东边先缺、哪个从西边先缺？记住两个硬核口诀全部秒杀：① 月相看 **“上上上西西，下下下东东”**；② 亏蚀顺序因月球自西向东公转，牢记 **“日食西亏东复圆，月食东亏西复圆”**！",
+      svg: "sci_moon_eclipse",
+      keyPoints: [
+        "**月相成因与周期**：月球本身不发光，靠反射太阳光发亮；日、地、月三者相对位置周期性变化产生月相，一个完整周期叫**朔望月（约 29.53 天）**，我国农历月份就是据此编排的。",
+        "**四大典型月相与口诀**：① **新月（朔）**农历初一，整夜不可见；② **上弦月**农历初七/初八（**上上上西西**：上半夜、西半天、西/右半边亮）；③ **满月（望）**农历十五/十六，整夜可见；④ **下弦月**农历廿二/廿三（**下下下东东**：下半夜、东半天、东/左半边亮）。",
+        "**日食三要素**：成因是光的直线传播，月球挡住太阳光；排布 **日—月—地**；仅发生在**农历初一（新月）**；分日全食、日偏食、日环食三种；**西亏东复圆**。",
+        "**月食三要素与白道倾角**：地球挡住射向月球的太阳光；排布 **日—地—月**；仅发生在**农历十五/十六（满月）**；只有月全食和月偏食（**无月环食**，因地影远大于月球）；**东亏西复圆**。因白道面与黄道面夹角约 **5°**，并非每月都有日/月食。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 古诗词、传统节日与月相方位口诀实战",
+          q: "诗句“月上柳梢头，人约黄昏后”（元宵节）与“今宵酒醒何处？杨柳岸，晓风残月”分别描写了什么月相？大约对应农历哪一天？如果傍晚在西方天空看到一轮右半边发亮的半圆月亮，它是什么月相？",
+          detective: [
+            "① 元宵节是农历正月十五，十五/十六对应的月相必为满月（望月），黄昏时恰好从东方升起。",
+            "② “晓风残月”发生在黎明（下半夜清晨），此时挂在东边天空的瘦月牙是下弦月之后的残月（农历廿五~廿八左右，亮面朝东）。",
+            "③ 傍晚（上半夜）+ 西方天空 + 右/西半边发亮的半圆月亮，完全吻合“上上上西西” → 上弦月（农历初七、初八）。"
+          ],
+          solution: "解：\n① “月上柳梢头”（元宵节，农历正月十五）描写的是满月（望月）。\n② “晓风残月”出现在清晨黎明前，描写的是残月（下弦月之后，约农历廿五至廿八）。\n③ 傍晚（上半夜）见于西半天、西（右）半边亮的半圆月亮，符合“上上上西西”规律，是上弦月（约农历初七、初八）。",
+          ans: "满月（正月十五）；残月（农历廿五~廿八）；上弦月（初七/初八）"
+        },
+        {
+          title: "母题 2 · 月全食成因、无月环食原因与亏蚀方向",
+          q: "① 某天夜晚出现月全食，请写出该日的农历日期以及太阳、地球、月球三者的排布顺序。② 为什么日食有“日环食”，而月食只有月全食和月偏食、没有“月环食”？③ 观察月全食时，月球表面最先变暗（初亏）的是哪一侧边缘？",
+          detective: [
+            "① 月食是地球挡住太阳光投到月球上，所以地球必须在中间（日—地—月），此时月球背对太阳一侧全亮 → 满月（农历十五或十六）。",
+            "② 比较阴影大小：地球直径远大于月球，地球本影在月球轨道处依然比月球大得多，能轻松全覆盖月球，因此绝不会出现“中间暗、四周亮”的月环食。",
+            "③ 用公转方向推亏蚀：月球自西向东绕地球公转，进入地球阴影时，月球东侧边缘最先钻入地影 → 东亏西复圆！"
+          ],
+          solution: "解：\n① 农历十五或十六（满月）；三球排布顺序为：太阳—地球—月球（日—地—月）。\n② 因为地球的体积和直径远大于月球，地球在月球轨道处投下的本影面积远大于月球本身，不会出现地影遮不住月球边缘的情况，所以没有“月环食”；而月球本影较短，在远地点时遮不住整个太阳，便会出现日环食。\n③ 由于月球自西向东绕地球公转，月球表面最先进入地球阴影而变暗的是东缘（东亏西复圆）。",
+          ans: "① 农历十五/十六，日—地—月；② 地球本影远大于月球；③ 东缘"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "已知月相变化一个完整周期（朔望月）约为 29.53 天。如果某年公历 9 月 17 日恰好是中秋节（满月，农历八月十五），那么下一次看到上弦月大约需要经过多少天？大约在公历 10 月几日左右？",
+          hint1: "按月相顺序数一遍：满月（十五）→ 下弦月（廿二/三）→ 新月（初一）→ 上弦月（初七/八），一共走过了整个朔望月的几分之几？",
+          hint2: "走了 3/4 个周期：29.53 × (3/4) ≈ 22 天；再结合 9 月共有 30 天推算公历日期。",
+          solution: "从满月到下一次上弦月需依次经过下弦月、新月，约占 3/4 个朔望月：\n经过天数 ≈ 29.53 × (3/4) ≈ 22.15 天（约 22 天）。\n9 月共 30 天，17 + 22 − 30 = 9，因此大约在公历 10 月 9 日左右再次看到上弦月。"
+        },
+        {
+          level: "核心变式",
+          q: "为什么不是每个农历初一都会发生日食、也不是每个农历十五都会发生月食？如果某次日偏食正在发生，我们看到的太阳缺口是从太阳的东缘还是西缘开始的？",
+          hint1: "如果月球公转轨道平面和地球公转轨道平面完全重合，每月都会发生日食和月食；实际上两平面存在一个夹角。",
+          hint2: "白道面与黄道面夹角约 5°；日食亏蚀顺序记“日食西亏东复圆”。",
+          solution: "① 因为月球绕地球公转的轨道平面（白道面）与地球绕太阳公转的轨道平面（黄道面）存在约 5° 的夹角，绝大多数农历初一和十五时，日、地、月三者并不在同一直线上，因此不会每月都发生日食或月食。\n② 月球自西向东公转，会先遮挡太阳的西侧，因此日偏食的缺口是从太阳的西缘开始的（日食西亏东复圆）。"
+        },
+        {
+          level: "能力提升",
+          q: "某同学在凌晨 4 点（下半夜）仰望东方天空，看到一轮半圆形的月亮，亮面朝向东方。① 这是什么月相？② 大约是农历哪几天？③ 当天夜晚有可能发生日食或月食吗？为什么？",
+          hint1: "把题干里的三个关键词“下半夜、东方天空、亮面朝东”直接对号入座月相口诀。",
+          hint2: "“下下下东东” → 下弦月（农历廿二/廿三）；想想此时日、地、月三者的位置夹角是多少度。",
+          solution: "① 这是下弦月（完全吻合口诀“下下下东东”：下半夜、东半天、东半边亮）。\n② 大约是农历廿二或廿三。\n③ 当天夜晚既不可能发生日食，也不可能发生月食。因为下弦月时太阳、地球、月球三者连线呈约 90° 直角，不在同一直线上（日食只在初一新月，月食只在十五/十六满月）。"
+        }
+      ]
+    },
+    {
+      id: 5,
+      badge: "第 5 讲 · 地学核心",
+      shortTitle: "圈层、板块与地震带",
+      title: "地球内部圈层、六大板块运动与火山地震带",
+      goal: "厘清地壳/岩石圈/软流层层级关系，精准区分板块生长边界与消亡边界的地形成因及地震避险常识",
+      painPoint: "填空题里最隐蔽的失分点就是把“板块”当成只有“地壳”！一定要记住：**板块 = 岩石圈 = 地壳 + 软流层以上的上地幔顶部**，而板块像木筏一样漂浮在**软流层**上缓慢移动。另外，红海/东非大裂谷/大西洋是**张裂扩大**，喜马拉雅山脉/地中海是**碰撞挤压**，千万别搞反！",
+      svg: "sci_earth_plates",
+      keyPoints: [
+        "**地球内部三大圈层**：由外向内依次为**地壳 → 地幔 → 地核**（类比熟鸡蛋：蛋壳、蛋白、蛋黄）；**岩石圈 = 地壳 + 上地幔顶部（软流层以上）**，岩浆主要发源于上地幔上部的**软流层**。",
+        "**从大陆漂移到板块构造**：魏格纳依据大西洋两岸轮廓吻合、古老岩层与化石一致提出“大陆漂移说”；板块构造学说将全球岩石圈分为**亚欧、非洲、美洲、太平洋、印度洋、南极洲**六大板块（其中**太平洋板块**几乎全为海洋）。",
+        "**两种板块边界与经典地形**：① **碰撞挤压（消亡边界）** → 形成高大山脉（如**喜马拉雅山脉** = 亚欧 + 印度洋板块碰撞）、海沟与岛弧，导致海洋缩小（如**地中海缩小**）；② **张裂拉伸（生长边界）** → 形成裂谷（**东非大裂谷**）与新海洋（**红海扩大、大西洋扩大**）。",
+        "**两大火山地震带与避险**：板块内部较稳定，**板块交界处**地壳活跃，集中形成**环太平洋火山地震带**（如日本、台湾）与**地中海—喜马拉雅火山地震带**（如我国西南）。震时室内护头颈躲承重墙角/坚固桌旁，不乘电梯不跳楼；室外撤至空旷处。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 地球内部圈层与岩石圈易错概念精辨",
+          q: "写出地球内部由外向内的三大圈层名称，并回答：① 构成全球六大板块的“岩石圈”是由哪两部分组成的？② 板块“漂浮”在哪一层之上缓慢运动？③ 火山喷发出的岩浆主要来自哪里？",
+          detective: [
+            "① 由外向内背熟鸡蛋模型：最薄外层是地壳，中间厚层是地幔，最内核心是地核。",
+            "② 攻克“岩石圈 ≠ 地壳”陷阱：地壳只是岩石圈的上半部分，岩石圈还包括软流层以上的上地幔顶部。",
+            "③ 锁定“软流层”双重身份：它位于上地幔上部，既是板块漂浮移动的“滑轨”，也是火山岩浆的主要发源地。"
+          ],
+          solution: "解：\n地球内部由外向内三大圈层依次是：地壳、地幔、地核。\n① 岩石圈由“地壳”和“软流层以上的上地幔顶部”两部分共同组成。\n② 六大板块漂浮在位于上地幔上部的“软流层”上缓慢运动。\n③ 火山喷发出的岩浆主要来自“软流层”。",
+          ans: "地壳、地幔、地核；① 地壳 + 上地幔顶部；② 软流层；③ 软流层"
+        },
+        {
+          title: "母题 2 · 板块边界地形演变与化石证据综合",
+          q: "请用板块构造学说解释以下三个地理现象并预测未来趋势：① 喜马拉雅山脉海拔不断缓慢升高，且高海拔岩层中发现了远古海洋生物化石；② 东非大裂谷与红海正在不断变宽；③ 地中海面积正在不断缩小。",
+          detective: [
+            "① 抓关键特征“高山升高 + 海洋化石”：说明原本的海底因两大板块相互碰撞挤压（消亡边界）褶皱隆起抬升，对应印度洋板块与亚欧板块。",
+            "② 抓关键特征“裂谷 / 红海变宽”：说明板块向两侧拉扯张裂（生长边界），未来红海将扩张成为新的大洋。",
+            "③ 抓关键特征“地中海缩小”：非洲板块向北挤压亚欧板块（消亡边界），导致两板块间的地中海面积不断缩小。"
+          ],
+          solution: "解：\n① 喜马拉雅山脉位于印度洋板块与亚欧板块的碰撞挤压（消亡）边界。古海洋海底岩层因碰撞挤压不断褶皱隆起抬升形成高山，因此岩层中保留了远古海洋化石，且至今仍在缓慢升高。\n② 东非大裂谷和红海处于板块张裂拉伸（生长）边界（非洲板块与印度洋板块交界及非洲板块内部张裂），随着地壳不断张裂，红海未来将扩大成新的大洋。\n③ 地中海位于非洲板块与亚欧板块的碰撞挤压（消亡）边界，两大板块持续相互靠拢，导致地中海面积不断缩小。",
+          ans: "① 印度洋与亚欧板块碰撞隆起；② 板块张裂扩大成新海洋；③ 非洲与亚欧板块碰撞挤压缩小"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "全球岩石圈分为哪六大板块？其中哪一个板块几乎全部是海洋？为什么日本和我国台湾地区地震频发，而澳大利亚大陆内部很少发生强震？",
+          hint1: "按“五大洲名称 + 太平洋/印度洋”对照记忆六大板块（注意没有大西洋板块和北冰洋板块，有亚欧、印度洋、太平洋板块）；地震分布看“交界活跃、内部稳定”。",
+          hint2: "日本和台湾位于亚欧板块与太平洋板块交界处（环太平洋火山地震带）；澳大利亚位于印度洋板块内部。",
+          solution: "① 六大板块：亚欧板块、非洲板块、美洲板块、太平洋板块、印度洋板块、南极洲板块；其中几乎全为海洋的是太平洋板块。\n② 板块交界处地壳运动活跃，板块内部地壳较稳定。日本与台湾正处于亚欧板块与太平洋板块交界处（环太平洋火山地震带），故多地震；澳大利亚大陆位于印度洋板块内部，故较少发生强震。"
+        },
+        {
+          level: "核心变式",
+          q: "魏格纳提出“大陆漂移说”的两项核心证据是什么？如果大西洋因板块张裂每年平均加宽 2.5 cm，按此速率计算，经过 100 万年（10⁶ 年），大西洋大约会加宽多少千米（km）？",
+          hint1: "回忆大西洋两岸（南美洲东岸与非洲西岸）的轮廓、岩层和生物化石证据；单位换算注意 1 km = 1000 m = 100000 cm（10⁵ cm）。",
+          hint2: "加宽总长度 = 2.5 cm/年 × 10⁶ 年 = 2.5 × 10⁶ cm，再除以 10⁵ 化为 km。",
+          solution: "① 核心证据：大西洋两岸大陆轮廓十分吻合（如南美洲东岸与非洲西岸）；两岸古老岩层、山脉走向以及古生物化石（如中龙化石）高度一致。\n② 宽度增加量：2.5 cm/年 × 10⁶ 年 = 2.5 × 10⁶ cm = 25000 m = 25 km。"
+        },
+        {
+          level: "能力提升",
+          q: "当正在 5 楼教室上课时突然发生较强地震，以下哪种做法最科学？① 迅速冲向楼梯和电梯往楼下跑；② 立刻躲到坚固课桌下或承重墙角，用书包护住头颈，待主震过后有序撤离到操场空旷处；③ 赶紧跳窗逃生。并说明为什么我国西南（如四川、云南）也是地震多发区。",
+          hint1: "高楼遇到强震时，黄金避险原则是“就近伏地、遮挡护头颈，绝不乘电梯、绝不跳楼”；我国西南对应世界两大火山地震带中的哪一条？",
+          hint2: "选做法 ②；我国西南位于地中海—喜马拉雅火山地震带（亚欧板块与印度洋板块交界处）。",
+          solution: "① 做法 ② 最科学。强震发生瞬间在 5 楼严禁乘电梯（易断电卡困）、严禁跳楼、避免在楼梯间拥挤踩踏，应先就近躲在坚固课桌旁或承重墙角护住头颈，待晃动减弱后迅速有序撤往空旷操场。\n② 我国西南处于亚欧板块与印度洋板块的碰撞交界处，属于“地中海—喜马拉雅火山地震带”，地壳运动活跃，因此地震多发。"
+        }
+      ]
+    }
+  ],
+  quiz: [
+    {
+      num: 1,
+      lesson: 1,
+      q: "某短跑运动员 100 m 跑用时 10 s，他的平均速度合多少 km/h？",
+      options: ["10 km/h", "36 km/h", "27.8 km/h", "72 km/h"],
+      answer: 1,
+      explain: "先算米每秒：v = s / t = 100 m / 10 s = 10 m/s；再乘 3.6 化成千米每小时：10 × 3.6 = 36 km/h，选 B。"
+    },
+    {
+      num: 2,
+      lesson: 2,
+      q: "下列关于地球自转及其地理意义的说法，正确的是（ ）",
+      options: [
+        "地球自东向西自转，周期约为 24 小时",
+        "从北极上空看地球顺时针自转，从南极上空看逆时针自转",
+        "地球不发光、不透明产生昼夜交替，地球自转产生昼夜现象",
+        "顺着地球自西向东自转方向，由夜半球进入昼半球的分界线是晨线"
+      ],
+      answer: 3,
+      explain: "地球自西向东自转（A 错）；俯视规律为“北逆南顺”（B 错）；不发光不透明产生昼夜现象，自转产生昼夜交替（C 颠倒）；顺自转方向由夜进昼为晨线（D 正确）。"
+    },
+    {
+      num: 3,
+      lesson: 3,
+      q: "6 月 22 日前后（夏至日）正午，浙江（约 30°N）操场上一根直立旗杆的影子方向和全年长短特征是（ ）",
+      options: [
+        "朝向正北，且是一年中最短的",
+        "朝向正南，且是一年中最短的",
+        "朝向正北，且是一年中最长的",
+        "朝向正西，且昼夜等长"
+      ],
+      answer: 0,
+      explain: "浙江（约 30°N）位于北回归线以北，全年正午太阳都在正南方，故杆影全年朝正北；夏至日太阳直射北回归线，浙江正午太阳高度角全年最大（83.5°），杆影一年中最短，选 A。"
+    },
+    {
+      num: 4,
+      lesson: 4,
+      q: "下列传统节日与其对应的月相以及可能发生的天文现象，匹配正确的是（ ）",
+      options: [
+        "春节（正月初一）——满月——可能发生月食",
+        "中秋节（八月十五）——新月——可能发生日食",
+        "元宵节（正月十五）——满月——可能发生月食",
+        "重阳节（九月初九）——下弦月——可能发生日环食"
+      ],
+      answer: 2,
+      explain: "初一春节为新月（可能日食）；十五中秋/元宵为满月（可能月食）；九月初九重阳节接近上弦月，不可能发生日食或月食。只有 C 完全正确。"
+    },
+    {
+      num: 5,
+      lesson: 5,
+      q: "板块构造学说认为，构成地球六大板块的是（ ）",
+      options: [
+        "地壳与软流层",
+        "岩石圈（地壳和软流层以上的上地幔顶部）",
+        "地幔与地核",
+        "仅包括陆地部分的地壳"
+      ],
+      answer: 1,
+      explain: "全球六大板块由岩石圈构成，岩石圈包括地壳和软流层以上的上地幔顶部，且漂浮在软流层上缓慢运动，选 B。"
+    }
+  ],
+  quizAdv: [
+    {
+      num: 1,
+      lesson: 1,
+      tag: "两段路程平均速度与 s-t 图像",
+      q: "一辆电动自行车沿平直公路行驶，其 s-t 图像显示：前 20 s 匀速行驶了 120 m，接着在路口停靠等红灯 10 s，最后 20 s 又匀速行驶了 180 m。则该车全程 50 s 内的平均速度为（ ）",
+      options: ["5 m/s", "7.5 m/s", "6 m/s", "9 m/s"],
+      answer: 2,
+      explain: "全程总路程 s总 = 120 m + 0 + 180 m = 300 m；总时间必须含停靠的 10 s：t总 = 20 + 10 + 20 = 50 s；故 v平 = 300 / 50 = 6 m/s（注意 7.5 m/s 是漏算等红灯或错用算术平均的典型陷阱！），选 C。"
+    },
+    {
+      num: 2,
+      lesson: 2,
+      tag: "极点俯视自转与晨昏线判断",
+      q: "某极点俯视光照图中，地球自转方向标注为顺时针，太阳光从右侧平行射入（右半圆为昼半球，左半圆为夜半球）。下列判断正确的是（ ）",
+      options: [
+        "该图是南极俯视图，位于下方分界线上的点正处于昏线（日落）",
+        "该图是北极俯视图，位于下方分界线上的点正处于晨线（日出）",
+        "该图是南极俯视图，位于下方分界线上的点正处于晨线（日出）",
+        "该图是北极俯视图，位于上方分界线上的点正处于昏线（日落）"
+      ],
+      answer: 0,
+      explain: "按“北逆南顺”，自转方向为顺时针说明是南极俯视图；顺时针旋转时，下方交点由右（昼半球）转入左（夜半球），因此位于昏线上，正值日落，选 A。"
+    },
+    {
+      num: 3,
+      lesson: 3,
+      tag: "浙江(约30°N)正午太阳高度与楼间距/杆影",
+      q: "浙江杭州（约 30°N）某住宅小区规划南北两栋楼的间距以保证冬至日底层采光。已知冬至日太阳直射 23.5°S，则冬至日杭州的正午太阳高度角约为（ ）；若从冬至日次日到次年春分日，该楼正午影长的变化趋势是（ ）",
+      options: [
+        "60°；逐渐变长",
+        "83.5°；逐渐变短",
+        "36.5°；逐渐变长",
+        "36.5°；逐渐变短"
+      ],
+      answer: 3,
+      explain: "代入公式 H = 90° − |30° − (−23.5°)| = 90° − 53.5° = 36.5°。从冬至日次日到次年春分日，太阳直射点由 23.5°S 向北移向赤道，杭州正午太阳高度角逐渐增大，故正午楼影逐渐变短，选 D。"
+    },
+    {
+      num: 4,
+      lesson: 4,
+      tag: "月相农历与日食月食方位顺序",
+      q: "某天傍晚日落不久，小明在西南方天空看到一轮亮面朝西的半圆形月亮；一周后（约 7~8 天后）夜晚又观测到一次月全食。关于这两次观测，下列说法完全正确的是（ ）",
+      options: [
+        "第一次看到的是下弦月（初七/初八），月全食时月球西缘先变暗",
+        "第一次看到的是上弦月（初七/初八），月全食时月球东缘先变暗",
+        "第一次看到的是上弦月（廿二/廿三），月全食时三球排布为日—月—地",
+        "第一次看到的是蛾眉月（初一），月全食时可能出现月环食"
+      ],
+      answer: 1,
+      explain: "傍晚（上半夜）在西半天看到亮面朝西的半圆月亮，按“上上上西西”是上弦月（农历初七/初八）；约 7~8 天后到达满月（十五/十六）发生月全食，三球排布为日—地—月，且按“月食东亏西复圆”，月球东缘先变暗，选 B。"
+    },
+    {
+      num: 5,
+      lesson: 5,
+      tag: "板块张裂/碰撞地形与红海/喜马拉雅成因",
+      q: "下列关于板块运动与地形演变及火山地震带的组合，全部正确的一项是（ ）",
+      options: [
+        "红海扩大——生长/张裂边界；喜马拉雅山脉隆起——亚欧与非洲板块碰撞",
+        "东非大裂谷——消亡/碰撞边界；日本多地震——环太平洋火山地震带",
+        "地中海缩小——非洲与亚欧板块碰撞；喜马拉雅山脉隆起——亚欧与印度洋板块碰撞",
+        "大西洋扩大——消亡/碰撞边界；我国西南多地震——大西洋中脊地震带"
+      ],
+      answer: 2,
+      explain: "A 错：喜马拉雅山脉是亚欧与印度洋板块碰撞（非非洲板块）；B 错：东非大裂谷是张裂/生长边界；D 错：大西洋扩大是生长/张裂边界，我国西南属地中海—喜马拉雅地震带。只有 C 两项全部正确。"
+    }
+  ]
+};
+
+const SVGS = {
+  sci_motion_speed: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="s-t图像、v-t图像与过桥和平均速度对比图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <rect x="14" y="12" width="166" height="160" rx="10" fill="#f0f9f5" stroke="#cdeae0"/>
+    <text x="97" y="30" font-size="11" fill="#377f63" text-anchor="middle" font-weight="800">s-t 图像（斜率 = 速度）</text>
+    <line x1="34" y1="142" x2="162" y2="142" stroke="#5f5563" stroke-width="1.6"/>
+    <line x1="34" y1="142" x2="34" y2="44" stroke="#5f5563" stroke-width="1.6"/>
+    <text x="27" y="47" font-size="9.5" fill="#5f5563" font-weight="700">s</text>
+    <text x="165" y="146" font-size="9.5" fill="#5f5563" font-weight="700">t</text>
+    <line x1="34" y1="142" x2="112" y2="54" stroke="#d97288" stroke-width="2.4"/>
+    <line x1="34" y1="142" x2="152" y2="96" stroke="#5593b8" stroke-width="2.2"/>
+    <line x1="34" y1="116" x2="152" y2="116" stroke="#c9863c" stroke-width="1.8" stroke-dasharray="4,3"/>
+    <text x="115" y="57" font-size="9.5" fill="#be566d" font-weight="700">v甲(更陡更快)</text>
+    <text x="130" y="92" font-size="9.5" fill="#3a6e8f" font-weight="700">v乙</text>
+    <text x="95" y="112" font-size="9" fill="#9c6222" font-weight="700">水平线=静止</text>
+    <text x="97" y="162" font-size="9.5" fill="#5f5563" text-anchor="middle">过原点斜线 = 匀速直线运动</text>
+
+    <rect x="190" y="12" width="150" height="160" rx="10" fill="#f2f8fc" stroke="#d5e7f2"/>
+    <text x="265" y="30" font-size="11" fill="#3a6e8f" text-anchor="middle" font-weight="800">v-t 图像（面积 = 路程）</text>
+    <line x1="210" y1="142" x2="322" y2="142" stroke="#5f5563" stroke-width="1.6"/>
+    <line x1="210" y1="142" x2="210" y2="44" stroke="#5f5563" stroke-width="1.6"/>
+    <text x="202" y="47" font-size="9.5" fill="#5f5563" font-weight="700">v</text>
+    <text x="325" y="146" font-size="9.5" fill="#5f5563" font-weight="700">t</text>
+    <rect x="210" y="82" width="90" height="60" fill="#8879c4" fill-opacity="0.16"/>
+    <line x1="210" y1="82" x2="314" y2="82" stroke="#8879c4" stroke-width="2.5"/>
+    <text x="255" y="75" font-size="9.5" fill="#6b5cae" text-anchor="middle" font-weight="700">水平线 = 匀速</text>
+    <text x="255" y="116" font-size="10" fill="#6b5cae" text-anchor="middle" font-weight="800">面积 s = v·t</text>
+    <text x="265" y="162" font-size="9.5" fill="#5f5563" text-anchor="middle">1 m/s = 3.6 km/h</text>
+
+    <rect x="350" y="12" width="196" height="160" rx="10" fill="#fdf9f0" stroke="#f3e4c6"/>
+    <text x="448" y="30" font-size="11" fill="#9c6222" text-anchor="middle" font-weight="800">两大必考计算模型</text>
+    <rect x="362" y="40" width="172" height="56" rx="8" fill="#ffffff" stroke="#cdeae0"/>
+    <text x="448" y="57" font-size="10.2" fill="#377f63" text-anchor="middle" font-weight="800">① 火车完全过桥</text>
+    <rect x="372" y="65" width="44" height="11" rx="3" fill="#d97288"/>
+    <rect x="416" y="65" width="106" height="11" rx="2" fill="#5593b8" fill-opacity="0.3" stroke="#5593b8"/>
+    <text x="394" y="74" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="700">L车</text>
+    <text x="469" y="74" font-size="8.5" fill="#3a6e8f" text-anchor="middle" font-weight="700">L桥</text>
+    <text x="448" y="90" font-size="9.5" fill="#2c262d" text-anchor="middle" font-weight="700">s总 = L桥 + L车</text>
+
+    <rect x="362" y="104" width="172" height="58" rx="8" fill="#fcf1f4" stroke="#f3d6de"/>
+    <text x="448" y="121" font-size="10.2" fill="#be566d" text-anchor="middle" font-weight="800">② 平均速度铁律</text>
+    <text x="448" y="139" font-size="11" fill="#377f63" text-anchor="middle" font-weight="800">v平 = (s₁ + s₂) / (t₁ + t停 + t₂)</text>
+    <text x="448" y="155" font-size="9" fill="#be566d" text-anchor="middle" font-weight="700">✗ 绝不能用 (v₁ + v₂) / 2 ！</text>
+  </svg>`,
+
+  sci_earth_rotation: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="地球自转昼夜交替与北逆南顺俯视晨昏线示意图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <rect x="14" y="12" width="246" height="160" rx="10" fill="#f2f8fc" stroke="#d5e7f2"/>
+    <text x="137" y="30" font-size="11" fill="#3a6e8f" text-anchor="middle" font-weight="800">侧视图：自西向东自转（24小时）</text>
+    <circle cx="116" cy="96" r="46" fill="#3b3654"/>
+    <path d="M116,50 A46,46 0 0,1 116,142 Z" fill="#fef3c7" stroke="#c9863c" stroke-width="1"/>
+    <circle cx="116" cy="96" r="46" fill="none" stroke="#5593b8" stroke-width="1.8"/>
+    <line x1="116" y1="40" x2="116" y2="152" stroke="#d97288" stroke-width="1.8" stroke-dasharray="4,3"/>
+    <text x="116" y="38" font-size="9" fill="#be566d" text-anchor="middle" font-weight="700">地轴/晨昏线</text>
+    <text x="92" y="99" font-size="10.5" fill="#ffffff" text-anchor="middle" font-weight="700">夜半球</text>
+    <text x="139" y="99" font-size="10.5" fill="#9c6222" text-anchor="middle" font-weight="700">昼半球</text>
+    <path d="M88,118 Q116,130 144,118" fill="none" stroke="#4a9d7c" stroke-width="2.2"/>
+    <polygon points="146,117 138,115 140,123" fill="#4a9d7c"/>
+    <text x="116" y="138" font-size="8.8" fill="#377f63" text-anchor="middle" font-weight="800">自西向东 →</text>
+    <line x1="234" y1="68" x2="176" y2="68" stroke="#c9863c" stroke-width="2"/>
+    <polygon points="172,68 180,64 180,72" fill="#c9863c"/>
+    <line x1="234" y1="96" x2="176" y2="96" stroke="#c9863c" stroke-width="2"/>
+    <polygon points="172,96 180,92 180,100" fill="#c9863c"/>
+    <line x1="234" y1="124" x2="176" y2="124" stroke="#c9863c" stroke-width="2"/>
+    <polygon points="172,124 180,120 180,128" fill="#c9863c"/>
+    <text x="210" y="56" font-size="9.5" fill="#9c6222" text-anchor="middle" font-weight="700">太阳光线</text>
+    <text x="137" y="164" font-size="9.5" fill="#5f5563" text-anchor="middle">经度每差 15° 差 1 小时（东加西减）</text>
+
+    <rect x="272" y="12" width="274" height="160" rx="10" fill="#f5f3fb" stroke="#e3ddf4"/>
+    <text x="409" y="30" font-size="11" fill="#6b5cae" text-anchor="middle" font-weight="800">极点俯视图口诀：“北逆南顺”（光自右侧射入）</text>
+    <circle cx="342" cy="96" r="38" fill="#3b3654"/>
+    <path d="M342,58 A38,38 0 0,1 342,134 Z" fill="#fef3c7"/>
+    <circle cx="342" cy="96" r="38" fill="none" stroke="#8879c4" stroke-width="1.8"/>
+    <text x="342" y="100" font-size="12" fill="#d97288" text-anchor="middle" font-weight="800">N</text>
+    <path d="M322,126 A36,36 0 0,0 362,126" fill="none" stroke="#4a9d7c" stroke-width="2.2"/>
+    <polygon points="365,124 357,123 361,130" fill="#4a9d7c"/>
+    <text x="342" y="51" font-size="9" fill="#be566d" text-anchor="middle" font-weight="700">昏线(日落)</text>
+    <text x="342" y="148" font-size="9" fill="#377f63" text-anchor="middle" font-weight="700">北极逆时针 · 下方晨线</text>
+
+    <circle cx="476" cy="96" r="38" fill="#3b3654"/>
+    <path d="M476,58 A38,38 0 0,1 476,134 Z" fill="#fef3c7"/>
+    <circle cx="476" cy="96" r="38" fill="none" stroke="#8879c4" stroke-width="1.8"/>
+    <text x="476" y="100" font-size="12" fill="#d97288" text-anchor="middle" font-weight="800">S</text>
+    <path d="M496,126 A36,36 0 0,1 456,126" fill="none" stroke="#c9863c" stroke-width="2.2"/>
+    <polygon points="453,124 461,123 457,130" fill="#c9863c"/>
+    <text x="476" y="51" font-size="9" fill="#377f63" text-anchor="middle" font-weight="700">晨线(日出)</text>
+    <text x="476" y="148" font-size="9" fill="#9c6222" text-anchor="middle" font-weight="700">南极顺时针 · 下方昏线</text>
+    <text x="409" y="164" font-size="9.5" fill="#5f5563" text-anchor="middle">顺自转方向：夜→昼为晨线，昼→夜为昏线</text>
+  </svg>`,
+
+  sci_earth_revolution: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="地球公转二分二至轨道与浙江正午太阳高度角杆影对比图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <rect x="14" y="12" width="294" height="160" rx="10" fill="#fdf9f0" stroke="#f3e4c6"/>
+    <text x="161" y="29" font-size="11" fill="#9c6222" text-anchor="middle" font-weight="800">地球公转（地轴北端统一右倾指向北极星）</text>
+    <ellipse cx="161" cy="100" rx="102" ry="44" fill="none" stroke="#c9863c" stroke-width="1.6" stroke-dasharray="4,3"/>
+    <circle cx="161" cy="100" r="16" fill="#f59e0b" stroke="#c9863c" stroke-width="2"/>
+    <text x="161" y="104" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="800">太阳</text>
+    <circle cx="59" cy="100" r="11" fill="#5593b8"/>
+    <line x1="53" y1="115" x2="65" y2="85" stroke="#be566d" stroke-width="2"/>
+    <text x="59" y="128" font-size="9.2" fill="#be566d" text-anchor="middle" font-weight="800">夏至 6.22</text>
+    <text x="59" y="140" font-size="8.2" fill="#5f5563" text-anchor="middle">北端歪向太阳</text>
+    <circle cx="263" cy="100" r="11" fill="#5593b8"/>
+    <line x1="257" y1="115" x2="269" y2="85" stroke="#be566d" stroke-width="2"/>
+    <text x="263" y="128" font-size="9.2" fill="#3a6e8f" text-anchor="middle" font-weight="800">冬至 12.22</text>
+    <text x="263" y="140" font-size="8.2" fill="#5f5563" text-anchor="middle">北端背离太阳</text>
+    <circle cx="161" cy="56" r="9.5" fill="#4a9d7c"/>
+    <line x1="156" y1="68" x2="166" y2="44" stroke="#be566d" stroke-width="1.7"/>
+    <text x="210" y="54" font-size="9" fill="#377f63" font-weight="800">春分 3.21(赤道)</text>
+    <circle cx="161" cy="144" r="9.5" fill="#8879c4"/>
+    <line x1="156" y1="156" x2="166" y2="132" stroke="#be566d" stroke-width="1.7"/>
+    <text x="210" y="156" font-size="9" fill="#6b5cae" font-weight="800">秋分 9.23(赤道)</text>
+    <text x="161" y="166" font-size="8.8" fill="#9c6222" text-anchor="middle" font-weight="700">逆时针公转 · 直射点在 23.5°N ~ 23.5°S 往返</text>
+
+    <rect x="318" y="12" width="228" height="160" rx="10" fill="#f0f9f5" stroke="#cdeae0"/>
+    <text x="432" y="29" font-size="11" fill="#377f63" text-anchor="middle" font-weight="800">浙江(约30°N)正午太阳高度与杆影</text>
+    <line x1="334" y1="138" x2="532" y2="138" stroke="#5f5563" stroke-width="2"/>
+    <text x="342" y="152" font-size="9" fill="#5f5563" font-weight="700">正北(N)</text>
+    <text x="506" y="152" font-size="9" fill="#5f5563" font-weight="700">正南(S)</text>
+    <line x1="452" y1="138" x2="452" y2="74" stroke="#2c262d" stroke-width="3"/>
+    <text x="462" y="96" font-size="9" fill="#2c262d" font-weight="700">旗杆</text>
+    <line x1="474" y1="42" x2="438" y2="138" stroke="#d97288" stroke-width="2" stroke-dasharray="4,2"/>
+    <line x1="438" y1="138" x2="452" y2="138" stroke="#d97288" stroke-width="5"/>
+    <text x="498" y="54" font-size="9.5" fill="#be566d" font-weight="800">夏至 83.5°(影最短)</text>
+    <line x1="524" y1="78" x2="360" y2="138" stroke="#5593b8" stroke-width="2" stroke-dasharray="4,2"/>
+    <line x1="360" y1="138" x2="452" y2="138" stroke="#5593b8" stroke-width="4" opacity="0.75"/>
+    <text x="494" y="74" font-size="9.5" fill="#3a6e8f" font-weight="800">冬至 36.5°(影最长)</text>
+    <text x="432" y="165" font-size="9.2" fill="#377f63" text-anchor="middle" font-weight="700">全年正午影朝正北 · 买房采光看冬至！</text>
+  </svg>`,
+
+  sci_moon_eclipse: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="月相周期规律与日食月食三球排布对比图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <rect x="14" y="12" width="268" height="160" rx="10" fill="#f5f3fb" stroke="#e3ddf4"/>
+    <text x="148" y="29" font-size="11" fill="#6b5cae" text-anchor="middle" font-weight="800">月相周期（朔望月≈29.53天 · 光自右射入）</text>
+    <circle cx="136" cy="96" r="44" fill="none" stroke="#8879c4" stroke-width="1.4" stroke-dasharray="4,3"/>
+    <circle cx="136" cy="96" r="13" fill="#5593b8"/>
+    <text x="136" y="100" font-size="8.5" fill="#ffffff" text-anchor="middle" font-weight="700">地球</text>
+    <circle cx="180" cy="96" r="10" fill="#3b3654" stroke="#8879c4" stroke-width="1.4"/>
+    <text x="218" y="93" font-size="9.2" fill="#2c262d" font-weight="800">新月(初一)</text>
+    <text x="218" y="105" font-size="8.2" fill="#5f5563">不可见</text>
+    <circle cx="92" cy="96" r="10" fill="#fde68a" stroke="#c9863c" stroke-width="1.4"/>
+    <text x="48" y="93" font-size="9.2" fill="#9c6222" text-anchor="middle" font-weight="800">满月</text>
+    <text x="48" y="105" font-size="8.2" fill="#5f5563" text-anchor="middle">十五/十六</text>
+    <circle cx="136" cy="140" r="10" fill="#3b3654" stroke="#8879c4" stroke-width="1.2"/>
+    <path d="M136,130 A10,10 0 0,1 136,150 Z" fill="#fde68a"/>
+    <text x="136" y="164" font-size="9" fill="#be566d" text-anchor="middle" font-weight="800">上弦月(初七八)：上上上西西</text>
+    <circle cx="136" cy="52" r="10" fill="#3b3654" stroke="#8879c4" stroke-width="1.2"/>
+    <path d="M136,42 A10,10 0 0,0 136,62 Z" fill="#fde68a"/>
+    <text x="136" y="39" font-size="9" fill="#3a6e8f" text-anchor="middle" font-weight="800">下弦月(廿二三)：下下下东东</text>
+    <text x="262" y="70" font-size="9.5" fill="#c9863c" text-anchor="middle" font-weight="800">☀</text>
+    <text x="262" y="82" font-size="8.2" fill="#9c6222" text-anchor="middle" font-weight="700">太阳光←</text>
+
+    <rect x="294" y="12" width="252" height="160" rx="10" fill="#fdf9f0" stroke="#f3e4c6"/>
+    <text x="420" y="29" font-size="11" fill="#9c6222" text-anchor="middle" font-weight="800">日食 vs 月食三球排布与亏蚀口诀</text>
+    <rect x="306" y="40" width="228" height="58" rx="8" fill="#ffffff" stroke="#f3d6de"/>
+    <text x="318" y="56" font-size="10" fill="#be566d" font-weight="800">日食（农历初一 · 新月）</text>
+    <circle cx="332" cy="77" r="11" fill="#f59e0b"/>
+    <text x="332" y="80" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="700">日</text>
+    <line x1="345" y1="77" x2="386" y2="77" stroke="#c9863c" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <circle cx="394" cy="77" r="6" fill="#3b3654"/>
+    <text x="394" y="93" font-size="8" fill="#2c262d" text-anchor="middle" font-weight="700">月</text>
+    <line x1="402" y1="77" x2="438" y2="77" stroke="#5f5563" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <circle cx="448" cy="77" r="9" fill="#5593b8"/>
+    <text x="448" y="80" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="700">地</text>
+    <text x="496" y="74" font-size="9" fill="#be566d" text-anchor="middle" font-weight="800">西亏东复圆</text>
+    <text x="496" y="88" font-size="8" fill="#5f5563" text-anchor="middle">全/偏/环食</text>
+
+    <rect x="306" y="106" width="228" height="58" rx="8" fill="#ffffff" stroke="#cdeae0"/>
+    <text x="318" y="122" font-size="10" fill="#377f63" font-weight="800">月食（农历十五/十六 · 满月）</text>
+    <circle cx="332" cy="143" r="11" fill="#f59e0b"/>
+    <text x="332" y="146" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="700">日</text>
+    <line x1="345" y1="143" x2="384" y2="143" stroke="#c9863c" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <circle cx="394" cy="143" r="9" fill="#5593b8"/>
+    <text x="394" y="146" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="700">地</text>
+    <line x1="405" y1="143" x2="440" y2="143" stroke="#5f5563" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <circle cx="448" cy="143" r="6" fill="#d97288"/>
+    <text x="448" y="159" font-size="8" fill="#2c262d" text-anchor="middle" font-weight="700">月</text>
+    <text x="496" y="140" font-size="9" fill="#377f63" text-anchor="middle" font-weight="800">东亏西复圆</text>
+    <text x="496" y="154" font-size="8" fill="#be566d" text-anchor="middle" font-weight="700">无月环食！</text>
+  </svg>`,
+
+  sci_earth_plates: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="地球内部圈层岩石圈结构与板块生长消亡边界对比图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <rect x="14" y="12" width="250" height="160" rx="10" fill="#f0f9f5" stroke="#cdeae0"/>
+    <text x="139" y="29" font-size="11" fill="#377f63" text-anchor="middle" font-weight="800">地球内部圈层与“岩石圈”易错结构</text>
+    <circle cx="96" cy="108" r="54" fill="#c9863c" stroke="#2c262d" stroke-width="3.5"/>
+    <circle cx="96" cy="108" r="47" fill="#f3d6de" stroke="#d97288" stroke-width="2" stroke-dasharray="3,2"/>
+    <circle cx="96" cy="108" r="39" fill="#fde68a"/>
+    <circle cx="96" cy="108" r="20" fill="#d97288"/>
+    <text x="96" y="111" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="800">地核</text>
+    <text x="96" y="83" font-size="8.5" fill="#9c6222" text-anchor="middle" font-weight="700">地幔</text>
+    <line x1="146" y1="86" x2="162" y2="62" stroke="#2c262d" stroke-width="1.3"/>
+    <text x="165" y="62" font-size="9.2" fill="#2c262d" font-weight="800">地壳 + 上地幔顶部</text>
+    <text x="165" y="75" font-size="9.2" fill="#377f63" font-weight="800">= 岩石圈（板块）</text>
+    <line x1="141" y1="104" x2="162" y2="104" stroke="#be566d" stroke-width="1.3"/>
+    <text x="165" y="103" font-size="9.2" fill="#be566d" font-weight="800">软流层(上地幔)</text>
+    <text x="165" y="115" font-size="8.2" fill="#5f5563">岩浆源 &amp; 板块漂浮层</text>
+    <text x="165" y="142" font-size="8.5" fill="#5f5563">由外向内：地壳→地幔→地核</text>
+
+    <rect x="276" y="12" width="270" height="160" rx="10" fill="#f2f8fc" stroke="#d5e7f2"/>
+    <text x="411" y="29" font-size="11" fill="#3a6e8f" text-anchor="middle" font-weight="800">六大板块两种边界与典型地形</text>
+    <rect x="288" y="39" width="246" height="58" rx="8" fill="#ffffff" stroke="#f3d6de"/>
+    <text x="300" y="55" font-size="10" fill="#be566d" font-weight="800">① 碰撞挤压（消亡边界 → ←）</text>
+    <path d="M304,86 L342,86 L360,64 L378,86 L416,86" fill="none" stroke="#be566d" stroke-width="2.4"/>
+    <text x="424" y="73" font-size="9" fill="#2c262d" font-weight="700">喜马拉雅山脉(亚欧+印度洋)</text>
+    <text x="424" y="88" font-size="8.6" fill="#5f5563">地中海缩小 · 海沟与岛弧</text>
+
+    <rect x="288" y="105" width="246" height="58" rx="8" fill="#ffffff" stroke="#cdeae0"/>
+    <text x="300" y="121" font-size="10" fill="#377f63" font-weight="800">② 张裂拉伸（生长边界 ← →）</text>
+    <path d="M304,142 L344,142 L352,155 L368,155 L376,142 L416,142" fill="none" stroke="#4a9d7c" stroke-width="2.4"/>
+    <text x="424" y="139" font-size="9" fill="#2c262d" font-weight="700">东非大裂谷 · 红海扩大</text>
+    <text x="424" y="154" font-size="8.6" fill="#5f5563">大西洋扩大 · 形成新海洋</text>
+  </svg>`
+};
+
+const SEASON_DATA = {
+  spring: {
+    name: "春分日",
+    date: "3 月 21 日前后",
+    subsolar: "赤道（0°）",
+    zjAlt: "60°（H = 90° − |30° − 0°|）",
+    dayNight: "全球昼夜等长（各 12 小时）",
+    shadow: "朝正北，影长中等",
+    axisNote: "太阳直射赤道，此后直射点向北移入北半球",
+    polar: "全球无极昼极夜现象",
+    barPct: 60
+  },
+  summer: {
+    name: "夏至日",
+    date: "6 月 22 日前后",
+    subsolar: "北回归线（23.5°N）",
+    zjAlt: "83.5°（全年最大！H = 90° − 6.5°）",
+    dayNight: "浙江昼最长、夜最短",
+    shadow: "朝正北，全年最短",
+    axisNote: "公转图中地轴北端“歪向太阳”",
+    polar: "北极圈及其以北极昼，南极圈极夜",
+    barPct: 92
+  },
+  autumn: {
+    name: "秋分日",
+    date: "9 月 23 日前后",
+    subsolar: "赤道（0°）",
+    zjAlt: "60°（H = 90° − |30° − 0°|）",
+    dayNight: "全球昼夜等长（各 12 小时）",
+    shadow: "朝正北，影长中等",
+    axisNote: "太阳直射赤道，此后直射点向南移入南半球",
+    polar: "全球无极昼极夜现象",
+    barPct: 60
+  },
+  winter: {
+    name: "冬至日",
+    date: "12 月 22 日前后",
+    subsolar: "南回归线（23.5°S）",
+    zjAlt: "36.5°（全年最小！H = 90° − 53.5°）",
+    dayNight: "浙江昼最短、夜最长",
+    shadow: "朝正北，全年最长（买房采光基准日）",
+    axisNote: "公转图中地轴北端“背离太阳”",
+    polar: "北极圈及其以北极夜，南极圈极昼",
+    barPct: 30
+  }
+};
+
+const MOON_DATA = {
+  newMoon: {
+    name: "新月（朔）",
+    lunar: "农历初一",
+    align: "日 — 月 — 地（月球在中间）",
+    bright: "暗面朝向地球，整夜几乎不可见",
+    festival: "春节（正月初一）",
+    eclipse: "可能发生日食（全/偏/环食），太阳西亏东复圆",
+    svg: `<svg viewBox="0 0 84 84" width="76" height="76" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="42" r="32" fill="#3b3654" stroke="#8879c4" stroke-width="2.5"/><text x="42" y="46" font-size="11" fill="#e3ddf4" text-anchor="middle" font-weight="700">暗面</text></svg>`
+  },
+  firstQ: {
+    name: "上弦月",
+    lunar: "农历初七、初八",
+    align: "日、地、月呈 90° 直角",
+    bright: "上半夜见于西半天，西（右）半边亮（上上上西西）",
+    festival: "重阳节（初九）前后",
+    eclipse: "不可能发生日食或月食（三球不在一直线）",
+    svg: `<svg viewBox="0 0 84 84" width="76" height="76" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="42" r="32" fill="#3b3654" stroke="#8879c4" stroke-width="2.5"/><path d="M42,10 A32,32 0 0,1 42,74 Z" fill="#fde68a"/><text x="58" y="46" font-size="10" fill="#9c6222" text-anchor="middle" font-weight="800">西亮</text></svg>`
+  },
+  fullMoon: {
+    name: "满月（望）",
+    lunar: "农历十五、十六",
+    align: "日 — 地 — 月（地球在中间）",
+    bright: "整个亮面朝向地球，整夜可见（黄昏东升）",
+    festival: "中秋节（八月十五）、元宵节（正月十五）",
+    eclipse: "可能发生月食（仅全/偏食，无月环食），月球东亏西复圆",
+    svg: `<svg viewBox="0 0 84 84" width="76" height="76" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="42" r="32" fill="#fde68a" stroke="#c9863c" stroke-width="2.5"/><text x="42" y="46" font-size="11" fill="#9c6222" text-anchor="middle" font-weight="800">全亮</text></svg>`
+  },
+  lastQ: {
+    name: "下弦月",
+    lunar: "农历廿二、廿三",
+    align: "日、地、月呈 90° 直角",
+    bright: "下半夜见于东半天，东（左）半边亮（下下下东东）",
+    festival: "月末凌晨观测（之后渐成残月）",
+    eclipse: "不可能发生日食或月食（三球不在一直线）",
+    svg: `<svg viewBox="0 0 84 84" width="76" height="76" xmlns="http://www.w3.org/2000/svg"><circle cx="42" cy="42" r="32" fill="#3b3654" stroke="#8879c4" stroke-width="2.5"/><path d="M42,10 A32,32 0 0,0 42,74 Z" fill="#fde68a"/><text x="26" y="46" font-size="10" fill="#9c6222" text-anchor="middle" font-weight="800">东亮</text></svg>`
+  }
+};
+
+const ACCENTS = ['#4a9d7c', '#5593b8', '#c9863c', '#8879c4', '#d97288'];
+
+const STORE_KEY = 'grade7_sci_ch4_course_v1';
+let progress = { done: {}, quizBest: null, quizAdvBest: null };
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+  if (saved && typeof saved === 'object') progress = Object.assign({ done: {}, quizBest: null, quizAdvBest: null }, saved);
+} catch (e) {}
+function saveProg() { try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch (e) {} }
+
+let activeView = 'overview'; // 'overview' | 1..5 | 'quiz' | 'quiz-adv'
+let quizStates = {
+  basic: { answers: {}, submitted: false },
+  adv: { answers: {}, submitted: false }
+};
+let labState = {
+  tab: 'speed',       // 'speed' | 'astro'
+  unitDir: 'msToKmh', // 'msToKmh' | 'kmhToMs'
+  unitVal: '20',
+  s1: '1200', t1: '1000',
+  s2: '1200', t2: '600',
+  tRest: '0',
+  astroKind: 'season', // 'season' | 'moon'
+  seasonKey: 'summer',
+  moonKey: 'firstQ'
+};
+
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function fmt(s) {
+  return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+}
+function cleanNum(n, digits = 4) {
+  return Number(n.toFixed(digits)).toString();
+}
+function toggleSidebar(open) {
+  document.getElementById('sidebar').classList.toggle('open', open);
+  document.getElementById('backdrop').classList.toggle('show', open);
+}
+
+function goView(view, pushHash = true) {
+  activeView = view;
+  toggleSidebar(false);
+  if (pushHash) {
+    const h = view === 'overview' ? '#overview' : (view === 'quiz' ? '#quiz' : (view === 'quiz-adv' ? '#quiz-adv' : `#lesson/${view}`));
+    if (location.hash !== h) history.pushState(null, '', h);
+  }
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function syncHash() {
+  const h = location.hash || '';
+  if (h === '#quiz') activeView = 'quiz';
+  else if (h === '#quiz-adv') activeView = 'quiz-adv';
+  else if (h.startsWith('#lesson/')) {
+    const n = Number(h.slice(8));
+    activeView = COURSE.lessons.some(l => l.id === n) ? n : 'overview';
+  } else {
+    activeView = 'overview';
+  }
+  renderAll();
+}
+window.addEventListener('hashchange', syncHash);
+
+function totalPractices() {
+  return COURSE.lessons.reduce((a, l) => a + l.practices.length, 0);
+}
+function donePracticesInLesson(lessonId) {
+  const l = COURSE.lessons.find(x => x.id === lessonId);
+  if (!l) return 0;
+  return l.practices.filter((_, i) => progress.done[`L${lessonId}P${i}`]).length;
+}
+function togglePracticeDone(lessonId, pIdx) {
+  const k = `L${lessonId}P${pIdx}`;
+  if (progress.done[k]) delete progress.done[k]; else progress.done[k] = true;
+  saveProg();
+  renderSidebar();
+  const btn = document.getElementById(`chk-${k}`);
+  const card = document.getElementById(`pcard-${k}`);
+  const isDone = !!progress.done[k];
+  if (btn) {
+    btn.classList.toggle('checked', isDone);
+    btn.textContent = isDone ? '✓ 已掌握此题' : '○ 标记已掌握';
+  }
+  if (card) card.classList.toggle('done', isDone);
+}
+
+function toggleHint(id, btn) {
+  const panel = document.getElementById(id);
+  if (!panel) return;
+  const open = panel.classList.toggle('open');
+  btn.classList.toggle('active', open);
+}
+
+function toggleTransCard(el) {
+  el.classList.toggle('open');
+  const cta = el.querySelector('.trans-cta');
+  if (cta) cta.textContent = el.classList.contains('open') ? '点击收起答案' : '先自己口答，点击核对 →';
+}
+
+/* Interactive Science Ch4 Lab */
+function setLabTab(tab) {
+  labState.tab = tab;
+  renderLab();
+}
+function setUnitDir(dir) {
+  labState.unitDir = dir;
+  renderLab();
+}
+function applyUnitPreset(dir, val) {
+  labState.unitDir = dir;
+  labState.unitVal = String(val);
+  renderLab();
+}
+function applyAvgPreset(s1, t1, s2, t2, tRest) {
+  labState.s1 = String(s1);
+  labState.t1 = String(t1);
+  labState.s2 = String(s2);
+  labState.t2 = String(t2);
+  labState.tRest = String(tRest);
+  renderLab();
+}
+function onSpeedInput(field, val) {
+  labState[field] = val;
+  updateSpeedOutputs();
+}
+function setAstroKind(kind) {
+  labState.astroKind = kind;
+  renderLab();
+}
+function setSeasonKey(key) {
+  labState.seasonKey = key;
+  renderLab();
+}
+function setMoonKey(key) {
+  labState.moonKey = key;
+  renderLab();
+}
+
+function computeUnitHtml() {
+  const v = parseFloat(labState.unitVal);
+  if (!Number.isFinite(v) || v < 0) {
+    return `<div>请输入非负速度数值（如 20 或 72）。</div>`;
+  }
+  if (labState.unitDir === 'msToKmh') {
+    const out = v * 3.6;
+    return `
+      <div>换算关系：<strong>1 m/s = 3.6 km/h</strong>（乘 3.6）</div>
+      <div>计算过程：${esc(cleanNum(v, 4))} × 3.6 = <strong>${esc(cleanNum(out, 4))}</strong></div>
+      <div class="lab-res">✅ ${esc(cleanNum(v, 4))} m/s = ${esc(cleanNum(out, 4))} km/h</div>`;
+  }
+  const out = v / 3.6;
+  return `
+    <div>换算关系：<strong>1 m/s = 3.6 km/h</strong>（除以 3.6）</div>
+    <div>计算过程：${esc(cleanNum(v, 4))} ÷ 3.6 = <strong>${esc(cleanNum(out, 4))}</strong></div>
+    <div class="lab-res">✅ ${esc(cleanNum(v, 4))} km/h = ${esc(cleanNum(out, 4))} m/s</div>`;
+}
+
+function computeAvgHtml() {
+  const s1 = parseFloat(labState.s1);
+  const t1 = parseFloat(labState.t1);
+  const s2 = parseFloat(labState.s2);
+  const t2 = parseFloat(labState.t2);
+  const tRest = parseFloat(labState.tRest || '0');
+  if (![s1, t1, s2, t2, tRest].every(Number.isFinite) || s1 < 0 || s2 < 0 || t1 <= 0 || t2 <= 0 || tRest < 0) {
+    return `<div>请输入合法的路程（≥0）与用时（t₁、t₂ &gt; 0，休息时间 ≥0）。</div>`;
+  }
+  const v1 = s1 / t1;
+  const v2 = s2 / t2;
+  const sTot = s1 + s2;
+  const tTot = t1 + tRest + t2;
+  const vTrue = sTot / tTot;
+  const vWrong = (v1 + v2) / 2;
+  const diff = Math.abs(vWrong - vTrue);
+  return `
+    <div>① 分段速度：v₁ = ${esc(cleanNum(s1, 2))} / ${esc(cleanNum(t1, 2))} = <strong>${esc(cleanNum(v1, 3))} m/s</strong>；v₂ = ${esc(cleanNum(s2, 2))} / ${esc(cleanNum(t2, 2))} = <strong>${esc(cleanNum(v2, 3))} m/s</strong></div>
+    <div>② 正确公式：v平 = (s₁ + s₂) / (t₁ + t停 + t₂) = ${esc(cleanNum(sTot, 2))} / ${esc(cleanNum(tTot, 2))}</div>
+    <div class="lab-res">✅ 真实平均速度：${esc(cleanNum(vTrue, 4))} m/s（合 ${esc(cleanNum(vTrue * 3.6, 2))} km/h）</div>
+    <div class="lab-warn">⚠️ 错误算术平均 (v₁ + v₂) / 2 = ${esc(cleanNum(vWrong, 4))} m/s${diff > 1e-6 ? `（与真实值偏差 ${esc(cleanNum(diff, 4))} m/s！）` : '（仅当两段用时相等且无停留时才碰巧一致，切勿依赖！）'}</div>`;
+}
+
+function updateSpeedOutputs() {
+  const uEl = document.getElementById('unitLabOut');
+  const aEl = document.getElementById('avgLabOut');
+  if (uEl) uEl.innerHTML = computeUnitHtml();
+  if (aEl) aEl.innerHTML = computeAvgHtml();
+}
+
+function renderAstroPanel() {
+  if (labState.astroKind === 'season') {
+    const s = SEASON_DATA[labState.seasonKey] || SEASON_DATA.summer;
+    const keys = [
+      { k: 'spring', lbl: '春分 (3.21)' },
+      { k: 'summer', lbl: '夏至 (6.22)' },
+      { k: 'autumn', lbl: '秋分 (9.23)' },
+      { k: 'winter', lbl: '冬至 (12.22)' }
+    ];
+    return `
+      <div class="astro-selector">
+        ${keys.map(it => `<button type="button" class="astro-pill ${labState.seasonKey === it.k ? 'active' : ''}" onclick="setSeasonKey('${it.k}')">${esc(it.lbl)}</button>`).join('')}
+      </div>
+      <div class="astro-card">
+        <div class="astro-visual">
+          <div style="font-size:0.78rem;font-weight:800;color:var(--mint-deep);">${esc(s.name)}</div>
+          <svg viewBox="0 0 96 78" width="96" height="78" xmlns="http://www.w3.org/2000/svg">
+            <line x1="8" y1="64" x2="88" y2="64" stroke="#5f5563" stroke-width="2"/>
+            <line x1="62" y1="64" x2="62" y2="28" stroke="#2c262d" stroke-width="2.6"/>
+            <line x1="${62 - Math.round((100 - s.barPct) * 0.52)}" y1="64" x2="62" y2="64" stroke="#d97288" stroke-width="4.5"/>
+            <circle cx="82" cy="${70 - Math.round(s.barPct * 0.56)}" r="7" fill="#f59e0b"/>
+            <text x="14" y="75" font-size="8.5" fill="#5f5563" font-weight="700">北</text>
+            <text x="76" y="75" font-size="8.5" fill="#5f5563" font-weight="700">南</text>
+          </svg>
+          <div style="font-size:0.72rem;color:var(--text-muted);font-weight:600;">浙江正午杆影示意</div>
+        </div>
+        <div class="astro-grid">
+          <div class="astro-kv"><div class="astro-k">公历日期与太阳直射点</div><div class="astro-v">${esc(s.date)} · ${esc(s.subsolar)}</div></div>
+          <div class="astro-kv"><div class="astro-k">浙江(约30°N)正午太阳高度角</div><div class="astro-v" style="color:var(--mint-deep);">${esc(s.zjAlt)}</div></div>
+          <div class="astro-kv"><div class="astro-k">浙江昼夜长短</div><div class="astro-v">${esc(s.dayNight)}</div></div>
+          <div class="astro-kv"><div class="astro-k">浙江正午杆影规律</div><div class="astro-v" style="color:var(--rose-deep);">${esc(s.shadow)}</div></div>
+          <div class="astro-kv"><div class="astro-k">公转图地轴判读</div><div class="astro-v">${esc(s.axisNote)}</div></div>
+          <div class="astro-kv"><div class="astro-k">两极极昼/极夜</div><div class="astro-v">${esc(s.polar)}</div></div>
+        </div>
+      </div>`;
+  } else {
+    const m = MOON_DATA[labState.moonKey] || MOON_DATA.firstQ;
+    const keys = [
+      { k: 'newMoon', lbl: '新月（初一）' },
+      { k: 'firstQ', lbl: '上弦月（初七/八）' },
+      { k: 'fullMoon', lbl: '满月（十五/十六）' },
+      { k: 'lastQ', lbl: '下弦月（廿二/三）' }
+    ];
+    return `
+      <div class="astro-selector">
+        ${keys.map(it => `<button type="button" class="astro-pill moon-pill ${labState.moonKey === it.k ? 'active' : ''}" onclick="setMoonKey('${it.k}')">${esc(it.lbl)}</button>`).join('')}
+      </div>
+      <div class="astro-card">
+        <div class="astro-visual">
+          <div style="font-size:0.8rem;font-weight:800;color:var(--lilac-deep);">${esc(m.name)}</div>
+          ${m.svg}
+          <div style="font-size:0.74rem;color:var(--text-muted);font-weight:700;">${esc(m.lunar)}</div>
+        </div>
+        <div class="astro-grid">
+          <div class="astro-kv"><div class="astro-k">农历日期与三球位置</div><div class="astro-v">${esc(m.lunar)} · ${esc(m.align)}</div></div>
+          <div class="astro-kv"><div class="astro-k">亮面朝向与可见时间</div><div class="astro-v" style="color:var(--lilac-deep);">${esc(m.bright)}</div></div>
+          <div class="astro-kv"><div class="astro-k">对应传统节日举例</div><div class="astro-v">${esc(m.festival)}</div></div>
+          <div class="astro-kv"><div class="astro-k">日食 / 月食发生条件</div><div class="astro-v" style="color:var(--rose-deep);">${esc(m.eclipse)}</div></div>
+        </div>
+      </div>`;
+  }
+}
+
+function renderLab() {
+  const box = document.getElementById('sciLabBox');
+  if (!box) return;
+  const isSpeed = labState.tab === 'speed';
+  box.innerHTML = `
+    <div class="lab-mode-row">
+      <button type="button" class="lab-mode-btn ${isSpeed ? 'active' : ''}" onclick="setLabTab('speed')">Tab 1 · 速度与平均速度计算器</button>
+      <button type="button" class="lab-mode-btn ${!isSpeed ? 'active' : ''}" onclick="setLabTab('astro')">Tab 2 · 二分二至与月相查询器</button>
+    </div>
+    ${isSpeed ? `
+      <div class="lab-split">
+        <div class="lab-panel">
+          <div class="lab-panel-title">
+            <span>⚡ 速度单位换算（m/s ⇄ km/h）</span>
+            <div style="display:flex;gap:5px;">
+              <button type="button" class="lab-sub-btn ${labState.unitDir === 'msToKmh' ? 'active' : ''}" onclick="setUnitDir('msToKmh')">m/s → km/h</button>
+              <button type="button" class="lab-sub-btn ${labState.unitDir === 'kmhToMs' ? 'active' : ''}" onclick="setUnitDir('kmhToMs')">km/h → m/s</button>
+            </div>
+          </div>
+          <div class="lab-inputs">
+            <span style="font-size:0.84rem;font-weight:700;color:var(--text-sub);">输入速度：</span>
+            <label class="lab-field wide">
+              <input type="number" step="0.1" min="0" value="${esc(labState.unitVal)}" oninput="onSpeedInput('unitVal', this.value)" />
+              <span class="lab-unit">${labState.unitDir === 'msToKmh' ? 'm/s' : 'km/h'}</span>
+            </label>
+          </div>
+          <div class="lab-presets">
+            <span style="font-size:0.74rem;color:var(--text-muted);font-weight:600;">常考数值：</span>
+            <button type="button" class="preset-chip" onclick="applyUnitPreset('msToKmh', 1)">1 m/s</button>
+            <button type="button" class="preset-chip" onclick="applyUnitPreset('msToKmh', 10)">10 m/s</button>
+            <button type="button" class="preset-chip" onclick="applyUnitPreset('msToKmh', 20)">20 m/s</button>
+            <button type="button" class="preset-chip" onclick="applyUnitPreset('kmhToMs', 72)">72 km/h</button>
+            <button type="button" class="preset-chip" onclick="applyUnitPreset('kmhToMs', 108)">108 km/h</button>
+          </div>
+          <div class="lab-steps" id="unitLabOut">${computeUnitHtml()}</div>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-panel-title">
+            <span>🚗 两段路程平均速度 vs 错误算术平均</span>
+          </div>
+          <div class="lab-inputs">
+            <label class="lab-field"><span class="lab-field-lbl">s₁</span><input type="number" min="0" value="${esc(labState.s1)}" oninput="onSpeedInput('s1', this.value)" /><span class="lab-unit">m</span></label>
+            <label class="lab-field"><span class="lab-field-lbl">t₁</span><input type="number" min="1" value="${esc(labState.t1)}" oninput="onSpeedInput('t1', this.value)" /><span class="lab-unit">s</span></label>
+            <label class="lab-field"><span class="lab-field-lbl">s₂</span><input type="number" min="0" value="${esc(labState.s2)}" oninput="onSpeedInput('s2', this.value)" /><span class="lab-unit">m</span></label>
+            <label class="lab-field"><span class="lab-field-lbl">t₂</span><input type="number" min="1" value="${esc(labState.t2)}" oninput="onSpeedInput('t2', this.value)" /><span class="lab-unit">s</span></label>
+            <label class="lab-field"><span class="lab-field-lbl">t停</span><input type="number" min="0" value="${esc(labState.tRest)}" oninput="onSpeedInput('tRest', this.value)" /><span class="lab-unit">s</span></label>
+          </div>
+          <div class="lab-presets">
+            <span style="font-size:0.74rem;color:var(--text-muted);font-weight:600;">经典场景：</span>
+            <button type="button" class="preset-chip" onclick="applyAvgPreset(1200,1000,1200,600,0)">往返爬山</button>
+            <button type="button" class="preset-chip" onclick="applyAvgPreset(600,100,900,120,20)">骑行等红灯</button>
+            <button type="button" class="preset-chip" onclick="applyAvgPreset(100,20,100,10,0)">等路程变速</button>
+          </div>
+          <div class="lab-steps" id="avgLabOut">${computeAvgHtml()}</div>
+        </div>
+      </div>
+    ` : `
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:11px;align-items:center;">
+        <span style="font-size:0.82rem;font-weight:700;color:var(--text-sub);">选择查询维度：</span>
+        <button type="button" class="lab-sub-btn ${labState.astroKind === 'season' ? 'active' : ''}" onclick="setAstroKind('season')">☀️ 二分二至（直射点/浙江杆影）</button>
+        <button type="button" class="lab-sub-btn ${labState.astroKind === 'moon' ? 'moon-active' : ''}" onclick="setAstroKind('moon')">🌙 典型月相（农历/日食月食）</button>
+      </div>
+      ${renderAstroPanel()}
+    `}
+  `;
+}
+
+function renderSidebar() {
+  const total = totalPractices();
+  const doneCnt = Object.keys(progress.done).filter(k => progress.done[k]).length;
+  const pct = total ? Math.round((doneCnt / total) * 100) : 0;
+  document.getElementById('sidebarProgText').textContent = `${doneCnt} / ${total}`;
+  document.getElementById('sidebarProgFill').style.width = pct + '%';
+  document.getElementById('mobileProg').textContent = `${pct}%`;
+
+  document.getElementById('sidebarNav').innerHTML = `
+    <button class="nav-btn ${activeView === 'overview' ? 'active' : ''}" onclick="goView('overview')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--mint);"></span><span class="nav-text">课程导学与互动模拟器</span></span>
+      <span class="nav-badge">导学</span>
+    </button>
+    <div class="nav-sep"></div>
+    ${COURSE.lessons.map((l, idx) => {
+      const done = donePracticesInLesson(l.id);
+      const tot = l.practices.length;
+      const color = ACCENTS[idx % ACCENTS.length];
+      return `
+        <button class="nav-btn ${activeView === l.id ? 'active' : ''}" onclick="goView(${l.id})">
+          <span class="nav-left">
+            <span class="nav-dot" style="background:${color};"></span>
+            <span class="nav-text">第${l.id}讲 · ${esc(l.shortTitle)}</span>
+          </span>
+          <span class="nav-badge ${done === tot ? 'done' : ''}">${done}/${tot}</span>
+        </button>`;
+    }).join('')}
+    <div class="nav-sep"></div>
+    <button class="nav-btn ${activeView === 'quiz' ? 'active' : ''}" onclick="goView('quiz')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--rose);"></span><span class="nav-text">综合诊断测 · 基础（5题）</span></span>
+      <span class="nav-badge ${progress.quizBest === COURSE.quiz.length ? 'done' : ''}">${progress.quizBest !== null ? progress.quizBest + '/' + COURSE.quiz.length : '基础'}</span>
+    </button>
+    <button class="nav-btn ${activeView === 'quiz-adv' ? 'active' : ''}" onclick="goView('quiz-adv')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--amber);"></span><span class="nav-text">综合诊断测 · 进阶（5题）</span></span>
+      <span class="nav-badge ${progress.quizAdvBest === COURSE.quizAdv.length ? 'done' : ''}">${progress.quizAdvBest !== null ? progress.quizAdvBest + '/' + COURSE.quizAdv.length : '进阶'}</span>
+    </button>
+    <a class="back-sci-link" href="grade7-science.html#chapter/4">← 返回浙教版科学第4章笔记</a>
+  `;
+}
+
+function renderOverview() {
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card">
+        <div class="tag-row">
+          <span class="tag tag-mint">浙教版七年级上册 · 第4章</span>
+          <span class="tag tag-sky">物理运动 + 天文公自转月相 + 板块构造</span>
+          <span class="tag tag-rose">5 讲精讲 + 10 母题 + 15 巩固题 + 双诊断测</span>
+        </div>
+        <h1>${esc(COURSE.meta.title)}</h1>
+        <p class="hero-sub">${esc(COURSE.meta.subtitle)}</p>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin-top:6px;">学习建议：先玩转下方「速度计算 &amp; 天文规律互动模拟器」和「6 张核心口诀翻翻卡」，再按第 1→5 讲逐讲击破，做巩固题时卡壳先点「提示 1」再点「提示 2」！</p>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🔬 互动实验室：运动速度计算 &amp; 二分二至/月相规律模拟器</h2>
+          <span class="sec-badge">双 Tab 实时验算与规律查询</span>
+        </div>
+        <div class="sci-lab" id="sciLabBox"></div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🎯 课前热身：第4章高频核心规律「秒答翻翻卡」</h2>
+          <span class="sec-badge">点击卡片自测</span>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-sub);margin-bottom:12px;">这 6 张翻翻卡浓缩了第 4 章最易失分的 6 大铁律，先自己默答再点击核对，帮你瞬间扫雷！</p>
+        <div class="trans-grid">
+          ${COURSE.translatorCards.map(c => `
+            <div class="trans-card" onclick="toggleTransCard(this)">
+              <div class="trans-cn">${esc(c.cn)}</div>
+              <div class="trans-cta">先自己口答，点击核对 →</div>
+              <div class="trans-ans">
+                <div class="trans-math">${esc(c.math)}</div>
+                <div class="trans-tip">${esc(c.tip)}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">📚 5 讲从物理到天文地学阶梯突破课程表</h2>
+          <button class="primary-btn" style="padding:7px 15px;font-size:0.82rem;" onclick="goView(1)">从第 1 讲开始学 →</button>
+        </div>
+        <div class="lesson-grid">
+          ${COURSE.lessons.map((l, idx) => {
+            const done = donePracticesInLesson(l.id);
+            const tot = l.practices.length;
+            return `
+              <article class="lesson-tile" style="--accent:${ACCENTS[idx % ACCENTS.length]};" onclick="goView(${l.id})">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <span class="tag tag-mint">${esc(l.badge)}</span>
+                  <span class="nav-badge ${done === tot ? 'done' : ''}">巩固 ${done}/${tot}</span>
+                </div>
+                <div class="lesson-tile-title">${esc(l.title)}</div>
+                <div class="lesson-tile-goal">${esc(l.goal)}</div>
+                <div class="lesson-tile-foot">
+                  <span style="color:var(--text-muted);">2 道精讲母题 · 3 道梯度巩固</span>
+                  <span style="color:var(--mint-deep);font-weight:700;">进入学习 →</span>
+                </div>
+              </article>`;
+          }).join('')}
+        </div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🧪 综合诊断过关测（基础 + 进阶双卷）</h2>
+          <span class="sec-badge">每卷 5 题 · 精准定位薄弱讲</span>
+        </div>
+        <div class="quiz-entry-grid">
+          <article class="quiz-entry-card" style="--entry-accent:var(--rose);" onclick="goView('quiz')">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span class="tag tag-rose">基础过关测 · 5 题</span>
+              <span class="nav-badge ${progress.quizBest === COURSE.quiz.length ? 'done' : ''}">${progress.quizBest !== null ? '最高 ' + progress.quizBest + '/' + COURSE.quiz.length : '未测'}</span>
+            </div>
+            <div class="lesson-tile-title">第 4 章核心概念与基本计算自检</div>
+            <div class="lesson-tile-goal">检验 5 讲基本功是否扎实，每题对应 1 讲，交卷后自动定位薄弱讲次。</div>
+            <div class="lesson-tile-foot">
+              <span style="color:var(--text-muted);">推荐：学完 5 讲后先测基础版</span>
+              <span style="color:var(--rose-deep);font-weight:700;">开始自测 →</span>
+            </div>
+          </article>
+          <article class="quiz-entry-card" style="--entry-accent:var(--amber);" onclick="goView('quiz-adv')">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span class="tag tag-amber">进阶过关测 · 5 题</span>
+              <span class="nav-badge ${progress.quizAdvBest === COURSE.quizAdv.length ? 'done' : ''}">${progress.quizAdvBest !== null ? '最高 ' + progress.quizAdvBest + '/' + COURSE.quizAdv.length : '未测'}</span>
+            </div>
+            <div class="lesson-tile-title">期中/期末拔高与易错压轴挑战</div>
+            <div class="lesson-tile-goal">覆盖分段平均速度与停靠陷阱、极点晨昏线、浙江 30°N 太阳高度与楼影、月相月食顺序、板块地形演变。</div>
+            <div class="lesson-tile-foot">
+              <span style="color:var(--text-muted);">推荐：基础满贯后冲刺高分</span>
+              <span style="color:#9c6222;font-weight:700;">挑战进阶 →</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>`;
+  renderLab();
+}
+
+function renderLesson(lessonId) {
+  const l = COURSE.lessons.find(x => x.id === lessonId);
+  if (!l) { goView('overview'); return; }
+  const idx = COURSE.lessons.findIndex(x => x.id === lessonId);
+  const prev = idx > 0 ? COURSE.lessons[idx - 1] : null;
+  const next = idx < COURSE.lessons.length - 1 ? COURSE.lessons[idx + 1] : null;
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card">
+        <div class="tag-row">
+          <span class="tag tag-mint">${esc(l.badge)}</span>
+          <span class="tag tag-sky">目标：${esc(l.goal)}</span>
+        </div>
+        <h1>${esc(l.title)}</h1>
+      </section>
+
+      <div class="pain-box"><strong>🧭 老师点拨（为什么以前总容易丢分）：</strong>${fmt(l.painPoint)}</div>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">🗺️ 思维工具图与核心要点</h2><span class="sec-badge">先看图记规律</span></div>
+        ${l.svg && SVGS[l.svg] ? `<div class="svg-frame" style="margin-bottom:14px;">${SVGS[l.svg]}</div>` : ''}
+        <ul class="kp-list">
+          ${l.keyPoints.map(k => `<li>${fmt(k)}</li>`).join('')}
+        </ul>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">🔍 详细母题精讲（跟着“思路侦探”一步步避坑）</h2><span class="sec-badge">共 ${l.examples.length} 道母题</span></div>
+        ${l.examples.map(ex => `
+          <div class="ex-card">
+            <div class="ex-title">${esc(ex.title)}</div>
+            <div class="ex-q">【题目】${esc(ex.q)}</div>
+            <div class="detective-box">
+              <div class="detective-head">🕵️ 思路侦探三步拆解（怎么想到这样解的？）</div>
+              <ul class="detective-list">
+                ${ex.detective.map(d => `<li>${esc(d)}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="sol-box"><strong>【规范解答】</strong>\n${esc(ex.solution)}<div class="sol-ans">✅ 最终答案：${esc(ex.ans)}</div></div>
+          </div>
+        `).join('')}
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">✏️ 从易到难巩固训练（先独立思考，卡壳再逐级点提示！）</h2><span class="sec-badge">共 ${l.practices.length} 题</span></div>
+        ${l.practices.map((p, pi) => {
+          const k = `L${l.id}P${pi}`;
+          const isDone = !!progress.done[k];
+          return `
+            <div class="prac-card ${isDone ? 'done' : ''}" id="pcard-${k}">
+              <div class="prac-top">
+                <span class="tag tag-amber">巩固 ${pi + 1} · ${esc(p.level)}</span>
+                <button type="button" class="done-chk ${isDone ? 'checked' : ''}" id="chk-${k}" onclick="togglePracticeDone(${l.id}, ${pi})">${isDone ? '✓ 已掌握此题' : '○ 标记已掌握'}</button>
+              </div>
+              <div class="prac-q">${esc(p.q)}</div>
+              <div class="hint-bar">
+                <button type="button" class="hint-btn" onclick="toggleHint('h1-${k}', this)">💡 提示 1：帮我找思路</button>
+                <button type="button" class="hint-btn" onclick="toggleHint('h2-${k}', this)">🧩 提示 2：关键公式/口诀</button>
+                <button type="button" class="hint-btn btn-sol" onclick="toggleHint('h3-${k}', this)">✅ 查看完整解答</button>
+              </div>
+              <div class="hint-panel hp-1" id="h1-${k}"><strong>思路提示：</strong>${esc(p.hint1)}</div>
+              <div class="hint-panel hp-2" id="h2-${k}"><strong>关键抓手：</strong>${esc(p.hint2)}</div>
+              <div class="hint-panel hp-3" id="h3-${k}"><strong>完整解答：</strong>\n${esc(p.solution)}</div>
+            </div>`;
+        }).join('')}
+      </section>
+
+      <div class="pager">
+        <button class="pager-btn prev" onclick="goView(${prev ? prev.id : "'overview'"})">
+          <div class="pager-dir">← ${prev ? '上一讲' : '返回导学'}</div>
+          <div class="pager-name">${prev ? `第${prev.id}讲 · ${esc(prev.shortTitle)}` : '课程导学与互动模拟器'}</div>
+        </button>
+        <button class="pager-btn next" onclick="goView(${next ? next.id : "'quiz'"})">
+          <div class="pager-dir">${next ? '下一讲' : '去测一测'} →</div>
+          <div class="pager-name">${next ? `第${next.id}讲 · ${esc(next.shortTitle)}` : '综合诊断过关测（基础 5 题）'}</div>
+        </button>
+      </div>
+    </div>`;
+}
+
+function getQuizConfig(mode) {
+  if (mode === 'adv') {
+    return {
+      mode: 'adv',
+      items: COURSE.quizAdv,
+      bestKey: 'quizAdvBest',
+      title: '多种多样的运动 · 进阶综合诊断过关测',
+      sub: '聚焦浙教版七上第4章期中/期末高频拔高与易错压轴题，每题对应 1 讲核心模型，交卷后自动判分并精准定位薄弱讲次！',
+      tags: [
+        { cls: 'tag-amber', text: '5 题进阶压轴诊断' },
+        { cls: 'tag-rose', text: '分段平均速度 / 极点晨昏线 / 浙江太阳高度 / 月相月食 / 板块地形' }
+      ],
+      passMsg: '太强了！全部 5 道第 4 章进阶压轴关口一次通关，物理速度计算、天文日地月规律与板块构造已经稳居高分段！'
+    };
+  }
+  return {
+    mode: 'basic',
+    items: COURSE.quiz,
+    bestKey: 'quizBest',
+    title: '多种多样的运动 · 基础综合诊断过关测',
+    sub: '检验 5 讲核心概念与基础计算基本功，交卷后自动定位薄弱讲次；通关后可继续挑战进阶过关测！',
+    tags: [
+      { cls: 'tag-rose', text: '5 题精准诊断' },
+      { cls: 'tag-mint', text: '每题对应 1 讲核心规律' }
+    ],
+    passMsg: '太棒了！全部 5 个第 4 章基础核心关口一次通关，基本功已经稳稳拿捏！'
+  };
+}
+
+function pickQuizOpt(mode, num, oi) {
+  const st = quizStates[mode];
+  if (!st || st.submitted) return;
+  st.answers[num] = oi;
+  renderQuiz(mode);
+}
+function submitQuiz(mode) {
+  const cfg = getQuizConfig(mode);
+  const st = quizStates[mode];
+  st.submitted = true;
+  let score = 0;
+  cfg.items.forEach(q => { if (st.answers[q.num] === q.answer) score++; });
+  if (progress[cfg.bestKey] === null || score > progress[cfg.bestKey]) {
+    progress[cfg.bestKey] = score;
+    saveProg();
+    renderSidebar();
+  }
+  renderQuiz(mode);
+}
+function resetQuiz(mode) {
+  quizStates[mode] = { answers: {}, submitted: false };
+  renderQuiz(mode);
+}
+
+function renderQuiz(mode = 'basic') {
+  const cfg = getQuizConfig(mode);
+  const st = quizStates[mode];
+  const isAdv = mode === 'adv';
+  const letters = ['A', 'B', 'C', 'D'];
+  let score = 0;
+  const weakLessons = [];
+  if (st.submitted) {
+    cfg.items.forEach(q => {
+      if (st.answers[q.num] === q.answer) score++;
+      else weakLessons.push(q.lesson);
+    });
+  }
+  const bestVal = progress[cfg.bestKey];
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card ${isAdv ? 'adv-hero' : ''}">
+        <div class="tag-row">
+          ${cfg.tags.map(t => `<span class="tag ${t.cls}">${esc(t.text)}</span>`).join('')}
+          ${bestVal !== null ? `<span class="tag tag-mint">历史最高：${bestVal} / ${cfg.items.length}</span>` : ''}
+        </div>
+        <h1>${esc(cfg.title)}</h1>
+        <p class="hero-sub">${esc(cfg.sub)}</p>
+        <div class="quiz-tabs">
+          <button type="button" class="quiz-tab ${!isAdv ? 'active' : ''}" onclick="goView('quiz')">
+            <span>基础过关测（5题）</span>
+            <span class="quiz-tab-badge">${progress.quizBest !== null ? progress.quizBest + '/' + COURSE.quiz.length : '未测'}</span>
+          </button>
+          <button type="button" class="quiz-tab adv ${isAdv ? 'active' : ''}" onclick="goView('quiz-adv')">
+            <span>进阶过关测（5题）</span>
+            <span class="quiz-tab-badge">${progress.quizAdvBest !== null ? progress.quizAdvBest + '/' + COURSE.quizAdv.length : '未测'}</span>
+          </button>
+        </div>
+      </section>
+
+      ${st.submitted ? `
+      <section class="section-box" style="background:linear-gradient(120deg,#f0f9f5,#f2f8fc);border-color:var(--mint-border);">
+        <h2 style="font-size:1.35rem;color:var(--mint-deep);margin-bottom:6px;">本次${isAdv ? '进阶' : '基础'}诊断得分：${score} / ${cfg.items.length}</h2>
+        ${weakLessons.length === 0
+          ? `<p style="font-size:0.92rem;color:var(--text);">${esc(cfg.passMsg)}</p>`
+          : `<p style="font-size:0.9rem;color:var(--text-sub);margin-bottom:10px;">系统定位出需要重点回看的薄弱讲次（点击按钮直接跳回对应讲解）：</p>
+             <div style="display:flex;flex-wrap:wrap;gap:8px;">
+               ${weakLessons.map(lid => {
+                 const l = COURSE.lessons.find(x => x.id === lid);
+                 return `<button type="button" class="hint-btn active" onclick="goView(${lid})">回看第 ${lid} 讲：${esc(l.badge)} →</button>`;
+               }).join('')}
+             </div>`}
+        ${!isAdv ? `<div style="margin-top:12px;"><button type="button" class="primary-btn" style="background:var(--amber);" onclick="goView('quiz-adv')">继续挑战进阶过关测（5题） →</button></div>` : ''}
+      </section>` : ''}
+
+      ${cfg.items.map(q => {
+        const chosen = st.answers[q.num];
+        return `
+          <div class="quiz-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="tag ${isAdv ? 'tag-amber' : 'tag-mint'}">第 ${q.num} 题 · 对应第 ${q.lesson} 讲</span>
+                ${q.tag ? `<span class="tag tag-lilac">${esc(q.tag)}</span>` : ''}
+              </div>
+              ${st.submitted ? `<span class="tag ${chosen === q.answer ? 'tag-mint' : 'tag-rose'}">${chosen === q.answer ? '✓ 正确' : '✗ 需巩固'}</span>` : ''}
+            </div>
+            <div style="font-size:0.95rem;font-weight:700;color:var(--text);">${esc(q.q)}</div>
+            <div class="quiz-opts">
+              ${q.options.map((opt, oi) => {
+                let cls = '';
+                if (st.submitted) {
+                  if (oi === q.answer) cls = 'right';
+                  else if (oi === chosen) cls = 'wrong';
+                } else if (oi === chosen) {
+                  cls = 'sel';
+                }
+                return `
+                  <button type="button" class="q-opt ${cls}" ${st.submitted ? 'disabled' : ''} onclick="pickQuizOpt('${mode}', ${q.num}, ${oi})">
+                    <span class="q-key">${letters[oi]}</span>
+                    <span>${esc(opt)}</span>
+                  </button>`;
+              }).join('')}
+            </div>
+            ${st.submitted ? `<div class="hint-panel hp-3 open" style="margin-top:10px;"><strong>解析（正确答案 ${letters[q.answer]}）：</strong>${esc(q.explain)}</div>` : ''}
+          </div>`;
+      }).join('')}
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+        ${!st.submitted ? `<button type="button" class="primary-btn" onclick="submitQuiz('${mode}')">提交${isAdv ? '进阶' : '基础'}诊断判分</button>` : ''}
+        <button type="button" class="ghost-btn" onclick="resetQuiz('${mode}')">重新测一次</button>
+        <button type="button" class="ghost-btn" onclick="goView('${isAdv ? 'quiz' : 'quiz-adv'}')">${isAdv ? '切换基础过关测（5题）' : '切换进阶过关测（5题）'}</button>
+        <button type="button" class="ghost-btn" onclick="goView('overview')">返回课程导学</button>
+      </div>
+    </div>`;
+}
+
+function renderAll() {
+  renderSidebar();
+  if (activeView === 'overview') renderOverview();
+  else if (activeView === 'quiz') renderQuiz('basic');
+  else if (activeView === 'quiz-adv') renderQuiz('adv');
+  else renderLesson(activeView);
+}
+
+document.addEventListener('keydown', (e) => {
+  if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+  if (typeof activeView === 'number') {
+    if (e.key === 'ArrowLeft' && activeView > 1) goView(activeView - 1);
+    else if (e.key === 'ArrowRight' && activeView < COURSE.lessons.length) goView(activeView + 1);
+    else if (e.key === 'Escape') goView('overview');
+  } else if ((activeView === 'quiz' || activeView === 'quiz-adv') && e.key === 'Escape') {
+    goView('overview');
+  }
+});
+
+syncHash();
+</script>
+</body>
+</html>

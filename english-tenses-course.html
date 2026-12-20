@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>动词与三大核心时态专项突破课（人教版七年级）· Grade 7 English</title>
+<style>
+  :root {
+    --bg: #faf8f7;
+    --surface: #ffffff;
+    --sidebar-bg: #ffffff;
+    --subtle-bg: #f6f2f3;
+    --text: #2c262d;
+    --text-sub: #5f5563;
+    --text-muted: #938896;
+
+    --rose: #d97288;
+    --rose-deep: #be566d;
+    --rose-soft: #fcf1f4;
+    --rose-border: #f3d6de;
+
+    --lilac: #8879c4;
+    --lilac-deep: #6b5cae;
+    --lilac-soft: #f5f3fb;
+    --lilac-border: #e3ddf4;
+
+    --mint: #4a9d7c;
+    --mint-deep: #377f63;
+    --mint-soft: #f0f9f5;
+    --mint-border: #cdeae0;
+
+    --amber: #c9863c;
+    --amber-soft: #fdf9f0;
+    --amber-border: #f3e4c6;
+
+    --sky: #5593b8;
+    --sky-soft: #f2f8fc;
+    --sky-border: #d5e7f2;
+
+    --border: #ede7e9;
+    --border-hover: #dfc9d0;
+    --shadow-sm: 0 1px 3px rgba(60, 40, 50, 0.04);
+    --shadow-md: 0 6px 20px rgba(60, 40, 50, 0.06);
+    --sidebar-w: 276px;
+    --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.72; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+  button, input { font-family: inherit; color: inherit; }
+  a { text-decoration: none; color: inherit; }
+
+  .app-layout { display: flex; min-height: 100vh; }
+
+  /* Sidebar */
+  .sidebar {
+    width: var(--sidebar-w); flex-shrink: 0; background: var(--sidebar-bg);
+    border-right: 1px solid var(--border); height: 100vh; position: sticky; top: 0;
+    display: flex; flex-direction: column; z-index: 50; transition: transform 0.24s ease;
+  }
+  .sidebar-brand {
+    padding: 18px 16px 16px;
+    background: linear-gradient(150deg, #fdf3f6 0%, #f8f3fb 55%, #f2f8fc 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .subject-tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-bottom: 14px;
+    background: rgba(255, 255, 255, 0.85); border: 1px solid var(--border); padding: 3px; border-radius: 10px;
+  }
+  .subject-tab { text-align: center; font-size: 0.75rem; font-weight: 600; padding: 5px 2px; border-radius: 7px; color: var(--text-sub); transition: all 0.16s; }
+  .subject-tab:hover { color: var(--rose-deep); background: rgba(217, 114, 136, 0.1); }
+  .subject-tab.current { background: var(--rose); color: #ffffff; font-weight: 700; }
+
+  .brand-title { font-size: 1.02rem; font-weight: 700; color: var(--text); }
+  .brand-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+  .sidebar-progress { margin-top: 12px; background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+  .sp-top { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 600; color: var(--text-sub); }
+  .sp-top span:last-child { color: var(--rose-deep); font-weight: 700; }
+  .sp-bar { height: 5px; background: #f3ebee; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .sp-fill { height: 100%; background: linear-gradient(90deg, var(--rose), var(--lilac), var(--mint)); border-radius: 999px; transition: width 0.3s ease; }
+
+  .sidebar-scroll { flex: 1; overflow-y: auto; padding: 14px 12px 24px; display: flex; flex-direction: column; gap: 5px; }
+  .nav-btn {
+    width: 100%; border: 1px solid transparent; background: transparent; border-radius: 10px;
+    padding: 9px 11px; text-align: left; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    transition: all 0.14s ease;
+  }
+  .nav-btn:hover { background: var(--subtle-bg); }
+  .nav-btn.active { background: var(--rose-soft); border-color: var(--rose-border); }
+  .nav-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .nav-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .nav-text { font-size: 0.83rem; font-weight: 600; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nav-btn.active .nav-text { color: var(--rose-deep); font-weight: 700; }
+  .nav-badge { font-size: 0.7rem; font-weight: 700; background: var(--subtle-bg); color: var(--text-muted); padding: 1px 7px; border-radius: 999px; flex-shrink: 0; }
+  .nav-badge.done { background: var(--mint-soft); color: var(--mint-deep); }
+  .nav-sep { height: 1px; background: var(--border); margin: 8px 4px; }
+  .back-eng-link {
+    display: block; text-align: center; margin-top: 8px; padding: 8px 10px;
+    border-radius: 10px; border: 1px dashed var(--border-hover); background: var(--bg);
+    font-size: 0.8rem; font-weight: 600; color: var(--text-sub); transition: all 0.14s;
+  }
+  .back-eng-link:hover { border-color: var(--rose); color: var(--rose-deep); background: var(--rose-soft); }
+
+  /* Mobile bar */
+  .mobile-bar {
+    display: none; position: sticky; top: 0; z-index: 40;
+    background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border); padding: 11px 16px;
+    align-items: center; justify-content: space-between;
+  }
+  .menu-toggle { border: 1px solid var(--border); background: var(--bg); font-weight: 600; font-size: 0.82rem; padding: 5px 12px; border-radius: 8px; cursor: pointer; }
+  .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(44, 38, 45, 0.28); z-index: 45; }
+  .sidebar-backdrop.show { display: block; }
+
+  /* Main */
+  .main-area { flex: 1; min-width: 0; padding: 26px 32px 72px; max-width: 1040px; margin: 0 auto; width: 100%; }
+  .fade-in { animation: fadeSlide 0.2s ease; }
+  @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero-card {
+    background: linear-gradient(135deg, #fdf3f6 0%, #f8f4fd 52%, #f2f8fc 100%);
+    border: 1px solid var(--border); border-radius: 20px; padding: 24px 26px;
+    box-shadow: var(--shadow-sm); margin-bottom: 20px; position: relative; overflow: hidden;
+  }
+  .hero-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--rose), var(--lilac), var(--sky)); }
+  .hero-card h1 { font-size: clamp(1.3rem, 2.5vw, 1.72rem); font-weight: 800; color: var(--text); line-height: 1.3; }
+  .hero-sub { font-size: 0.9rem; color: var(--text-sub); margin-top: 6px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+  .tag { font-size: 0.74rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .tag-lilac { background: var(--lilac-soft); color: var(--lilac-deep); border: 1px solid var(--lilac-border); }
+  .tag-rose { background: var(--rose-soft); color: var(--rose-deep); border: 1px solid var(--rose-border); }
+  .tag-mint { background: var(--mint-soft); color: var(--mint-deep); border: 1px solid var(--mint-border); }
+  .tag-amber { background: var(--amber-soft); color: #9c6222; border: 1px solid var(--amber-border); }
+  .tag-sky { background: var(--sky-soft); color: #3a6e8f; border: 1px solid var(--sky-border); }
+
+  /* Panels */
+  .section-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 20px 22px; box-shadow: var(--shadow-sm); margin-bottom: 16px;
+  }
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .sec-h2 { font-size: 1.04rem; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 8px; }
+  .sec-badge { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--rose-soft); color: var(--rose-deep); }
+
+  .pain-box {
+    background: var(--amber-soft); border: 1px solid var(--amber-border); border-left: 4px solid var(--amber);
+    border-radius: 12px; padding: 13px 16px; font-size: 0.92rem; color: #7a4f1f; margin-bottom: 16px;
+  }
+  .svg-frame { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 8px; overflow: hidden; }
+  .svg-frame svg { display: block; width: 100%; height: auto; max-height: 225px; }
+
+  .kp-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .kp-list li {
+    background: var(--mint-soft); border: 1px solid var(--mint-border); border-radius: 11px;
+    padding: 10px 14px; font-size: 0.93rem; color: var(--text);
+  }
+
+  /* Speak button */
+  .speak-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    border: 1px solid var(--rose-border); background: var(--rose-soft); color: var(--rose-deep);
+    font-size: 0.76rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    cursor: pointer; transition: all 0.14s ease; flex-shrink: 0;
+  }
+  .speak-btn:hover { background: var(--rose); border-color: var(--rose); color: #ffffff; }
+  .speak-btn.speaking { background: var(--rose-deep); border-color: var(--rose-deep); color: #ffffff; box-shadow: 0 0 0 3px rgba(217, 114, 136, 0.22); }
+
+  /* Interactive Tenses Lab */
+  .tense-lab { background: var(--bg); border: 1px solid var(--rose-border); border-radius: 14px; padding: 15px 16px; }
+  .lab-mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 13px; }
+  .lab-mode-btn {
+    border: 1px solid var(--border); background: #ffffff; color: var(--text-sub);
+    font-size: 0.82rem; font-weight: 700; padding: 6px 14px; border-radius: 999px; cursor: pointer; transition: all 0.14s;
+  }
+  .lab-mode-btn.active { background: var(--rose); border-color: var(--rose); color: #ffffff; }
+  .lab-group { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 9px; }
+  .lab-label { font-size: 0.8rem; font-weight: 800; color: var(--text-sub); min-width: 78px; }
+  .lab-chip {
+    border: 1px solid var(--border); background: #ffffff; color: var(--text-sub);
+    font-size: 0.82rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; transition: all 0.14s;
+  }
+  .lab-chip:hover { border-color: var(--rose); color: var(--rose-deep); background: var(--rose-soft); }
+  .lab-chip.active { background: var(--rose); border-color: var(--rose); color: #ffffff; }
+  .lab-chip.tense-present.active { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+  .lab-chip.tense-continuous.active { background: var(--amber); border-color: var(--amber); color: #ffffff; }
+  .lab-chip.tense-past.active { background: var(--rose); border-color: var(--rose); color: #ffffff; }
+
+  .lab-out-box {
+    margin-top: 12px; background: #ffffff; border: 1px solid var(--rose-border); border-left: 4px solid var(--rose);
+    border-radius: 12px; padding: 13px 15px; display: flex; flex-direction: column; gap: 9px;
+  }
+  .lab-signal-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 1px dashed var(--border); }
+  .lab-sent-row {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 8px 11px;
+  }
+  .lab-sent-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; min-width: 0; }
+  .lab-sent-tag { font-size: 0.72rem; font-weight: 800; padding: 1px 7px; border-radius: 6px; flex-shrink: 0; }
+  .lab-sent-en { font-size: 0.96rem; font-weight: 700; color: var(--text); }
+  .lab-sent-en .hl-verb { color: var(--rose-deep); text-decoration: underline; text-decoration-color: var(--rose-border); text-underline-offset: 3px; }
+  .lab-rule-note {
+    background: var(--sky-soft); border: 1px solid var(--sky-border); border-radius: 9px;
+    padding: 9px 12px; font-size: 0.86rem; color: #2b5470;
+  }
+
+  /* Irregular Verb Lookup Grid */
+  .irr-filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 11px; }
+  .irr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+  .irr-card {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  }
+  .irr-forms { font-family: var(--mono); font-size: 0.88rem; font-weight: 800; color: var(--text); }
+  .irr-forms .irr-past { color: var(--rose-deep); }
+  .irr-zh { font-size: 0.76rem; color: var(--text-sub); margin-top: 2px; }
+
+  /* Translator flashcards */
+  .trans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 11px; }
+  .trans-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 13px;
+    padding: 13px 15px; cursor: pointer; transition: all 0.16s ease;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .trans-card:hover { border-color: var(--rose); background: #ffffff; box-shadow: var(--shadow-sm); }
+  .trans-cn { font-size: 0.91rem; font-weight: 700; color: var(--text); }
+  .trans-ans {
+    display: none; background: var(--rose-soft); border: 1px solid var(--rose-border);
+    border-radius: 9px; padding: 8px 11px;
+  }
+  .trans-card.open .trans-ans { display: block; }
+  .trans-math { font-family: var(--mono); font-size: 0.93rem; font-weight: 800; color: var(--rose-deep); }
+  .trans-tip { font-size: 0.8rem; color: var(--text-sub); margin-top: 4px; }
+  .trans-cta { font-size: 0.76rem; font-weight: 700; color: var(--rose-deep); }
+
+  /* Worked Examples */
+  .ex-card {
+    background: var(--bg); border: 1px solid var(--rose-border); border-radius: 15px;
+    padding: 17px 19px; margin-bottom: 14px;
+  }
+  .ex-card:last-child { margin-bottom: 0; }
+  .ex-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .ex-title { font-size: 0.94rem; font-weight: 800; color: var(--rose-deep); }
+  .ex-q { font-size: 0.96rem; font-weight: 700; color: var(--text); background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; margin-bottom: 11px; white-space: pre-line; }
+  .detective-box {
+    background: var(--sky-soft); border: 1px solid var(--sky-border); border-radius: 11px;
+    padding: 11px 14px; margin-bottom: 10px;
+  }
+  .detective-head { font-size: 0.82rem; font-weight: 800; color: #3a6e8f; margin-bottom: 6px; }
+  .detective-list { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 0.89rem; color: var(--text); }
+  .sol-box {
+    background: #ffffff; border: 1px solid var(--mint-border); border-left: 3.5px solid var(--mint);
+    border-radius: 10px; padding: 11px 14px; font-size: 0.9rem; white-space: pre-line; color: var(--text);
+  }
+  .sol-ans { margin-top: 8px; font-weight: 800; color: var(--mint-deep); font-size: 0.93rem; }
+
+  /* Practice Problems with Progressive Hints */
+  .prac-card {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 15px;
+    padding: 16px 18px; margin-bottom: 12px; transition: border-color 0.15s;
+  }
+  .prac-card.done { border-color: var(--mint-border); background: #fbfefd; }
+  .prac-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .prac-q { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 11px; white-space: pre-line; }
+  .hint-bar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .hint-btn {
+    border: 1px solid var(--border); background: var(--bg); color: var(--text-sub);
+    font-size: 0.8rem; font-weight: 600; padding: 5px 12px; border-radius: 8px;
+    cursor: pointer; transition: all 0.14s;
+  }
+  .hint-btn:hover { border-color: var(--rose); color: var(--rose-deep); background: var(--rose-soft); }
+  .hint-btn.active { background: var(--rose); color: #ffffff; border-color: var(--rose); }
+  .hint-btn.btn-sol.active { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+  .done-chk {
+    border: 1px solid var(--border); background: #ffffff; color: var(--text-sub);
+    font-size: 0.78rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; cursor: pointer;
+    transition: all 0.14s;
+  }
+  .done-chk.checked { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+
+  .hint-panel { display: none; margin-top: 9px; padding: 10px 13px; border-radius: 10px; font-size: 0.88rem; }
+  .hint-panel.open { display: block; }
+  .hp-1 { background: var(--amber-soft); border: 1px solid var(--amber-border); color: #7a4f1f; }
+  .hp-2 { background: var(--sky-soft); border: 1px solid var(--sky-border); color: #2b5470; }
+  .hp-3 { background: var(--mint-soft); border: 1px solid var(--mint-border); color: var(--text); white-space: pre-line; }
+
+  /* Overview Grid */
+  .lesson-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .lesson-tile {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px; box-shadow: var(--shadow-sm); cursor: pointer;
+    display: flex; flex-direction: column; gap: 8px; position: relative; overflow: hidden;
+    transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+  }
+  .lesson-tile::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: var(--accent, var(--rose)); }
+  .lesson-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--border-hover); }
+  .lesson-tile-title { font-size: 1rem; font-weight: 800; color: var(--text); line-height: 1.4; }
+  .lesson-tile-goal { font-size: 0.84rem; color: var(--text-sub); }
+  .lesson-tile-foot { margin-top: auto; padding-top: 8px; border-top: 1px solid #f4eff1; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; }
+
+  /* Quiz */
+  .hero-card.adv-hero { background: linear-gradient(135deg, #fdf8f0 0%, #fdf2f5 55%, #f6f3fc 100%); }
+  .hero-card.adv-hero::before { background: linear-gradient(90deg, var(--amber), var(--rose), var(--lilac)); }
+  .quiz-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .quiz-tab {
+    border: 1px solid var(--border); background: rgba(255, 255, 255, 0.9); color: var(--text-sub);
+    font-size: 0.84rem; font-weight: 700; padding: 7px 14px; border-radius: 999px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: all 0.15s ease;
+  }
+  .quiz-tab:hover { border-color: var(--rose); color: var(--rose-deep); background: #ffffff; }
+  .quiz-tab.active { background: var(--rose); border-color: var(--rose); color: #ffffff; }
+  .quiz-tab.adv.active { background: var(--amber); border-color: var(--amber); color: #ffffff; }
+  .quiz-tab-badge { font-size: 0.72rem; padding: 1px 7px; border-radius: 999px; background: rgba(44, 38, 45, 0.08); }
+  .quiz-tab.active .quiz-tab-badge { background: rgba(255, 255, 255, 0.24); color: #ffffff; }
+
+  .quiz-entry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+  .quiz-entry-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 15px;
+    padding: 16px 18px; cursor: pointer; display: flex; flex-direction: column; gap: 7px;
+    position: relative; overflow: hidden; transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+  }
+  .quiz-entry-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: var(--entry-accent, var(--rose)); }
+  .quiz-entry-card:hover { transform: translateY(-2px); background: #ffffff; box-shadow: var(--shadow-md); border-color: var(--border-hover); }
+
+  .quiz-card { background: #ffffff; border: 1px solid var(--border); border-radius: 15px; padding: 16px 18px; margin-bottom: 12px; }
+  .quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin-top: 10px; }
+  .q-opt {
+    border: 1px solid var(--border); background: var(--bg); border-radius: 10px;
+    padding: 9px 12px; font-size: 0.9rem; font-weight: 600; text-align: left; cursor: pointer;
+    display: flex; align-items: center; gap: 8px; transition: all 0.14s;
+  }
+  .q-opt:hover:not(:disabled) { border-color: var(--rose); background: var(--rose-soft); color: var(--rose-deep); }
+  .q-opt.sel { border-color: var(--rose); background: var(--rose-soft); color: var(--rose-deep); }
+  .q-opt.right { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-deep); }
+  .q-opt.wrong { border-color: #d65a6e; background: #fdf0f2; color: #b83b50; }
+  .q-key { width: 22px; height: 22px; border-radius: 6px; background: #ffffff; border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; flex-shrink: 0; }
+  .primary-btn { border: none; background: var(--rose); color: #ffffff; font-size: 0.92rem; font-weight: 700; padding: 10px 22px; border-radius: 10px; cursor: pointer; transition: background 0.15s; }
+  .primary-btn:hover { background: var(--rose-deep); }
+  .ghost-btn { border: 1px solid var(--border); background: #ffffff; color: var(--text-sub); font-size: 0.86rem; font-weight: 600; padding: 9px 16px; border-radius: 10px; cursor: pointer; }
+  .ghost-btn:hover { border-color: var(--rose); color: var(--rose-deep); background: var(--rose-soft); }
+
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .pager-btn { border: 1px solid var(--border); background: #ffffff; border-radius: 13px; padding: 13px 16px; cursor: pointer; text-align: left; box-shadow: var(--shadow-sm); transition: all 0.14s; }
+  .pager-btn.next { text-align: right; }
+  .pager-btn:hover:not(:disabled) { border-color: var(--rose); background: var(--rose-soft); }
+  .pager-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .pager-dir { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+  .pager-name { font-size: 0.94rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+
+  @media (max-width: 900px) {
+    .mobile-bar { display: flex; }
+    .sidebar { position: fixed; left: 0; top: 0; bottom: 0; transform: translateX(-100%); box-shadow: 8px 0 28px rgba(44, 38, 45, 0.14); }
+    .sidebar.open { transform: translateX(0); }
+    .main-area { padding: 18px 14px 56px; }
+    .pager { grid-template-columns: 1fr; }
+    .pager-btn.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-toggle" onclick="toggleSidebar(true)">课程目录</button>
+  <strong style="font-size:0.94rem;">动词与三大时态 · 专项课</strong>
+  <span id="mobileProg" style="font-size:0.8rem;color:var(--rose-deep);font-weight:700;">0%</span>
+</div>
+<div class="sidebar-backdrop" id="backdrop" onclick="toggleSidebar(false)"></div>
+
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="subject-tabs">
+        <a class="subject-tab" href="index.html">首页</a>
+        <a class="subject-tab current" href="grade7-english.html">英语</a>
+        <a class="subject-tab" href="grade7-math.html">数学</a>
+        <a class="subject-tab" href="grade7-science.html">科学</a>
+      </div>
+      <div class="brand-title">动词与三大时态 · 专项突破课</div>
+      <div class="brand-sub">人教版七上/下 · 5讲阶梯语法专训</div>
+      <div class="sidebar-progress">
+        <div class="sp-top">
+          <span>巩固题通关进度</span>
+          <span id="sidebarProgText">0 / 15</span>
+        </div>
+        <div class="sp-bar"><div class="sp-fill" id="sidebarProgFill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="sidebar-scroll" id="sidebarNav"></div>
+  </aside>
+
+  <main class="main-area" id="mainArea"></main>
+</div>
+
+<script>
+const COURSE = {
+  meta: {
+    title: "动词与三大核心时态 · 从“变形总错”到“一眼秒判”专项突破课",
+    subtitle: "人教版（2024/2025 新课标）七年级上/下册 · 5 讲阶梯拆解 + 10 道精讲母题 + 15 道分级巩固题 + 基础/进阶双诊断测",
+    audience: "专为“be/do 混用、三单漏 s、进行时漏 be、did 后忘还原、三大时态一混考就蒙圈”的七年级同学设计"
+  },
+  translatorCards: [
+    {
+      cn: "口诀 1 · be 动词现在与过去配对（am/is/are & was/were）",
+      math: "I→am/was · you/复数→are/were · he/she/it/单数→is/was",
+      tip: "⚠️ 两大红线：am not 不能缩写；一般疑问句肯定简略回答（Yes, I am. / Yes, he is.）绝不能缩写！"
+    },
+    {
+      cn: "口诀 2 · 三单照妖镜（does 一出，动词回原形）",
+      math: "He plays → He doesn't play. / Does he play?",
+      tip: "助动词 does/doesn't 已经把“三单”扛在肩上了，后面的实义动词必须立刻打回原形，绝不能写成 Does he plays！"
+    },
+    {
+      cn: "口诀 3 · V-ing 四大构词规则（直加 / 去哑e / 双写 / ie变y）",
+      math: "playing · writing · swimming · lying",
+      tip: "口诀：哑 e 结尾去 e 加；重读闭音节“辅元辅”（swim/run/jog/shop）双写末尾辅音再加；lie/die 变 y 加 ing！"
+    },
+    {
+      cn: "口诀 4 · 规则动词过去式 -ed 变化口诀",
+      math: "visited · explored · studied · stopped",
+      tip: "直加 -ed；e 结尾只加 -d；辅音+y 改 i 加 -ed（play→played 不变 y）；重读闭音节双写加 -ed！"
+    },
+    {
+      cn: "口诀 5 · did 还原铁律（一般过去时否定/疑问）",
+      math: "She went → She didn't go. / Did she go?",
+      tip: "只要 didn't 或 Did 出场，无论规则动词还是不规则动词，后面一律变回动词原形！千万别写 Did you went！"
+    },
+    {
+      cn: "口诀 6 · 三大时态时间信号词速配",
+      math: "🟢 every day/often · 🟡 Look!/now · 🔴 yesterday/last.../ago",
+      tip: "先扫时间信号词：常态习惯用一般现在时，此刻正在用 be+doing，过去发生用过去式；无时间词就看上下文语境！"
+    }
+  ],
+  lessons: [
+    {
+      id: 1,
+      badge: "第 1 讲 · 动词地基",
+      shortTitle: "be 动词精准配对",
+      title: "be 动词（am / is / are 与 was / were）精准配对、缩写与句型转换",
+      goal: "彻底理清 be 动词现在与过去两套搭配，杜绝“简略回答乱缩写”与“be/实义动词同台”两大重灾区",
+      painPoint: "很多七年级同学写句子时容易把 **be 动词** 和 **实义动词** 搅成一锅粥，写出 `I am like English.` 或 `My parents was busy.`；还有人习惯在简略回答里写 `Yes, I'm.`！记住：**be 动词只负责“是/在/怎么样”，单复数与过去/现在必须双核对齐**！",
+      svg: "eng_be",
+      keyPoints: [
+        "**现在式配对（U1）**：`I + am`（`I'm`）；`he / she / it / 单数名词 + is`（`he's / she's / it's`）；`you / we / they / 复数名词 + are`（`you're / we're / they're`）。",
+        "**过去式配对（U13）**：遇 `yesterday / last week / ... ago` 等过去时间词时，`am / is → was`（单数与 `I`），`are → were`（`you` 与复数）。",
+        "**否定、疑问与缩写红线**：否定直接在 be 后加 `not`（`isn't / aren't / wasn't / weren't`，但 **`am not` 不能缩写**）；疑问把 be 提到句首；**肯定简略回答绝不能缩写**（`Yes, I am.` / `Yes, she is.`）。",
+        "**严禁“同台打架”**：be 动词不能直接加实义动词原形！表达“我喜欢英语”是 `I like English.`，不是 `I am like English.`。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 现在与过去 be 动词精准配对",
+          q: "用 am / is / are / was / were 填空：\n(1) Emma and Peter ___ in Class 2, Grade 7.\n(2) How ___ your school trip yesterday? — It ___ tiring, but the strawberries ___ really fresh!",
+          audio: "Emma and Peter are in Class 2, Grade 7. How was your school trip yesterday? It was tiring, but the strawberries were really fresh!",
+          detective: [
+            "① 第 (1) 题无过去时间词，属一般现在事实；主语 Emma and Peter 是“两个人（复数）”，配 are。",
+            "② 第 (2) 题有过去信号词 yesterday，切换为 was/were 通道！",
+            "③ your school trip 与 It 均为单数 → 填 was；the strawberries 是复数 → 填 were！"
+          ],
+          solution: "(1) are（主语 Emma and Peter 为复数，现在事实）\n(2) was; was; were（yesterday 表过去；trip/It 单数用 was，strawberries 复数用 were）",
+          ans: "(1) are　(2) was; was; were"
+        },
+        {
+          title: "母题 2 · be 动词句型转换与缩写避坑",
+          q: "按要求完成句子：\n(1) Ms Gao was at the science museum yesterday.（改为否定句与一般疑问句，并作肯定回答）\n(2) 改错：— Are you from China? — Yes, I'm.",
+          audio: "Ms Gao wasn't at the science museum yesterday. Was Ms Gao at the science museum yesterday? Yes, she was.",
+          detective: [
+            "① 句中有 be 动词 was，变否定直接在 was 后加 not → wasn't（绝不用 didn't！）。",
+            "② 变一般疑问句直接把 Was 提至句首，句末改问号；肯定回答用代词 she 指代 Ms Gao → Yes, she was.",
+            "③ 改错题直击第一大坑：肯定简略回答不能缩写，必须把 Yes, I'm. 改为 Yes, I am.！"
+          ],
+          solution: "(1) 否定句：Ms Gao wasn't at the science museum yesterday.\n    一般疑问句：Was Ms Gao at the science museum yesterday?\n    肯定回答：Yes, she was.\n(2) 将 Yes, I'm. 改为 Yes, I am.（肯定简略回答不可缩写）。",
+          ans: "wasn't / Was Ms Gao...? Yes, she was. / Yes, I am."
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "用 am / is / are / was / were 填空：\n(1) My favourite subject ___ biology.\n(2) There ___ lots of fresh leaves on the ground last Sunday.\n(3) ___ you free right now?",
+          hint1: "先扫时间词判断“现在还是过去”，再看主语是单数还是复数（There be 句型看后面的名词）。",
+          hint2: "(1) subject 单数现在；(2) last Sunday 过去 + lots of fresh leaves 复数；(3) right now 现在 + you。",
+          solution: "(1) is（单数主语，现在事实）\n(2) were（last Sunday 表过去，leaves 为复数）\n(3) Are（you 配 are，句首大写）"
+        },
+        {
+          level: "核心变式",
+          q: "按要求改写句子：Lucy and Lily are in the school library now.\n(1) 改为否定句；\n(2) 改为一般疑问句，并作否定回答。",
+          hint1: "含 be 动词的句子变否定/疑问“不借 do/does”，直接在 are 上动手！",
+          hint2: "否定加 not（aren't）；疑问把 Are 提句首；回答用复数代词 they 指代 Lucy and Lily。",
+          solution: "(1) 否定句：Lucy and Lily aren't in the school library now.\n(2) 一般疑问句：Are Lucy and Lily in the school library now?\n    否定回答：No, they aren't."
+        },
+        {
+          level: "能力提升",
+          q: "找出并改正下列三句中各 1 处 be 动词错误：\n(1) My parents was very busy yesterday.\n(2) — Is your classmate Tom good at history? — Yes, he's.\n(3) He is like playing the piano very much.",
+          hint1: "分别检查：复数配 was/were 吗？肯定简略回答能缩写吗？be 动词能和实义动词原形 like 连用吗？",
+          hint2: "(1) parents 为复数；(2) Yes, he's 不能缩写；(3) 实义动词 like 作谓语时去掉 is，并把 like 变三单！",
+          solution: "(1) was → were（parents 为复数，过去式用 were）\n(2) he's → he is（肯定简略回答不能缩写）\n(3) is like → likes（be 动词不能与实义动词原形同台，He 后用三单 likes）"
+        }
+      ]
+    },
+    {
+      id: 2,
+      badge: "第 2 讲 · 一般现在时",
+      shortTitle: "三单与助动词还原",
+      title: "一般现在时：实义动词三单、do / does 助动词与频度副词位置",
+      goal: "熟练掌握三单 s/es/ies 变形，牢记“does 一出动词回原形”，并拿捏频度副词位置与否定陷阱",
+      painPoint: "一般现在时考场丢分集中在这两处：① 主语是 `My father / Lucy / The dog`（第三人称单数）时忘给动词加 `-s/-es`；② 写否定或疑问句时请出了 `doesn't / Does`，却又把动词写成 `Does he likes...?`（**重复三单**）！还有同学把 `hardly ever` 和 `doesn't` 叠在一起造成**双重否定**！",
+      svg: "eng_present",
+      keyPoints: [
+        "**适用场景与信号词**：表常态习惯、客观真理；高频信号词有 `every day/weekend`、`on Sundays`、`once/twice a week` 及频度副词（`always > usually > often > sometimes > seldom > hardly ever > never`）。",
+        "**实义动词三单四规则**（主语为 `he / she / it` 或单数名词）：① 一般加 `-s`（`play → plays, spend → spends`）；② `s, x, ch, sh, o` 结尾加 `-es`（`watch → watches, brush → brushes, go → goes`）；③ 辅音 + `y` 变 `y` 为 `i` 加 `-es`（`study → studies, carry → carries`）；④ 特殊：`have → has`。",
+        "**助动词“照妖镜”铁律**：变否定用 `don't / doesn't + 动词原形`；变疑问用 `Do / Does + 主语 + 动词原形？`——**只要 `does / doesn't` 一出场，后面动词立刻还原**！",
+        "**频度副词位置与避坑（U10）**：口诀 **“be 情后，实义动前”**（`She is always polite.` / `He usually jogs.`）；且 **`seldom / hardly ever / never` 本身表否定，绝不再加 `don't / doesn't`**！"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 三单变形与 does 还原照妖镜",
+          q: "用所给动词的适当形式填空：\n(1) My brother ___ (brush) his teeth and ___ (study) English every morning.\n(2) ___ your father ___ (spend) much time fishing on weekends? — No, he ___.",
+          audio: "My brother brushes his teeth and studies English every morning. Does your father spend much time fishing on weekends? No, he doesn't.",
+          detective: [
+            "① 第 (1) 题信号词 every morning → 一般现在时；主语 My brother 是三单。",
+            "② brush 以 sh 结尾 → 加 -es 得 brushes；study 是辅音 d+y 结尾 → 改 y 为 i 加 -es 得 studies。",
+            "③ 第 (2) 题主语 your father 是三单，疑问句首请出 Does；照妖镜发威：spend 立刻保持原形！否定答语用 doesn't。"
+          ],
+          solution: "(1) brushes; studies（三单并列谓语，两个动词都要变三单！）\n(2) Does; spend; doesn't（Does 提句首，实义动词 spend 还原为原形）",
+          ans: "(1) brushes; studies　(2) Does; spend; doesn't"
+        },
+        {
+          title: "母题 2 · 频度副词位置与双重否定排雷",
+          q: "按要求完成句子：\n(1) 改为否定句：She has a healthy habit and jogs every morning.\n(2) 改错（2 处错误）：Tom doesn't hardly ever eats junk food, and he always is polite.",
+          audio: "She doesn't have a healthy habit or jog every morning. Tom hardly ever eats junk food, and he is always polite.",
+          detective: [
+            "① 第 (1) 题主语 She 为三单，否定请出 doesn't，核心动作 has 立刻还原为 have！（并列否定中 and 常改 or，jogs 也还原为 jog）。",
+            "② 第 (2) 题第一坑：hardly ever 本身意为“几乎从不（否定）”，绝不能再加 doesn't！删掉 doesn't 后，主语 Tom 三单保留 eats。",
+            "③ 第 (2) 题第二坑：频度副词位置口诀“be 情后、实义动前”，always 必须放在 is 后面 → is always polite！"
+          ],
+          solution: "(1) She doesn't have a healthy habit or jog every morning.\n(2) 删去 doesn't（hardly ever 本身表否定，避免双重否定）；将 always is 改为 is always（频度副词放 be 动词后）。\n    正确句子：Tom hardly ever eats junk food, and he is always polite.",
+          ans: "doesn't have ... or jog / Tom hardly ever eats..., and he is always polite."
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "用所给动词的适当形式填空：\n(1) Peter ___ (play) ping-pong with his classmates twice a week.\n(2) My cousin ___ (watch) nature shows on TV every Sunday.\n(3) The elephant ___ (carry) heavy wood easily.",
+          hint1: "先判断三个主语（Peter / My cousin / The elephant）全都是第三人称单数，再套三单四规则！",
+          hint2: "play 是元音 a+y（直接加 s）；watch 以 ch 结尾（加 es）；carry 是辅音 r+y（变 y 为 i 加 es）。",
+          solution: "(1) plays（元音字母 + y 结尾直接加 -s）\n(2) watches（以 ch 结尾加 -es）\n(3) carries（辅音字母 + y 结尾变 y 为 i 加 -es）"
+        },
+        {
+          level: "核心变式",
+          q: "将句子 My sister goes to the library on Friday. 分别改为：\n(1) 否定句；\n(2) 一般疑问句，并作肯定回答。",
+          hint1: "主语 My sister 为三单，否定用 doesn't，疑问句首加 Does，记得把 goes 还原成原形！",
+          hint2: "goes 的动词原形是 go；肯定回答用代词 she 配 does。",
+          solution: "(1) 否定句：My sister doesn't go to the library on Friday.\n(2) 一般疑问句：Does your sister go to the library on Friday?\n    肯定回答：Yes, she does."
+        },
+        {
+          level: "能力提升",
+          q: "单句综合改错（每句各有 1 处错误）：\n(1) Does Emma likes her new biology teacher?\n(2) He seldom doesn't arrive late for class.\n(3) Our English teacher is never late, and she always help us with our homework.",
+          hint1: "依次排查：does 照妖镜还原了吗？seldom 能和 doesn't 连用吗？主语 she 的实义动词变三单了吗？",
+          hint2: "(1) likes 还原为 like；(2) 删掉 doesn't 并把 arrive 变三单 arrives；(3) she 后 help → helps。",
+          solution: "(1) likes → like（Does 出场后实义动词必须用原形）\n(2) 删去 doesn't 并把 arrive 改为 arrives（seldom 本身表否定：He seldom arrives late for class.）\n(3) help → helps（主语 she 为三单，频度副词 always 不影响三单变形）"
+        }
+      ]
+    },
+    {
+      id: 3,
+      badge: "第 3 讲 · 现在进行时",
+      shortTitle: "be + V-ing 四规则",
+      title: "现在进行时：be + V-ing 四大构词规则、信号词与易错避坑",
+      goal: "牢记“be 动词 + V-ing 缺一不可”，秒准拼出四类 V-ing 变形，准确识别明/暗信号词",
+      painPoint: "现在进行时看着最简单，却最容易粗心丢分：① 忘了写 `am/is/are`（写成 `She reading now.`）；② 拼错 `-ing`（把 `write` 写成 `writeing`，或把 `swim / jog / run` 漏双写）；③ 提问时误用 `What do you doing?`！",
+      svg: "eng_ing",
+      keyPoints: [
+        "**核心结构（双胞胎缺一不可）**：**主语 + `am / is / are` + `V-ing`**（缺 be 不完整，缺 -ing 不是进行时）。",
+        "**信号词雷达（U12）**：明示信号词 `now`、`right now`、`at the moment`、`Look!`、`Listen!`；隐形语境信号如 `Be quiet!`、`Don't make noise!`、`Where is Tom?`。",
+        "**V-ing 四大构词口诀**：① 一般直接加 `-ing`（`play → playing, study → studying`）；② 不发音 `e` 结尾去 `e` 加 `-ing`（`write → writing, take → taking, practise → practising`）；③ 重读闭音节“辅元辅”结尾双写末尾辅音加 `-ing`（`swim → swimming, run → running, jog → jogging, cut → cutting, shop → shopping`）；④ `ie` 结尾变 `y` 加 `-ing`（`lie → lying, die → dying`）。",
+        "**句型转换铁律**：因为句中自带 `be` 动词，变否定直接在 `be` 后加 `not`，变疑问直接把 `be` 提到句首——**绝不借用 `do / does`**！"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 信号词识别与 V-ing 四大构词",
+          q: "用所给动词的适当形式填空：\n(1) Listen! The girl ___ (practise) the piano in the music room.\n(2) Look! Some tourists ___ (swim) in the sea, and a dog ___ (lie) on the beach.",
+          audio: "Listen! The girl is practising the piano in the music room. Look! Some tourists are swimming in the sea, and a dog is lying on the beach.",
+          detective: [
+            "① 看到句首 Listen! 和 Look!，立刻亮起“现在进行时”黄灯 → 必须写 be + V-ing！",
+            "② 第 (1) 题 The girl 单数配 is；practise 以不发音 e 结尾 → 去 e 加 ing 得 is practising。",
+            "③ 第 (2) 题 Some tourists 复数配 are，swim 重读闭音节双写 m → are swimming；a dog 单数配 is，lie 以 ie 结尾变 y 加 ing → is lying！"
+          ],
+          solution: "(1) is practising（单数配 is，practise 去哑 e 加 -ing）\n(2) are swimming; is lying（tourists 复数配 are 且双写 m；dog 单数配 is 且 lie 变 y 加 -ing）",
+          ans: "(1) is practising　(2) are swimming; is lying"
+        },
+        {
+          title: "母题 2 · 进行时句型转换与去哑e/双写避坑",
+          q: "按要求完成句子：\n(1) They are taking photos in the park right now.（改为否定句、一般疑问句并作否定回答）\n(2) 改错（2 处错误）：— Is your brother joging? — No, he writing his diary.",
+          audio: "They aren't taking photos in the park right now. Are they taking photos in the park right now? No, they aren't.",
+          detective: [
+            "① 第 (1) 题直接操作 be 动词 are：否定改 aren't；疑问把 Are 提句首，否定回答 No, they aren't.",
+            "② 第 (2) 题第一坑：jog 是重读闭音节“辅-元-辅”（j-o-g），必须双写 g → jogging！",
+            "③ 第 (2) 题第二坑：he writing 丢了 be 动词！主语 he 配 is → he is writing his diary."
+          ],
+          solution: "(1) 否定句：They aren't taking photos in the park right now.\n    一般疑问句：Are they taking photos in the park right now?\n    否定回答：No, they aren't.\n(2) joging → jogging（重读闭音节双写 g）；he writing → he is writing（不可漏掉 be 动词 is）。",
+          ans: "aren't taking / Are they taking...? No, they aren't. / jogging; is writing"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "写出下列 6 个高频动词的 -ing 形式：\n(1) paint　(2) write　(3) swim　(4) jog　(5) lie　(6) create",
+          hint1: "逐个对照 V-ing 四规则：直加 / 去哑e / 重读闭音节双写 / ie变y。",
+          hint2: "write 和 create 以哑 e 结尾；swim 和 jog 需双写末尾辅音；lie 以 ie 结尾。",
+          solution: "(1) painting（直接加 -ing）\n(2) writing（去哑 e 加 -ing）\n(3) swimming（双写 m 加 -ing）\n(4) jogging（双写 g 加 -ing）\n(5) lying（变 ie 为 y 加 -ing）\n(6) creating（去哑 e 加 -ing）"
+        },
+        {
+          level: "核心变式",
+          q: "用所给动词的适当形式填空：\n(1) Look! It ___ (snow) heavily outside, and the children ___ (make) a snowman.\n(2) Be quiet! My grandpa ___ (relax) in his room at the moment.",
+          hint1: "Look!、Be quiet!、at the moment 全是现在进行时信号灯，千万别忘了写 is / are！",
+          hint2: "It 单数配 is；children 为复数配 are（make 去哑 e）；My grandpa 单数配 is（relax 以 x 结尾不双写！）。",
+          solution: "(1) is snowing; are making（children 复数用 are，make 去 e 加 -ing）\n(2) is relaxing（x 结尾词直接加 -ing，不双写）"
+        },
+        {
+          level: "能力提升",
+          q: "按要求改写与改错：\n(1) 将 Emma is preparing her homework now. 改为一般疑问句，并作肯定回答。\n(2) 改错（2 处错误）：— What do you doing right now? — I am cuting some fruit.",
+          hint1: "(1) 把 is 提至句首，肯定回答用 she 且不可缩写；(2) 进行时提问用 be 动词，cut 是重读闭音节！",
+          hint2: "(2) do 改为 are（What are you doing...?）；cut 需双写 t 变为 cutting。",
+          solution: "(1) 一般疑问句：Is Emma preparing her homework now?\n    肯定回答：Yes, she is.\n(2) do → are（现在进行时疑问句用 be 动词，绝不用 do）；cuting → cutting（重读闭音节双写 t）。"
+        }
+      ]
+    },
+    {
+      id: 4,
+      badge: "第 4 讲 · 一般过去时",
+      shortTitle: "-ed / 不规则与 did 还原",
+      title: "一般过去时：规则 -ed、高频不规则动词分组记忆与 did 还原铁律",
+      goal: "分清规则 -ed 与七年级必背不规则过去式，死守“did 一出动词立刻还原”与“was/were 不借 did”两条铁律",
+      painPoint: "一般过去时是七下（U13–U14）最大分水岭，三大易错坑请重点排雷：① 把高频不规则动词直接加 `-ed`（写成 `goed / buyed / falled`）；② 把 `fall → fell` 和 `feel → felt` 记反；③ 写出 `Did you went...?` 或 `Were you visited...?` 这种“双重过去”错句！",
+      svg: "eng_past",
+      keyPoints: [
+        "**过去时间信号灯（U13–U14）**：`yesterday`、`last week / Friday / night`、`two days ago`、`just now`、`in 2024`、`once upon a time`、`long ago`。",
+        "**规则动词 -ed 四法**：① 直接加 `-ed`（`visit → visited, record → recorded`）；② 结尾有 `e` 只加 `-d`（`explore → explored, realize → realized, decide → decided`）；③ 辅音 + `y` 变 `y` 为 `i` 加 `-ed`（`study → studied, try → tried, carry → carried`）；④ 重读闭音节双写加 `-ed`（`stop → stopped, drop → dropped, plan → planned`）。",
+        "**不规则动词分组速背**：A-A 不变型（`cut/put/let/set/read`）；`i→a/o` 型（`swim→swam, write→wrote, ride→rode`）；`ow→ew` 型（`grow→grew, blow→blew, know→knew`）；`ought/aught` 型（`buy→bought, bring→brought, think→thought, teach→taught, catch→caught`）；易混双胞胎（`fall→fell` 摔倒 vs `feel→felt` 感觉；`lie→lied` 撒谎 vs `lie→lay` 躺）。",
+        "**`did` 还原铁律（全员通用）**：一般过去时不分三单，否定一律用 **`didn't + 动词原形`**，疑问一律用 **`Did + 主语 + 动词原形？`**；注意 **`was/were` 句型自身即可变否定/疑问，绝不与 `did` 混用**！"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 规则 -ed 与高频不规则动词辨析",
+          q: "用所给动词的适当形式填空：\n(1) Last Saturday, we ___ (explore) the farm and ___ (try) fresh cucumbers.\n(2) Yesterday, my uncle ___ (teach) me to swim and ___ (buy) me a new book.",
+          audio: "Last Saturday, we explored the farm and tried fresh cucumbers. Yesterday, my uncle taught me to swim and bought me a new book.",
+          detective: [
+            "① Last Saturday 和 Yesterday 都是强过去信号词 → 谓语动词一律用过去式。",
+            "② 第 (1) 题是规则动词：explore 以 e 结尾只加 -d → explored；try 是辅音 r+y → 改 i 加 -ed 得 tried。",
+            "③ 第 (2) 题是 ought/aught 组不规则动词：teach → taught，buy → bought（注意拼写！）。"
+          ],
+          solution: "(1) explored; tried（e 结尾加 d；辅音+y 改 i 加 ed）\n(2) taught; bought（ought/aught 组高频不规则动词）",
+          ans: "(1) explored; tried　(2) taught; bought"
+        },
+        {
+          title: "母题 2 · did 还原铁律与否定/疑问转换",
+          q: "按要求完成句子：\n(1) He went to the museum and took many photos yesterday.（改为否定句与一般疑问句）\n(2) 改错（2 处错误）：— Did she left her diary at school? — No, she didn't saw it.",
+          audio: "He didn't go to the museum or take many photos yesterday. Did he go to the museum and take many photos yesterday?",
+          detective: [
+            "① 第 (1) 题是实义动词过去式（went / took），变否定请出 didn't，后面两个动词必须同时还原为 go 和 take（and 变 or）！",
+            "② 变一般疑问句句首加 Did，后面动词同样还原为 go 和 take。",
+            "③ 第 (2) 题两处全踩“did 后忘还原”红线：left 必须还原为 leave，saw 必须还原为 see！"
+          ],
+          solution: "(1) 否定句：He didn't go to the museum or take many photos yesterday.\n    一般疑问句：Did he go to the museum and take many photos yesterday?\n(2) left → leave；saw → see（Did / didn't 后一律接动词原形！）。",
+          ans: "didn't go ... or take / Did he go ... and take / leave; see"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "写出下列 6 个高频动词的过去式：\n(1) study　(2) decide　(3) stop　(4) bring　(5) keep　(6) teach",
+          hint1: "前 3 个是规则变化（-ed 四法），后 3 个是七年级高频不规则动词！",
+          hint2: "study 改 y 为 i 加 ed；decide 加 d；stop 双写 p；bring/teach 属 ought/aught 组；keep 变 eep→ept。",
+          solution: "(1) studied\n(2) decided\n(3) stopped\n(4) brought\n(5) kept\n(6) taught"
+        },
+        {
+          level: "核心变式",
+          q: "用所给动词的适当形式填空：\n(1) Once upon a time, a wolf ___ (catch) a rabbit, but later it ___ (let) it go.\n(2) He ___ (fall) off his bike yesterday and ___ (feel) a bit afraid.",
+          hint1: "Once upon a time 和 yesterday 均为一般过去时信号；第 (2) 题专考极易混的 fall vs feel！",
+          hint2: "catch → caught；let 是 A-A 不变型（let → let）；fall（摔倒）→ fell；feel（感觉）→ felt。",
+          solution: "(1) caught; let\n(2) fell; felt（口诀：摔倒 fall→fell，感觉 feel→felt，切莫记反！）"
+        },
+        {
+          level: "能力提升",
+          q: "句型转换与双坑改错：\n(1) 将 Tom told the truth to his teacher just now. 改为否定句与一般疑问句。\n(2) 改错（2 处错误）：— Were you visited the history museum last week? — Yes, I did, and I buyed a gift.",
+          hint1: "(1) told 的原形是 tell，用 didn't / Did 后立刻还原！(2) 实义动词 visit 提问不能用 Were；buy 是不规则动词！",
+          hint2: "(2) Were → Did（问实义动词动作），visited 还原为 visit；buyed → bought。",
+          solution: "(1) 否定句：Tom didn't tell the truth to his teacher just now.\n    一般疑问句：Did Tom tell the truth to his teacher just now?\n(2) Were you visited → Did you visit（实义动词过去时疑问用 Did + 原形，不能用 Were）；buyed → bought（不规则变化）。"
+        }
+      ]
+    },
+    {
+      id: 5,
+      badge: "第 5 讲 · 综合破局",
+      shortTitle: "三大时态混考破局",
+      title: "三大时态综合混考破局：信号灯 + 隐形语境 + 期中期末真题",
+      goal: "打通三大时态切换逻辑，掌握“无时间词也能秒判”的语境分析法与考场 3 秒终极自查表",
+      painPoint: "分单元练习正确率 95%，一到期中期末综合卷就频频失分？核心原因是**没有建立“先判时态、再定变形”的流程**！其实只要看懂“时间信号灯 + 隐形语境（转折/对话/真理）”，所有混考题都能像查红绿灯一样一眼秒判！",
+      svg: "eng_mix",
+      keyPoints: [
+        "**第一步：先扫“三大时间信号灯”**：🟢 `every day / usually / seldom / twice a week` → 一般现在时；🟡 `now / right now / at the moment / Look! / Listen!` → 现在进行时；🔴 `yesterday / last ... / ... ago / just now / once upon a time` → 一般过去时。",
+        "**第二步：无时间词看“三大隐形语境”**：① **`but` 转折对比**（平时习惯 vs 昨天/此刻不同）；② **情景指令暗示此刻**（`Where is...?` / `Be quiet!` / `Don't talk loudly!` → 现在进行时）；③ **永恒客观真理**（即使主句是过去时，宾语从句中的科学事实仍用**一般现在时**！）。",
+        "**第三步：考场 3 秒终极自查表**：写完动词后必查 4 件事——① 进行时漏写 `am/is/are` 了吗？② 一般现在时三单加 `-s/-es` 了吗？③ `does / did` 后面的动词还原了吗？④ 不规则过去式拼写准确吗？"
+      ],
+      examples: [
+        {
+          title: "母题 1 · but 转折跨时态对比真题",
+          q: "用所给动词的适当形式填空：\n(1) Peter usually ___ (jog) in the park, but yesterday he ___ (stay) at home because of the heavy rain.\n(2) My mum often ___ (cook) noodles for dinner, but at the moment my dad ___ (make) delicious dumplings!",
+          audio: "Peter usually jogs in the park, but yesterday he stayed at home because of the heavy rain.",
+          detective: [
+            "① 第 (1) 题前半句信号词 usually（🟢 一般现在时）+ Peter 三单 → jogs；but 后信号词 yesterday（🔴 一般过去时）→ stayed。",
+            "② 第 (2) 题前半句信号词 often（🟢 一般现在时）+ My mum 三单 → cooks。",
+            "③ but 后信号词 at the moment（🟡 现在进行时）+ my dad 单数 + make 去哑 e → is making！"
+          ],
+          solution: "(1) jogs; stayed（平时习惯一般现在时 vs 昨天一次一般过去时）\n(2) cooks; is making（经常习惯一般现在时 vs 此刻正在现在进行时）",
+          ans: "(1) jogs; stayed　(2) cooks; is making"
+        },
+        {
+          title: "母题 2 · 无时间词隐形语境 + 客观真理陷阱",
+          q: "用所给动词的适当形式填空：\n(1) — Where is Lucy? I can't find her.\n    — Oh, she ___ (practise) volleyball on the playground.\n(2) Our geography teacher ___ (tell) us last week that the earth ___ (go) around the sun.",
+          audio: "Where is Lucy? Oh, she is practising volleyball on the playground. Our geography teacher told us last week that the earth goes around the sun.",
+          detective: [
+            "① 第 (1) 题没有 now / Look!，但“露西在哪？我找不到她”说明问的是**此刻正在做什么** → 隐形现在进行时 → is practising！",
+            "② 第 (2) 题主句有 last week（🔴 过去信号）→ tell 变不规则过去式 told。",
+            "③ 从句“地球绕着太阳转”是**永恒不变的客观真理**，绝不受主句过去时影响，必须用一般现在时三单 → goes！"
+          ],
+          solution: "(1) is practising（由“Where is Lucy?”判断此刻正在发生）\n(2) told; goes（主句 last week 用过去式 told；从句为客观真理，永用一般现在时三单 goes）",
+          ans: "(1) is practising　(2) told; goes"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "同一动词三种时态速配（用 play 的适当形式填空）：\n(1) He ___ the piano every evening.\n(2) Listen! He ___ the piano in the hall.\n(3) He ___ the piano at the school show last Friday.",
+          hint1: "圈出三句的时间信号灯：every evening / Listen! / last Friday。",
+          hint2: "分别为：🟢 一般现在时三单 / 🟡 现在进行时 / 🔴 一般过去时。",
+          solution: "(1) plays（every evening + He 三单）\n(2) is playing（Listen! 表正在发生）\n(3) played（last Friday 表过去）"
+        },
+        {
+          level: "核心变式",
+          q: "用所给动词的适当形式填空：\n(1) — ___ your sister ___ (enjoy) the school trip two days ago?\n    — Yes, she ___ (take) lots of photos.\n(2) Don't talk loudly! Our teacher ___ (explain) an important science problem.",
+          hint1: "(1) two days ago 为过去时间，疑问用 Did + 原形，回答用 take 的不规则过去式；(2) Don't talk loudly! 提示此刻正在发生！",
+          hint2: "take 的过去式是 took；Our teacher 单数配 is + explaining。",
+          solution: "(1) Did; enjoy; took（Did 提句首动词还原；回答用过去式 took）\n(2) is explaining（由“别大声说话！”判断老师正在讲解）"
+        },
+        {
+          level: "能力提升",
+          q: "综合短文语法填空（5 空全覆盖三大时态）：\nEmma usually (1) ___ (walk) to school, and she (2) ___ (be) never late. However, yesterday it (3) ___ (rain) heavily, so her father (4) ___ (drive) her to school. Look! Today is sunny, and Emma (5) ___ (ride) her bike happily right now!",
+          hint1: "逐句看信号词：usually / never（一般现在）→ yesterday（一般过去）→ Look! / right now（现在进行）！",
+          hint2: "(1) Emma 三单；(2) be 与 never 搭配；(3) rain 规则 -ed；(4) drive 不规则过去式 drove；(5) ride 去哑 e 加 ing。",
+          solution: "(1) walks（usually + Emma 三单）\n(2) is（she 配 is，频率副词 never 放 be 动词后）\n(3) rained（yesterday 表过去）\n(4) drove（drive 的不规则过去式为 drove）\n(5) is riding（Look! 与 right now 表正在进行，ride 去哑 e 加 -ing）"
+        }
+      ]
+    }
+  ],
+  quiz: [
+    {
+      num: 1,
+      lesson: 1,
+      q: "— Are you and Peter in the same class, Emma?  — Yes, ___.",
+      options: ["we're", "we are", "they are", "I am"],
+      answer: 1,
+      explain: "问句主语是 you and Peter（你们两人），回答要用第一人称复数 we；且一般疑问句的肯定简略回答绝不能缩写（不能选 A 的 we're），故选 B（we are）。"
+    },
+    {
+      num: 2,
+      lesson: 2,
+      q: "My cousin ___ to the library every Saturday, but he ___ like scary books.",
+      options: ["go; don't", "goes; don't", "goes; doesn't", "going; doesn't"],
+      answer: 2,
+      explain: "every Saturday 是典型的一般现在时信号词；主语 My cousin 和 he 均为第三人称单数，所以 go 变 goes（o 结尾加 -es），否定用助动词 doesn't + 原形 like，故选 C。"
+    },
+    {
+      num: 3,
+      lesson: 3,
+      q: "Look! Some students ___ in the pool, and their teacher ___ photos of them.",
+      options: ["are swimming; is taking", "are swiming; is takeing", "swim; takes", "swimming; taking"],
+      answer: 0,
+      explain: "Look! 提示现在进行时（be + V-ing），缺 be 动词（D 错）或用一般现在时（C 错）均不对；swim 属重读闭音节须双写 m（swimming），take 去哑 e 加 -ing（taking），故选 A。"
+    },
+    {
+      num: 4,
+      lesson: 4,
+      q: "— ___ you ___ the science museum last Sunday?  — Yes, I did.",
+      options: ["Do; visit", "Were; visit", "Did; visited", "Did; visit"],
+      answer: 3,
+      explain: "last Sunday 与答语 Yes, I did. 明确指向一般过去时；对实义动词 visit 提问用 Did（不用 Were），且遵循“did 一出动词回原形”铁律，后面必须用原形 visit，故选 D。"
+    },
+    {
+      num: 5,
+      lesson: 5,
+      q: "Tom usually ___ his homework at 7:00 p.m., but right now he ___ a diary about his trip.",
+      options: ["finishes; writes", "finishes; is writing", "finished; wrote", "is finishing; writes"],
+      answer: 1,
+      explain: "前半句 usually 表日常习惯，用一般现在时三单 finishes（sh 结尾加 -es）；but 转折后出现 right now，切换为现在进行时 is writing（write 去哑 e 加 -ing），故选 B。"
+    }
+  ],
+  quizAdv: [
+    {
+      num: 1,
+      lesson: 1,
+      tag: "be 动词过去式 · There be 与复数",
+      q: "There ___ a small library in our school ten years ago, and the buildings ___ not very modern then.",
+      options: ["is; are", "was; was", "was; were", "were; were"],
+      answer: 2,
+      explain: "ten years ago（十年前）和 then（那时）均表过去时间；第一空 a small library 为单数，用 was；第二空 the buildings 为复数，用 were。⚠️ 避坑：切莫因为两个空都在同一句里就全填 was 或全填 were！"
+    },
+    {
+      num: 2,
+      lesson: 2,
+      tag: "频度副词 · 否定陷阱与位置",
+      q: "Lucy is a healthy girl. She ___ junk food, and she ___ full of energy.",
+      options: ["hardly ever eats; is always", "doesn't hardly ever eat; always is", "hardly ever eat; is always", "never doesn't eat; always is"],
+      answer: 0,
+      explain: "hardly ever（几乎从不）本身表否定，绝不能再加 doesn't（排除 B/D），且主语 She 为三单，动词须用 eats（排除 C）；频度副词遵循“be 情后、实义动前”，always 放在 is 后面 → is always。故选 A！"
+    },
+    {
+      num: 3,
+      lesson: 3,
+      tag: "隐形进行时 · ie 变 y 构词",
+      q: "— Please keep quiet! Where is Grandpa?  — He ___ on the sofa and ___ a newspaper.",
+      options: ["lies; reads", "is lieing; reading", "is lay; reading", "is lying; reading"],
+      answer: 3,
+      explain: "Please keep quiet! Where is Grandpa? 构成“此刻正在发生”的隐形语境，需用现在进行时；lie（躺）以 ie 结尾，变 -ing 时须改 ie 为 y 再加 -ing → lying，与并列的 reading 共用 is。故选 D！"
+    },
+    {
+      num: 4,
+      lesson: 4,
+      tag: "不规则动词 · fall / feel / lend 辨析",
+      q: "Yesterday Peter ___ off his bike on his way home. He ___ sad, so his classmate ___ him a hand.",
+      options: ["falled; feeled; lended", "fell; felt; lent", "felt; fell; lent", "fell; felt; lend"],
+      answer: 1,
+      explain: "Yesterday 确定一般过去时，三空全考七年级高频不规则动词：fall（摔倒）→ fell，feel（感到）→ felt，lend（借给/伸出援手）→ lent。⚠️ 避坑：绝不能规则加 -ed（A 错），也不能把 fell 和 felt 记反（C 错）！"
+    },
+    {
+      num: 5,
+      lesson: 5,
+      tag: "混考压轴 · 过去主句 + 客观真理",
+      q: "Our science teacher ___ us yesterday that light ___ much faster than sound.",
+      options: ["tells; travels", "told; travelled", "told; travels", "is telling; is travelling"],
+      answer: 2,
+      explain: "主句带时间词 yesterday，tell 用不规则过去式 told；但宾语从句“光比声音传播得快得多”属于永恒不变的客观真理，必须保持一般现在时（light 不可数视为单数，用 travels）！⚠️ 避坑：误选 B 是期中期末最高频丢分点！"
+    }
+  ]
+};
+
+const SVGS = {
+  eng_be: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="be动词现在与过去配对矩阵与缩写红线图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <text x="22" y="23" font-size="12" fill="#be566d" font-weight="800">be 动词双时态配对表（先看“现在/过去”，再看“人称与单复数”）</text>
+    <rect x="20" y="34" width="318" height="134" rx="11" fill="#fcf1f4" stroke="#f3d6de"/>
+    <text x="84" y="54" font-size="11" fill="#5f5563" text-anchor="middle" font-weight="700">主语类型</text>
+    <text x="196" y="54" font-size="11" fill="#377f63" text-anchor="middle" font-weight="800">一般现在时</text>
+    <text x="288" y="54" font-size="11" fill="#6b5cae" text-anchor="middle" font-weight="800">一般过去时</text>
+    <line x1="30" y1="62" x2="328" y2="62" stroke="#f3d6de" stroke-width="1.2"/>
+    <text x="84" y="84" font-size="11.5" fill="#2c262d" text-anchor="middle" font-weight="700">I（我）</text>
+    <rect x="164" y="69" width="64" height="22" rx="6" fill="#ffffff" stroke="#cdeae0"/>
+    <text x="196" y="84" font-size="11.5" fill="#377f63" text-anchor="middle" font-weight="800">am</text>
+    <rect x="256" y="69" width="64" height="22" rx="6" fill="#ffffff" stroke="#e3ddf4"/>
+    <text x="288" y="84" font-size="11.5" fill="#6b5cae" text-anchor="middle" font-weight="800">was</text>
+    <text x="84" y="117" font-size="11" fill="#2c262d" text-anchor="middle" font-weight="700">he / she / it / 单数</text>
+    <rect x="164" y="102" width="64" height="22" rx="6" fill="#ffffff" stroke="#cdeae0"/>
+    <text x="196" y="117" font-size="11.5" fill="#377f63" text-anchor="middle" font-weight="800">is</text>
+    <rect x="256" y="102" width="64" height="22" rx="6" fill="#ffffff" stroke="#e3ddf4"/>
+    <text x="288" y="117" font-size="11.5" fill="#6b5cae" text-anchor="middle" font-weight="800">was</text>
+    <text x="84" y="150" font-size="11" fill="#2c262d" text-anchor="middle" font-weight="700">you / we / they / 复数</text>
+    <rect x="164" y="135" width="64" height="22" rx="6" fill="#ffffff" stroke="#cdeae0"/>
+    <text x="196" y="150" font-size="11.5" fill="#377f63" text-anchor="middle" font-weight="800">are</text>
+    <rect x="256" y="135" width="64" height="22" rx="6" fill="#ffffff" stroke="#e3ddf4"/>
+    <text x="288" y="150" font-size="11.5" fill="#6b5cae" text-anchor="middle" font-weight="800">were</text>
+
+    <rect x="350" y="34" width="190" height="134" rx="11" fill="#fdf9f0" stroke="#f3e4c6"/>
+    <text x="445" y="55" font-size="11.5" fill="#9c6222" text-anchor="middle" font-weight="800">⚠️ 三大考场红线</text>
+    <rect x="362" y="65" width="166" height="28" rx="7" fill="#ffffff" stroke="#f3d6de"/>
+    <text x="445" y="83" font-size="10.5" fill="#be566d" text-anchor="middle" font-weight="700">am not 绝不能缩写！</text>
+    <rect x="362" y="99" width="166" height="28" rx="7" fill="#ffffff" stroke="#f3d6de"/>
+    <text x="445" y="117" font-size="10.5" fill="#be566d" text-anchor="middle" font-weight="700">Yes, I am. 不可写 I&#39;m！</text>
+    <rect x="362" y="133" width="166" height="28" rx="7" fill="#ffffff" stroke="#d5e7f2"/>
+    <text x="445" y="151" font-size="10.5" fill="#3a6e8f" text-anchor="middle" font-weight="700">be 不与动词原形同台</text>
+  </svg>`,
+
+  eng_present: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一般现在时三单变形与does照妖镜还原图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <rect x="18" y="14" width="268" height="114" rx="11" fill="#f0f9f5" stroke="#cdeae0"/>
+    <text x="152" y="34" font-size="11.5" fill="#377f63" text-anchor="middle" font-weight="800">① 三单变化四法则（he / she / it / 单数）</text>
+    <text x="30" y="56" font-size="10.5" fill="#2c262d">1. 直接加 -s：play → <tspan font-weight="800" fill="#377f63">plays</tspan>, spend → <tspan font-weight="800" fill="#377f63">spends</tspan></text>
+    <text x="30" y="76" font-size="10.5" fill="#2c262d">2. s/x/ch/sh/o 加 -es：watch → <tspan font-weight="800" fill="#377f63">watches</tspan>, go → <tspan font-weight="800" fill="#377f63">goes</tspan></text>
+    <text x="30" y="96" font-size="10.5" fill="#2c262d">3. 辅音+y 改 ies：study → <tspan font-weight="800" fill="#377f63">studies</tspan>, carry → <tspan font-weight="800" fill="#377f63">carries</tspan></text>
+    <text x="30" y="116" font-size="10.5" fill="#2c262d">4. 特殊变化：have → <tspan font-weight="800" fill="#be566d">has</tspan></text>
+
+    <rect x="298" y="14" width="244" height="114" rx="11" fill="#fcf1f4" stroke="#f3d6de"/>
+    <text x="420" y="34" font-size="11.5" fill="#be566d" text-anchor="middle" font-weight="800">② does 照妖镜：一出立刻回原形！</text>
+    <rect x="312" y="45" width="216" height="24" rx="6" fill="#ffffff" stroke="#e3ddf4"/>
+    <text x="420" y="61" font-size="11" fill="#2c262d" text-anchor="middle">肯定：He <tspan font-weight="800" fill="#6b5cae">plays</tspan> basketball.</text>
+    <rect x="312" y="74" width="216" height="22" rx="6" fill="#ffffff" stroke="#f3d6de"/>
+    <text x="420" y="89" font-size="10.5" fill="#2c262d" text-anchor="middle">否定：He <tspan font-weight="800" fill="#be566d">doesn&#39;t play</tspan> basketball.</text>
+    <rect x="312" y="100" width="216" height="22" rx="6" fill="#ffffff" stroke="#cdeae0"/>
+    <text x="420" y="115" font-size="10.5" fill="#2c262d" text-anchor="middle">疑问：<tspan font-weight="800" fill="#377f63">Does</tspan> he <tspan font-weight="800" fill="#377f63">play</tspan> basketball?</text>
+
+    <rect x="18" y="138" width="524" height="34" rx="9" fill="#f2f8fc" stroke="#d5e7f2"/>
+    <text x="280" y="159" font-size="11" fill="#3a6e8f" text-anchor="middle" font-weight="700">频度副词位置：be 情后、实义动前（is always / usually walks） ｜ seldom / hardly ever 不再加 doesn&#39;t！</text>
+  </svg>`,
+
+  eng_ing: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="现在进行时结构与V-ing四大构词规则图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <rect x="20" y="14" width="520" height="40" rx="10" fill="#fdf9f0" stroke="#f3e4c6"/>
+    <text x="280" y="38" font-size="12.5" fill="#9c6222" text-anchor="middle" font-weight="800">黄金结构：主语 + am / is / are + V-ing（be 与 -ing 缺一不可！）</text>
+
+    <rect x="20" y="64" width="122" height="72" rx="10" fill="#f0f9f5" stroke="#cdeae0"/>
+    <text x="81" y="84" font-size="11" fill="#377f63" text-anchor="middle" font-weight="800">① 直接加 -ing</text>
+    <text x="81" y="105" font-size="10.5" fill="#2c262d" text-anchor="middle">play → playing</text>
+    <text x="81" y="123" font-size="10.5" fill="#2c262d" text-anchor="middle">study → studying</text>
+
+    <rect x="152" y="64" width="122" height="72" rx="10" fill="#f5f3fb" stroke="#e3ddf4"/>
+    <text x="213" y="84" font-size="11" fill="#6b5cae" text-anchor="middle" font-weight="800">② 去哑 e 加 -ing</text>
+    <text x="213" y="105" font-size="10.5" fill="#2c262d" text-anchor="middle">write → writing</text>
+    <text x="213" y="123" font-size="10.5" fill="#2c262d" text-anchor="middle">take → taking</text>
+
+    <rect x="284" y="64" width="128" height="72" rx="10" fill="#fcf1f4" stroke="#f3d6de"/>
+    <text x="348" y="84" font-size="11" fill="#be566d" text-anchor="middle" font-weight="800">③ 双写加 -ing</text>
+    <text x="348" y="105" font-size="10.5" fill="#2c262d" text-anchor="middle">swim → swimming</text>
+    <text x="348" y="123" font-size="10.5" fill="#2c262d" text-anchor="middle">jog → jogging</text>
+
+    <rect x="422" y="64" width="118" height="72" rx="10" fill="#f2f8fc" stroke="#d5e7f2"/>
+    <text x="481" y="84" font-size="11" fill="#3a6e8f" text-anchor="middle" font-weight="800">④ ie 变 y 加 -ing</text>
+    <text x="481" y="105" font-size="10.5" fill="#2c262d" text-anchor="middle">lie → lying</text>
+    <text x="481" y="123" font-size="10.5" fill="#2c262d" text-anchor="middle">die → dying</text>
+
+    <rect x="20" y="144" width="520" height="28" rx="8" fill="#f6f2f3" stroke="#ede7e9"/>
+    <text x="280" y="162" font-size="10.5" fill="#5f5563" text-anchor="middle" font-weight="700">信号雷达：Look! · Listen! · now · right now · at the moment ｜ 提问直接提 be，绝不用 Do/Does！</text>
+  </svg>`,
+
+  eng_past: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一般过去时规则ed不规则分组与did还原铁律图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <rect x="18" y="14" width="256" height="114" rx="11" fill="#f5f3fb" stroke="#e3ddf4"/>
+    <text x="146" y="34" font-size="11.5" fill="#6b5cae" text-anchor="middle" font-weight="800">① 动词过去式双通道</text>
+    <text x="30" y="55" font-size="10.5" fill="#2c262d"><tspan font-weight="800" fill="#6b5cae">规则 -ed：</tspan>visited / explored / studied / stopped</text>
+    <text x="30" y="75" font-size="10.5" fill="#2c262d"><tspan font-weight="800" fill="#be566d">A-A 型：</tspan>cut · put · let · set · read /red/</text>
+    <text x="30" y="95" font-size="10.5" fill="#2c262d"><tspan font-weight="800" fill="#377f63">ought/aught：</tspan>bought · brought · taught · caught</text>
+    <text x="30" y="115" font-size="10.5" fill="#2c262d"><tspan font-weight="800" fill="#9c6222">易混对：</tspan>fall→fell(摔) ｜ feel→felt(感)</text>
+
+    <rect x="286" y="14" width="256" height="114" rx="11" fill="#fcf1f4" stroke="#f3d6de"/>
+    <text x="414" y="34" font-size="11.5" fill="#be566d" text-anchor="middle" font-weight="800">② did 还原铁律（全人称通用）</text>
+    <rect x="300" y="45" width="228" height="23" rx="6" fill="#ffffff" stroke="#e3ddf4"/>
+    <text x="414" y="61" font-size="10.5" fill="#2c262d" text-anchor="middle">肯定：She <tspan font-weight="800" fill="#6b5cae">went</tspan> to the museum.</text>
+    <rect x="300" y="73" width="228" height="22" rx="6" fill="#ffffff" stroke="#f3d6de"/>
+    <text x="414" y="88" font-size="10.5" fill="#2c262d" text-anchor="middle">否定：She <tspan font-weight="800" fill="#be566d">didn&#39;t go</tspan> to the museum.</text>
+    <rect x="300" y="100" width="228" height="22" rx="6" fill="#ffffff" stroke="#cdeae0"/>
+    <text x="414" y="115" font-size="10.5" fill="#2c262d" text-anchor="middle">疑问：<tspan font-weight="800" fill="#377f63">Did</tspan> she <tspan font-weight="800" fill="#377f63">go</tspan> to the museum?</text>
+
+    <rect x="18" y="138" width="524" height="34" rx="9" fill="#fdf9f0" stroke="#f3e4c6"/>
+    <text x="280" y="159" font-size="11" fill="#9c6222" text-anchor="middle" font-weight="700">⚠️ 严禁写 Did you went / didn&#39;t realized / Were you visited！过去信号：yesterday · last ... · ... ago</text>
+  </svg>`,
+
+  eng_mix: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三大核心时态红绿黄信号灯综合判断图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <text x="22" y="23" font-size="12" fill="#2c262d" font-weight="800">三大时态“信号灯 + 语境”综合总控台</text>
+
+    <rect x="20" y="34" width="166" height="98" rx="11" fill="#f0f9f5" stroke="#4a9d7c" stroke-width="1.6"/>
+    <circle cx="38" cy="52" r="6" fill="#4a9d7c"/>
+    <text x="50" y="56" font-size="11.5" fill="#377f63" font-weight="800">一般现在时</text>
+    <text x="30" y="76" font-size="10" fill="#2c262d">信号：every day / usually</text>
+    <text x="30" y="93" font-size="10" fill="#2c262d">语境：日常习惯 / 客观真理</text>
+    <text x="30" y="116" font-size="10.5" fill="#377f63" font-weight="800">V原 / V-s · do/does</text>
+
+    <rect x="197" y="34" width="166" height="98" rx="11" fill="#fdf9f0" stroke="#c9863c" stroke-width="1.6"/>
+    <circle cx="215" cy="52" r="6" fill="#c9863c"/>
+    <text x="227" y="56" font-size="11.5" fill="#9c6222" font-weight="800">现在进行时</text>
+    <text x="207" y="76" font-size="10" fill="#2c262d">信号：Look! / Listen! / now</text>
+    <text x="207" y="93" font-size="10" fill="#2c262d">语境：Be quiet! / Where is...?</text>
+    <text x="207" y="116" font-size="10.5" fill="#9c6222" font-weight="800">am / is / are + V-ing</text>
+
+    <rect x="374" y="34" width="166" height="98" rx="11" fill="#fcf1f4" stroke="#d97288" stroke-width="1.6"/>
+    <circle cx="392" cy="52" r="6" fill="#d97288"/>
+    <text x="404" y="56" font-size="11.5" fill="#be566d" font-weight="800">一般过去时</text>
+    <text x="384" y="76" font-size="10" fill="#2c262d">信号：yesterday / last / ago</text>
+    <text x="384" y="93" font-size="10" fill="#2c262d">语境：讲故事 / 过去经历</text>
+    <text x="384" y="116" font-size="10.5" fill="#be566d" font-weight="800">was/were / V-ed · did</text>
+
+    <rect x="20" y="142" width="520" height="30" rx="8" fill="#f5f3fb" stroke="#e3ddf4"/>
+    <text x="280" y="161" font-size="10.8" fill="#6b5cae" text-anchor="middle" font-weight="700">3秒自查：① 进行时有 be 吗？ ② 三单加 s 了吗？ ③ does/did 后还原了吗？ ④ 真理用一般现在！</text>
+  </svg>`
+};
+
+const LAB_SUBJECTS = ['I', 'You', 'He', 'She', 'They'];
+const LAB_VERBS = {
+  play: {
+    base: 'play', obj: 'basketball', zh: '打篮球',
+    s3: 'plays', s3Rule: '一般动词直接加 -s（play → plays）',
+    ing: 'playing', ingRule: '一般动词直接加 -ing（play → playing）',
+    past: 'played', pastRule: '规则动词直接加 -ed（play → played）'
+  },
+  watch: {
+    base: 'watch', obj: 'TV', zh: '看电视',
+    s3: 'watches', s3Rule: '以 ch 结尾，三单加 -es（watch → watches）',
+    ing: 'watching', ingRule: '一般动词直接加 -ing（watch → watching）',
+    past: 'watched', pastRule: '规则动词直接加 -ed（watch → watched）'
+  },
+  study: {
+    base: 'study', obj: 'English', zh: '学英语',
+    s3: 'studies', s3Rule: '辅音字母 d + y 结尾，变 y 为 i 加 -es（study → studies）',
+    ing: 'studying', ingRule: 'V-ing 绝不变 y，直接加 -ing（study → studying）',
+    past: 'studied', pastRule: '辅音字母 d + y 结尾，变 y 为 i 加 -ed（study → studied）'
+  },
+  swim: {
+    base: 'swim', obj: 'in the pool', zh: '在泳池游泳',
+    s3: 'swims', s3Rule: '一般动词直接加 -s（swim → swims）',
+    ing: 'swimming', ingRule: '重读闭音节“辅-元-辅”结尾，双写 m 加 -ing（swim → swimming）',
+    past: 'swam', pastRule: '高频不规则动词（i → a 变音型：swim → swam）'
+  },
+  go: {
+    base: 'go', obj: 'to the library', zh: '去图书馆',
+    s3: 'goes', s3Rule: '以 o 结尾，三单加 -es（go → goes）',
+    ing: 'going', ingRule: '一般动词直接加 -ing（go → going）',
+    past: 'went', pastRule: '高频不规则动词（go → went）'
+  },
+  eat: {
+    base: 'eat', obj: 'fresh fruit', zh: '吃新鲜水果',
+    s3: 'eats', s3Rule: '一般动词直接加 -s（eat → eats）',
+    ing: 'eating', ingRule: 'ea 为元音字母组合，直接加 -ing（eat → eating）',
+    past: 'ate', pastRule: '高频不规则动词（eat → ate）'
+  }
+};
+
+const IRREGULAR_GROUPS = [
+  { key: 'aa', label: 'A-A 不变型', items: [
+    { base: 'cut', past: 'cut', zh: '切；砍' },
+    { base: 'put', past: 'put', zh: '放' },
+    { base: 'let', past: 'let', zh: '让' },
+    { base: 'set', past: 'set', zh: '放；设定' },
+    { base: 'read', past: 'read /red/', zh: '读（拼写不变读音变）', speak: 'read, read' }
+  ]},
+  { key: 'iao', label: 'i→a / o 变音型', items: [
+    { base: 'swim', past: 'swam', zh: '游泳' },
+    { base: 'begin', past: 'began', zh: '开始' },
+    { base: 'sit', past: 'sat', zh: '坐' },
+    { base: 'write', past: 'wrote', zh: '写' },
+    { base: 'ride', past: 'rode', zh: '骑' },
+    { base: 'drive', past: 'drove', zh: '驾驶' }
+  ]},
+  { key: 'owew', label: 'ow→ew 型', items: [
+    { base: 'grow', past: 'grew', zh: '种植；生长' },
+    { base: 'blow', past: 'blew', zh: '吹' },
+    { base: 'know', past: 'knew', zh: '知道' },
+    { base: 'throw', past: 'threw', zh: '扔' }
+  ]},
+  { key: 'ought', label: 'ought / aught 型', items: [
+    { base: 'buy', past: 'bought', zh: '买' },
+    { base: 'bring', past: 'brought', zh: '带来' },
+    { base: 'think', past: 'thought', zh: '想；认为' },
+    { base: 'teach', past: 'taught', zh: '教' },
+    { base: 'catch', past: 'caught', zh: '抓住' }
+  ]},
+  { key: 'core', label: '高频必背 / 易混对', items: [
+    { base: 'go', past: 'went', zh: '去' },
+    { base: 'eat', past: 'ate', zh: '吃' },
+    { base: 'see', past: 'saw', zh: '看见' },
+    { base: 'tell', past: 'told', zh: '告诉' },
+    { base: 'take', past: 'took', zh: '拿；拍照' },
+    { base: 'make', past: 'made', zh: '制作' },
+    { base: 'fall', past: 'fell', zh: '摔倒（勿与 feel 混）' },
+    { base: 'feel', past: 'felt', zh: '感觉（勿与 fall 混）' },
+    { base: 'spend', past: 'spent', zh: '花费；度过' },
+    { base: 'lend', past: 'lent', zh: '借出' },
+    { base: 'keep', past: 'kept', zh: '保持' },
+    { base: 'leave', past: 'left', zh: '离开；遗留' },
+    { base: 'lose', past: 'lost', zh: '丢失' },
+    { base: 'wear', past: 'wore', zh: '穿戴' },
+    { base: 'choose', past: 'chose', zh: '选择' },
+    { base: 'lie (躺)', past: 'lay', zh: '躺（撒谎 lie→lied）', speak: 'lie, lay' }
+  ]}
+];
+
+const ACCENTS = ['#d97288', '#4a9d7c', '#c9863c', '#8879c4', '#5593b8'];
+
+const STORE_KEY = 'grade7_eng_tenses_course_v1';
+let progress = { done: {}, quizBest: null, quizAdvBest: null };
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+  if (saved && typeof saved === 'object') progress = Object.assign({ done: {}, quizBest: null, quizAdvBest: null }, saved);
+} catch (e) {}
+function saveProg() { try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch (e) {} }
+
+let activeView = 'overview'; // 'overview' | 1..5 | 'quiz' | 'quiz-adv'
+let quizStates = {
+  basic: { answers: {}, submitted: false },
+  adv: { answers: {}, submitted: false }
+};
+let labState = { tab: 'signal', subject: 'He', verb: 'study', tense: 'present', irrGroup: 'all' };
+
+function esc(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+function fmt(s) {
+  return esc(s)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code style="font-family:var(--mono);font-size:0.88em;background:rgba(217,114,136,0.1);color:var(--rose-deep);padding:1px 5px;border-radius:5px;">$1</code>');
+}
+
+/* Lightweight English Slow Pronunciation Helper (gracefully no-op when absent) */
+function pickEnVoice() {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window) || !window.speechSynthesis) return null;
+  const voices = (window.speechSynthesis.getVoices && window.speechSynthesis.getVoices()) || [];
+  const preferred = ['Samantha', 'Ava', 'Allison', 'Google US English', 'Microsoft Aria', 'Microsoft Jenny', 'Zira'];
+  for (const name of preferred) {
+    const found = voices.find(v => v.lang && v.lang.startsWith('en') && v.name && v.name.includes(name));
+    if (found) return found;
+  }
+  return voices.find(v => v.lang === 'en-US') || voices.find(v => v.lang && v.lang.startsWith('en')) || null;
+}
+if (typeof window !== 'undefined' && 'speechSynthesis' in window && window.speechSynthesis) {
+  try { window.speechSynthesis.onvoiceschanged = () => {}; } catch (e) {}
+}
+function speakEn(text, btn, rate = 0.76) {
+  if (!text || typeof window === 'undefined' || !('speechSynthesis' in window) || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') return;
+  try {
+    window.speechSynthesis.cancel();
+    const clean = String(text).replace(/\/[^/]+\//g, '').replace(/\.\.\./g, ' ').trim();
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = 'en-US';
+    u.rate = rate;
+    const best = pickEnVoice();
+    if (best) u.voice = best;
+    document.querySelectorAll('.speaking').forEach(el => el.classList.remove('speaking'));
+    if (btn) {
+      btn.classList.add('speaking');
+      u.onend = () => btn.classList.remove('speaking');
+      u.onerror = () => btn.classList.remove('speaking');
+    }
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function toggleSidebar(open) {
+  document.getElementById('sidebar').classList.toggle('open', open);
+  document.getElementById('backdrop').classList.toggle('show', open);
+}
+
+function goView(view, pushHash = true) {
+  activeView = view;
+  toggleSidebar(false);
+  if (pushHash) {
+    const h = view === 'overview' ? '#overview' : (view === 'quiz' ? '#quiz' : (view === 'quiz-adv' ? '#quiz-adv' : `#lesson/${view}`));
+    if (location.hash !== h) history.pushState(null, '', h);
+  }
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function syncHash() {
+  const h = location.hash || '';
+  if (h === '#quiz') activeView = 'quiz';
+  else if (h === '#quiz-adv') activeView = 'quiz-adv';
+  else if (h.startsWith('#lesson/')) {
+    const n = Number(h.slice(8));
+    activeView = COURSE.lessons.some(l => l.id === n) ? n : 'overview';
+  } else {
+    activeView = 'overview';
+  }
+  renderAll();
+}
+window.addEventListener('hashchange', syncHash);
+
+function totalPractices() {
+  return COURSE.lessons.reduce((a, l) => a + l.practices.length, 0);
+}
+function donePracticesInLesson(lessonId) {
+  const l = COURSE.lessons.find(x => x.id === lessonId);
+  if (!l) return 0;
+  return l.practices.filter((_, i) => progress.done[`L${lessonId}P${i}`]).length;
+}
+function togglePracticeDone(lessonId, pIdx) {
+  const k = `L${lessonId}P${pIdx}`;
+  if (progress.done[k]) delete progress.done[k]; else progress.done[k] = true;
+  saveProg();
+  renderSidebar();
+  const btn = document.getElementById(`chk-${k}`);
+  const card = document.getElementById(`pcard-${k}`);
+  const isDone = !!progress.done[k];
+  if (btn) {
+    btn.classList.toggle('checked', isDone);
+    btn.textContent = isDone ? '✓ 已掌握此题' : '○ 标记已掌握';
+  }
+  if (card) card.classList.toggle('done', isDone);
+}
+
+function toggleHint(id, btn) {
+  const panel = document.getElementById(id);
+  if (!panel) return;
+  const open = panel.classList.toggle('open');
+  btn.classList.toggle('active', open);
+}
+
+function toggleTransCard(el) {
+  el.classList.toggle('open');
+  const cta = el.querySelector('.trans-cta');
+  if (cta) cta.textContent = el.classList.contains('open') ? '点击收起口诀' : '先自己默背，点击核对 →';
+}
+
+/* Interactive Verb & 3-Tense Signal Lab */
+function setLabProp(key, val) {
+  labState[key] = val;
+  renderLab();
+}
+
+function buildTenseResult(subj, verbKey, tense) {
+  const v = LAB_VERBS[verbKey] || LAB_VERBS.play;
+  const is3sg = subj === 'He' || subj === 'She';
+  const qSubj = subj === 'I' ? 'I' : subj.toLowerCase();
+
+  if (tense === 'present') {
+    const affVerb = is3sg ? v.s3 : v.base;
+    const negAux = is3sg ? "doesn't" : "don't";
+    const qAux = is3sg ? 'Does' : 'Do';
+    const shortAns = subj === 'I'
+      ? "Yes, you do. / No, you don't."
+      : (subj === 'You' ? "Yes, I do. / No, I don't." : `Yes, ${qSubj} ${qAux.toLowerCase()}. / No, ${qSubj} ${negAux}.`);
+    const affText = `${subj} ${affVerb} ${v.obj} every day.`;
+    const negText = `${subj} ${negAux} ${v.base} ${v.obj} every day.`;
+    const qText = `${qAux} ${qSubj} ${v.base} ${v.obj} every day?`;
+    const rule = is3sg
+      ? `主语 ${subj} 是第三人称单数 + 信号词 every day（一般现在时）：肯定句动词变三单 → ${v.s3Rule}；否定句用 doesn't、疑问句用 Does，助动词一出场，动词立刻还原为原形 ${v.base}！`
+      : `主语 ${subj} 不是第三人称单数 + 信号词 every day（一般现在时）：肯定句直接用动词原形 ${v.base}；否定句用 don't + ${v.base}，疑问句用 Do 提句首。`;
+    return {
+      signalLabel: '🟢 一般现在时 · 信号词 every day',
+      signalTagCls: 'tag-mint',
+      formula: is3sg ? '主语(三单) + V-s/es ｜ doesn\'t / Does + V原' : '主语 + V原 ｜ don\'t / Do + V原',
+      affHtml: `${esc(subj)} <span class="hl-verb">${esc(affVerb)}</span> ${esc(v.obj)} every day.`,
+      negHtml: `${esc(subj)} <span class="hl-verb">${esc(negAux)} ${esc(v.base)}</span> ${esc(v.obj)} every day.`,
+      qHtml: `<span class="hl-verb">${esc(qAux)}</span> ${esc(qSubj)} <span class="hl-verb">${esc(v.base)}</span> ${esc(v.obj)} every day? <span style="color:var(--text-muted);font-size:0.82rem;font-weight:600;">(${esc(shortAns)})</span>`,
+      affText, negText, qText, rule
+    };
+  }
+
+  if (tense === 'continuous') {
+    const be = subj === 'I' ? 'am' : (is3sg ? 'is' : 'are');
+    const beNeg = subj === 'I' ? 'am not' : (is3sg ? "isn't" : "aren't");
+    const beCap = be[0].toUpperCase() + be.slice(1);
+    const shortAns = subj === 'I'
+      ? "Yes, you are. / No, you aren't."
+      : (subj === 'You' ? "Yes, I am. / No, I'm not." : `Yes, ${qSubj} ${be}. / No, ${qSubj} ${beNeg}.`);
+    const affText = `${subj} ${be} ${v.ing} ${v.obj} now.`;
+    const negText = `${subj} ${beNeg} ${v.ing} ${v.obj} now.`;
+    const qText = `${beCap} ${qSubj} ${v.ing} ${v.obj} now?`;
+    const extraAm = subj === 'I' ? '（注意：I am not 不能缩写为 amn\'t！）' : (subj === 'You' ? '（注意：肯定答语 Yes, I am. 绝不能缩写！）' : '');
+    const rule = `信号词 now（现在进行时）→ 结构为 be + V-ing：主语 ${subj} 配 ${be}；构词法则 → ${v.ingRule}；否定直接在 be 后加 not，疑问直接把 ${beCap} 提句首。${extraAm}`;
+    return {
+      signalLabel: '🟡 现在进行时 · 信号词 now',
+      signalTagCls: 'tag-amber',
+      formula: '主语 + am / is / are + V-ing',
+      affHtml: `${esc(subj)} <span class="hl-verb">${esc(be)} ${esc(v.ing)}</span> ${esc(v.obj)} now.`,
+      negHtml: `${esc(subj)} <span class="hl-verb">${esc(beNeg)} ${esc(v.ing)}</span> ${esc(v.obj)} now.`,
+      qHtml: `<span class="hl-verb">${esc(beCap)}</span> ${esc(qSubj)} <span class="hl-verb">${esc(v.ing)}</span> ${esc(v.obj)} now? <span style="color:var(--text-muted);font-size:0.82rem;font-weight:600;">(${esc(shortAns)})</span>`,
+      affText, negText, qText, rule
+    };
+  }
+
+  // past
+  const shortAns = subj === 'I'
+    ? "Yes, you did. / No, you didn't."
+    : (subj === 'You' ? "Yes, I did. / No, I didn't." : `Yes, ${qSubj} did. / No, ${qSubj} didn't.`);
+  const affText = `${subj} ${v.past} ${v.obj} yesterday.`;
+  const negText = `${subj} didn't ${v.base} ${v.obj} yesterday.`;
+  const qText = `Did ${qSubj} ${v.base} ${v.obj} yesterday?`;
+  const rule = `信号词 yesterday（一般过去时，全人称不分三单）：肯定句用过去式 → ${v.pastRule}；否定句用 didn't + 原形 ${v.base}，疑问句用 Did + 主语 + 原形 ${v.base}（牢记 did 还原铁律，绝不能再写 ${v.past}！）。`;
+  return {
+    signalLabel: '🔴 一般过去时 · 信号词 yesterday',
+    signalTagCls: 'tag-rose',
+    formula: '主语 + V过去式 ｜ didn\'t / Did + V原',
+    affHtml: `${esc(subj)} <span class="hl-verb">${esc(v.past)}</span> ${esc(v.obj)} yesterday.`,
+    negHtml: `${esc(subj)} <span class="hl-verb">didn&#39;t ${esc(v.base)}</span> ${esc(v.obj)} yesterday.`,
+    qHtml: `<span class="hl-verb">Did</span> ${esc(qSubj)} <span class="hl-verb">${esc(v.base)}</span> ${esc(v.obj)} yesterday? <span style="color:var(--text-muted);font-size:0.82rem;font-weight:600;">(${esc(shortAns)})</span>`,
+    affText, negText, qText, rule
+  };
+}
+
+function renderLab() {
+  const box = document.getElementById('tenseLabBox');
+  if (!box) return;
+  const isSignal = labState.tab === 'signal';
+
+  let bodyHtml = '';
+  if (isSignal) {
+    const res = buildTenseResult(labState.subject, labState.verb, labState.tense);
+    const verbKeys = Object.keys(LAB_VERBS);
+    const tenses = [
+      { key: 'present', label: '🟢 一般现在时 (every day)', cls: 'tense-present' },
+      { key: 'continuous', label: '🟡 现在进行时 (now)', cls: 'tense-continuous' },
+      { key: 'past', label: '🔴 一般过去时 (yesterday)', cls: 'tense-past' }
+    ];
+    bodyHtml = `
+      <div class="lab-group">
+        <span class="lab-label">① 选主语：</span>
+        ${LAB_SUBJECTS.map(s => `<button type="button" class="lab-chip ${labState.subject === s ? 'active' : ''}" onclick="setLabProp('subject', '${s}')">${s}</button>`).join('')}
+      </div>
+      <div class="lab-group">
+        <span class="lab-label">② 选动词：</span>
+        ${verbKeys.map(vk => `<button type="button" class="lab-chip ${labState.verb === vk ? 'active' : ''}" onclick="setLabProp('verb', '${vk}')">${vk} (${esc(LAB_VERBS[vk].zh)})</button>`).join('')}
+      </div>
+      <div class="lab-group">
+        <span class="lab-label">③ 选时态：</span>
+        ${tenses.map(t => `<button type="button" class="lab-chip ${t.cls} ${labState.tense === t.key ? 'active' : ''}" onclick="setLabProp('tense', '${t.key}')">${esc(t.label)}</button>`).join('')}
+      </div>
+      <div class="lab-out-box" id="tenseLabOutput">
+        <div class="lab-signal-bar">
+          <span class="tag ${res.signalTagCls}">${esc(res.signalLabel)}</span>
+          <span style="font-family:var(--mono);font-size:0.8rem;font-weight:700;color:var(--text-sub);">${esc(res.formula)}</span>
+        </div>
+        <div class="lab-sent-row">
+          <div class="lab-sent-left">
+            <span class="lab-sent-tag tag-mint">肯定句</span>
+            <span class="lab-sent-en">${res.affHtml}</span>
+          </div>
+          <button type="button" class="speak-btn" data-speak="${esc(res.affText)}" onclick="speakEn(this.dataset.speak, this)">🔊 慢速朗读</button>
+        </div>
+        <div class="lab-sent-row">
+          <div class="lab-sent-left">
+            <span class="lab-sent-tag tag-rose">否定句</span>
+            <span class="lab-sent-en">${res.negHtml}</span>
+          </div>
+          <button type="button" class="speak-btn" data-speak="${esc(res.negText)}" onclick="speakEn(this.dataset.speak, this)">🔊 慢速朗读</button>
+        </div>
+        <div class="lab-sent-row">
+          <div class="lab-sent-left">
+            <span class="lab-sent-tag tag-lilac">一般疑问</span>
+            <span class="lab-sent-en">${res.qHtml}</span>
+          </div>
+          <button type="button" class="speak-btn" data-speak="${esc(res.qText)}" onclick="speakEn(this.dataset.speak, this)">🔊 慢速朗读</button>
+        </div>
+        <div class="lab-rule-note"><strong>💡 变形规则拆解：</strong>${esc(res.rule)}</div>
+      </div>`;
+  } else {
+    const groups = labState.irrGroup === 'all'
+      ? IRREGULAR_GROUPS
+      : IRREGULAR_GROUPS.filter(g => g.key === labState.irrGroup);
+    const items = groups.flatMap(g => g.items.map(it => Object.assign({ groupLabel: g.label }, it)));
+    bodyHtml = `
+      <div class="irr-filter-row">
+        <button type="button" class="lab-chip ${labState.irrGroup === 'all' ? 'active' : ''}" onclick="setLabProp('irrGroup', 'all')">全部高频 (${IRREGULAR_GROUPS.reduce((a, g) => a + g.items.length, 0)})</button>
+        ${IRREGULAR_GROUPS.map(g => `<button type="button" class="lab-chip ${labState.irrGroup === g.key ? 'active' : ''}" onclick="setLabProp('irrGroup', '${g.key}')">${esc(g.label)} (${g.items.length})</button>`).join('')}
+      </div>
+      <div class="irr-grid" id="irrVerbGrid">
+        ${items.map(it => {
+          const speakStr = it.speak || `${it.base}, ${it.past}`;
+          return `
+            <div class="irr-card">
+              <div>
+                <div class="irr-forms">${esc(it.base)} → <span class="irr-past">${esc(it.past)}</span></div>
+                <div class="irr-zh">${esc(it.zh)} · <span style="color:var(--text-muted);">${esc(it.groupLabel)}</span></div>
+              </div>
+              <button type="button" class="speak-btn" data-speak="${esc(speakStr)}" onclick="speakEn(this.dataset.speak, this)" aria-label="朗读 ${esc(it.base)}">🔊</button>
+            </div>`;
+        }).join('')}
+      </div>`;
+  }
+
+  box.innerHTML = `
+    <div class="lab-mode-row">
+      <button type="button" class="lab-mode-btn ${isSignal ? 'active' : ''}" onclick="setLabProp('tab', 'signal')">🚦 三大时态信号灯互动训练</button>
+      <button type="button" class="lab-mode-btn ${!isSignal ? 'active' : ''}" onclick="setLabProp('tab', 'irregular')">📋 高频不规则动词分组速查</button>
+    </div>
+    ${bodyHtml}`;
+}
+
+function renderSidebar() {
+  const total = totalPractices();
+  const doneCnt = Object.keys(progress.done).filter(k => progress.done[k]).length;
+  const pct = total ? Math.round((doneCnt / total) * 100) : 0;
+  document.getElementById('sidebarProgText').textContent = `${doneCnt} / ${total}`;
+  document.getElementById('sidebarProgFill').style.width = pct + '%';
+  document.getElementById('mobileProg').textContent = `${pct}%`;
+
+  document.getElementById('sidebarNav').innerHTML = `
+    <button class="nav-btn ${activeView === 'overview' ? 'active' : ''}" onclick="goView('overview')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--rose);"></span><span class="nav-text">课程导学与时态信号台</span></span>
+      <span class="nav-badge">导学</span>
+    </button>
+    <div class="nav-sep"></div>
+    ${COURSE.lessons.map((l, idx) => {
+      const done = donePracticesInLesson(l.id);
+      const tot = l.practices.length;
+      const color = ACCENTS[idx % ACCENTS.length];
+      return `
+        <button class="nav-btn ${activeView === l.id ? 'active' : ''}" onclick="goView(${l.id})">
+          <span class="nav-left">
+            <span class="nav-dot" style="background:${color};"></span>
+            <span class="nav-text">第${l.id}讲 · ${esc(l.shortTitle)}</span>
+          </span>
+          <span class="nav-badge ${done === tot ? 'done' : ''}">${done}/${tot}</span>
+        </button>`;
+    }).join('')}
+    <div class="nav-sep"></div>
+    <button class="nav-btn ${activeView === 'quiz' ? 'active' : ''}" onclick="goView('quiz')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--rose);"></span><span class="nav-text">综合诊断测 · 基础（5题）</span></span>
+      <span class="nav-badge ${progress.quizBest === COURSE.quiz.length ? 'done' : ''}">${progress.quizBest !== null ? progress.quizBest + '/' + COURSE.quiz.length : '基础'}</span>
+    </button>
+    <button class="nav-btn ${activeView === 'quiz-adv' ? 'active' : ''}" onclick="goView('quiz-adv')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--amber);"></span><span class="nav-text">综合诊断测 · 进阶（5题）</span></span>
+      <span class="nav-badge ${progress.quizAdvBest === COURSE.quizAdv.length ? 'done' : ''}">${progress.quizAdvBest !== null ? progress.quizAdvBest + '/' + COURSE.quizAdv.length : '进阶'}</span>
+    </button>
+    <a class="back-eng-link" href="grade7-english.html#grammar/all">← 返回人教版英语同步语法</a>
+  `;
+}
+
+function renderOverview() {
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card">
+        <div class="tag-row">
+          <span class="tag tag-rose">人教版（2024/2025 新课标）七年级上/下册</span>
+          <span class="tag tag-lilac">专治“三单漏s、进行时漏be、did忘还原”</span>
+          <span class="tag tag-mint">5 讲精讲 + 10 母题 + 15 巩固题 + 双诊断测</span>
+        </div>
+        <h1>${esc(COURSE.meta.title)}</h1>
+        <p class="hero-sub">${esc(COURSE.meta.subtitle)}</p>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin-top:6px;">学习建议：先玩转下方「三大时态信号灯训练台」和 6 张「黄金口诀翻翻卡」，点击 🔊 跟读练语感，再按第 1→5 讲阶梯过关，做巩固题卡壳时逐级点击提示！</p>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🚦 互动实验室：动词变形与三大时态信号灯训练台</h2>
+          <span class="sec-badge">90 种组合实时生成 + 慢速跟读</span>
+        </div>
+        <div class="tense-lab" id="tenseLabBox"></div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🎯 课前热身：三大时态必背「黄金口诀翻翻卡」</h2>
+          <span class="sec-badge">点击卡片自测</span>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-sub);margin-bottom:12px;">把这 6 条核心口诀和考场红线练成“条件反射”，动词填空和句型转换正确率立刻飙升！</p>
+        <div class="trans-grid">
+          ${COURSE.translatorCards.map(c => `
+            <div class="trans-card" onclick="toggleTransCard(this)">
+              <div class="trans-cn">${esc(c.cn)}</div>
+              <div class="trans-cta">先自己默背，点击核对 →</div>
+              <div class="trans-ans">
+                <div class="trans-math">${esc(c.math)}</div>
+                <div class="trans-tip">${esc(c.tip)}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">📚 5 讲从易到难阶梯突破课程表</h2>
+          <button class="primary-btn" style="padding:7px 15px;font-size:0.82rem;" onclick="goView(1)">从第 1 讲开始学 →</button>
+        </div>
+        <div class="lesson-grid">
+          ${COURSE.lessons.map((l, idx) => {
+            const done = donePracticesInLesson(l.id);
+            const tot = l.practices.length;
+            return `
+              <article class="lesson-tile" style="--accent:${ACCENTS[idx % ACCENTS.length]};" onclick="goView(${l.id})">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <span class="tag tag-rose">${esc(l.badge)}</span>
+                  <span class="nav-badge ${done === tot ? 'done' : ''}">巩固 ${done}/${tot}</span>
+                </div>
+                <div class="lesson-tile-title">${esc(l.title)}</div>
+                <div class="lesson-tile-goal">${esc(l.goal)}</div>
+                <div class="lesson-tile-foot">
+                  <span style="color:var(--text-muted);">2 道精讲母题 · 3 道梯度巩固</span>
+                  <span style="color:var(--rose-deep);font-weight:700;">进入学习 →</span>
+                </div>
+              </article>`;
+          }).join('')}
+        </div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🧪 综合诊断过关测（基础 + 进阶双卷）</h2>
+          <span class="sec-badge">每卷 5 题 · 精准定位薄弱讲</span>
+        </div>
+        <div class="quiz-entry-grid">
+          <article class="quiz-entry-card" style="--entry-accent:var(--rose);" onclick="goView('quiz')">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span class="tag tag-rose">基础过关测 · 5 题</span>
+              <span class="nav-badge ${progress.quizBest === COURSE.quiz.length ? 'done' : ''}">${progress.quizBest !== null ? '最高 ' + progress.quizBest + '/' + COURSE.quiz.length : '未测'}</span>
+            </div>
+            <div class="lesson-tile-title">动词变形与三大时态基础自检</div>
+            <div class="lesson-tile-goal">检验 5 讲基本功是否扎实，每题对应 1 讲，交卷后自动定位薄弱讲次。</div>
+            <div class="lesson-tile-foot">
+              <span style="color:var(--text-muted);">推荐：学完 5 讲后先测基础版</span>
+              <span style="color:var(--rose-deep);font-weight:700;">开始自测 →</span>
+            </div>
+          </article>
+          <article class="quiz-entry-card" style="--entry-accent:var(--amber);" onclick="goView('quiz-adv')">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span class="tag tag-amber">进阶过关测 · 5 题</span>
+              <span class="nav-badge ${progress.quizAdvBest === COURSE.quizAdv.length ? 'done' : ''}">${progress.quizAdvBest !== null ? '最高 ' + progress.quizAdvBest + '/' + COURSE.quizAdv.length : '未测'}</span>
+            </div>
+            <div class="lesson-tile-title">期中/期末易错陷阱与压轴挑战</div>
+            <div class="lesson-tile-goal">专攻 There be 过去式、hardly ever 否定陷阱、隐形进行时、fall/feel 辨析与客观真理陷阱。</div>
+            <div class="lesson-tile-foot">
+              <span style="color:var(--text-muted);">推荐：基础满贯后冲刺高分</span>
+              <span style="color:#9c6222;font-weight:700;">挑战进阶 →</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>`;
+  renderLab();
+}
+
+function renderLesson(lessonId) {
+  const l = COURSE.lessons.find(x => x.id === lessonId);
+  if (!l) { goView('overview'); return; }
+  const idx = COURSE.lessons.findIndex(x => x.id === lessonId);
+  const prev = idx > 0 ? COURSE.lessons[idx - 1] : null;
+  const next = idx < COURSE.lessons.length - 1 ? COURSE.lessons[idx + 1] : null;
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card">
+        <div class="tag-row">
+          <span class="tag tag-rose">${esc(l.badge)}</span>
+          <span class="tag tag-mint">目标：${esc(l.goal)}</span>
+        </div>
+        <h1>${esc(l.title)}</h1>
+      </section>
+
+      <div class="pain-box"><strong>🧭 老师点拨（为什么以前总容易丢分）：</strong>${fmt(l.painPoint)}</div>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">🗺️ 思维工具图与核心要点</h2><span class="sec-badge">先看图记法则</span></div>
+        ${l.svg && SVGS[l.svg] ? `<div class="svg-frame" style="margin-bottom:14px;">${SVGS[l.svg]}</div>` : ''}
+        <ul class="kp-list">
+          ${l.keyPoints.map(k => `<li>${fmt(k)}</li>`).join('')}
+        </ul>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">🔍 详细母题精讲（跟着“思路侦探”一步步避坑）</h2><span class="sec-badge">共 ${l.examples.length} 道母题</span></div>
+        ${l.examples.map(ex => `
+          <div class="ex-card">
+            <div class="ex-head">
+              <div class="ex-title">${esc(ex.title)}</div>
+              ${ex.audio ? `<button type="button" class="speak-btn" data-speak="${esc(ex.audio)}" onclick="speakEn(this.dataset.speak, this)">🔊 朗读正解例句</button>` : ''}
+            </div>
+            <div class="ex-q">【题目】\n${esc(ex.q)}</div>
+            <div class="detective-box">
+              <div class="detective-head">🕵️ 思路侦探三步拆解（怎么想到这样填/改的？）</div>
+              <ul class="detective-list">
+                ${ex.detective.map(d => `<li>${fmt(d)}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="sol-box"><strong>【规范解答】</strong>\n${esc(ex.solution)}<div class="sol-ans">✅ 最终答案：${esc(ex.ans)}</div></div>
+          </div>
+        `).join('')}
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">✏️ 从易到难巩固训练（先自己想，卡壳再逐级点提示！）</h2><span class="sec-badge">共 ${l.practices.length} 题</span></div>
+        ${l.practices.map((p, pi) => {
+          const k = `L${l.id}P${pi}`;
+          const isDone = !!progress.done[k];
+          return `
+            <div class="prac-card ${isDone ? 'done' : ''}" id="pcard-${k}">
+              <div class="prac-top">
+                <span class="tag tag-amber">巩固 ${pi + 1} · ${esc(p.level)}</span>
+                <button type="button" class="done-chk ${isDone ? 'checked' : ''}" id="chk-${k}" onclick="togglePracticeDone(${l.id}, ${pi})">${isDone ? '✓ 已掌握此题' : '○ 标记已掌握'}</button>
+              </div>
+              <div class="prac-q">${esc(p.q)}</div>
+              <div class="hint-bar">
+                <button type="button" class="hint-btn" onclick="toggleHint('h1-${k}', this)">💡 提示 1：帮我判信号</button>
+                <button type="button" class="hint-btn" onclick="toggleHint('h2-${k}', this)">🧩 提示 2：帮我定变形</button>
+                <button type="button" class="hint-btn btn-sol" onclick="toggleHint('h3-${k}', this)">✅ 查看完整解答</button>
+              </div>
+              <div class="hint-panel hp-1" id="h1-${k}"><strong>思路提示：</strong>${esc(p.hint1)}</div>
+              <div class="hint-panel hp-2" id="h2-${k}"><strong>变形提示：</strong>${esc(p.hint2)}</div>
+              <div class="hint-panel hp-3" id="h3-${k}"><strong>完整解答：</strong>\n${esc(p.solution)}</div>
+            </div>`;
+        }).join('')}
+      </section>
+
+      <div class="pager">
+        <button class="pager-btn prev" onclick="goView(${prev ? prev.id : "'overview'"})">
+          <div class="pager-dir">← ${prev ? '上一讲' : '返回导学'}</div>
+          <div class="pager-name">${prev ? `第${prev.id}讲 · ${esc(prev.shortTitle)}` : '课程导学与时态信号台'}</div>
+        </button>
+        <button class="pager-btn next" onclick="goView(${next ? next.id : "'quiz'"})">
+          <div class="pager-dir">${next ? '下一讲' : '去测一测'} →</div>
+          <div class="pager-name">${next ? `第${next.id}讲 · ${esc(next.shortTitle)}` : '综合诊断过关测（基础 5 题）'}</div>
+        </button>
+      </div>
+    </div>`;
+}
+
+function getQuizConfig(mode) {
+  if (mode === 'adv') {
+    return {
+      mode: 'adv',
+      items: COURSE.quizAdv,
+      bestKey: 'quizAdvBest',
+      title: '动词与三大时态 · 进阶综合诊断过关测',
+      sub: '聚焦人教版七年级期中/期末高频易错陷阱与综合压轴题，每题对应 1 讲核心思维，交卷后自动判分并精准定位薄弱讲次！',
+      tags: [
+        { cls: 'tag-amber', text: '5 题进阶易错诊断' },
+        { cls: 'tag-rose', text: 'There be 过去式 / 频度否定 / 隐形进行时 / fall vs feel / 客观真理' }
+      ],
+      passMsg: '太强了！全部 5 道动词与时态进阶压轴关口一次通关，七年级核心时态已经稳稳拿捏高分段！'
+    };
+  }
+  return {
+    mode: 'basic',
+    items: COURSE.quiz,
+    bestKey: 'quizBest',
+    title: '动词与三大时态 · 基础综合诊断过关测',
+    sub: '检验 5 讲核心配对、变形与句型转换基本功，交卷后自动定位薄弱讲次；通关后可继续挑战进阶过关测！',
+    tags: [
+      { cls: 'tag-rose', text: '5 题精准诊断' },
+      { cls: 'tag-lilac', text: '每题对应 1 讲核心法则' }
+    ],
+    passMsg: '太棒了！全部 5 个动词与三大时态基础核心关口一次通关，基本功非常扎实！'
+  };
+}
+
+function pickQuizOpt(mode, num, oi) {
+  const st = quizStates[mode];
+  if (!st || st.submitted) return;
+  st.answers[num] = oi;
+  renderQuiz(mode);
+}
+function submitQuiz(mode) {
+  const cfg = getQuizConfig(mode);
+  const st = quizStates[mode];
+  st.submitted = true;
+  let score = 0;
+  cfg.items.forEach(q => { if (st.answers[q.num] === q.answer) score++; });
+  if (progress[cfg.bestKey] === null || score > progress[cfg.bestKey]) {
+    progress[cfg.bestKey] = score;
+    saveProg();
+    renderSidebar();
+  }
+  renderQuiz(mode);
+}
+function resetQuiz(mode) {
+  quizStates[mode] = { answers: {}, submitted: false };
+  renderQuiz(mode);
+}
+
+function renderQuiz(mode = 'basic') {
+  const cfg = getQuizConfig(mode);
+  const st = quizStates[mode];
+  const isAdv = mode === 'adv';
+  const letters = ['A', 'B', 'C', 'D'];
+  let score = 0;
+  const weakLessons = [];
+  if (st.submitted) {
+    cfg.items.forEach(q => {
+      if (st.answers[q.num] === q.answer) score++;
+      else weakLessons.push(q.lesson);
+    });
+  }
+  const bestVal = progress[cfg.bestKey];
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card ${isAdv ? 'adv-hero' : ''}">
+        <div class="tag-row">
+          ${cfg.tags.map(t => `<span class="tag ${t.cls}">${esc(t.text)}</span>`).join('')}
+          ${bestVal !== null ? `<span class="tag tag-mint">历史最高：${bestVal} / ${cfg.items.length}</span>` : ''}
+        </div>
+        <h1>${esc(cfg.title)}</h1>
+        <p class="hero-sub">${esc(cfg.sub)}</p>
+        <div class="quiz-tabs">
+          <button type="button" class="quiz-tab ${!isAdv ? 'active' : ''}" onclick="goView('quiz')">
+            <span>基础过关测（5题）</span>
+            <span class="quiz-tab-badge">${progress.quizBest !== null ? progress.quizBest + '/' + COURSE.quiz.length : '未测'}</span>
+          </button>
+          <button type="button" class="quiz-tab adv ${isAdv ? 'active' : ''}" onclick="goView('quiz-adv')">
+            <span>进阶过关测（5题）</span>
+            <span class="quiz-tab-badge">${progress.quizAdvBest !== null ? progress.quizAdvBest + '/' + COURSE.quizAdv.length : '未测'}</span>
+          </button>
+        </div>
+      </section>
+
+      ${st.submitted ? `
+      <section class="section-box" style="background:linear-gradient(120deg,#f0f9f5,#fcf1f4);border-color:var(--mint-border);">
+        <h2 style="font-size:1.35rem;color:var(--mint-deep);margin-bottom:6px;">本次${isAdv ? '进阶' : '基础'}诊断得分：${score} / ${cfg.items.length}</h2>
+        ${weakLessons.length === 0
+          ? `<p style="font-size:0.92rem;color:var(--text);">${esc(cfg.passMsg)}</p>`
+          : `<p style="font-size:0.9rem;color:var(--text-sub);margin-bottom:10px;">系统定位出需要重点回看的薄弱讲次（点击按钮直接跳回对应讲解）：</p>
+             <div style="display:flex;flex-wrap:wrap;gap:8px;">
+               ${weakLessons.map(lid => {
+                 const l = COURSE.lessons.find(x => x.id === lid);
+                 return `<button type="button" class="hint-btn active" onclick="goView(${lid})">回看第 ${lid} 讲：${esc(l.badge)} →</button>`;
+               }).join('')}
+             </div>`}
+        ${!isAdv ? `<div style="margin-top:12px;"><button type="button" class="primary-btn" style="background:var(--amber);" onclick="goView('quiz-adv')">继续挑战进阶过关测（5题） →</button></div>` : ''}
+      </section>` : ''}
+
+      ${cfg.items.map(q => {
+        const chosen = st.answers[q.num];
+        return `
+          <div class="quiz-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="tag ${isAdv ? 'tag-amber' : 'tag-rose'}">第 ${q.num} 题 · 对应第 ${q.lesson} 讲</span>
+                ${q.tag ? `<span class="tag tag-lilac">${esc(q.tag)}</span>` : ''}
+              </div>
+              ${st.submitted ? `<span class="tag ${chosen === q.answer ? 'tag-mint' : 'tag-rose'}">${chosen === q.answer ? '✓ 正确' : '✗ 需巩固'}</span>` : ''}
+            </div>
+            <div style="font-size:0.96rem;font-weight:700;color:var(--text);">${esc(q.q)}</div>
+            <div class="quiz-opts">
+              ${q.options.map((opt, oi) => {
+                let cls = '';
+                if (st.submitted) {
+                  if (oi === q.answer) cls = 'right';
+                  else if (oi === chosen) cls = 'wrong';
+                } else if (oi === chosen) {
+                  cls = 'sel';
+                }
+                return `
+                  <button type="button" class="q-opt ${cls}" ${st.submitted ? 'disabled' : ''} onclick="pickQuizOpt('${mode}', ${q.num}, ${oi})">
+                    <span class="q-key">${letters[oi]}</span>
+                    <span>${esc(opt)}</span>
+                  </button>`;
+              }).join('')}
+            </div>
+            ${st.submitted ? `<div class="hint-panel hp-3 open" style="margin-top:10px;"><strong>解析（正确答案 ${letters[q.answer]}）：</strong>${esc(q.explain)}</div>` : ''}
+          </div>`;
+      }).join('')}
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+        ${!st.submitted ? `<button type="button" class="primary-btn" onclick="submitQuiz('${mode}')">提交${isAdv ? '进阶' : '基础'}诊断判分</button>` : ''}
+        <button type="button" class="ghost-btn" onclick="resetQuiz('${mode}')">重新测一次</button>
+        <button type="button" class="ghost-btn" onclick="goView('${isAdv ? 'quiz' : 'quiz-adv'}')">${isAdv ? '切换基础过关测（5题）' : '切换进阶过关测（5题）'}</button>
+        <button type="button" class="ghost-btn" onclick="goView('overview')">返回课程导学</button>
+      </div>
+    </div>`;
+}
+
+function renderAll() {
+  renderSidebar();
+  if (activeView === 'overview') renderOverview();
+  else if (activeView === 'quiz') renderQuiz('basic');
+  else if (activeView === 'quiz-adv') renderQuiz('adv');
+  else renderLesson(activeView);
+}
+
+document.addEventListener('keydown', (e) => {
+  if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+  if (typeof activeView === 'number') {
+    if (e.key === 'ArrowLeft' && activeView > 1) goView(activeView - 1);
+    else if (e.key === 'ArrowRight' && activeView < COURSE.lessons.length) goView(activeView + 1);
+    else if (e.key === 'Escape') goView('overview');
+  } else if ((activeView === 'quiz' || activeView === 'quiz-adv') && e.key === 'Escape') {
+    goView('overview');
+  }
+});
+
+syncHash();
+</script>
+</body>
+</html>

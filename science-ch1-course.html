@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>第1章 探索自然的科学 · 专项教辅课（浙教版七上）· Grade 7 Science</title>
+<style>
+  :root {
+    --bg: #faf8f7;
+    --surface: #ffffff;
+    --sidebar-bg: #ffffff;
+    --subtle-bg: #f6f2f3;
+    --text: #2c262d;
+    --text-sub: #5f5563;
+    --text-muted: #938896;
+
+    --rose: #d97288;
+    --rose-deep: #be566d;
+    --rose-soft: #fcf1f4;
+    --rose-border: #f3d6de;
+
+    --lilac: #8879c4;
+    --lilac-deep: #6b5cae;
+    --lilac-soft: #f5f3fb;
+    --lilac-border: #e3ddf4;
+
+    --mint: #4a9d7c;
+    --mint-deep: #377f63;
+    --mint-soft: #f0f9f5;
+    --mint-border: #cdeae0;
+
+    --amber: #c9863c;
+    --amber-soft: #fdf9f0;
+    --amber-border: #f3e4c6;
+
+    --sky: #5593b8;
+    --sky-soft: #f2f8fc;
+    --sky-border: #d5e7f2;
+
+    --border: #ede7e9;
+    --border-hover: #c5ded4;
+    --shadow-sm: 0 1px 3px rgba(60, 40, 50, 0.04);
+    --shadow-md: 0 6px 20px rgba(60, 40, 50, 0.06);
+    --sidebar-w: 276px;
+    --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.72; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+  button, input { font-family: inherit; color: inherit; }
+  a { text-decoration: none; color: inherit; }
+
+  .app-layout { display: flex; min-height: 100vh; }
+
+  /* Sidebar */
+  .sidebar {
+    width: var(--sidebar-w); flex-shrink: 0; background: var(--sidebar-bg);
+    border-right: 1px solid var(--border); height: 100vh; position: sticky; top: 0;
+    display: flex; flex-direction: column; z-index: 50; transition: transform 0.24s ease;
+  }
+  .sidebar-brand {
+    padding: 18px 16px 16px;
+    background: linear-gradient(150deg, #f0f9f5 0%, #f2f8fc 56%, #f6f3fc 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .subject-tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-bottom: 14px;
+    background: rgba(255, 255, 255, 0.85); border: 1px solid var(--border); padding: 3px; border-radius: 10px;
+  }
+  .subject-tab { text-align: center; font-size: 0.75rem; font-weight: 600; padding: 5px 2px; border-radius: 7px; color: var(--text-sub); transition: all 0.16s; }
+  .subject-tab:hover { color: var(--mint-deep); background: rgba(74, 157, 124, 0.12); }
+  .subject-tab.current { background: var(--mint); color: #ffffff; font-weight: 700; }
+
+  .brand-title { font-size: 1.04rem; font-weight: 700; color: var(--text); }
+  .brand-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+  .sidebar-progress { margin-top: 12px; background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+  .sp-top { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 600; color: var(--text-sub); }
+  .sp-top span:last-child { color: var(--mint-deep); font-weight: 700; }
+  .sp-bar { height: 5px; background: #e8f3ee; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .sp-fill { height: 100%; background: linear-gradient(90deg, var(--mint), var(--sky), var(--lilac)); border-radius: 999px; transition: width 0.3s ease; }
+
+  .sidebar-scroll { flex: 1; overflow-y: auto; padding: 14px 12px 24px; display: flex; flex-direction: column; gap: 5px; }
+  .nav-btn {
+    width: 100%; border: 1px solid transparent; background: transparent; border-radius: 10px;
+    padding: 9px 11px; text-align: left; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    transition: all 0.14s ease;
+  }
+  .nav-btn:hover { background: var(--subtle-bg); }
+  .nav-btn.active { background: var(--mint-soft); border-color: var(--mint-border); }
+  .nav-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .nav-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .nav-text { font-size: 0.83rem; font-weight: 600; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nav-btn.active .nav-text { color: var(--mint-deep); font-weight: 700; }
+  .nav-badge { font-size: 0.7rem; font-weight: 700; background: var(--subtle-bg); color: var(--text-muted); padding: 1px 7px; border-radius: 999px; flex-shrink: 0; }
+  .nav-badge.done { background: var(--mint-soft); color: var(--mint-deep); }
+  .nav-sep { height: 1px; background: var(--border); margin: 8px 4px; }
+  .back-sci-link {
+    display: block; text-align: center; margin-top: 8px; padding: 8px 10px;
+    border-radius: 10px; border: 1px dashed var(--border-hover); background: var(--bg);
+    font-size: 0.8rem; font-weight: 600; color: var(--text-sub); transition: all 0.14s;
+  }
+  .back-sci-link:hover { border-color: var(--mint); color: var(--mint-deep); background: var(--mint-soft); }
+
+  /* Mobile bar */
+  .mobile-bar {
+    display: none; position: sticky; top: 0; z-index: 40;
+    background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border); padding: 11px 16px;
+    align-items: center; justify-content: space-between;
+  }
+  .menu-toggle { border: 1px solid var(--border); background: var(--bg); font-weight: 600; font-size: 0.82rem; padding: 5px 12px; border-radius: 8px; cursor: pointer; }
+  .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(44, 38, 45, 0.28); z-index: 45; }
+  .sidebar-backdrop.show { display: block; }
+
+  /* Main */
+  .main-area { flex: 1; min-width: 0; padding: 26px 32px 72px; max-width: 1040px; margin: 0 auto; width: 100%; }
+  .fade-in { animation: fadeSlide 0.2s ease; }
+  @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero-card {
+    background: linear-gradient(135deg, #f0f9f5 0%, #f2f8fc 52%, #f6f3fc 100%);
+    border: 1px solid var(--border); border-radius: 20px; padding: 24px 26px;
+    box-shadow: var(--shadow-sm); margin-bottom: 20px; position: relative; overflow: hidden;
+  }
+  .hero-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--mint), var(--sky), var(--lilac)); }
+  .hero-card h1 { font-size: clamp(1.3rem, 2.5vw, 1.72rem); font-weight: 800; color: var(--text); line-height: 1.3; }
+  .hero-sub { font-size: 0.9rem; color: var(--text-sub); margin-top: 6px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+  .tag { font-size: 0.74rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .tag-lilac { background: var(--lilac-soft); color: var(--lilac-deep); border: 1px solid var(--lilac-border); }
+  .tag-rose { background: var(--rose-soft); color: var(--rose-deep); border: 1px solid var(--rose-border); }
+  .tag-mint { background: var(--mint-soft); color: var(--mint-deep); border: 1px solid var(--mint-border); }
+  .tag-amber { background: var(--amber-soft); color: #9c6222; border: 1px solid var(--amber-border); }
+  .tag-sky { background: var(--sky-soft); color: #3a6e8f; border: 1px solid var(--sky-border); }
+
+  /* Panels */
+  .section-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 20px 22px; box-shadow: var(--shadow-sm); margin-bottom: 16px;
+  }
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .sec-h2 { font-size: 1.04rem; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 8px; }
+  .sec-badge { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--mint-soft); color: var(--mint-deep); }
+
+  .pain-box {
+    background: var(--amber-soft); border: 1px solid var(--amber-border); border-left: 4px solid var(--amber);
+    border-radius: 12px; padding: 13px 16px; font-size: 0.92rem; color: #7a4f1f; margin-bottom: 16px;
+  }
+  .svg-frame { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 8px; overflow: hidden; }
+  .svg-frame svg { display: block; width: 100%; height: auto; max-height: 230px; }
+
+  .kp-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .kp-list li {
+    background: var(--mint-soft); border: 1px solid var(--mint-border); border-radius: 11px;
+    padding: 10px 14px; font-size: 0.93rem; color: var(--text);
+  }
+
+  /* Interactive Science Measurement Lab */
+  .sci-lab { background: var(--bg); border: 1px solid var(--mint-border); border-radius: 14px; padding: 15px 16px; }
+  .lab-mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .lab-mode-btn {
+    border: 1px solid var(--border); background: #ffffff; color: var(--text-sub);
+    font-size: 0.82rem; font-weight: 700; padding: 6px 14px; border-radius: 999px; cursor: pointer; transition: all 0.14s;
+  }
+  .lab-mode-btn.active { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+  .lab-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+  .lab-ctrl-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 6px 11px; }
+  .lab-ctrl-label { font-size: 0.82rem; font-weight: 700; color: var(--text-sub); }
+  .lab-range { accent-color: var(--mint); cursor: pointer; width: 148px; }
+  .lab-val-pill { font-family: var(--mono); font-size: 0.86rem; font-weight: 800; color: var(--mint-deep); min-width: 56px; text-align: right; }
+  .angle-btn {
+    border: 1px solid var(--border); background: var(--bg); color: var(--text-sub);
+    font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 8px; cursor: pointer; transition: all 0.14s;
+  }
+  .angle-btn:hover { border-color: var(--mint); color: var(--mint-deep); }
+  .angle-btn.active-down { background: var(--rose); border-color: var(--rose); color: #ffffff; }
+  .angle-btn.active-level { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+  .angle-btn.active-up { background: var(--lilac); border-color: var(--lilac); color: #ffffff; }
+  .angle-btn.active-sky { background: var(--sky); border-color: var(--sky); color: #ffffff; }
+  .lab-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 11px; align-items: center; }
+  .preset-chip {
+    border: 1px solid var(--mint-border); background: #ffffff; color: var(--mint-deep);
+    font-family: var(--mono); font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; cursor: pointer; transition: all 0.14s;
+  }
+  .preset-chip:hover { background: var(--mint); color: #ffffff; border-color: var(--mint); }
+  .lab-viz-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 12px; align-items: stretch; }
+  .lab-svg-box { background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: flex; align-items: center; justify-content: center; }
+  .lab-svg-box svg { display: block; width: 100%; height: auto; }
+  .lab-steps {
+    background: #ffffff; border: 1px solid var(--mint-border); border-left: 3.5px solid var(--mint);
+    border-radius: 12px; padding: 12px 14px; font-size: 0.87rem; color: var(--text);
+    display: flex; flex-direction: column; gap: 6px; justify-content: center;
+  }
+  .lab-metrics { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2px; }
+  .lab-metric {
+    flex: 1; min-width: 90px; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 9px; padding: 6px 9px; text-align: center;
+  }
+  .lab-metric-k { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; }
+  .lab-metric-v { font-family: var(--mono); font-size: 1rem; font-weight: 800; color: var(--text); margin-top: 1px; }
+  .lab-res { font-family: var(--mono); font-size: 0.96rem; font-weight: 800; color: var(--mint-deep); margin-top: 2px; }
+  .lab-warn { background: var(--amber-soft); border: 1px solid var(--amber-border); color: #8c551a; border-radius: 8px; padding: 6px 9px; font-size: 0.82rem; font-weight: 700; }
+
+  /* Translator flashcards */
+  .trans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 11px; }
+  .trans-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 13px;
+    padding: 13px 15px; cursor: pointer; transition: all 0.16s ease;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .trans-card:hover { border-color: var(--mint); background: #ffffff; box-shadow: var(--shadow-sm); }
+  .trans-cn { font-size: 0.91rem; font-weight: 700; color: var(--text); }
+  .trans-ans {
+    display: none; background: var(--mint-soft); border: 1px solid var(--mint-border);
+    border-radius: 9px; padding: 8px 11px;
+  }
+  .trans-card.open .trans-ans { display: block; }
+  .trans-math { font-family: var(--mono); font-size: 0.92rem; font-weight: 800; color: var(--mint-deep); }
+  .trans-tip { font-size: 0.8rem; color: var(--text-sub); margin-top: 3px; }
+  .trans-cta { font-size: 0.76rem; font-weight: 700; color: var(--mint-deep); }
+
+  /* Worked Examples */
+  .ex-card {
+    background: var(--bg); border: 1px solid var(--mint-border); border-radius: 15px;
+    padding: 17px 19px; margin-bottom: 14px;
+  }
+  .ex-card:last-child { margin-bottom: 0; }
+  .ex-title { font-size: 0.94rem; font-weight: 800; color: var(--mint-deep); margin-bottom: 6px; }
+  .ex-q { font-size: 0.95rem; font-weight: 700; color: var(--text); background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; margin-bottom: 11px; white-space: pre-line; }
+  .detective-box {
+    background: var(--sky-soft); border: 1px solid var(--sky-border); border-radius: 11px;
+    padding: 11px 14px; margin-bottom: 10px;
+  }
+  .detective-head { font-size: 0.82rem; font-weight: 800; color: #3a6e8f; margin-bottom: 6px; }
+  .detective-list { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 0.89rem; color: var(--text); }
+  .sol-box {
+    background: #ffffff; border: 1px solid var(--mint-border); border-left: 3.5px solid var(--mint);
+    border-radius: 10px; padding: 11px 14px; font-size: 0.9rem; white-space: pre-line; color: var(--text);
+  }
+  .sol-ans { margin-top: 8px; font-weight: 800; color: var(--mint-deep); font-size: 0.93rem; }
+
+  /* Practice Problems with Progressive Hints */
+  .prac-card {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 15px;
+    padding: 16px 18px; margin-bottom: 12px; transition: border-color 0.15s;
+  }
+  .prac-card.done { border-color: var(--mint-border); background: #fbfefd; }
+  .prac-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .prac-q { font-size: 0.94rem; font-weight: 700; color: var(--text); margin-bottom: 11px; white-space: pre-line; }
+  .hint-bar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .hint-btn {
+    border: 1px solid var(--border); background: var(--bg); color: var(--text-sub);
+    font-size: 0.8rem; font-weight: 600; padding: 5px 12px; border-radius: 8px;
+    cursor: pointer; transition: all 0.14s;
+  }
+  .hint-btn:hover { border-color: var(--mint); color: var(--mint-deep); background: var(--mint-soft); }
+  .hint-btn.active { background: var(--sky); color: #ffffff; border-color: var(--sky); }
+  .hint-btn.btn-sol.active { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+  .done-chk {
+    border: 1px solid var(--border); background: #ffffff; color: var(--text-sub);
+    font-size: 0.78rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; cursor: pointer;
+    transition: all 0.14s;
+  }
+  .done-chk.checked { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+
+  .hint-panel { display: none; margin-top: 9px; padding: 10px 13px; border-radius: 10px; font-size: 0.88rem; }
+  .hint-panel.open { display: block; }
+  .hp-1 { background: var(--amber-soft); border: 1px solid var(--amber-border); color: #7a4f1f; }
+  .hp-2 { background: var(--sky-soft); border: 1px solid var(--sky-border); color: #2b5470; }
+  .hp-3 { background: var(--mint-soft); border: 1px solid var(--mint-border); color: var(--text); white-space: pre-line; }
+
+  /* Overview Grid */
+  .lesson-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .lesson-tile {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px; box-shadow: var(--shadow-sm); cursor: pointer;
+    display: flex; flex-direction: column; gap: 8px; position: relative; overflow: hidden;
+    transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+  }
+  .lesson-tile::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: var(--accent, var(--mint)); }
+  .lesson-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--border-hover); }
+  .lesson-tile-title { font-size: 1rem; font-weight: 800; color: var(--text); line-height: 1.4; }
+  .lesson-tile-goal { font-size: 0.84rem; color: var(--text-sub); }
+  .lesson-tile-foot { margin-top: auto; padding-top: 8px; border-top: 1px solid #f4eff1; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; }
+
+  /* Quiz */
+  .hero-card.adv-hero { background: linear-gradient(135deg, #fdf8f0 0%, #fdf2f5 55%, #f0f9f5 100%); }
+  .hero-card.adv-hero::before { background: linear-gradient(90deg, var(--amber), var(--rose), var(--mint)); }
+  .quiz-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .quiz-tab {
+    border: 1px solid var(--border); background: rgba(255, 255, 255, 0.9); color: var(--text-sub);
+    font-size: 0.84rem; font-weight: 700; padding: 7px 14px; border-radius: 999px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: all 0.15s ease;
+  }
+  .quiz-tab:hover { border-color: var(--mint); color: var(--mint-deep); background: #ffffff; }
+  .quiz-tab.active { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+  .quiz-tab.adv.active { background: var(--amber); border-color: var(--amber); color: #ffffff; }
+  .quiz-tab-badge { font-size: 0.72rem; padding: 1px 7px; border-radius: 999px; background: rgba(44, 38, 45, 0.08); }
+  .quiz-tab.active .quiz-tab-badge { background: rgba(255, 255, 255, 0.24); color: #ffffff; }
+
+  .quiz-entry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+  .quiz-entry-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 15px;
+    padding: 16px 18px; cursor: pointer; display: flex; flex-direction: column; gap: 7px;
+    position: relative; overflow: hidden; transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+  }
+  .quiz-entry-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: var(--entry-accent, var(--mint)); }
+  .quiz-entry-card:hover { transform: translateY(-2px); background: #ffffff; box-shadow: var(--shadow-md); border-color: var(--border-hover); }
+
+  .quiz-card { background: #ffffff; border: 1px solid var(--border); border-radius: 15px; padding: 16px 18px; margin-bottom: 12px; }
+  .quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-top: 10px; }
+  .q-opt {
+    border: 1px solid var(--border); background: var(--bg); border-radius: 10px;
+    padding: 9px 12px; font-size: 0.9rem; font-weight: 600; text-align: left; cursor: pointer;
+    display: flex; align-items: center; gap: 8px; transition: all 0.14s;
+  }
+  .q-opt:hover:not(:disabled) { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-deep); }
+  .q-opt.sel { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-deep); }
+  .q-opt.right { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-deep); }
+  .q-opt.wrong { border-color: #d65a6e; background: #fdf0f2; color: #b83b50; }
+  .q-key { width: 22px; height: 22px; border-radius: 6px; background: #ffffff; border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; flex-shrink: 0; }
+  .primary-btn { border: none; background: var(--mint); color: #ffffff; font-size: 0.92rem; font-weight: 700; padding: 10px 22px; border-radius: 10px; cursor: pointer; transition: background 0.15s; }
+  .primary-btn:hover { background: var(--mint-deep); }
+  .ghost-btn { border: 1px solid var(--border); background: #ffffff; color: var(--text-sub); font-size: 0.86rem; font-weight: 600; padding: 9px 16px; border-radius: 10px; cursor: pointer; }
+  .ghost-btn:hover { border-color: var(--mint); color: var(--mint-deep); background: var(--mint-soft); }
+
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .pager-btn { border: 1px solid var(--border); background: #ffffff; border-radius: 13px; padding: 13px 16px; cursor: pointer; text-align: left; box-shadow: var(--shadow-sm); transition: all 0.14s; }
+  .pager-btn.next { text-align: right; }
+  .pager-btn:hover:not(:disabled) { border-color: var(--mint); background: var(--mint-soft); }
+  .pager-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .pager-dir { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+  .pager-name { font-size: 0.94rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+
+  @media (max-width: 900px) {
+    .mobile-bar { display: flex; }
+    .sidebar { position: fixed; left: 0; top: 0; bottom: 0; transform: translateX(-100%); box-shadow: 8px 0 28px rgba(44, 38, 45, 0.14); }
+    .sidebar.open { transform: translateX(0); }
+    .main-area { padding: 18px 14px 56px; }
+    .lab-viz-grid { grid-template-columns: 1fr; }
+    .pager { grid-template-columns: 1fr; }
+    .pager-btn.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-toggle" onclick="toggleSidebar(true)">课程目录</button>
+  <strong style="font-size:0.94rem;">科学第1章 · 专项教辅课</strong>
+  <span id="mobileProg" style="font-size:0.8rem;color:var(--mint-deep);font-weight:700;">0%</span>
+</div>
+<div class="sidebar-backdrop" id="backdrop" onclick="toggleSidebar(false)"></div>
+
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="subject-tabs">
+        <a class="subject-tab" href="index.html">首页</a>
+        <a class="subject-tab" href="grade7-english.html">英语</a>
+        <a class="subject-tab" href="grade7-math.html">数学</a>
+        <a class="subject-tab current" href="grade7-science.html">科学</a>
+      </div>
+      <div class="brand-title">探索自然的科学 · 专项课</div>
+      <div class="brand-sub">浙教版七上第1章 · 4讲阶梯教辅</div>
+      <div class="sidebar-progress">
+        <div class="sp-top">
+          <span>巩固题通关进度</span>
+          <span id="sidebarProgText">0 / 12</span>
+        </div>
+        <div class="sp-bar"><div class="sp-fill" id="sidebarProgFill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="sidebar-scroll" id="sidebarNav"></div>
+  </aside>
+
+  <main class="main-area" id="mainArea"></main>
+</div>
+
+<script>
+const COURSE = {
+  meta: {
+    title: "探索自然的科学 · 从“测量踩坑”到“实验满分”专项教辅课",
+    subtitle: "浙教版七年级上册第1章（2024/2025新课标新版）· 4 讲精讲 + 8 道母题 + 12 道梯度巩固 + 基础/进阶双诊断测",
+    audience: "专为“刻度尺漏估读、量筒俯仰视绕晕、不准温度计不会换算、控制变量题答不全”的七年级同学打造"
+  },
+  translatorCards: [
+    {
+      cn: "长度 & 体积核心换算阶梯：1 m 等于多少 cm/mm/μm？1 L 等于多少 mL/cm³？",
+      math: "1 m = 100 cm = 1000 mm = 10⁶ μm；1 L = 1000 mL = 1000 cm³",
+      tip: "m → dm → cm → mm 相邻进率是 10；mm → μm → nm 相邻进率是 1000；体积 1 m³ = 10³ L = 10⁶ cm³。"
+    },
+    {
+      cn: "刻度尺标准读数三要素：测量结果必须由哪三部分组成？",
+      math: "测量值 = 准确值 + 估读值（1 位）+ 单位",
+      tip: "分度值 1 mm 时以 cm 作单位必须记两位小数；正好对准整刻线时末尾估读“0”绝不能省略（如 3.60 cm）！"
+    },
+    {
+      cn: "量筒凹液面读数口诀：俯视和仰视分别会让读数偏大还是偏小？",
+      math: "平视凹液面最低处；读已有液体“俯大仰小”，量指定液体“俯少仰多”",
+      tip: "先判读数（俯大仰小），量取固定体积时结果刚好相反——俯视读到目标值时实际液面还没到，故偏少！"
+    },
+    {
+      cn: "摄氏温度（℃）的基准定义：0℃ 和 100℃ 分别是怎么规定的？",
+      math: "标准大气压下：冰水混合物为 0℃，沸水为 100℃",
+      tip: "把 0℃ 到 100℃ 之间分成 100 等份，每 1 等份就是 1℃；读零下温度要从 0 刻度往下数！"
+    },
+    {
+      cn: "体温计为什么能离开人体读数，却每次用前都必须用力甩？",
+      math: "玻璃泡上方有细小“缩口” → 水银柱只升不降（量程 35~42℃，分度值 0.1℃）",
+      tip: "没甩的体温计去测更低体温时示数不变，测更高体温时才会上升；严禁放入沸水中消毒！"
+    },
+    {
+      cn: "科学探究核心方法“控制变量法”的铁律与写结论模板是什么？",
+      math: "每次只改 1 个自变量，其余无关变量严格相同",
+      tip: "写实验结论务必带前提：“在……（无关变量）相同时，……越……，……越……”；漏前提最易扣分！"
+    }
+  ],
+  lessons: [
+    {
+      id: 1,
+      badge: "第 1 讲 · 长度测量",
+      shortTitle: "观察与刻度尺估读",
+      title: "科学观察、长度单位换算与刻度尺精确读数",
+      goal: "掌握“准确值 + 估读值 + 单位”规范记录，攻克零刻度磨损、累积法与剔除错误数据求平均",
+      painPoint: "很多同学用分度值 **1 mm** 的刻度尺量出长度刚好对齐 5.6 cm，就随手写成 **5.6 cm**——直接扣分！因为科学测量必须**估读到分度值的下一位**，对齐整刻线也要补上估读位 `0`（记作 **5.60 cm**）。另外，算多次测量的平均值前，一定要先**睁大眼睛剔除明显偏离的错误数据**！",
+      svg: "sci_ruler",
+      keyPoints: [
+        "**直接观察与间接观察**：人的感官（视觉错觉、冷热温差错觉）有局限，科学测量必须借助刻度尺、量筒、温度计等仪器进行定量观察；实验室须守安全规范（扇闻气味、灯帽盖灭酒精灯、胶头滴管竖直悬空）。",
+        "**长度单位换算阶梯**：国际单位 **米 (m)**；`1 km = 10³ m`，`1 m = 10 dm = 100 cm = 1000 mm`，`1 mm = 10³ μm = 10⁶ nm`（即 `1 m = 10⁶ μm = 10⁹ nm`）。",
+        "**刻度尺“五会”与零刻度磨损**：会选、会放（紧贴放正）、会看（视线垂直尺面）、会读（**估读到分度值下一位**）、会记（**准确值 + 估读值 + 单位**）。零刻度磨损时从整刻线量起，长度 = **末刻度 − 始刻度**。",
+        "**特殊测长与误差控制**：累积法（测纸厚注意 **1 张纸 = 2 页**、绕线测铜丝直径）、化曲为直法、滚轮法、辅助工具法。**错误可避免**（须剔除），**误差不可避免**（可多次测量求平均减小，结果小数位数与原读数一致）。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 零刻度磨损读数与单位换算",
+          q: "某同学用一把零刻度线已磨损、分度值为 1 mm 的刻度尺测量一根铅笔的长度，铅笔左端对准 2.00 cm 刻度线，右端对准 14.85 cm 刻度线。\n(1) 该铅笔的长度应记为多少 cm？其中准确值和估读值各是多少？\n(2) 将此长度分别换算成 mm 和 m。",
+          detective: [
+            "① 审题抓关键：分度值 1 mm = 0.1 cm，所以用 cm 作单位时必须保留两位小数；零刻度磨损，用“末刻度 − 始刻度”！",
+            "② 拆解三要素：总长 14.85 cm − 2.00 cm = 12.85 cm，前三位 12.8 cm 是准确值，最后一位 0.05 cm 是估读值。",
+            "③ 单位换算：cm → mm 乘 10（得 128.5 mm）；cm → m 除以 100（得 0.1285 m）。"
+          ],
+          solution: "解：\n(1) 铅笔长度 L = 14.85 cm − 2.00 cm = 12.85 cm。\n    其中准确值为 12.8 cm，估读值为 0.05 cm（单位为 cm）。\n\n(2) 单位换算：\n    12.85 cm = 12.85 × 10 mm = 128.5 mm；\n    12.85 cm = 12.85 ÷ 100 m = 0.1285 m。",
+          ans: "(1) 12.85 cm（准确值 12.8 cm，估读值 0.05 cm）；(2) 128.5 mm，0.1285 m"
+        },
+        {
+          title: "母题 2 · 累积法（页数陷阱）与多次测量剔除错误数据",
+          q: "(1) 用分度值为 1 mm 的刻度尺测得 200 页科学书正文（不含封面，每张纸正反两页）的总厚度为 0.90 cm，求每张纸的厚度是多少 mm（合多少 μm）？\n(2) 某同学四次测量同一本科学课本宽度，记录为 18.42 cm、18.44 cm、18.82 cm、18.43 cm，则课本宽度应记为多少？",
+          detective: [
+            "① 累积法头号陷阱：1 张纸有正反 2 页！200 页实际上只有 200 ÷ 2 = 100 张纸，直接除以 200 必错！",
+            "② 先化单位再相除：0.90 cm = 9.0 mm，每张纸厚 9.0 mm ÷ 100 = 0.09 mm = 0.09 × 1000 μm = 90 μm。",
+            "③ 求平均先排雷：对比 4 个数据，18.82 cm 明显偏大（相差 0.4 cm），属于测量错误必须剔除！只对剩下 3 个求平均。"
+          ],
+          solution: "解：\n(1) 纸张张数 n = 200 ÷ 2 = 100（张）；\n    总厚度 d总 = 0.90 cm = 9.0 mm；\n    每张纸厚度 d = 9.0 mm ÷ 100 = 0.09 mm = 0.09 × 1000 μm = 90 μm。\n\n(2) 18.82 cm 与其余数据偏差过大，属错误数据应剔除。\n    课本宽度 L = (18.42 cm + 18.44 cm + 18.43 cm) ÷ 3\n               = 55.29 cm ÷ 3 = 18.43 cm。",
+          ans: "(1) 0.09 mm（合 90 μm）；(2) 18.43 cm"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "完成换算与读数：① 2.5 m = ____ cm = ____ mm；② 450 μm = ____ mm = ____ m；③ 用分度值为 1 mm 的刻度尺测木块，左端对准 1.00 cm，右端恰好对准 6.4 cm 刻线，木块长度应记作多少 cm？",
+          hint1: "1 m = 100 cm = 1000 mm，1 mm = 1000 μm；刻度尺刚好对准整刻线时，估读位为 0 不能省！",
+          hint2: "① 2.5 × 100、2.5 × 1000；② 450 ÷ 1000、450 ÷ 10⁶；③ 6.40 cm − 1.00 cm。",
+          solution: "① 2.5 m = 250 cm = 2500 mm；\n② 450 μm = 0.45 mm = 0.00045 m（或 4.5 × 10⁻⁴ m）；\n③ 木块长度 = 6.40 cm − 1.00 cm = 5.40 cm（末尾的 0 是估读值，绝不可省略为 5.4 cm）。"
+        },
+        {
+          level: "核心变式",
+          q: "用同一把刻度尺五次测量一支签字笔的长度，数据记录如下：15.32 cm、15.34 cm、15.83 cm、15.33 cm、15.32 cm。\n(1) 所用刻度尺的分度值是多少？\n(2) 哪一个数据属于错误数据应剔除？\n(3) 签字笔长度最终应记为多少？",
+          hint1: "看倒数第二位数字对应的单位即为分度值；偏差远大于 1 mm 的那个数就是错误数据。",
+          hint2: "剔除 15.83 cm 后，计算 (15.32 + 15.34 + 15.33 + 15.32) ÷ 4，结果四舍五入保留两位小数。",
+          solution: "(1) 读数倒数第二位是 0.1 cm（即 1 mm），所以分度值为 1 mm；\n(2) 15.83 cm 与其余数据相差约 0.5 cm，属于错误数据应剔除；\n(3) 平均值 = (15.32 + 15.34 + 15.33 + 15.32) ÷ 4 = 61.31 ÷ 4 = 15.3275 cm ≈ 15.33 cm（保留小数位数与原读数一致）。"
+        },
+        {
+          level: "能力提升",
+          q: "某同学用“绕线累积法”测细铜丝直径：将细铜丝在铅笔上紧密排绕 40 圈，用分度值为 1 mm 的刻度尺测得线圈起始刻度为 3.00 cm，末端刻度为 7.80 cm。\n(1) 细铜丝的直径为多少 mm？\n(2) 若缠绕时线圈之间留有明显缝隙，测得的直径会偏大还是偏小？",
+          hint1: "先用“末刻度 − 始刻度”求出 40 圈的总宽度并换算为 mm，再除以圈数 40。",
+          hint2: "总宽 = 7.80 cm − 3.00 cm = 4.80 cm = 48.0 mm；留有缝隙会使测得总宽变大。",
+          solution: "(1) 40 圈总长度 L = 7.80 cm − 3.00 cm = 4.80 cm = 48.0 mm；\n    细铜丝直径 d = 48.0 mm ÷ 40 = 1.2 mm。\n(2) 若线圈间有缝隙，测得总宽度偏大，除以相同圈数 40 后，算出的直径会偏大。"
+        }
+      ]
+    },
+    {
+      id: 2,
+      badge: "第 2 讲 · 体积测量",
+      shortTitle: "量筒误差与排水法",
+      title: "量筒规范读数、仰俯视误差与排水法/沉坠法",
+      goal: "用“视线图 + 不等式”秒杀俯仰视双重误差，熟练用排水法与沉坠法测不规则及漂浮固体体积",
+      painPoint: "量筒俯仰视是七上期中失分重灾区！为什么背了“俯大仰小”还是会做错？因为题型分两类：**① 测已有液体体积（读数对比）→ 俯大仰小；② 量取指定体积液体（实际液体多少）→ 俯少仰多！** 遇到“先仰后俯 / 先俯后仰”倒液体题，千万别硬猜，写两行不等式 3 秒必对！",
+      svg: "sci_cylinder",
+      keyPoints: [
+        "**体积单位换算**：国际单位 **立方米 (m³)**；`1 m³ = 1000 dm³ (L) = 10⁶ cm³ (mL)`，即 **`1 L = 1000 mL`**，**`1 mL = 1 cm³`**。",
+        "**量筒规范读数与口诀**：量筒放水平桌面，视线与**凹液面中央最低处**相平（水银等凸液面看最高处）；量筒无零刻度线，一般不估读或按题意读到分度值。口诀：**读已有“俯大仰小”，量指定“俯少仰多”**。",
+        "**两次读数差不等式法**：把真实初/末体积写为 `V₁、V₂`，按“俯视 ⇒ 真实 < 读数”、“仰视 ⇒ 真实 > 读数”写出不等式，再作差 `V₁ − V₂`，永不出错！",
+        "**排水法与沉坠法**：沉水不溶固体 `V物 = V₂ − V₁`；漂浮固体（蜡块/木块）用**针压法**或**沉坠法**：先浸没重物记 `V₂`，再将重物与漂浮物共同浸没记 `V₃`，则 **`V漂 = V₃ − V₂`**（无需测纯水体积 `V₁`！）。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 仰俯视双向辨析与“先俯后仰”倒液体误差",
+          q: "(1) 用量筒量取 40 mL 清水时，某同学仰视凹液面最低处读到 40 mL，他实际量取的水比 40 mL 多还是少？\n(2) 量筒中原有水，某同学第一次俯视读数为 52 mL，倒出一部分水后，第二次仰视读数为 30 mL，则他实际倒出的水的体积比 22 mL 多还是少？",
+          detective: [
+            "① 牢记底层原理：仰视 → 读数偏小（真实体积 > 读数）；俯视 → 读数偏大（真实体积 < 读数）。",
+            "② 第 (1) 问是量取液体：仰视读到 40 mL，说明真实液面 > 40 mL，所以实际量取的水多于 40 mL！",
+            "③ 第 (2) 问写两行不等式：第一次俯视 ⇒ V₁ < 52 mL；第二次仰视 ⇒ V₂ > 30 mL；大数变小、小数变大，相减差值 V₁ − V₂ 必定 < 52 − 30 = 22 mL！"
+          ],
+          solution: "解：\n(1) 仰视会使读数偏小，即实际液面在 40 mL 刻度线上方，\n    因此实际量取的水比 40 mL 多。\n\n(2) 设原有水真实体积为 V₁，剩余水真实体积为 V₂：\n    第一次俯视读数偏大 ⇒ V₁ < 52 mL；\n    第二次仰视读数偏小 ⇒ V₂ > 30 mL；\n    所以实际倒出水的体积 V倒 = V₁ − V₂ < 52 mL − 30 mL = 22 mL，\n    即实际倒出的水比 22 mL 少。",
+          ans: "(1) 多于 40 mL；(2) 少于 22 mL"
+        },
+        {
+          title: "母题 2 · 沉坠法测漂浮石蜡块体积与步骤优化",
+          q: "某同学用“沉坠法”测一块漂浮在水面上的石蜡块体积，步骤如下：\n① 量筒中倒入适量水，读数为 40 mL；\n② 将小铁块单独用细线系好浸没水中，水面升至 52 mL；\n③ 将石蜡块与小铁块绑在一起共同浸没水中，水面升至 67 mL。\n(1) 求石蜡块的体积是多少 cm³？合多少 m³？\n(2) 步骤①的 40 mL 对计算石蜡块体积来说是必需的吗？为什么？",
+          detective: [
+            "① 找两次液面只差一个“石蜡块”的步骤：步骤②是“水 + 铁块 = 52 mL”，步骤③是“水 + 铁块 + 石蜡块 = 67 mL”。",
+            "② 两式直接相减：V蜡 = 67 mL − 52 mL = 15 mL = 15 cm³；换算成 m³ 要除以 10⁶ 得 1.5 × 10⁻⁵ m³。",
+            "③ 反思步骤①：40 mL 只在求铁块体积（52 − 40 = 12 cm³）时才用得上，求石蜡块体积完全不需要，省略步骤①还能减少一次读数误差！"
+          ],
+          solution: "解：\n(1) V蜡 = V₃ − V₂ = 67 mL − 52 mL = 15 mL = 15 cm³；\n    15 cm³ = 15 × 10⁻⁶ m³ = 1.5 × 10⁻⁵ m³。\n\n(2) 不是必需的。\n    因为直接用“水+铁块+石蜡块”的总体积 V₃ 减去“水+铁块”的总体积 V₂ 就能抵消水与铁块的体积，从而直接得出石蜡块体积。",
+          ans: "(1) 15 cm³（合 1.5 × 10⁻⁵ m³）；(2) 不是必需的"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "完成换算与排水法计算：① 0.25 L = ____ mL = ____ cm³；② 3.6 × 10⁻⁴ m³ = ____ cm³；③ 量筒内原有水 35 mL，放入一不规则小石块完全浸没后液面升至 53 mL，小石块体积为多少 cm³？",
+          hint1: "记住 1 L = 1000 mL = 1000 cm³，1 m³ = 10⁶ cm³；排水法 V物 = V₂ − V₁。",
+          hint2: "① 0.25 × 1000；② 3.6 × 10⁻⁴ × 10⁶；③ 53 mL − 35 mL。",
+          solution: "① 0.25 L = 250 mL = 250 cm³；\n② 3.6 × 10⁻⁴ m³ = 3.6 × 10⁻⁴ × 10⁶ cm³ = 360 cm³；\n③ V石 = 53 mL − 35 mL = 18 mL = 18 cm³。"
+        },
+        {
+          level: "核心变式",
+          q: "某同学用量筒测液体体积，先仰视凹液面读得 28 mL，倒入烧杯一部分后，再俯视凹液面读得 16 mL。请问实际倒入烧杯的液体体积大于、等于还是小于 12 mL？请写出推导过程。",
+          hint1: "用不等式法！先分别写出 V₁ 与 28 mL、V₂ 与 16 mL 的大小关系。",
+          hint2: "仰视读小 ⇒ V₁ > 28 mL；俯视读大 ⇒ V₂ < 16 mL；再求 V₁ − V₂。",
+          solution: "设原有液体真实体积为 V₁，剩余液体真实体积为 V₂：\n第一次仰视读数偏小 ⇒ V₁ > 28 mL；\n第二次俯视读数偏大 ⇒ V₂ < 16 mL；\n则实际倒出体积 V倒 = V₁ − V₂ > 28 mL − 16 mL = 12 mL。\n所以实际倒入烧杯的液体体积大于 12 mL。"
+        },
+        {
+          level: "能力提升",
+          q: "小明用“沉坠法”测一块不吸水小木块的体积：量筒原有水 30 mL，单独浸没小铜块时液面为 44 mL，将铜块与木块绑在一起共同浸没时液面为 68 mL。\n(1) 小木块体积为多少 cm³？\n(2) 若改测一块会吸水的干砖块，直接浸入量筒水中测得的体积会偏大还是偏小？如何改进？",
+          hint1: "(1) 直接用 V₃ − V₂；(2) 砖块吸水后，量筒里剩下的水变少了，水面上升的高度会变小。",
+          hint2: "(1) 68 mL − 44 mL；(2) 吸水使 V₂ 偏小，故 V₂ − V₁ 偏小；改进思路是阻止吸水或不用水。",
+          solution: "(1) V木 = 68 mL − 44 mL = 24 mL = 24 cm³。\n(2) 测得的体积会偏小（干砖块吸水使总液面 V₂ 偏低，差值 V₂ − V₁ 偏小）。\n    改进方法：先让砖块吸饱水后再排水测量，或给砖块紧裹一层极薄保鲜膜，或改用“排细沙法”测量。"
+        }
+      ]
+    },
+    {
+      id: 3,
+      badge: "第 3 讲 · 温度测量",
+      shortTitle: "温度计与不准换算",
+      title: "温度计原理、体温计缩口与“不准温度计”换算",
+      goal: "彻底区分普通温度计与体温计用法，掌握线性比例公式秒杀“不准温度计”期中期末压轴题",
+      painPoint: "“不准温度计”几乎是浙教版七上期中必考计算压轴！很多同学看到“冰水混合物示数 4℃，沸水示数 94℃”就瞎加减。记住核心本质：**只要刻度均匀，真实温度差与不准格数差永远成正比！** 套进唯一比例式 `T / 100 = (t − t₀) / (t₁₀₀ − t₀)`，正算反算全秒杀！",
+      svg: "sci_thermo",
+      keyPoints: [
+        "**温度计原理与摄氏规定**：利用**液体热胀冷缩**性质制成；标准大气压下，冰水混合物规定为 **0℃**，沸水规定为 **100℃**，中间 100 等份每份为 1℃。零下温度液柱在 0℃ 下方，从 0 往下读（如 −6℃ 读作“零下 6 摄氏度”）。",
+        "**普通温度计使用“四要”**：玻璃泡**完全浸没**待测液体、**不碰杯底或杯壁**、示数**稳定后**再读、读数时玻璃泡**不能离开被测液体**且视线与液柱上表面相平。",
+        "**体温计三大特殊点**：① 量程 **35℃ ~ 42℃**、分度值 **0.1℃**；② 玻璃泡上方有**细小缩口** → 水银遇冷在缩口处断开，因此**可以离开人体读数**；③ 缩口造成**只升不降**，每次使用前必须用力甩，且**严禁沸水消毒**。",
+        "**不准温度计万能比例式**：若刻度均匀，冰水混合物示数为 `t₀`、沸水示数为 `t₁₀₀`，测某物示数为 `t`，则真实温度 `T` 满足：**`T / 100 = (t − t₀) / (t₁₀₀ − t₀)`**（注意 `t₀` 为负数时减去负数变加法！）。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 体温计“只升不降”连续测量与零下温度读数",
+          q: "(1) 一支体温计示数为 37.6℃，粗心的小明忘记甩就依次去测甲（实际 36.8℃）、乙（实际 38.4℃）、丙（实际 37.9℃）三人的体温，则体温计先后显示的示数分别是多少？\n(2) 寒冬早晨，室外寒暑表（分度值 1℃）液柱液面在 0℃ 刻度线下方第 6 小格处，该温度应记作并读作什么？",
+          detective: [
+            "① 牢记体温计口诀“只升不降”：新体温 ≤ 原示数 → 示数保持不变；新体温 > 原示数 → 示数上升到新体温。",
+            "② 逐个追踪：原 37.6℃ → 测甲 36.8℃（更低，不变 → 37.6℃）→ 测乙 38.4℃（更高，升至 38.4℃）→ 测丙 37.9℃（低于 38.4℃，不变 → 38.4℃）！",
+            "③ 零下温度切忌从下往上错读成 14℃！液面在 0℃ 下方 6 格就是 −6℃，读作“零下 6 摄氏度”（或“负 6 摄氏度”）。"
+          ],
+          solution: "解：\n(1) 体温计因缩口存在只能上升不能自动回落：\n    测甲（36.8℃ < 37.6℃）→ 示数仍为 37.6℃；\n    测乙（38.4℃ > 37.6℃）→ 水银受热膨胀上升，示数为 38.4℃；\n    测丙（37.9℃ < 38.4℃）→ 示数无法回落，仍为 38.4℃。\n\n(2) 液面在 0℃ 下方 6 小格，记作 −6℃，读作“零下 6 摄氏度”（或“负 6 摄氏度”）。",
+          ans: "(1) 37.6℃、38.4℃、38.4℃；(2) 记作 −6℃，读作零下 6 摄氏度"
+        },
+        {
+          title: "母题 2 · “不准温度计”正反双算（期中期末经典压轴）",
+          q: "一支刻度均匀但示数不准的温度计，在标准大气压下，放入冰水混合物中示数为 4℃，放入沸水中示数为 94℃。\n(1) 该温度计每 1 格实际代表的真实温度是多少℃？\n(2) 用它测某杯温水时示数为 31℃，这杯水的实际温度是多少？\n(3) 当环境真实温度为 50℃ 时，这支温度计的示数是多少？",
+          detective: [
+            "① 先算总格数与单格价值：真实 0℃→100℃（共 100℃）对应不准刻度的 4→94（共 94 − 4 = 90 格），所以每 1 格代表 100 / 90 = 10/9 ℃。",
+            "② 示数求真实温度（正算）：31℃ 距冰水刻线有 31 − 4 = 27 格，真实温度 T = 27 × (10/9) = 30℃！",
+            "③ 真实温度求示数（反算）：真实 50℃ 对应 50 ÷ (10/9) = 45 格，从冰水刻线 4℃ 往上加 45 格，示数 = 4 + 45 = 49℃！"
+          ],
+          solution: "解：\n(1) 冰水混合物（0℃）到沸水（100℃）间共有 94 − 4 = 90 格，\n    每 1 格代表的真实温度 = 100℃ ÷ 90 = 10/9 ℃（约 1.11℃）。\n\n(2) 示数 31℃ 时，套比例式：\n    T / 100 = (31 − 4) / (94 − 4) = 27 / 90 = 3 / 10，\n    解得实际温度 T = 30℃。\n\n(3) 真实温度 50℃ 时，设示数为 t：\n    50 / 100 = (t − 4) / 90 ⇒ t − 4 = 45 ⇒ t = 49℃。",
+          ans: "(1) 10/9 ℃；(2) 30℃；(3) 49℃"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "判断下列关于温度计的说法哪几项正确，并指出错误项的错因：\n① 实验室普通温度计和体温计都利用液体热胀冷缩原理；\n② 用普通温度计测水温时，可取出液面读数以防烫手；\n③ 体温计分度值为 0.1℃，可用 100℃ 沸水煮沸消毒；\n④ 体温计每次使用前必须用力把水银柱甩回 35℃ 以下。",
+          hint1: "抓住普通温度计“无缩口不离液”和体温计“量程 35~42℃、有缩口须先甩”两大关键区别。",
+          hint2: "② 错在“取出液面”；③ 错在“100℃ 超出体温计量程 42℃”。",
+          solution: "正确的是 ① 和 ④。\n② 错误：普通温度计没有缩口，离开被测液体后示数会立刻随室温变化，不能取出读数；\n③ 错误：体温计量程只有 35℃~42℃，放入 100℃ 沸水中会胀破玻璃管（应用酒精棉球擦拭消毒）。"
+        },
+        {
+          level: "核心变式",
+          q: "一支刻度均匀但读数不准的温度计，放在标准大气压下的冰水混合物中示数为 −2℃，放在沸水中示数为 103℃。用它测量某液体时示数为 61℃，该液体的实际温度是多少？",
+          hint1: "套万能比例式 T / 100 = (t − t₀) / (t₁₀₀ − t₀)，特别小心 t₀ = −2 是负数，减去 −2 等于加上 2！",
+          hint2: "总格数 = 103 − (−2) = 105 格；61 距冰水刻线 = 61 − (−2) = 63 格。",
+          solution: "冰水混合物（0℃）到沸水（100℃）对应格数 = 103 − (−2) = 105 格；\n示数 61℃ 距冰水刻线格数 = 61 − (−2) = 63 格；\n由比例式：T / 100 = 63 / 105 = 3 / 5，\n解得实际温度 T = 60℃。"
+        },
+        {
+          level: "能力提升",
+          q: "对于母题 2 中的不准温度计（冰水示数 4℃，沸水示数 94℃），是否存在某一个真实温度 T，使得该温度计的示数恰好等于真实温度 T？若存在，请列比例方程求出 T。",
+          hint1: "“示数恰好等于真实温度”就是把万能比例式中的示数 t 直接替换成 T！",
+          hint2: "列方程：T / 100 = (T − 4) / (94 − 4)，即 T / 100 = (T − 4) / 90。",
+          solution: "存在。设该温度为 T，则示数 t = T，代入比例式：\nT / 100 = (T − 4) / (94 − 4)\nT / 100 = (T − 4) / 90\n交叉相乘化简：9T = 10(T − 4)\n9T = 10T − 40\n解得 T = 40℃。\n验算：真实 40℃ 时示数 = 4 + 40 × (90 / 100) = 4 + 36 = 40℃，完全吻合！"
+        }
+      ]
+    },
+    {
+      id: 4,
+      badge: "第 4 讲 · 科学探究",
+      shortTitle: "科学探究与控制变量",
+      title: "科学探究六步骤、对照实验与控制变量法",
+      goal: "熟练诊断实验方案的多变量与样本量缺陷，规范书写带前提条件的实验结论，辨析转换法与理想化",
+      painPoint: "实验探究大题明明看懂了，为什么总是 6 分只拿 3 分？三大隐形丢分点：① **对照组一次改了两个变量**没发现；② **写结论忘了加“当其他条件相同时”**；③ 把**探究规律的重复实验（避免偶然性）**和**测长度的多次测量（减小误差）**混为一谈！",
+      svg: "sci_inquiry",
+      keyPoints: [
+        "**科学探究六大步骤**：**提出问题 → 建立猜想与假设 → 制定研究方案 → 获取事实与证据 → 检验假设得出结论 → 合作与交流**。证据与猜想矛盾时应修改猜想或复查方案，绝不能篡改数据。",
+        "**控制变量法与对照实验**：每次只改变 **1 个自变量**（研究因素），其余**无关变量必须完全相同**；设实验组与对照组。写结论铁律：**“当……相同时，……越……，……越……”**。",
+        "**多次重复实验的目的区分（高频辨析）**：① 探究普遍规律类（种子萌发、脚印与身高、纸飞机飞行等）→ **避免偶然性，寻找普遍规律**；② 测量数据类（测课本宽度、测铁丝直径等）→ **求平均值减小测量误差**。",
+        "**转换法与建立模型（理想化）**：① **转换法**：把不易直接观测的量转为易测现象（如用完全溶解时间反映溶解快慢、用排水体积反映不规则固体体积）；② **理想化/模型法**：抓主要因素、忽略次要因素（如研究单摆忽略空气阻力）。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 多组对照表格分析与规范结论书写",
+          q: "某小组探究“影响白糖在水中溶解快慢的因素”，设计了 4 组实验（烧杯相同、水量均为 100 mL、白糖质量均为 5 g）：\n· 甲：20℃ 水、块状白糖、不搅拌（完全溶解用时 120 s）\n· 乙：60℃ 水、块状白糖、不搅拌（完全溶解用时 45 s）\n· 丙：20℃ 水、粉末白糖、不搅拌（完全溶解用时 58 s）\n· 丁：60℃ 水、粉末白糖、持续搅拌（完全溶解用时 15 s）\n(1) 探究“水温对溶解快慢的影响”应选哪两组？能得出什么规范结论？\n(2) 能否用甲和丁探究“搅拌能否加快溶解”？为什么？\n(3) 用“完全溶解时间”来反映“溶解快慢”运用了什么科学方法？",
+          detective: [
+            "① 找对照组合看“仅一处不同”：甲与乙只有水温（20℃ vs 60℃）不同，颗粒大小和搅拌完全一致 → 选甲和乙！",
+            "② 写结论先补前提：绝不能只写“水温越高溶解越快”，必须补齐“在水量、白糖质量、颗粒大小和是否搅拌等条件相同时”。",
+            "③ 查甲与丁：水温、颗粒、搅拌全变了（3 个变量！）→ 违反单一变量原则，无法对比；用时间体现快慢属于“转换法”。"
+          ],
+          solution: "解：\n(1) 应选择甲和乙两组。\n    规范结论：在水量、白糖质量、白糖颗粒大小及是否搅拌等其他条件相同时，水温越高，白糖在水中溶解越快。\n\n(2) 不能。\n    因为甲和丁同时改变了水温、颗粒大小和是否搅拌三个变量，没有控制单一变量，无法判断溶解变快是哪个因素导致的。\n\n(3) 运用了“转换法”（将不易直接测量的溶解快慢转换为易于测量的完全溶解时间）。",
+          ans: "(1) 甲和乙；(2) 不能（未控制单一变量）；(3) 转换法"
+        },
+        {
+          title: "母题 2 · 实验方案双缺陷诊断与重复目的辨析",
+          q: "小华探究“绿豆种子萌发是否需要水分”，准备了 A、B 两个培养皿：\n· A 皿：垫湿润纸巾，放 1 粒绿豆种子，置于 25℃ 窗台；\n· B 皿：垫干燥纸巾，放 1 粒绿豆种子，置于 5℃ 冰箱里。\n(1) 指出该方案中存在的两处明显科学缺陷并给出改正措施；\n(2) 改正后每组放入 20 粒种子统计萌发率，这与“多次测课本宽度求平均值”的目的相同吗？",
+          detective: [
+            "① 查变量（第 1 处缺陷）：研究“水分”，但 A 在 25℃、B 在 5℃ → 同时改变了水分和温度两个变量！须把两组都放在 25℃。",
+            "② 查样本量（第 2 处缺陷）：每组只放 1 粒种子！万一那 1 粒恰好是死种子或休眠种子，实验就全废了 → 至少每组放 10~20 粒健康饱满种子。",
+            "③ 辨析重复目的：多粒种子属于探究规律类实验（避免偶然性），多次测课本宽度属于测量类实验（减小误差），二者不同！"
+          ],
+          solution: "解：\n(1) 缺陷一：未控制单一变量（A、B 两组温度不同，分别为 25℃ 和 5℃）；\n    改正：将 A、B 两组都置于相同的 25℃ 环境中。\n    缺陷二：每组仅放 1 粒种子，样本数量过少，偶然性太大；\n    改正：每组各放入 20 粒（或 10 粒以上）大小相近、健康饱满的同种绿豆种子。\n\n(2) 目的不同。\n    每组放 20 粒种子是为了“避免偶然性，使实验结论具有普遍性”；而多次测量课本宽度求平均值是为了“减小测量误差”。",
+          ans: "(1) 缺陷：温度未控制相同、种子数太少；(2) 不同（避免偶然性 vs 减小误差）"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "写出科学探究的六个基本步骤顺序，并判断以下情景各属于哪一步：\n① 提出“为什么夏天饭菜比冬天更容易变质？”；\n② 思考后猜想“可能是温度越高，细菌繁殖越快”；\n③ 将两份相同鲜牛奶分别放进 4℃ 冰箱与 30℃ 室温下记录变质时间。",
+          hint1: "按“问 → 猜 → 案 → 证 → 结 → 交”六个字回忆完整步骤名称。",
+          hint2: "① 问号是提出问题；② 推测原因是建立猜想与假设；③ 动手做实验记录数据是获取事实与证据。",
+          solution: "六步骤顺序：提出问题 → 建立猜想与假设 → 制定研究方案 → 获取事实与证据 → 检验假设得出结论 → 合作与交流。\n① 提出问题；② 建立猜想与假设；③ 获取事实与证据。"
+        },
+        {
+          level: "核心变式",
+          q: "某同学探究“纸飞机翼展宽度对飞行距离的影响”，制作了 3 架纸飞机：\n· 1 号：A4 打印纸，窄翼，用力投掷；\n· 2 号：厚卡纸，宽翼，轻轻投掷；\n· 3 号：A4 打印纸，宽翼，用力投掷。\n(1) 应选择哪两架纸飞机对照？为什么？\n(2) 每架纸飞机至少投掷 5 次并取平均值，这样做的目的是什么？",
+          hint1: "研究自变量是“翼展宽度”，所以纸张材质和投掷力度必须完全相同！",
+          hint2: "比较 1 号与 3 号：均用 A4 打印纸且用力投掷，仅翼展宽窄不同；重复投掷 5 次属于避免单次投掷的偶然性。",
+          solution: "(1) 应选择 1 号和 3 号纸飞机。\n    因为 1 号与 3 号纸张材质相同、投掷力度相同，只有“翼展宽度”这一个自变量不同，符合控制变量法（2 号材质和力度都不同，不能对照）。\n(2) 避免单次投掷用力波动或气流干扰带来的偶然性，使实验结论更可靠。"
+        },
+        {
+          level: "能力提升",
+          q: "辨析下列三个情景分别主要运用了“控制变量法”“转换法”“建立模型（理想化）”中的哪一种科学方法？\n① 排水法中用“量筒内水面上升的体积”来反映不规则石块的体积；\n② 研究摆球摆动快慢的影响因素时，保持摆角和摆球质量不变，只改变摆线长度；\n③ 伽利略研究单摆等时性时，忽略空气阻力，把细线看作无质量、不可伸长的轻绳。",
+          hint1: "逐一对应核心特征：间接代换测不出量 = 转换法；只变一量其余不变 = 控制变量法；忽略次要因素抽象简化 = 理想化/建立模型。",
+          hint2: "① 体积转换；② 单一变量；③ 忽略空气阻力与细线质量。",
+          solution: "① 转换法（将不规则固体体积转换为水的体积变化）；\n② 控制变量法（控制摆角、质量相同，只改变摆线长度）；\n③ 建立模型 / 理想化方法（抓住主要因素，忽略空气阻力等次要因素）。"
+        }
+      ]
+    }
+  ],
+  quiz: [
+    {
+      num: 1,
+      lesson: 1,
+      q: "用分度值为 1 mm 的刻度尺测量某木块长度，木块左端对准 3.00 cm 刻线，右端正好对准 7.5 cm 刻线，该木块长度应记作？",
+      options: ["4.5 cm", "4.50 cm", "7.50 cm", "4.500 cm"],
+      answer: 1,
+      explain: "零刻度磨损用末刻度减始刻度：7.50 cm − 3.00 cm = 4.50 cm。分度值 1 mm（0.1 cm）必须估读到下一位（0.01 cm），正好对准刻线时末尾的 0 绝不能省略！误选 A 漏了估读位，误选 C 忘了减始刻度 3.00 cm。"
+    },
+    {
+      num: 2,
+      lesson: 2,
+      q: "用量筒量取 30 mL 清水时，某同学俯视凹液面最低处读到 30 mL，则他实际量取的水的体积是？",
+      options: ["等于 30 mL", "大于 30 mL", "小于 30 mL", "无法判断"],
+      answer: 2,
+      explain: "俯视会使读数偏大（俯大），所以当眼睛俯视读到 30 mL 时，实际凹液面其实在 30 mL 刻度线下方，因此实际量取的水小于 30 mL（口诀：量指定液体“俯少仰多”）！"
+    },
+    {
+      num: 3,
+      lesson: 3,
+      q: "一支示数为 37.4℃ 的体温计没有甩就直接去测量体温为 36.9℃ 的同学，体温计最终示数为？",
+      options: ["37.4℃", "36.9℃", "37.15℃", "35.0℃"],
+      answer: 0,
+      explain: "体温计玻璃泡上方有细小缩口，导致水银柱“只升不降”。被测者实际体温 36.9℃ < 原示数 37.4℃，水银柱无法回落，故仍显示 37.4℃。"
+    },
+    {
+      num: 4,
+      lesson: 4,
+      q: "在“探究水温对食盐溶解快慢的影响”对照实验中，需要严格保持相同的无关变量是？",
+      options: ["水的温度与食盐质量", "水的温度与溶解时间", "只需水量相同即可", "水量、食盐质量、颗粒大小及是否搅拌"],
+      answer: 3,
+      explain: "本实验的自变量是“水温”（必须不同），因变量是“溶解快慢/溶解时间”，其余所有可能影响溶解快慢的无关变量（水量、食盐质量、颗粒大小、是否搅拌、烧杯规格）都必须保持完全相同！"
+    }
+  ],
+  quizAdv: [
+    {
+      num: 1,
+      lesson: 1,
+      tag: "异常剔除 · 平均读数",
+      q: "某同学用同一把刻度尺五次测量科学课本长度，数据记录为 25.82 cm、25.84 cm、25.28 cm、25.83 cm、25.83 cm，则课本的长度最终应记为？",
+      options: ["25.72 cm", "25.8 cm", "25.83 cm", "25.832 cm"],
+      answer: 2,
+      explain: "先排查异常：25.28 cm 与其余四个数据相差超过 0.5 cm，明显属于测量错误必须剔除！剩余 4 个数据求平均：(25.82 + 25.84 + 25.83 + 25.83) ÷ 4 = 103.32 ÷ 4 = 25.83 cm。⚠️ 避坑：不剔除直接算 5 个数平均会误选 A（25.72 cm），丢估读位会误选 B！"
+    },
+    {
+      num: 2,
+      lesson: 2,
+      tag: "先仰后俯 · 两次误差",
+      q: "量筒中装有一定量水，某同学第一次仰视凹液面读得 48 mL，倒出一部分水后第二次俯视凹液面读得 22 mL，则实际倒出的水的体积是？",
+      options: ["大于 26 mL", "小于 26 mL", "等于 26 mL", "等于 70 mL"],
+      answer: 0,
+      explain: "写两行不等式秒解：第一次仰视读数偏小 ⇒ 真实 V₁ > 48 mL；第二次俯视读数偏大 ⇒ 真实 V₂ < 22 mL。大数实际更大、小数实际更小，因此实际倒出体积 V₁ − V₂ > 48 − 22 = 26 mL！⚠️ 避坑：切忌以为一仰一俯会抵消而误选 C，或与“先俯后仰”混淆误选 B！"
+    },
+    {
+      num: 3,
+      lesson: 3,
+      tag: "不准温度计 · 比例反推",
+      q: "一支刻度均匀但示数不准的温度计，标准大气压下测冰水混合物示数为 5℃，测沸水示数为 85℃。当用它测某杯热水时示数为 61℃，这杯热水的真实温度是？",
+      options: ["56℃", "66℃", "76.25℃", "70℃"],
+      answer: 3,
+      explain: "套不准温度计万能比例式：0℃~100℃ 对应 85 − 5 = 80 格，每格代表 100 ÷ 80 = 1.25℃；示数 61℃ 距冰水刻线 61 − 5 = 56 格，真实温度 T = 56 × 100 / 80 = 70℃。⚠️ 避坑：只减 5 忘了换算单格会误选 A（56℃），忘了减 5 直接 61 × 1.25 会误选 C（76.25℃）！"
+    },
+    {
+      num: 4,
+      lesson: 4,
+      tag: "多变量缺陷 · 对照诊断",
+      q: "为探究“光照对绿豆种子萌发是否有影响”，小明设计了甲、乙两组实验：甲组放 20 粒绿豆、垫湿纸巾、置于 25℃ 阳台上；乙组放 20 粒绿豆、垫干纸巾、用黑盒罩住置于 25℃ 阳台上。对该方案最准确的诊断是？",
+      options: [
+        "方案完全合理，可直接得出光照对萌发的影响",
+        "不合理，未控制单一变量（水分不同），应将乙组也垫上等量湿纸巾",
+        "不合理，每组应只放 1 粒种子以减小测量误差",
+        "不合理，应把乙组放入 5℃ 冰箱中以增强对比"
+      ],
+      answer: 1,
+      explain: "甲组（有光、湿润）与乙组（无光、干燥）同时改变了“光照”和“水分”两个变量，违反了控制变量法（单一变量原则）！应让乙组同样垫上等量湿纸巾，保证水分、温度、种子数量全部相同，仅留“光照”为唯一变量。⚠️ 避坑：C 错（1 粒种子偶然性极大），D 错（再改温度就变成 3 个变量了）。"
+    }
+  ]
+};
+
+const SVGS = {
+  sci_ruler: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="长度单位换算阶梯与刻度尺零刻度磨损估读图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <text x="20" y="21" font-size="11.5" fill="#377f63" font-weight="800">① 长度单位换算阶梯（大化小乘进率，小化大除进率）</text>
+    <rect x="20" y="30" width="52" height="28" rx="7" fill="#f0f9f5" stroke="#4a9d7c" stroke-width="1.5"/>
+    <text x="46" y="48" font-size="12" fill="#377f63" text-anchor="middle" font-weight="800">m</text>
+    <line x1="74" y1="44" x2="104" y2="44" stroke="#4a9d7c" stroke-width="1.6"/>
+    <polygon points="108,44 102,40 102,48" fill="#4a9d7c"/>
+    <text x="90" y="39" font-size="9.5" fill="#377f63" text-anchor="middle" font-weight="700">×10</text>
+    <rect x="110" y="30" width="52" height="28" rx="7" fill="#f0f9f5" stroke="#4a9d7c" stroke-width="1.5"/>
+    <text x="136" y="48" font-size="12" fill="#377f63" text-anchor="middle" font-weight="800">dm</text>
+    <line x1="164" y1="44" x2="194" y2="44" stroke="#4a9d7c" stroke-width="1.6"/>
+    <polygon points="198,44 192,40 192,48" fill="#4a9d7c"/>
+    <text x="180" y="39" font-size="9.5" fill="#377f63" text-anchor="middle" font-weight="700">×10</text>
+    <rect x="200" y="30" width="52" height="28" rx="7" fill="#f2f8fc" stroke="#5593b8" stroke-width="1.5"/>
+    <text x="226" y="48" font-size="12" fill="#3a6e8f" text-anchor="middle" font-weight="800">cm</text>
+    <line x1="254" y1="44" x2="284" y2="44" stroke="#5593b8" stroke-width="1.6"/>
+    <polygon points="288,44 282,40 282,48" fill="#5593b8"/>
+    <text x="270" y="39" font-size="9.5" fill="#3a6e8f" text-anchor="middle" font-weight="700">×10</text>
+    <rect x="290" y="30" width="52" height="28" rx="7" fill="#f2f8fc" stroke="#5593b8" stroke-width="1.5"/>
+    <text x="316" y="48" font-size="12" fill="#3a6e8f" text-anchor="middle" font-weight="800">mm</text>
+    <line x1="344" y1="44" x2="380" y2="44" stroke="#8879c4" stroke-width="1.6"/>
+    <polygon points="384,44 378,40 378,48" fill="#8879c4"/>
+    <text x="363" y="39" font-size="9.5" fill="#6b5cae" text-anchor="middle" font-weight="700">×10³</text>
+    <rect x="386" y="30" width="54" height="28" rx="7" fill="#f5f3fb" stroke="#8879c4" stroke-width="1.5"/>
+    <text x="413" y="48" font-size="12" fill="#6b5cae" text-anchor="middle" font-weight="800">μm</text>
+    <line x1="442" y1="44" x2="478" y2="44" stroke="#d97288" stroke-width="1.6"/>
+    <polygon points="482,44 476,40 476,48" fill="#d97288"/>
+    <text x="461" y="39" font-size="9.5" fill="#be566d" text-anchor="middle" font-weight="700">×10³</text>
+    <rect x="484" y="30" width="56" height="28" rx="7" fill="#fcf1f4" stroke="#d97288" stroke-width="1.5"/>
+    <text x="512" y="48" font-size="12" fill="#be566d" text-anchor="middle" font-weight="800">nm</text>
+
+    <line x1="20" y1="69" x2="540" y2="69" stroke="#ede7e9" stroke-width="1"/>
+    <text x="20" y="86" font-size="11.5" fill="#3a6e8f" font-weight="800">② 刻度尺零刻度磨损读数拆解（分度值 1 mm = 0.1 cm，必须估读到 0.01 cm）</text>
+
+    <rect x="64" y="96" width="219" height="24" rx="4" fill="#fdf9f0" stroke="#c9863c" stroke-width="1.6"/>
+    <text x="173" y="112" font-size="10.5" fill="#9c6222" text-anchor="middle" font-weight="700">被测木块（左 2.00 cm → 右 5.65 cm）</text>
+
+    <rect x="24" y="122" width="320" height="44" rx="4" fill="#f6f2f3" stroke="#938896" stroke-width="1.3"/>
+    <line x1="64" y1="122" x2="64" y2="140" stroke="#2c262d" stroke-width="1.6"/>
+    <line x1="94" y1="122" x2="94" y2="134" stroke="#5f5563" stroke-width="1.1"/>
+    <line x1="124" y1="122" x2="124" y2="140" stroke="#2c262d" stroke-width="1.6"/>
+    <line x1="154" y1="122" x2="154" y2="134" stroke="#5f5563" stroke-width="1.1"/>
+    <line x1="184" y1="122" x2="184" y2="140" stroke="#2c262d" stroke-width="1.6"/>
+    <line x1="214" y1="122" x2="214" y2="134" stroke="#5f5563" stroke-width="1.1"/>
+    <line x1="244" y1="122" x2="244" y2="140" stroke="#2c262d" stroke-width="1.6"/>
+    <line x1="274" y1="122" x2="274" y2="134" stroke="#5f5563" stroke-width="1.1"/>
+    <line x1="304" y1="122" x2="304" y2="140" stroke="#2c262d" stroke-width="1.6"/>
+    <line x1="280" y1="122" x2="280" y2="131" stroke="#5f5563" stroke-width="1"/>
+    <line x1="286" y1="122" x2="286" y2="131" stroke="#5f5563" stroke-width="1"/>
+    <text x="64" y="157" font-size="10.5" fill="#2c262d" text-anchor="middle" font-weight="700">2</text>
+    <text x="124" y="157" font-size="10.5" fill="#2c262d" text-anchor="middle" font-weight="700">3</text>
+    <text x="184" y="157" font-size="10.5" fill="#2c262d" text-anchor="middle" font-weight="700">4</text>
+    <text x="244" y="157" font-size="10.5" fill="#2c262d" text-anchor="middle" font-weight="700">5</text>
+    <text x="304" y="157" font-size="10.5" fill="#2c262d" text-anchor="middle" font-weight="700">6 cm</text>
+    <line x1="64" y1="94" x2="64" y2="144" stroke="#4a9d7c" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <line x1="283" y1="94" x2="283" y2="144" stroke="#d97288" stroke-width="1.5" stroke-dasharray="3,2"/>
+
+    <rect x="358" y="96" width="182" height="72" rx="10" fill="#f0f9f5" stroke="#cdeae0"/>
+    <text x="449" y="114" font-size="11" fill="#377f63" text-anchor="middle" font-weight="800">5.65 − 2.00 = 3.65 cm</text>
+    <text x="449" y="133" font-size="10.5" fill="#2c262d" text-anchor="middle">准确值 <tspan font-weight="800" fill="#3a6e8f">3.6 cm</tspan> + 估读值 <tspan font-weight="800" fill="#be566d">0.05 cm</tspan></text>
+    <text x="449" y="152" font-size="10" fill="#9c6222" text-anchor="middle" font-weight="700">⚠️ 刚好对准 5.6 cm 须记 3.60 cm！</text>
+  </svg>`,
+
+  sci_cylinder: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="量筒俯平仰视误差与排水法沉坠法示意图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <rect x="16" y="14" width="258" height="156" rx="12" fill="#f2f8fc" stroke="#d5e7f2"/>
+    <text x="145" y="33" font-size="11.5" fill="#3a6e8f" text-anchor="middle" font-weight="800">① 量筒俯/平/仰视读数误差</text>
+    <rect x="44" y="48" width="56" height="84" rx="4" fill="#ffffff" stroke="#5f5563" stroke-width="1.6"/>
+    <path d="M 45 86 Q 72 95 99 86 L 99 131 L 45 131 Z" fill="#cdeae0"/>
+    <path d="M 45 86 Q 72 95 99 86" fill="none" stroke="#377f63" stroke-width="1.8"/>
+    <line x1="88" y1="68" x2="100" y2="68" stroke="#5f5563" stroke-width="1.2"/>
+    <line x1="88" y1="90" x2="100" y2="90" stroke="#377f63" stroke-width="1.6"/>
+    <line x1="88" y1="112" x2="100" y2="112" stroke="#5f5563" stroke-width="1.2"/>
+    <line x1="72" y1="90" x2="152" y2="54" stroke="#d97288" stroke-width="1.5" stroke-dasharray="4,2"/>
+    <line x1="72" y1="90" x2="152" y2="90" stroke="#4a9d7c" stroke-width="1.8"/>
+    <line x1="72" y1="90" x2="152" y2="126" stroke="#8879c4" stroke-width="1.5" stroke-dasharray="4,2"/>
+    <circle cx="156" cy="54" r="5" fill="#fcf1f4" stroke="#d97288" stroke-width="1.6"/>
+    <text x="167" y="58" font-size="10.5" fill="#be566d" font-weight="800">俯视 → 读数偏大</text>
+    <circle cx="156" cy="90" r="5" fill="#f0f9f5" stroke="#4a9d7c" stroke-width="1.6"/>
+    <text x="167" y="94" font-size="10.5" fill="#377f63" font-weight="800">平视 → 读数准确</text>
+    <circle cx="156" cy="126" r="5" fill="#f5f3fb" stroke="#8879c4" stroke-width="1.6"/>
+    <text x="167" y="130" font-size="10.5" fill="#6b5cae" font-weight="800">仰视 → 读数偏小</text>
+    <rect x="28" y="142" width="234" height="20" rx="6" fill="#ffffff" stroke="#d5e7f2"/>
+    <text x="145" y="156" font-size="10" fill="#9c6222" text-anchor="middle" font-weight="700">读已有：俯大仰小 ｜ 量指定：俯少仰多</text>
+
+    <rect x="286" y="14" width="258" height="156" rx="12" fill="#f0f9f5" stroke="#cdeae0"/>
+    <text x="415" y="33" font-size="11.5" fill="#377f63" text-anchor="middle" font-weight="800">② 排水法与沉坠法测固体体积</text>
+    <rect x="304" y="48" width="46" height="68" rx="4" fill="#ffffff" stroke="#5f5563" stroke-width="1.5"/>
+    <rect x="305" y="84" width="44" height="31" fill="#d5e7f2"/>
+    <text x="327" y="130" font-size="10" fill="#5f5563" text-anchor="middle" font-weight="700">水 V₁</text>
+    <rect x="392" y="48" width="46" height="68" rx="4" fill="#ffffff" stroke="#5f5563" stroke-width="1.5"/>
+    <rect x="393" y="72" width="44" height="43" fill="#d5e7f2"/>
+    <rect x="407" y="96" width="16" height="14" rx="2" fill="#8879c4"/>
+    <text x="415" y="130" font-size="10" fill="#6b5cae" text-anchor="middle" font-weight="700">水+铁 V₂</text>
+    <rect x="480" y="48" width="46" height="68" rx="4" fill="#ffffff" stroke="#5f5563" stroke-width="1.5"/>
+    <rect x="481" y="58" width="44" height="57" fill="#d5e7f2"/>
+    <rect x="495" y="96" width="16" height="14" rx="2" fill="#8879c4"/>
+    <circle cx="503" cy="80" r="9" fill="#c9863c"/>
+    <line x1="503" y1="89" x2="503" y2="96" stroke="#2c262d" stroke-width="1.2"/>
+    <text x="503" y="130" font-size="10" fill="#9c6222" text-anchor="middle" font-weight="700">加蜡块 V₃</text>
+    <text x="371" y="86" font-size="13" fill="#4a9d7c" font-weight="800">→</text>
+    <text x="459" y="86" font-size="13" fill="#4a9d7c" font-weight="800">→</text>
+    <rect x="298" y="142" width="234" height="20" rx="6" fill="#ffffff" stroke="#cdeae0"/>
+    <text x="415" y="156" font-size="10" fill="#377f63" text-anchor="middle" font-weight="800">沉水 V = V₂ − V₁ ｜ 漂浮 V漂 = V₃ − V₂</text>
+  </svg>`,
+
+  sci_thermo: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="体温计缩口结构与不准温度计线性比例尺">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <rect x="16" y="14" width="248" height="156" rx="12" fill="#fcf1f4" stroke="#f3d6de"/>
+    <text x="140" y="34" font-size="11.5" fill="#be566d" text-anchor="middle" font-weight="800">① 体温计特殊结构：细小缩口</text>
+    <ellipse cx="52" cy="84" rx="18" ry="11" fill="#d97288" stroke="#be566d" stroke-width="1.5"/>
+    <path d="M 70 81 L 84 81 Q 90 84 84 87 L 70 87" fill="#d97288"/>
+    <rect x="86" y="76" width="156" height="16" rx="8" fill="#ffffff" stroke="#938896" stroke-width="1.4"/>
+    <rect x="86" y="81" width="96" height="6" fill="#d97288"/>
+    <line x1="108" y1="76" x2="108" y2="82" stroke="#5f5563" stroke-width="1"/>
+    <line x1="142" y1="76" x2="142" y2="82" stroke="#5f5563" stroke-width="1"/>
+    <line x1="176" y1="76" x2="176" y2="82" stroke="#5f5563" stroke-width="1"/>
+    <line x1="210" y1="76" x2="210" y2="82" stroke="#5f5563" stroke-width="1"/>
+    <text x="108" y="72" font-size="9" fill="#5f5563" text-anchor="middle">35</text>
+    <text x="142" y="72" font-size="9" fill="#5f5563" text-anchor="middle">37</text>
+    <text x="176" y="72" font-size="9" fill="#5f5563" text-anchor="middle">39</text>
+    <text x="210" y="72" font-size="9" fill="#5f5563" text-anchor="middle">42℃</text>
+    <line x1="86" y1="90" x2="86" y2="112" stroke="#be566d" stroke-width="1.4"/>
+    <text x="140" y="124" font-size="10.5" fill="#be566d" text-anchor="middle" font-weight="800">▲ 缩口：遇冷断开，可离体读数</text>
+    <text x="140" y="142" font-size="10" fill="#2c262d" text-anchor="middle">量程 35~42℃ · 分度值 0.1℃</text>
+    <text x="140" y="159" font-size="10" fill="#9c6222" text-anchor="middle" font-weight="700">只升不降，用前必甩；严禁沸水消毒！</text>
+
+    <rect x="276" y="14" width="268" height="156" rx="12" fill="#f5f3fb" stroke="#e3ddf4"/>
+    <text x="410" y="34" font-size="11.5" fill="#6b5cae" text-anchor="middle" font-weight="800">② 不准温度计：线性双标尺比例法</text>
+    <line x1="322" y1="54" x2="498" y2="54" stroke="#4a9d7c" stroke-width="2.4"/>
+    <circle cx="322" cy="54" r="4" fill="#4a9d7c"/>
+    <circle cx="404" cy="54" r="4.5" fill="#d97288"/>
+    <circle cx="498" cy="54" r="4" fill="#4a9d7c"/>
+    <text x="296" y="58" font-size="9.5" fill="#377f63" font-weight="700">真实</text>
+    <text x="322" y="47" font-size="9.5" fill="#377f63" text-anchor="middle" font-weight="700">0℃</text>
+    <text x="404" y="47" font-size="10" fill="#be566d" text-anchor="middle" font-weight="800">T</text>
+    <text x="498" y="47" font-size="9.5" fill="#377f63" text-anchor="middle" font-weight="700">100℃</text>
+
+    <line x1="322" y1="96" x2="498" y2="96" stroke="#8879c4" stroke-width="2.4"/>
+    <circle cx="322" cy="96" r="4" fill="#8879c4"/>
+    <circle cx="404" cy="96" r="4.5" fill="#d97288"/>
+    <circle cx="498" cy="96" r="4" fill="#8879c4"/>
+    <text x="296" y="100" font-size="9.5" fill="#6b5cae" font-weight="700">示数</text>
+    <text x="322" y="112" font-size="9.5" fill="#6b5cae" text-anchor="middle" font-weight="700">t₀ (冰水)</text>
+    <text x="404" y="112" font-size="10" fill="#be566d" text-anchor="middle" font-weight="800">t</text>
+    <text x="498" y="112" font-size="9.5" fill="#6b5cae" text-anchor="middle" font-weight="700">t₁₀₀ (沸水)</text>
+
+    <line x1="322" y1="60" x2="322" y2="90" stroke="#938896" stroke-width="1" stroke-dasharray="3,2"/>
+    <line x1="404" y1="60" x2="404" y2="90" stroke="#d97288" stroke-width="1.4" stroke-dasharray="3,2"/>
+    <line x1="498" y1="60" x2="498" y2="90" stroke="#938896" stroke-width="1" stroke-dasharray="3,2"/>
+
+    <rect x="294" y="126" width="232" height="32" rx="8" fill="#ffffff" stroke="#8879c4" stroke-width="1.4"/>
+    <text x="410" y="146" font-size="11.5" fill="#6b5cae" text-anchor="middle" font-weight="800">T / 100 = (t − t₀) / (t₁₀₀ − t₀)</text>
+  </svg>`,
+
+  sci_inquiry: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="科学探究六步骤与控制变量法对照实验图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <text x="20" y="21" font-size="11.5" fill="#377f63" font-weight="800">① 科学探究六大步骤（证据与猜想冲突 → 修改猜想或方案，绝不改数据！）</text>
+    <rect x="18" y="30" width="76" height="32" rx="8" fill="#f0f9f5" stroke="#4a9d7c" stroke-width="1.4"/>
+    <text x="56" y="50" font-size="10.5" fill="#377f63" text-anchor="middle" font-weight="800">1 提出问题</text>
+    <text x="101" y="50" font-size="11" fill="#938896" text-anchor="middle">→</text>
+    <rect x="108" y="30" width="76" height="32" rx="8" fill="#f2f8fc" stroke="#5593b8" stroke-width="1.4"/>
+    <text x="146" y="50" font-size="10.5" fill="#3a6e8f" text-anchor="middle" font-weight="800">2 建立猜想</text>
+    <text x="191" y="50" font-size="11" fill="#938896" text-anchor="middle">→</text>
+    <rect x="198" y="30" width="76" height="32" rx="8" fill="#f5f3fb" stroke="#8879c4" stroke-width="1.4"/>
+    <text x="236" y="50" font-size="10.5" fill="#6b5cae" text-anchor="middle" font-weight="800">3 制定方案</text>
+    <text x="281" y="50" font-size="11" fill="#938896" text-anchor="middle">→</text>
+    <rect x="288" y="30" width="76" height="32" rx="8" fill="#fdf9f0" stroke="#c9863c" stroke-width="1.4"/>
+    <text x="326" y="50" font-size="10.5" fill="#9c6222" text-anchor="middle" font-weight="800">4 获取证据</text>
+    <text x="371" y="50" font-size="11" fill="#938896" text-anchor="middle">→</text>
+    <rect x="378" y="30" width="76" height="32" rx="8" fill="#fcf1f4" stroke="#d97288" stroke-width="1.4"/>
+    <text x="416" y="50" font-size="10.5" fill="#be566d" text-anchor="middle" font-weight="800">5 检验结论</text>
+    <text x="461" y="50" font-size="11" fill="#938896" text-anchor="middle">→</text>
+    <rect x="468" y="30" width="74" height="32" rx="8" fill="#f0f9f5" stroke="#4a9d7c" stroke-width="1.4"/>
+    <text x="505" y="50" font-size="10.5" fill="#377f63" text-anchor="middle" font-weight="800">6 合作交流</text>
+
+    <rect x="18" y="74" width="268" height="96" rx="11" fill="#f2f8fc" stroke="#d5e7f2"/>
+    <text x="152" y="94" font-size="11.5" fill="#3a6e8f" text-anchor="middle" font-weight="800">② 控制变量法（单一变量对照铁律）</text>
+    <rect x="30" y="102" width="114" height="34" rx="7" fill="#ffffff" stroke="#5593b8"/>
+    <text x="87" y="117" font-size="10" fill="#3a6e8f" text-anchor="middle" font-weight="800">实验组</text>
+    <text x="87" y="131" font-size="9.5" fill="#2c262d" text-anchor="middle">自变量 A · 其余相同</text>
+    <rect x="160" y="102" width="114" height="34" rx="7" fill="#ffffff" stroke="#d97288"/>
+    <text x="217" y="117" font-size="10" fill="#be566d" text-anchor="middle" font-weight="800">对照组</text>
+    <text x="217" y="131" font-size="9.5" fill="#2c262d" text-anchor="middle">自变量 B · 其余相同</text>
+    <text x="152" y="158" font-size="10" fill="#9c6222" text-anchor="middle" font-weight="700">写结论必带前提：“在……相同时，……越……”！</text>
+
+    <rect x="298" y="74" width="244" height="96" rx="11" fill="#fdf9f0" stroke="#f3e4c6"/>
+    <text x="420" y="94" font-size="11.5" fill="#9c6222" text-anchor="middle" font-weight="800">③ 重复目的辨析 &amp; 常用思想</text>
+    <text x="312" y="115" font-size="10.2" fill="#2c262d">• 探究规律重复 → <tspan font-weight="800" fill="#377f63">避免偶然性，找普遍规律</tspan></text>
+    <text x="312" y="135" font-size="10.2" fill="#2c262d">• 测量长度多次 → <tspan font-weight="800" fill="#6b5cae">求平均值减小误差</tspan></text>
+    <text x="312" y="155" font-size="10.2" fill="#2c262d">• <tspan font-weight="800" fill="#be566d">转换法</tspan>(排水/溶解时间) · <tspan font-weight="800" fill="#3a6e8f">理想化</tspan>(去阻力)</text>
+  </svg>`
+};
+
+const ACCENTS = ['#4a9d7c', '#5593b8', '#d97288', '#8879c4'];
+
+const STORE_KEY = 'grade7_sci_ch1_course_v1';
+let progress = { done: {}, quizBest: null, quizAdvBest: null };
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+  if (saved && typeof saved === 'object') progress = Object.assign({ done: {}, quizBest: null, quizAdvBest: null }, saved);
+} catch (e) {}
+function saveProg() { try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch (e) {} }
+
+let activeView = 'overview'; // 'overview' | 1..4 | 'quiz' | 'quiz-adv'
+let quizStates = {
+  basic: { answers: {}, submitted: false },
+  adv: { answers: {}, submitted: false }
+};
+let labState = {
+  mode: 'cylinder',   // 'cylinder' | 'ruler'
+  cylVol: 50,         // true volume in mL (15..85)
+  cylAngle: 'down',   // 'down' (俯视) | 'level' (平视) | 'up' (仰视)
+  rulerDiv: '1mm',    // '1mm' | '1cm'
+  rulerStart: 2,      // 0 or 2 (worn zero mark)
+  rulerLen: 3.65      // object length in cm (1.00..5.00)
+};
+
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function fmt(s) {
+  return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+}
+function toggleSidebar(open) {
+  document.getElementById('sidebar').classList.toggle('open', open);
+  document.getElementById('backdrop').classList.toggle('show', open);
+}
+
+function goView(view, pushHash = true) {
+  activeView = view;
+  toggleSidebar(false);
+  if (pushHash) {
+    const h = view === 'overview' ? '#overview' : (view === 'quiz' ? '#quiz' : (view === 'quiz-adv' ? '#quiz-adv' : `#lesson/${view}`));
+    if (location.hash !== h) history.pushState(null, '', h);
+  }
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function syncHash() {
+  const h = location.hash || '';
+  if (h === '#quiz') activeView = 'quiz';
+  else if (h === '#quiz-adv') activeView = 'quiz-adv';
+  else if (h.startsWith('#lesson/')) {
+    const n = Number(h.slice(8));
+    activeView = COURSE.lessons.some(l => l.id === n) ? n : 'overview';
+  } else {
+    activeView = 'overview';
+  }
+  renderAll();
+}
+window.addEventListener('hashchange', syncHash);
+
+function totalPractices() {
+  return COURSE.lessons.reduce((a, l) => a + l.practices.length, 0);
+}
+function donePracticesInLesson(lessonId) {
+  const l = COURSE.lessons.find(x => x.id === lessonId);
+  if (!l) return 0;
+  return l.practices.filter((_, i) => progress.done[`L${lessonId}P${i}`]).length;
+}
+function togglePracticeDone(lessonId, pIdx) {
+  const k = `L${lessonId}P${pIdx}`;
+  if (progress.done[k]) delete progress.done[k]; else progress.done[k] = true;
+  saveProg();
+  renderSidebar();
+  const btn = document.getElementById(`chk-${k}`);
+  const card = document.getElementById(`pcard-${k}`);
+  const isDone = !!progress.done[k];
+  if (btn) {
+    btn.classList.toggle('checked', isDone);
+    btn.textContent = isDone ? '✓ 已掌握此题' : '○ 标记已掌握';
+  }
+  if (card) card.classList.toggle('done', isDone);
+}
+
+function toggleHint(id, btn) {
+  const panel = document.getElementById(id);
+  if (!panel) return;
+  const open = panel.classList.toggle('open');
+  btn.classList.toggle('active', open);
+}
+
+function toggleTransCard(el) {
+  el.classList.toggle('open');
+  const cta = el.querySelector('.trans-cta');
+  if (cta) cta.textContent = el.classList.contains('open') ? '点击收起答案' : '先自己默念，点击核对 →';
+}
+
+/* Interactive Science Lab: Graduated Cylinder Viewing Error & Ruler Reading Simulator */
+function setLabMode(mode) {
+  labState.mode = mode;
+  renderLab();
+}
+function setCylAngle(angle) {
+  labState.cylAngle = angle;
+  renderLab();
+}
+function setCylVol(val) {
+  const n = Math.max(15, Math.min(85, Math.round(Number(val) || 50)));
+  labState.cylVol = n;
+  const pill = document.getElementById('cylVolPill');
+  if (pill) pill.textContent = `${n} mL`;
+  updateLabViz();
+}
+function setRulerDiv(div) {
+  labState.rulerDiv = div;
+  if (div === '1cm') labState.rulerLen = Number(labState.rulerLen.toFixed(1));
+  renderLab();
+}
+function setRulerStart(st) {
+  labState.rulerStart = st;
+  renderLab();
+}
+function setRulerLen(val) {
+  const raw = Number(val);
+  const clamped = Math.max(1.0, Math.min(5.0, Number.isFinite(raw) ? raw : 3.65));
+  labState.rulerLen = labState.rulerDiv === '1mm' ? Number(clamped.toFixed(2)) : Number(clamped.toFixed(1));
+  const pill = document.getElementById('rulerLenPill');
+  if (pill) pill.textContent = `${labState.rulerLen.toFixed(labState.rulerDiv === '1mm' ? 2 : 1)} cm`;
+  updateLabViz();
+}
+function applyLabPreset(cfg) {
+  Object.assign(labState, cfg);
+  renderLab();
+}
+
+function buildCylinderSvg() {
+  const vTrue = labState.cylVol;
+  const delta = labState.cylAngle === 'down' ? 3 : (labState.cylAngle === 'up' ? -3 : 0);
+  const vRead = vTrue + delta;
+
+  // Cylinder y mapping: 100 mL -> y=24, 0 mL -> y=164 (1.4 px per mL)
+  const yOf = (ml) => Number((164 - ml * 1.4).toFixed(1));
+  const yTrue = yOf(vTrue);
+  const yRead = yOf(vRead);
+
+  // Ray optics: eye at x=270, front scale wall at x=156, meniscus center at x=106
+  // Line from (106, yTrue) through (156, yRead) extended to x=270:
+  // slope = (yRead - yTrue) / (156 - 106) = (yRead - yTrue) / 50
+  // yEye = yTrue + (yRead - yTrue) * (270 - 106) / 50 = yTrue + (yRead - yTrue) * 3.28
+  const yEye = Number(Math.max(18, Math.min(168, yTrue + (yRead - yTrue) * 3.28)).toFixed(1));
+  const rayColor = labState.cylAngle === 'down' ? '#d97288' : (labState.cylAngle === 'up' ? '#8879c4' : '#4a9d7c');
+  const angleLabel = labState.cylAngle === 'down' ? '俯视（偏高）' : (labState.cylAngle === 'up' ? '仰视（偏低）' : '平视（标准）');
+
+  let ticks = '';
+  for (let ml = 10; ml <= 90; ml += 10) {
+    const y = yOf(ml);
+    const major = ml % 20 === 0;
+    ticks += `<line x1="${major ? 140 : 146}" y1="${y}" x2="156" y2="${y}" stroke="#5f5563" stroke-width="${major ? 1.4 : 1}"/>`;
+    if (major) ticks += `<text x="136" y="${y + 3.5}" font-size="9.5" fill="#5f5563" text-anchor="end" font-family="monospace">${ml}</text>`;
+  }
+
+  return `<svg viewBox="0 0 340 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="量筒读数视线模拟图">
+    <rect width="340" height="184" rx="8" fill="#ffffff"/>
+    <text x="14" y="18" font-size="10.5" fill="#5f5563" font-weight="700">量筒剖面与视线几何图（单位：mL）</text>
+    <rect x="56" y="24" width="100" height="142" rx="4" fill="#faf8f7" stroke="#5f5563" stroke-width="1.8"/>
+    <path d="M 57 ${yTrue - 6} Q 106 ${yTrue + 6} 155 ${yTrue - 6} L 155 165 L 57 165 Z" fill="#cdeae0"/>
+    <path d="M 57 ${yTrue - 6} Q 106 ${yTrue + 6} 155 ${yTrue - 6}" fill="none" stroke="#377f63" stroke-width="2"/>
+    ${ticks}
+    <circle cx="106" cy="${yTrue}" r="3.2" fill="#377f63"/>
+    <line x1="106" y1="${yTrue}" x2="270" y2="${yEye}" stroke="${rayColor}" stroke-width="2" stroke-dasharray="${delta === 0 ? '' : '5,3'}"/>
+    <circle cx="156" cy="${yRead}" r="4.2" fill="${rayColor}"/>
+    <rect x="163" y="${Math.max(20, Math.min(156, yRead - 11))}" width="64" height="20" rx="5" fill="#ffffff" stroke="${rayColor}" stroke-width="1.2"/>
+    <text x="195" y="${Math.max(33, Math.min(169, yRead + 3))}" font-size="10" fill="${rayColor}" text-anchor="middle" font-weight="800">读 ${vRead} mL</text>
+    <ellipse cx="276" cy="${yEye}" rx="12" ry="7.5" fill="#ffffff" stroke="${rayColor}" stroke-width="1.8"/>
+    <circle cx="273" cy="${yEye}" r="3.6" fill="${rayColor}"/>
+    <text x="276" y="${yEye + (yEye > 140 ? -13 : 19)}" font-size="10" fill="${rayColor}" text-anchor="middle" font-weight="800">${angleLabel}</text>
+    <text x="36" y="${yTrue + 3}" font-size="9.5" fill="#377f63" text-anchor="middle" font-weight="800">真${vTrue}</text>
+    <line x1="51" y1="${yTrue}" x2="56" y2="${yTrue}" stroke="#377f63" stroke-width="1.5"/>
+  </svg>`;
+}
+
+function buildCylinderSteps() {
+  const vTrue = labState.cylVol;
+  const delta = labState.cylAngle === 'down' ? 3 : (labState.cylAngle === 'up' ? -3 : 0);
+  const vRead = vTrue + delta;
+  const errStr = delta > 0 ? `+${delta} mL（偏大）` : (delta < 0 ? `${delta} mL（偏小）` : '0 mL（准确）');
+  const errColor = delta > 0 ? 'var(--rose-deep)' : (delta < 0 ? 'var(--lilac-deep)' : 'var(--mint-deep)');
+
+  let explain1 = '';
+  let explain2 = '';
+  if (labState.cylAngle === 'down') {
+    explain1 = '视线斜向下穿过凹液面最低处，落在了前壁更高的刻度线上，导致读数偏大（口诀：**俯大**）。';
+    explain2 = `若是“量取 ${vRead} mL 液体”，俯视读到 ${vRead} mL 时实际只有 ${vTrue} mL，实际量取的水**偏少**（口诀：**俯少**）！`;
+  } else if (labState.cylAngle === 'up') {
+    explain1 = '视线斜向上穿过凹液面最低处，落在了前壁更低的刻度线上，导致读数偏小（口诀：**仰小**）。';
+    explain2 = `若是“量取 ${vRead} mL 液体”，仰视读到 ${vRead} mL 时实际已有 ${vTrue} mL，实际量取的水**偏多**（口诀：**仰多**）！`;
+  } else {
+    explain1 = '视线与凹液面中央最低处完全相平，前壁读数与真实液面完全一致（**零视差**）。';
+    explain2 = `无论是测已有液体还是量取 ${vTrue} mL 液体，平视都能得到最准确的结果！`;
+  }
+
+  return `
+    <div class="lab-metrics">
+      <div class="lab-metric"><div class="lab-metric-k">真实液面</div><div class="lab-metric-v" style="color:var(--mint-deep);">${vTrue} mL</div></div>
+      <div class="lab-metric"><div class="lab-metric-k">视线读数</div><div class="lab-metric-v" style="color:${errColor};">${vRead} mL</div></div>
+      <div class="lab-metric"><div class="lab-metric-k">读数误差</div><div class="lab-metric-v" style="color:${errColor};font-size:0.86rem;">${errStr}</div></div>
+    </div>
+    <div><strong>① 测已有液体体积：</strong>${fmt(explain1)}</div>
+    <div><strong>② 量取指定体积：</strong>${fmt(explain2)}</div>`;
+}
+
+function buildRulerSvg() {
+  const is1mm = labState.rulerDiv === '1mm';
+  const start = labState.rulerStart;
+  const len = labState.rulerLen;
+  const end = Number((start + len).toFixed(is1mm ? 2 : 1));
+  const decimals = is1mm ? 2 : 1;
+
+  // Ruler spans 0 cm to 8 cm -> x=24 to x=316 (36.5 px per cm)
+  const xOf = (cm) => Number((24 + cm * 36.5).toFixed(1));
+  const xStart = xOf(start);
+  const xEnd = xOf(end);
+
+  let ticks = '';
+  const totalSub = is1mm ? 80 : 8;
+  for (let i = 0; i <= totalSub; i++) {
+    const cm = is1mm ? i / 10 : i;
+    const x = xOf(cm);
+    const isCm = is1mm ? (i % 10 === 0) : true;
+    const isHalf = is1mm && (i % 5 === 0) && !isCm;
+    const h = isCm ? 18 : (isHalf ? 12 : 7);
+    const dim = start === 2 && cm < 1.5;
+    ticks += `<line x1="${x}" y1="92" x2="${x}" y2="${92 + h}" stroke="${dim ? '#d6ced2' : '#2c262d'}" stroke-width="${isCm ? 1.4 : 0.9}"/>`;
+    if (isCm) {
+      ticks += `<text x="${x}" y="126" font-size="10" fill="${dim ? '#c2b9be' : '#2c262d'}" text-anchor="middle" font-weight="700">${cm}</text>`;
+    }
+  }
+
+  return `<svg viewBox="0 0 340 160" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="刻度尺估读与零刻度磨损模拟图">
+    <rect width="340" height="160" rx="8" fill="#ffffff"/>
+    <text x="14" y="18" font-size="10.5" fill="#5f5563" font-weight="700">刻度尺模拟（分度值：${is1mm ? '1 mm / 0.1 cm' : '1 cm'}）</text>
+    <rect x="${xStart}" y="52" width="${Number((xEnd - xStart).toFixed(1))}" height="36" rx="4" fill="#fdf9f0" stroke="#c9863c" stroke-width="1.8"/>
+    <text x="${Number(((xStart + xEnd) / 2).toFixed(1))}" y="74" font-size="10.5" fill="#9c6222" text-anchor="middle" font-weight="800">木块</text>
+    <rect x="16" y="92" width="308" height="44" rx="4" fill="#f6f2f3" stroke="#938896" stroke-width="1.4"/>
+    ${start === 2 ? `<rect x="17" y="93" width="52" height="42" rx="3" fill="#fcf1f4" opacity="0.7"/><text x="42" y="149" font-size="9" fill="#be566d" text-anchor="middle" font-weight="700">0刻度磨损</text>` : ''}
+    ${ticks}
+    <text x="318" y="126" font-size="9" fill="#5f5563" font-weight="700">cm</text>
+    <line x1="${xStart}" y1="42" x2="${xStart}" y2="112" stroke="#4a9d7c" stroke-width="1.6" stroke-dasharray="3,2"/>
+    <line x1="${xEnd}" y1="42" x2="${xEnd}" y2="112" stroke="#d97288" stroke-width="1.6" stroke-dasharray="3,2"/>
+    <text x="${xStart}" y="38" font-size="9.5" fill="#377f63" text-anchor="middle" font-weight="800">始 ${start.toFixed(decimals)}</text>
+    <text x="${xEnd}" y="38" font-size="9.5" fill="#be566d" text-anchor="middle" font-weight="800">末 ${end.toFixed(decimals)}</text>
+  </svg>`;
+}
+
+function buildRulerSteps() {
+  const is1mm = labState.rulerDiv === '1mm';
+  const decimals = is1mm ? 2 : 1;
+  const start = labState.rulerStart;
+  const len = labState.rulerLen;
+  const end = Number((start + len).toFixed(decimals));
+  const lenStr = len.toFixed(decimals);
+  const startStr = start.toFixed(decimals);
+  const endStr = end.toFixed(decimals);
+
+  // Split accurate value and estimated value cleanly via integer hundredths/tenths
+  const scale = is1mm ? 100 : 10;
+  const scaled = Math.round(len * scale);
+  const estDigit = scaled % 10;
+  const accScaled = scaled - estDigit;
+  const accStr = is1mm ? (accScaled / 100).toFixed(1) : String(Math.floor(accScaled / 10));
+  const estStr = is1mm ? `0.0${estDigit}` : `0.${estDigit}`;
+
+  return `
+    <div><strong>① 确定分度值：</strong>当前为 <strong>${is1mm ? '1 mm (0.1 cm)' : '1 cm'}</strong>，用 cm 记录时须估读到 <strong>${is1mm ? '0.01 cm（两位小数）' : '0.1 cm（一位小数）'}</strong>。</div>
+    <div><strong>② 读数计算：</strong>${start > 0 ? `末刻度 ${endStr} cm − 始刻度 ${startStr} cm = ` : ''}<strong>${lenStr} cm</strong></div>
+    <div><strong>③ 三要素拆解：</strong>准确值 <strong>${accStr} cm</strong> + 估读值 <strong>${estStr} cm</strong> + 单位 <strong>cm</strong></div>
+    ${estDigit === 0 ? `<div class="lab-warn">⚠️ 刚好对准刻度线！末尾估读的 <strong>0</strong> 绝不能省略，必须记作 ${lenStr} cm！</div>` : `<div class="lab-res">✅ 规范记录：${lenStr} cm</div>`}`;
+}
+
+function updateLabViz() {
+  const svgBox = document.getElementById('sciLabSvg');
+  const stepBox = document.getElementById('sciLabSteps');
+  if (!svgBox || !stepBox) return;
+  if (labState.mode === 'cylinder') {
+    svgBox.innerHTML = buildCylinderSvg();
+    stepBox.innerHTML = buildCylinderSteps();
+  } else {
+    svgBox.innerHTML = buildRulerSvg();
+    stepBox.innerHTML = buildRulerSteps();
+  }
+}
+
+function renderLab() {
+  const box = document.getElementById('sciLabBox');
+  if (!box) return;
+  const isCyl = labState.mode === 'cylinder';
+  const is1mm = labState.rulerDiv === '1mm';
+  box.innerHTML = `
+    <div class="lab-mode-row">
+      <button type="button" class="lab-mode-btn ${isCyl ? 'active' : ''}" onclick="setLabMode('cylinder')">🧪 量筒仰/平/俯视误差模拟</button>
+      <button type="button" class="lab-mode-btn ${!isCyl ? 'active' : ''}" onclick="setLabMode('ruler')">📏 刻度尺估读与磨损模拟</button>
+    </div>
+    ${isCyl ? `
+      <div class="lab-controls">
+        <div class="lab-ctrl-group">
+          <span class="lab-ctrl-label">真实液面：</span>
+          <input class="lab-range" type="range" min="15" max="85" step="1" value="${labState.cylVol}" oninput="setCylVol(this.value)" />
+          <span class="lab-val-pill" id="cylVolPill">${labState.cylVol} mL</span>
+        </div>
+        <div class="lab-ctrl-group">
+          <span class="lab-ctrl-label">观察角度：</span>
+          <button type="button" class="angle-btn ${labState.cylAngle === 'down' ? 'active-down' : ''}" onclick="setCylAngle('down')">俯视（偏高）</button>
+          <button type="button" class="angle-btn ${labState.cylAngle === 'level' ? 'active-level' : ''}" onclick="setCylAngle('level')">平视（标准）</button>
+          <button type="button" class="angle-btn ${labState.cylAngle === 'up' ? 'active-up' : ''}" onclick="setCylAngle('up')">仰视（偏低）</button>
+        </div>
+      </div>
+      <div class="lab-presets">
+        <span style="font-size:0.76rem;color:var(--text-muted);font-weight:600;">试试经典考景：</span>
+        <button type="button" class="preset-chip" onclick="applyLabPreset({mode:'cylinder',cylVol:47,cylAngle:'down'})">量取50mL俯视(偏少)</button>
+        <button type="button" class="preset-chip" onclick="applyLabPreset({mode:'cylinder',cylVol:50,cylAngle:'level'})">50mL标准平视</button>
+        <button type="button" class="preset-chip" onclick="applyLabPreset({mode:'cylinder',cylVol:43,cylAngle:'up'})">量取40mL仰视(偏多)</button>
+        <button type="button" class="preset-chip" onclick="applyLabPreset({mode:'cylinder',cylVol:64,cylAngle:'down'})">64mL俯视读大</button>
+      </div>
+    ` : `
+      <div class="lab-controls">
+        <div class="lab-ctrl-group">
+          <span class="lab-ctrl-label">分度值：</span>
+          <button type="button" class="angle-btn ${is1mm ? 'active-level' : ''}" onclick="setRulerDiv('1mm')">1 mm (0.1 cm)</button>
+          <button type="button" class="angle-btn ${!is1mm ? 'active-sky' : ''}" onclick="setRulerDiv('1cm')">1 cm</button>
+        </div>
+        <div class="lab-ctrl-group">
+          <span class="lab-ctrl-label">始刻度：</span>
+          <button type="button" class="angle-btn ${labState.rulerStart === 0 ? 'active-level' : ''}" onclick="setRulerStart(0)">0.00 cm</button>
+          <button type="button" class="angle-btn ${labState.rulerStart === 2 ? 'active-down' : ''}" onclick="setRulerStart(2)">2.00 cm（磨损）</button>
+        </div>
+        <div class="lab-ctrl-group">
+          <span class="lab-ctrl-label">木块长度：</span>
+          <input class="lab-range" type="range" min="1" max="5" step="${is1mm ? '0.01' : '0.1'}" value="${labState.rulerLen}" oninput="setRulerLen(this.value)" />
+          <span class="lab-val-pill" id="rulerLenPill">${labState.rulerLen.toFixed(is1mm ? 2 : 1)} cm</span>
+        </div>
+      </div>
+      <div class="lab-presets">
+        <span style="font-size:0.76rem;color:var(--text-muted);font-weight:600;">试试高频易错例：</span>
+        <button type="button" class="preset-chip" onclick="applyLabPreset({mode:'ruler',rulerDiv:'1mm',rulerStart:2,rulerLen:3.65})">磨损2.00→5.65cm</button>
+        <button type="button" class="preset-chip" onclick="applyLabPreset({mode:'ruler',rulerDiv:'1mm',rulerStart:2,rulerLen:3.60})">整刻线补0(3.60cm)</button>
+        <button type="button" class="preset-chip" onclick="applyLabPreset({mode:'ruler',rulerDiv:'1mm',rulerStart:0,rulerLen:4.50})">零刻度4.50cm</button>
+        <button type="button" class="preset-chip" onclick="applyLabPreset({mode:'ruler',rulerDiv:'1cm',rulerStart:0,rulerLen:3.6})">1cm分度值(3.6cm)</button>
+      </div>
+    `}
+    <div class="lab-viz-grid">
+      <div class="lab-svg-box" id="sciLabSvg"></div>
+      <div class="lab-steps" id="sciLabSteps"></div>
+    </div>
+  `;
+  updateLabViz();
+}
+
+function renderSidebar() {
+  const total = totalPractices();
+  const doneCnt = Object.keys(progress.done).filter(k => progress.done[k]).length;
+  const pct = total ? Math.round((doneCnt / total) * 100) : 0;
+  document.getElementById('sidebarProgText').textContent = `${doneCnt} / ${total}`;
+  document.getElementById('sidebarProgFill').style.width = pct + '%';
+  document.getElementById('mobileProg').textContent = `${pct}%`;
+
+  document.getElementById('sidebarNav').innerHTML = `
+    <button class="nav-btn ${activeView === 'overview' ? 'active' : ''}" onclick="goView('overview')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--mint);"></span><span class="nav-text">课程导学与测量实验室</span></span>
+      <span class="nav-badge">导学</span>
+    </button>
+    <div class="nav-sep"></div>
+    ${COURSE.lessons.map((l, idx) => {
+      const done = donePracticesInLesson(l.id);
+      const tot = l.practices.length;
+      const color = ACCENTS[idx % ACCENTS.length];
+      return `
+        <button class="nav-btn ${activeView === l.id ? 'active' : ''}" onclick="goView(${l.id})">
+          <span class="nav-left">
+            <span class="nav-dot" style="background:${color};"></span>
+            <span class="nav-text">第${l.id}讲 · ${esc(l.shortTitle)}</span>
+          </span>
+          <span class="nav-badge ${done === tot ? 'done' : ''}">${done}/${tot}</span>
+        </button>`;
+    }).join('')}
+    <div class="nav-sep"></div>
+    <button class="nav-btn ${activeView === 'quiz' ? 'active' : ''}" onclick="goView('quiz')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--rose);"></span><span class="nav-text">综合诊断测 · 基础（${COURSE.quiz.length}题）</span></span>
+      <span class="nav-badge ${progress.quizBest === COURSE.quiz.length ? 'done' : ''}">${progress.quizBest !== null ? progress.quizBest + '/' + COURSE.quiz.length : '基础'}</span>
+    </button>
+    <button class="nav-btn ${activeView === 'quiz-adv' ? 'active' : ''}" onclick="goView('quiz-adv')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--amber);"></span><span class="nav-text">综合诊断测 · 进阶（${COURSE.quizAdv.length}题）</span></span>
+      <span class="nav-badge ${progress.quizAdvBest === COURSE.quizAdv.length ? 'done' : ''}">${progress.quizAdvBest !== null ? progress.quizAdvBest + '/' + COURSE.quizAdv.length : '进阶'}</span>
+    </button>
+    <a class="back-sci-link" href="grade7-science.html#chapter/1">← 返回浙教版科学第1章笔记</a>
+  `;
+}
+
+function renderOverview() {
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card">
+        <div class="tag-row">
+          <span class="tag tag-mint">浙教版七年级上册 · 第1章</span>
+          <span class="tag tag-sky">专治“估读漏0、俯仰视绕晕、不准温度计”</span>
+          <span class="tag tag-lilac">4 讲精讲 + 8 母题 + 12 巩固题 + 双诊断测</span>
+        </div>
+        <h1>${esc(COURSE.meta.title)}</h1>
+        <p class="hero-sub">${esc(COURSE.meta.subtitle)}</p>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin-top:6px;">学习建议：先动手拨动下方「量筒 &amp; 刻度尺误差模拟器」和「课前热身翻翻卡」建立直观感觉，再按第 1→4 讲逐讲突破，做巩固题时卡壳先点「提示 1」再点「提示 2」！</p>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🔬 互动实验室：量筒仰/平/俯视 &amp; 刻度尺估读模拟器</h2>
+          <span class="sec-badge">实时对比真实值与读数误差</span>
+        </div>
+        <div class="sci-lab" id="sciLabBox"></div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🎯 课前热身：第1章高频考点「秒记翻翻卡」</h2>
+          <span class="sec-badge">点击卡片自测</span>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-sub);margin-bottom:12px;">把这 6 张最常考的单位换算、仪器规则与探究铁律记成“条件反射”，实验填空和计算题稳拿满分！</p>
+        <div class="trans-grid">
+          ${COURSE.translatorCards.map(c => `
+            <div class="trans-card" onclick="toggleTransCard(this)">
+              <div class="trans-cn">${esc(c.cn)}</div>
+              <div class="trans-cta">先自己默念，点击核对 →</div>
+              <div class="trans-ans">
+                <div class="trans-math">${esc(c.math)}</div>
+                <div class="trans-tip">${esc(c.tip)}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">📚 4 讲从基础到压轴阶梯突破课程表</h2>
+          <button class="primary-btn" style="padding:7px 15px;font-size:0.82rem;" onclick="goView(1)">从第 1 讲开始学 →</button>
+        </div>
+        <div class="lesson-grid">
+          ${COURSE.lessons.map((l, idx) => {
+            const done = donePracticesInLesson(l.id);
+            const tot = l.practices.length;
+            return `
+              <article class="lesson-tile" style="--accent:${ACCENTS[idx % ACCENTS.length]};" onclick="goView(${l.id})">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <span class="tag tag-mint">${esc(l.badge)}</span>
+                  <span class="nav-badge ${done === tot ? 'done' : ''}">巩固 ${done}/${tot}</span>
+                </div>
+                <div class="lesson-tile-title">${esc(l.title)}</div>
+                <div class="lesson-tile-goal">${esc(l.goal)}</div>
+                <div class="lesson-tile-foot">
+                  <span style="color:var(--text-muted);">2 道精讲母题 · 3 道梯度巩固</span>
+                  <span style="color:var(--mint-deep);font-weight:700;">进入学习 →</span>
+                </div>
+              </article>`;
+          }).join('')}
+        </div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🧪 综合诊断过关测（基础 + 进阶双卷）</h2>
+          <span class="sec-badge">每卷 4 题 · 精准定位薄弱讲</span>
+        </div>
+        <div class="quiz-entry-grid">
+          <article class="quiz-entry-card" style="--entry-accent:var(--mint);" onclick="goView('quiz')">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span class="tag tag-mint">基础过关测 · ${COURSE.quiz.length} 题</span>
+              <span class="nav-badge ${progress.quizBest === COURSE.quiz.length ? 'done' : ''}">${progress.quizBest !== null ? '最高 ' + progress.quizBest + '/' + COURSE.quiz.length : '未测'}</span>
+            </div>
+            <div class="lesson-tile-title">测量规范与探究方法基础自检</div>
+            <div class="lesson-tile-goal">检验 4 讲核心基本功是否扎实，每题对应 1 讲，交卷后自动定位薄弱讲次。</div>
+            <div class="lesson-tile-foot">
+              <span style="color:var(--text-muted);">推荐：学完 4 讲后先测基础版</span>
+              <span style="color:var(--mint-deep);font-weight:700;">开始自测 →</span>
+            </div>
+          </article>
+          <article class="quiz-entry-card" style="--entry-accent:var(--amber);" onclick="goView('quiz-adv')">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span class="tag tag-amber">进阶过关测 · ${COURSE.quizAdv.length} 题</span>
+              <span class="nav-badge ${progress.quizAdvBest === COURSE.quizAdv.length ? 'done' : ''}">${progress.quizAdvBest !== null ? '最高 ' + progress.quizAdvBest + '/' + COURSE.quizAdv.length : '未测'}</span>
+            </div>
+            <div class="lesson-tile-title">期中/期末拔高与易错压轴挑战</div>
+            <div class="lesson-tile-goal">直击剔除错误数据求平均、量筒先仰后俯误差、不准温度计比例反推与多变量实验诊断。</div>
+            <div class="lesson-tile-foot">
+              <span style="color:var(--text-muted);">推荐：基础满贯后冲刺高分</span>
+              <span style="color:#9c6222;font-weight:700;">挑战进阶 →</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>`;
+  renderLab();
+}
+
+function renderLesson(lessonId) {
+  const l = COURSE.lessons.find(x => x.id === lessonId);
+  if (!l) { goView('overview'); return; }
+  const idx = COURSE.lessons.findIndex(x => x.id === lessonId);
+  const prev = idx > 0 ? COURSE.lessons[idx - 1] : null;
+  const next = idx < COURSE.lessons.length - 1 ? COURSE.lessons[idx + 1] : null;
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card">
+        <div class="tag-row">
+          <span class="tag tag-mint">${esc(l.badge)}</span>
+          <span class="tag tag-sky">目标：${esc(l.goal)}</span>
+        </div>
+        <h1>${esc(l.title)}</h1>
+      </section>
+
+      <div class="pain-box"><strong>🧭 老师点拨（为什么期中期末总容易丢分）：</strong>${fmt(l.painPoint)}</div>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">🗺️ 思维工具图与核心要点</h2><span class="sec-badge">先看图记规律</span></div>
+        ${l.svg && SVGS[l.svg] ? `<div class="svg-frame" style="margin-bottom:14px;">${SVGS[l.svg]}</div>` : ''}
+        <ul class="kp-list">
+          ${l.keyPoints.map(k => `<li>${fmt(k)}</li>`).join('')}
+        </ul>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">🔍 详细母题精讲（跟着“思路侦探”一步步避坑）</h2><span class="sec-badge">共 ${l.examples.length} 道母题</span></div>
+        ${l.examples.map(ex => `
+          <div class="ex-card">
+            <div class="ex-title">${esc(ex.title)}</div>
+            <div class="ex-q">【题目】${esc(ex.q)}</div>
+            <div class="detective-box">
+              <div class="detective-head">🕵️ 思路侦探三步拆解（怎么一眼识破陷阱？）</div>
+              <ul class="detective-list">
+                ${ex.detective.map(d => `<li>${esc(d)}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="sol-box"><strong>【规范解答】</strong>\n${esc(ex.solution)}<div class="sol-ans">✅ 最终答案：${esc(ex.ans)}</div></div>
+          </div>
+        `).join('')}
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">✏️ 从易到难巩固训练（先动笔，卡壳再逐级点提示！）</h2><span class="sec-badge">共 ${l.practices.length} 题</span></div>
+        ${l.practices.map((p, pi) => {
+          const k = `L${l.id}P${pi}`;
+          const isDone = !!progress.done[k];
+          return `
+            <div class="prac-card ${isDone ? 'done' : ''}" id="pcard-${k}">
+              <div class="prac-top">
+                <span class="tag tag-amber">巩固 ${pi + 1} · ${esc(p.level)}</span>
+                <button type="button" class="done-chk ${isDone ? 'checked' : ''}" id="chk-${k}" onclick="togglePracticeDone(${l.id}, ${pi})">${isDone ? '✓ 已掌握此题' : '○ 标记已掌握'}</button>
+              </div>
+              <div class="prac-q">${esc(p.q)}</div>
+              <div class="hint-bar">
+                <button type="button" class="hint-btn" onclick="toggleHint('h1-${k}', this)">💡 提示 1：帮我找思路</button>
+                <button type="button" class="hint-btn" onclick="toggleHint('h2-${k}', this)">🧩 提示 2：关键步骤</button>
+                <button type="button" class="hint-btn btn-sol" onclick="toggleHint('h3-${k}', this)">✅ 查看完整解答</button>
+              </div>
+              <div class="hint-panel hp-1" id="h1-${k}"><strong>思路提示：</strong>${esc(p.hint1)}</div>
+              <div class="hint-panel hp-2" id="h2-${k}"><strong>关键步骤：</strong>${esc(p.hint2)}</div>
+              <div class="hint-panel hp-3" id="h3-${k}"><strong>完整解答：</strong>\n${esc(p.solution)}</div>
+            </div>`;
+        }).join('')}
+      </section>
+
+      <div class="pager">
+        <button class="pager-btn prev" onclick="goView(${prev ? prev.id : "'overview'"})">
+          <div class="pager-dir">← ${prev ? '上一讲' : '返回导学'}</div>
+          <div class="pager-name">${prev ? `第${prev.id}讲 · ${esc(prev.shortTitle)}` : '课程导学与测量实验室'}</div>
+        </button>
+        <button class="pager-btn next" onclick="goView(${next ? next.id : "'quiz'"})">
+          <div class="pager-dir">${next ? '下一讲' : '去测一测'} →</div>
+          <div class="pager-name">${next ? `第${next.id}讲 · ${esc(next.shortTitle)}` : `综合诊断过关测（基础 ${COURSE.quiz.length} 题）`}</div>
+        </button>
+      </div>
+    </div>`;
+}
+
+function getQuizConfig(mode) {
+  if (mode === 'adv') {
+    return {
+      mode: 'adv',
+      items: COURSE.quizAdv,
+      bestKey: 'quizAdvBest',
+      title: '科学第1章 · 进阶综合诊断过关测',
+      sub: '聚焦浙教版七上期中/期末高频拔高与易错压轴题，每题对应 1 讲核心思维，交卷后自动判分并精准定位薄弱讲次！',
+      tags: [
+        { cls: 'tag-amber', text: `${COURSE.quizAdv.length} 题进阶压轴诊断` },
+        { cls: 'tag-rose', text: '剔除异常求平均 / 先仰后俯 / 不准温度计 / 多变量诊断' }
+      ],
+      passMsg: '太强了！全部 4 道第1章进阶压轴关口一次通关，科学测量与实验探究已经稳居高分段！'
+    };
+  }
+  return {
+    mode: 'basic',
+    items: COURSE.quiz,
+    bestKey: 'quizBest',
+    title: '科学第1章 · 基础综合诊断过关测',
+    sub: '检验 4 讲核心测量规范与科学探究基本功，交卷后自动定位薄弱讲次；通关后可继续挑战进阶过关测！',
+    tags: [
+      { cls: 'tag-mint', text: `${COURSE.quiz.length} 题精准诊断` },
+      { cls: 'tag-sky', text: '每题对应 1 讲核心法则' }
+    ],
+    passMsg: '太棒了！全部 4 个第1章基础核心关口一次通关，测量与探究基本功已经稳稳拿捏！'
+  };
+}
+
+function pickQuizOpt(mode, num, oi) {
+  const st = quizStates[mode];
+  if (!st || st.submitted) return;
+  st.answers[num] = oi;
+  renderQuiz(mode);
+}
+function submitQuiz(mode) {
+  const cfg = getQuizConfig(mode);
+  const st = quizStates[mode];
+  st.submitted = true;
+  let score = 0;
+  cfg.items.forEach(q => { if (st.answers[q.num] === q.answer) score++; });
+  if (progress[cfg.bestKey] === null || score > progress[cfg.bestKey]) {
+    progress[cfg.bestKey] = score;
+    saveProg();
+    renderSidebar();
+  }
+  renderQuiz(mode);
+}
+function resetQuiz(mode) {
+  quizStates[mode] = { answers: {}, submitted: false };
+  renderQuiz(mode);
+}
+
+function renderQuiz(mode = 'basic') {
+  const cfg = getQuizConfig(mode);
+  const st = quizStates[mode];
+  const isAdv = mode === 'adv';
+  const letters = ['A', 'B', 'C', 'D'];
+  let score = 0;
+  const weakLessons = [];
+  if (st.submitted) {
+    cfg.items.forEach(q => {
+      if (st.answers[q.num] === q.answer) score++;
+      else weakLessons.push(q.lesson);
+    });
+  }
+  const bestVal = progress[cfg.bestKey];
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card ${isAdv ? 'adv-hero' : ''}">
+        <div class="tag-row">
+          ${cfg.tags.map(t => `<span class="tag ${t.cls}">${esc(t.text)}</span>`).join('')}
+          ${bestVal !== null ? `<span class="tag tag-mint">历史最高：${bestVal} / ${cfg.items.length}</span>` : ''}
+        </div>
+        <h1>${esc(cfg.title)}</h1>
+        <p class="hero-sub">${esc(cfg.sub)}</p>
+        <div class="quiz-tabs">
+          <button type="button" class="quiz-tab ${!isAdv ? 'active' : ''}" onclick="goView('quiz')">
+            <span>基础过关测（${COURSE.quiz.length}题）</span>
+            <span class="quiz-tab-badge">${progress.quizBest !== null ? progress.quizBest + '/' + COURSE.quiz.length : '未测'}</span>
+          </button>
+          <button type="button" class="quiz-tab adv ${isAdv ? 'active' : ''}" onclick="goView('quiz-adv')">
+            <span>进阶过关测（${COURSE.quizAdv.length}题）</span>
+            <span class="quiz-tab-badge">${progress.quizAdvBest !== null ? progress.quizAdvBest + '/' + COURSE.quizAdv.length : '未测'}</span>
+          </button>
+        </div>
+      </section>
+
+      ${st.submitted ? `
+      <section class="section-box" style="background:linear-gradient(120deg,#f0f9f5,#f2f8fc);border-color:var(--mint-border);">
+        <h2 style="font-size:1.35rem;color:var(--mint-deep);margin-bottom:6px;">本次${isAdv ? '进阶' : '基础'}诊断得分：${score} / ${cfg.items.length}</h2>
+        ${weakLessons.length === 0
+          ? `<p style="font-size:0.92rem;color:var(--text);">${esc(cfg.passMsg)}</p>`
+          : `<p style="font-size:0.9rem;color:var(--text-sub);margin-bottom:10px;">系统定位出需要重点回看的薄弱讲次（点击按钮直接跳回对应讲解）：</p>
+             <div style="display:flex;flex-wrap:wrap;gap:8px;">
+               ${weakLessons.map(lid => {
+                 const l = COURSE.lessons.find(x => x.id === lid);
+                 return `<button type="button" class="hint-btn active" onclick="goView(${lid})">回看第 ${lid} 讲：${esc(l.badge)} →</button>`;
+               }).join('')}
+             </div>`}
+        ${!isAdv ? `<div style="margin-top:12px;"><button type="button" class="primary-btn" style="background:var(--amber);" onclick="goView('quiz-adv')">继续挑战进阶过关测（${COURSE.quizAdv.length}题） →</button></div>` : ''}
+      </section>` : ''}
+
+      ${cfg.items.map(q => {
+        const chosen = st.answers[q.num];
+        return `
+          <div class="quiz-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="tag ${isAdv ? 'tag-amber' : 'tag-mint'}">第 ${q.num} 题 · 对应第 ${q.lesson} 讲</span>
+                ${q.tag ? `<span class="tag tag-lilac">${esc(q.tag)}</span>` : ''}
+              </div>
+              ${st.submitted ? `<span class="tag ${chosen === q.answer ? 'tag-mint' : 'tag-rose'}">${chosen === q.answer ? '✓ 正确' : '✗ 需巩固'}</span>` : ''}
+            </div>
+            <div style="font-size:0.95rem;font-weight:700;color:var(--text);">${esc(q.q)}</div>
+            <div class="quiz-opts">
+              ${q.options.map((opt, oi) => {
+                let cls = '';
+                if (st.submitted) {
+                  if (oi === q.answer) cls = 'right';
+                  else if (oi === chosen) cls = 'wrong';
+                } else if (oi === chosen) {
+                  cls = 'sel';
+                }
+                return `
+                  <button type="button" class="q-opt ${cls}" ${st.submitted ? 'disabled' : ''} onclick="pickQuizOpt('${mode}', ${q.num}, ${oi})">
+                    <span class="q-key">${letters[oi]}</span>
+                    <span>${esc(opt)}</span>
+                  </button>`;
+              }).join('')}
+            </div>
+            ${st.submitted ? `<div class="hint-panel hp-3 open" style="margin-top:10px;"><strong>解析（正确答案 ${letters[q.answer]}）：</strong>${esc(q.explain)}</div>` : ''}
+          </div>`;
+      }).join('')}
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+        ${!st.submitted ? `<button type="button" class="primary-btn" onclick="submitQuiz('${mode}')">提交${isAdv ? '进阶' : '基础'}诊断判分</button>` : ''}
+        <button type="button" class="ghost-btn" onclick="resetQuiz('${mode}')">重新测一次</button>
+        <button type="button" class="ghost-btn" onclick="goView('${isAdv ? 'quiz' : 'quiz-adv'}')">${isAdv ? `切换基础过关测（${COURSE.quiz.length}题）` : `切换进阶过关测（${COURSE.quizAdv.length}题）`}</button>
+        <button type="button" class="ghost-btn" onclick="goView('overview')">返回课程导学</button>
+      </div>
+    </div>`;
+}
+
+function renderAll() {
+  renderSidebar();
+  if (activeView === 'overview') renderOverview();
+  else if (activeView === 'quiz') renderQuiz('basic');
+  else if (activeView === 'quiz-adv') renderQuiz('adv');
+  else renderLesson(activeView);
+}
+
+document.addEventListener('keydown', (e) => {
+  if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  if (typeof activeView === 'number') {
+    if (e.key === 'ArrowLeft' && activeView > 1) goView(activeView - 1);
+    else if (e.key === 'ArrowRight' && activeView < COURSE.lessons.length) goView(activeView + 1);
+    else if (e.key === 'Escape') goView('overview');
+  } else if ((activeView === 'quiz' || activeView === 'quiz-adv') && e.key === 'Escape') {
+    goView('overview');
+  }
+});
+
+syncHash();
+</script>
+</body>
+</html>

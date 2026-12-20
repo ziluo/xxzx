@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>探索技术与工程的世界 · 专项教辅课（浙教版七上）· Grade 7 Science</title>
+<style>
+  :root {
+    --bg: #faf8f7;
+    --surface: #ffffff;
+    --sidebar-bg: #ffffff;
+    --subtle-bg: #f6f2f3;
+    --text: #2c262d;
+    --text-sub: #5f5563;
+    --text-muted: #938896;
+
+    --rose: #d97288;
+    --rose-deep: #be566d;
+    --rose-soft: #fcf1f4;
+    --rose-border: #f3d6de;
+
+    --lilac: #8879c4;
+    --lilac-deep: #6b5cae;
+    --lilac-soft: #f5f3fb;
+    --lilac-border: #e3ddf4;
+
+    --mint: #4a9d7c;
+    --mint-deep: #377f63;
+    --mint-soft: #f0f9f5;
+    --mint-border: #cdeae0;
+
+    --amber: #c9863c;
+    --amber-soft: #fdf9f0;
+    --amber-border: #f3e4c6;
+
+    --sky: #5593b8;
+    --sky-soft: #f2f8fc;
+    --sky-border: #d5e7f2;
+
+    --border: #ede7e9;
+    --border-hover: #dfc9d0;
+    --shadow-sm: 0 1px 3px rgba(60, 40, 50, 0.04);
+    --shadow-md: 0 6px 20px rgba(60, 40, 50, 0.06);
+    --sidebar-w: 276px;
+    --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.72; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+  button, input, select { font-family: inherit; color: inherit; }
+  a { text-decoration: none; color: inherit; }
+
+  .app-layout { display: flex; min-height: 100vh; }
+
+  /* Sidebar */
+  .sidebar {
+    width: var(--sidebar-w); flex-shrink: 0; background: var(--sidebar-bg);
+    border-right: 1px solid var(--border); height: 100vh; position: sticky; top: 0;
+    display: flex; flex-direction: column; z-index: 50; transition: transform 0.24s ease;
+  }
+  .sidebar-brand {
+    padding: 18px 16px 16px;
+    background: linear-gradient(150deg, #f0f9f5 0%, #f2f8fc 55%, #f6f3fc 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .subject-tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-bottom: 14px;
+    background: rgba(255, 255, 255, 0.88); border: 1px solid var(--border); padding: 3px; border-radius: 10px;
+  }
+  .subject-tab { text-align: center; font-size: 0.75rem; font-weight: 600; padding: 5px 2px; border-radius: 7px; color: var(--text-sub); transition: all 0.16s; }
+  .subject-tab:hover { color: var(--mint-deep); background: rgba(74, 157, 124, 0.12); }
+  .subject-tab.current { background: var(--mint); color: #ffffff; font-weight: 700; }
+
+  .brand-title { font-size: 1.02rem; font-weight: 700; color: var(--text); }
+  .brand-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+  .sidebar-progress { margin-top: 12px; background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+  .sp-top { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 600; color: var(--text-sub); }
+  .sp-top span:last-child { color: var(--mint-deep); font-weight: 700; }
+  .sp-bar { height: 5px; background: #edf3f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .sp-fill { height: 100%; background: linear-gradient(90deg, var(--mint), var(--sky), var(--lilac)); border-radius: 999px; transition: width 0.3s ease; }
+
+  .sidebar-scroll { flex: 1; overflow-y: auto; padding: 14px 12px 24px; display: flex; flex-direction: column; gap: 5px; }
+  .nav-btn {
+    width: 100%; border: 1px solid transparent; background: transparent; border-radius: 10px;
+    padding: 9px 11px; text-align: left; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    transition: all 0.14s ease;
+  }
+  .nav-btn:hover { background: var(--subtle-bg); }
+  .nav-btn.active { background: var(--mint-soft); border-color: var(--mint-border); }
+  .nav-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .nav-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .nav-text { font-size: 0.83rem; font-weight: 600; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nav-btn.active .nav-text { color: var(--mint-deep); font-weight: 700; }
+  .nav-badge { font-size: 0.7rem; font-weight: 700; background: var(--subtle-bg); color: var(--text-muted); padding: 1px 7px; border-radius: 999px; flex-shrink: 0; }
+  .nav-badge.done { background: var(--mint-soft); color: var(--mint-deep); }
+  .nav-sep { height: 1px; background: var(--border); margin: 8px 4px; }
+  .back-science-link {
+    display: block; text-align: center; margin-top: 8px; padding: 8px 10px;
+    border-radius: 10px; border: 1px dashed var(--border-hover); background: var(--bg);
+    font-size: 0.8rem; font-weight: 600; color: var(--text-sub); transition: all 0.14s;
+  }
+  .back-science-link:hover { border-color: var(--mint); color: var(--mint-deep); background: var(--mint-soft); }
+
+  /* Mobile bar */
+  .mobile-bar {
+    display: none; position: sticky; top: 0; z-index: 40;
+    background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border); padding: 11px 16px;
+    align-items: center; justify-content: space-between;
+  }
+  .menu-toggle { border: 1px solid var(--border); background: var(--bg); font-weight: 600; font-size: 0.82rem; padding: 5px 12px; border-radius: 8px; cursor: pointer; }
+  .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(44, 38, 45, 0.28); z-index: 45; }
+  .sidebar-backdrop.show { display: block; }
+
+  /* Main */
+  .main-area { flex: 1; min-width: 0; padding: 26px 32px 72px; max-width: 1040px; margin: 0 auto; width: 100%; }
+  .fade-in { animation: fadeSlide 0.2s ease; }
+  @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero-card {
+    background: linear-gradient(135deg, #f0f9f5 0%, #f2f8fc 52%, #f7f4fd 100%);
+    border: 1px solid var(--border); border-radius: 20px; padding: 24px 26px;
+    box-shadow: var(--shadow-sm); margin-bottom: 20px; position: relative; overflow: hidden;
+  }
+  .hero-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--mint), var(--sky), var(--lilac)); }
+  .hero-card h1 { font-size: clamp(1.3rem, 2.5vw, 1.72rem); font-weight: 800; color: var(--text); line-height: 1.3; }
+  .hero-sub { font-size: 0.9rem; color: var(--text-sub); margin-top: 6px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+  .tag { font-size: 0.74rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .tag-lilac { background: var(--lilac-soft); color: var(--lilac-deep); border: 1px solid var(--lilac-border); }
+  .tag-rose { background: var(--rose-soft); color: var(--rose-deep); border: 1px solid var(--rose-border); }
+  .tag-mint { background: var(--mint-soft); color: var(--mint-deep); border: 1px solid var(--mint-border); }
+  .tag-amber { background: var(--amber-soft); color: #9c6222; border: 1px solid var(--amber-border); }
+  .tag-sky { background: var(--sky-soft); color: #3a6e8f; border: 1px solid var(--sky-border); }
+
+  /* Panels */
+  .section-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 20px 22px; box-shadow: var(--shadow-sm); margin-bottom: 16px;
+  }
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .sec-h2 { font-size: 1.04rem; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 8px; }
+  .sec-badge { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--mint-soft); color: var(--mint-deep); }
+
+  .pain-box {
+    background: var(--amber-soft); border: 1px solid var(--amber-border); border-left: 4px solid var(--amber);
+    border-radius: 12px; padding: 13px 16px; font-size: 0.92rem; color: #7a4f1f; margin-bottom: 16px;
+  }
+  .svg-frame { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 8px; overflow: hidden; }
+  .svg-frame svg { display: block; width: 100%; height: auto; max-height: 230px; }
+
+  .kp-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .kp-list li {
+    background: var(--mint-soft); border: 1px solid var(--mint-border); border-radius: 11px;
+    padding: 10px 14px; font-size: 0.93rem; color: var(--text);
+  }
+
+  /* Interactive Bridge Lab */
+  .bridge-lab { background: var(--bg); border: 1px solid var(--mint-border); border-radius: 14px; padding: 15px 16px; }
+  .lab-struct-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 13px; }
+  .lab-struct-btn {
+    border: 1px solid var(--border); background: #ffffff; color: var(--text-sub);
+    font-size: 0.83rem; font-weight: 700; padding: 9px 10px; border-radius: 11px; cursor: pointer;
+    transition: all 0.14s; text-align: left; display: flex; flex-direction: column; gap: 2px;
+  }
+  .lab-struct-btn:hover { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-deep); }
+  .lab-struct-btn.active { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+  .lab-struct-sub { font-size: 0.72rem; font-weight: 500; opacity: 0.85; }
+
+  .lab-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .lab-ctrl-card { background: #ffffff; border: 1px solid var(--border); border-radius: 11px; padding: 10px 13px; }
+  .lab-ctrl-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.83rem; font-weight: 700; color: var(--text-sub); margin-bottom: 6px; }
+  .lab-ctrl-val { font-family: var(--mono); color: var(--mint-deep); font-size: 0.9rem; font-weight: 800; }
+  .lab-range { width: 100%; accent-color: var(--mint); cursor: pointer; }
+  .lab-range-ticks { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; font-family: var(--mono); }
+
+  .lab-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; align-items: center; }
+  .preset-chip {
+    border: 1px solid var(--mint-border); background: #ffffff; color: var(--mint-deep);
+    font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; cursor: pointer; transition: all 0.14s;
+  }
+  .preset-chip:hover { background: var(--mint); color: #ffffff; border-color: var(--mint); }
+
+  .lab-viz-grid { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(260px, 1.35fr); gap: 12px; align-items: stretch; }
+  .lab-svg-box { background: #ffffff; border: 1px solid var(--border); border-radius: 11px; padding: 8px; display: flex; flex-direction: column; justify-content: center; }
+  .lab-svg-box svg { display: block; width: 100%; height: auto; }
+  .lab-metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .metric-card { background: #ffffff; border: 1px solid var(--border); border-radius: 11px; padding: 9px 11px; }
+  .metric-label { font-size: 0.74rem; color: var(--text-muted); font-weight: 600; }
+  .metric-val { font-family: var(--mono); font-size: 1.06rem; font-weight: 800; color: var(--text); margin-top: 2px; }
+  .metric-sub { font-size: 0.73rem; color: var(--text-sub); margin-top: 2px; }
+  .metric-bar { height: 5px; background: #f2ecee; border-radius: 999px; overflow: hidden; margin-top: 5px; }
+  .metric-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+
+  .lab-steps {
+    margin-top: 12px; background: #ffffff; border: 1px solid var(--mint-border); border-left: 3.5px solid var(--mint);
+    border-radius: 10px; padding: 11px 14px; font-size: 0.87rem; color: var(--text); display: flex; flex-direction: column; gap: 5px;
+  }
+  .lab-res { font-family: var(--mono); font-size: 1.02rem; font-weight: 800; color: var(--mint-deep); }
+  .lab-advice { font-size: 0.84rem; color: #7a4f1f; background: var(--amber-soft); border: 1px solid var(--amber-border); border-radius: 8px; padding: 7px 10px; margin-top: 3px; }
+
+  /* Translator flashcards */
+  .trans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 11px; }
+  .trans-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 13px;
+    padding: 13px 15px; cursor: pointer; transition: all 0.16s ease;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .trans-card:hover { border-color: var(--mint); background: #ffffff; box-shadow: var(--shadow-sm); }
+  .trans-cn { font-size: 0.91rem; font-weight: 700; color: var(--text); }
+  .trans-ans {
+    display: none; background: var(--mint-soft); border: 1px solid var(--mint-border);
+    border-radius: 9px; padding: 8px 11px;
+  }
+  .trans-card.open .trans-ans { display: block; }
+  .trans-key { font-size: 0.92rem; font-weight: 800; color: var(--mint-deep); }
+  .trans-tip { font-size: 0.8rem; color: var(--text-sub); margin-top: 4px; }
+  .trans-cta { font-size: 0.76rem; font-weight: 700; color: var(--mint-deep); }
+
+  /* Worked Examples */
+  .ex-card {
+    background: var(--bg); border: 1px solid var(--mint-border); border-radius: 15px;
+    padding: 17px 19px; margin-bottom: 14px;
+  }
+  .ex-card:last-child { margin-bottom: 0; }
+  .ex-title { font-size: 0.94rem; font-weight: 800; color: var(--mint-deep); margin-bottom: 6px; }
+  .ex-q { font-size: 0.95rem; font-weight: 700; color: var(--text); background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; margin-bottom: 11px; white-space: pre-line; }
+  .detective-box {
+    background: var(--sky-soft); border: 1px solid var(--sky-border); border-radius: 11px;
+    padding: 11px 14px; margin-bottom: 10px;
+  }
+  .detective-head { font-size: 0.82rem; font-weight: 800; color: #3a6e8f; margin-bottom: 6px; }
+  .detective-list { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 0.89rem; color: var(--text); }
+  .sol-box {
+    background: #ffffff; border: 1px solid var(--mint-border); border-left: 3.5px solid var(--mint);
+    border-radius: 10px; padding: 11px 14px; font-size: 0.9rem; white-space: pre-line; color: var(--text);
+  }
+  .sol-ans { margin-top: 8px; font-weight: 800; color: var(--mint-deep); font-size: 0.93rem; }
+
+  /* Practice Problems with Progressive Hints */
+  .prac-card {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 15px;
+    padding: 16px 18px; margin-bottom: 12px; transition: border-color 0.15s;
+  }
+  .prac-card.done { border-color: var(--mint-border); background: #fbfefd; }
+  .prac-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .prac-q { font-size: 0.94rem; font-weight: 700; color: var(--text); margin-bottom: 11px; white-space: pre-line; }
+  .hint-bar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .hint-btn {
+    border: 1px solid var(--border); background: var(--bg); color: var(--text-sub);
+    font-size: 0.8rem; font-weight: 600; padding: 5px 12px; border-radius: 8px;
+    cursor: pointer; transition: all 0.14s;
+  }
+  .hint-btn:hover { border-color: var(--mint); color: var(--mint-deep); background: var(--mint-soft); }
+  .hint-btn.active { background: var(--sky); color: #ffffff; border-color: var(--sky); }
+  .hint-btn.btn-sol.active { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+  .done-chk {
+    border: 1px solid var(--border); background: #ffffff; color: var(--text-sub);
+    font-size: 0.78rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; cursor: pointer;
+    transition: all 0.14s;
+  }
+  .done-chk.checked { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+
+  .hint-panel { display: none; margin-top: 9px; padding: 10px 13px; border-radius: 10px; font-size: 0.88rem; }
+  .hint-panel.open { display: block; }
+  .hp-1 { background: var(--amber-soft); border: 1px solid var(--amber-border); color: #7a4f1f; }
+  .hp-2 { background: var(--sky-soft); border: 1px solid var(--sky-border); color: #2b5470; }
+  .hp-3 { background: var(--mint-soft); border: 1px solid var(--mint-border); color: var(--text); white-space: pre-line; }
+
+  /* Overview Grid */
+  .lesson-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .lesson-tile {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px; box-shadow: var(--shadow-sm); cursor: pointer;
+    display: flex; flex-direction: column; gap: 8px; position: relative; overflow: hidden;
+    transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+  }
+  .lesson-tile::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: var(--accent, var(--mint)); }
+  .lesson-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--border-hover); }
+  .lesson-tile-title { font-size: 0.99rem; font-weight: 800; color: var(--text); line-height: 1.42; }
+  .lesson-tile-goal { font-size: 0.84rem; color: var(--text-sub); }
+  .lesson-tile-foot { margin-top: auto; padding-top: 8px; border-top: 1px solid #f4eff1; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; }
+
+  /* Quiz */
+  .hero-card.adv-hero { background: linear-gradient(135deg, #fdf8f0 0%, #fdf2f5 55%, #f6f3fc 100%); }
+  .hero-card.adv-hero::before { background: linear-gradient(90deg, var(--amber), var(--rose), var(--lilac)); }
+  .quiz-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .quiz-tab {
+    border: 1px solid var(--border); background: rgba(255, 255, 255, 0.9); color: var(--text-sub);
+    font-size: 0.84rem; font-weight: 700; padding: 7px 14px; border-radius: 999px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: all 0.15s ease;
+  }
+  .quiz-tab:hover { border-color: var(--mint); color: var(--mint-deep); background: #ffffff; }
+  .quiz-tab.active { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+  .quiz-tab.adv.active { background: var(--amber); border-color: var(--amber); color: #ffffff; }
+  .quiz-tab-badge { font-size: 0.72rem; padding: 1px 7px; border-radius: 999px; background: rgba(44, 38, 45, 0.08); }
+  .quiz-tab.active .quiz-tab-badge { background: rgba(255, 255, 255, 0.24); color: #ffffff; }
+
+  .quiz-entry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+  .quiz-entry-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 15px;
+    padding: 16px 18px; cursor: pointer; display: flex; flex-direction: column; gap: 7px;
+    position: relative; overflow: hidden; transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+  }
+  .quiz-entry-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: var(--entry-accent, var(--mint)); }
+  .quiz-entry-card:hover { transform: translateY(-2px); background: #ffffff; box-shadow: var(--shadow-md); border-color: var(--border-hover); }
+
+  .quiz-card { background: #ffffff; border: 1px solid var(--border); border-radius: 15px; padding: 16px 18px; margin-bottom: 12px; }
+  .quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-top: 10px; }
+  .q-opt {
+    border: 1px solid var(--border); background: var(--bg); border-radius: 10px;
+    padding: 9px 12px; font-size: 0.89rem; font-weight: 600; text-align: left; cursor: pointer;
+    display: flex; align-items: flex-start; gap: 8px; transition: all 0.14s; line-height: 1.5;
+  }
+  .q-opt:hover:not(:disabled) { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-deep); }
+  .q-opt.sel { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-deep); }
+  .q-opt.right { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-deep); }
+  .q-opt.wrong { border-color: #d65a6e; background: #fdf0f2; color: #b83b50; }
+  .q-key { width: 22px; height: 22px; border-radius: 6px; background: #ffffff; border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; flex-shrink: 0; margin-top: 1px; }
+  .primary-btn { border: none; background: var(--mint); color: #ffffff; font-size: 0.92rem; font-weight: 700; padding: 10px 22px; border-radius: 10px; cursor: pointer; transition: background 0.15s; }
+  .primary-btn:hover { background: var(--mint-deep); }
+  .ghost-btn { border: 1px solid var(--border); background: #ffffff; color: var(--text-sub); font-size: 0.86rem; font-weight: 600; padding: 9px 16px; border-radius: 10px; cursor: pointer; }
+  .ghost-btn:hover { border-color: var(--mint); color: var(--mint-deep); background: var(--mint-soft); }
+
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .pager-btn { border: 1px solid var(--border); background: #ffffff; border-radius: 13px; padding: 13px 16px; cursor: pointer; text-align: left; box-shadow: var(--shadow-sm); transition: all 0.14s; }
+  .pager-btn.next { text-align: right; }
+  .pager-btn:hover:not(:disabled) { border-color: var(--mint); background: var(--mint-soft); }
+  .pager-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .pager-dir { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+  .pager-name { font-size: 0.94rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+
+  @media (max-width: 900px) {
+    .mobile-bar { display: flex; }
+    .sidebar { position: fixed; left: 0; top: 0; bottom: 0; transform: translateX(-100%); box-shadow: 8px 0 28px rgba(44, 38, 45, 0.14); }
+    .sidebar.open { transform: translateX(0); }
+    .main-area { padding: 18px 14px 56px; }
+    .lab-viz-grid { grid-template-columns: 1fr; }
+    .pager { grid-template-columns: 1fr; }
+    .pager-btn.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-toggle" onclick="toggleSidebar(true)">课程目录</button>
+  <strong style="font-size:0.93rem;">技术与工程 · 专项教辅课</strong>
+  <span id="mobileProg" style="font-size:0.8rem;color:var(--mint-deep);font-weight:700;">0%</span>
+</div>
+<div class="sidebar-backdrop" id="backdrop" onclick="toggleSidebar(false)"></div>
+
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="subject-tabs">
+        <a class="subject-tab" href="index.html">首页</a>
+        <a class="subject-tab" href="grade7-english.html">英语</a>
+        <a class="subject-tab" href="grade7-math.html">数学</a>
+        <a class="subject-tab current" href="grade7-science.html">科学</a>
+      </div>
+      <div class="brand-title">探索技术与工程的世界</div>
+      <div class="brand-sub">浙教版七上第5章 · 4讲阶梯专训</div>
+      <div class="sidebar-progress">
+        <div class="sp-top">
+          <span>巩固题通关进度</span>
+          <span id="sidebarProgText">0 / 12</span>
+        </div>
+        <div class="sp-bar"><div class="sp-fill" id="sidebarProgFill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="sidebar-scroll" id="sidebarNav"></div>
+  </aside>
+
+  <main class="main-area" id="mainArea"></main>
+</div>
+
+<script>
+const COURSE = {
+  meta: {
+    title: "探索技术与工程的世界 · 从“工程思维启蒙”到“实践满分作答”专项教辅课",
+    subtitle: "浙教版七年级上册第5章（2024/2025新课标新版）· 4 讲深度拆解 + 8 道精讲母题 + 12 道分级巩固题 + 基础/进阶双诊断测",
+    audience: "专为“分不清科学/技术/工程、工程题只会空泛答‘改进一下’、纸桥与保温杯实验抓不住得分点”的七年级同学设计"
+  },
+  translatorCards: [
+    {
+      cn: "概念秒分：科学、技术、工程分别回答什么核心问题？",
+      key: "科学=是什么/为什么（发现规律）｜技术=怎么做（发明方法工具）｜工程=造系统（综合集成解决复杂需求）",
+      tip: "口诀：科学重“发现”，技术重“发明”，工程重“系统建造与权衡约束”！"
+    },
+    {
+      cn: "核心流程：工程设计五步闭环的规范顺序是什么？",
+      key: "明确问题与限制 → 设计方案与画图 → 制作原型/模型 → 测试与评估 → 优化迭代",
+      tip: "⚠️ 工程不是一次成功的直线，而是“测试暴露缺陷 → 改进方案 → 再测试”的螺旋循环！"
+    },
+    {
+      cn: "易混辨析：“限制条件”和“评价标准”有什么本质区别？",
+      key: "限制条件=不可突破的红线（如限用2张A4纸、跨度≥20 cm）｜评价标准=衡量优劣的打分项（如承重、成本、美观）",
+      tip: "突破限制条件的方案直接淘汰；满足限制后，按评价标准综合打分选最优。"
+    },
+    {
+      cn: "力学法宝：三角形结构和拱形结构为什么特别结实？",
+      key: "三角形=具有稳定性（三边确定形状，受压不易变形）｜拱形=把向下的重力向两侧拱脚分解传递",
+      tip: "⚠️ 拱形受力会产生向外推的力，必须用稳固拱座或拉杆抵住外推力才不会塌！"
+    },
+    {
+      cn: "传热防线：简易保温装置怎样同时阻断三种热传递？",
+      key: "加密封盖 → 减少热对流；加泡沫/棉花/真空夹层 → 减少热传导；贴光亮锡箔 → 减少热辐射",
+      tip: "杯口没盖好时，热空气上升散失最快（对流+蒸发），所以“先加盖密封”往往最见效！"
+    },
+    {
+      cn: "实验铁律：测试与迭代改进时必须遵守哪两条原则？",
+      key: "① 控制变量单因素测试（每次只改一个因素） ② 量化数据对比（针对具体失效点优化再测）",
+      tip: "答题忌说“感觉更结实了”，必须写清相同测试标准下的量化承重/降温数据！"
+    }
+  ],
+  lessons: [
+    {
+      id: 1,
+      badge: "第 1 讲 · 概念筑基",
+      shortTitle: "科学·技术·工程辨析",
+      title: "科学、技术与工程的辨析与相互促进（是什么/怎么做/造系统）",
+      goal: "精准区分科学、技术与工程三者边界，理解相互促进关系及技术两面性与绿色可持续原则",
+      painPoint: "很多同学一见到“火箭、高铁、智能手机”，就笼统地全喊作“科学”或“科技”。其实考试最爱把**同一重大项目拆成三段活动**让你归类！记住三把尺子：**发现自然规律是科学，发明方法工具是技术，统筹多学科与约束建造人工系统是工程**。",
+      svg: "sci_tech_eng",
+      keyPoints: [
+        "**三大核心定位**：**科学**探索自然规律、回答“是什么/为什么”（如发现电磁感应规律）；**技术**发明方法工具、回答“怎么做”（如发明发电机、防抖镜头）；**工程**围绕复杂需求综合集成、建造人工系统（如港珠澳大桥、中国空间站、高铁系统）。",
+        "**三者相互促进**：科学突破推动技术革新（电磁感应 → 电力技术）；技术进步反哺科学研究（射电望远镜“中国天眼”、电子显微镜让人类看得更远更微）；工程实践不断给科学与技术提出新难题。",
+        "**工程权衡思维**：工程师不能只追求“单一性能越强越好”，必须在**安全、成本、材料、周期、环保、美观**等约束之间寻求综合最优解。",
+        "**技术两面性与可持续发展**：技术既能造福人类，也可能带来资源消耗、环境污染与安全伦理风险，必须坚持**绿色、低碳、可持续发展**。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 重大项目中的科学、技术与工程精准归类",
+          q: "请区分下列与“中国航天与高铁”相关的三项活动，分别属于科学、技术还是工程，并简述理由：\n① 科学家利用空间站微重力环境，发现太空晶体生长的新规律；\n② 科研人员研发出耐高温陶瓷隔热瓦制造工艺；\n③ 我国整合材料、轨道、信号、预算与环保标准，建成京张智能高铁系统。",
+          detective: [
+            "① 抓活动①关键词：“发现……新规律” → 认识自然界本来存在的客观规律，属于【科学】。",
+            "② 抓活动②关键词：“研发……制造工艺” → 发明具体的制作方法或工具来解决隔热问题，属于【技术】。",
+            "③ 抓活动③关键词：“整合多领域与标准，建成……系统” → 综合运用科学与多项技术、兼顾约束建造大型人工系统，属于【工程】。"
+          ],
+          solution: "解：\n① 属于【科学】活动。理由：核心目标是认识自然、发现微重力下晶体生长的客观规律。\n② 属于【技术】活动。理由：核心目标是发明耐高温材料的具体制造方法与工具，满足隔热需求。\n③ 属于【工程】活动。理由：核心目标是综合运用多种科学原理与技术，在成本、安全、环保等限制条件下集成建造大型交通系统。",
+          ans: "① 科学；② 技术；③ 工程"
+        },
+        {
+          title: "母题 2 · 技术反哺科学与工程可持续发展权衡",
+          q: "（1）“中国天眼”（FAST 射电望远镜）建成后，天文学家发现了数百颗新脉冲星。这一事例主要体现了科学与技术/工程之间的什么关系？\n（2）在修建跨海大桥或推广新能源汽车工程时，为什么不能只追求“速度最快、造价不计成本”？",
+          detective: [
+            "① 理清因果方向：先有“中国天眼”这一先进技术与大型工程装备，再带来天文学新发现 → 体现【技术与工程进步为科学研究提供先进观测工具，反哺推动科学发展】。",
+            "② 拆解工程约束：工程是在限制条件内解决复杂问题，必须同时考虑成本预算、结构安全、施工可行性。",
+            "③ 紧扣绿色可持续：大型工程还必须考虑资源消耗与海洋/生态环境保护（技术两面性），绝不能以破坏环境为代价。"
+          ],
+          solution: "解：\n（1）体现了技术与工程的进步为科学研究提供了更先进的观测工具和实验平台，从而有力推动科学新发现（科学与技术、工程相互促进）。\n（2）因为工程实践必须满足多重限制条件并兼顾技术两面性：除速度或强度外，还需综合权衡材料成本、运行安全、维护周期与生态环境保护，坚持绿色可持续发展，追求综合最优而非盲目追求单一极端指标。",
+          ans: "（1）技术与工程为科学研究提供先进工具，相互促进；（2）工程须在安全、成本、环保等约束间综合权衡，坚持绿色可持续发展"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "将下列三项活动对应填入“科学 / 技术 / 工程”：\nA. 牛顿发现万有引力定律；\nB. 工人发明快速拼接预制梁的专用夹具；\nC. 建设连接香港、珠海和澳门的港珠澳大桥。",
+          hint1: "对照三大关键词：发现规律=科学，发明工具方法=技术，建造大型综合系统=工程。",
+          hint2: "A 含“发现……定律”，B 含“发明……专用夹具”，C 含“建设……大桥（大型系统）”。",
+          solution: "A 属于科学（发现自然规律）；\nB 属于技术（发明满足生产需求的工具方法）；\nC 属于工程（综合运用多种科学原理与技术建造大型人工系统）。"
+        },
+        {
+          level: "核心变式",
+          q: "17 世纪列文虎克改进高倍显微镜制造工艺后，人类首次观察到了细菌等微生物，开创了微生物学。这说明了什么？",
+          hint1: "先看先后顺序：是显微镜技术先突破，还是微生物学先诞生？",
+          hint2: "技术（高倍显微镜）突破了人类肉眼观察的极限，直接促成了科学（微生物学）的新发现。",
+          solution: "说明技术进步为科学研究提供了更先进的观察仪器与实验手段，拓展了人类的认知边界，有力推动了科学发展（体现了技术对科学的促进作用）。"
+        },
+        {
+          level: "能力提升",
+          q: "某城市计划在湿地公园旁修建一条快速高架桥。有人主张“路线越直、造价越省越好，直接穿过湿地核心区”。请从工程思维与技术两面性角度提出反驳意见与合理化建议。",
+          hint1: "思考：工程决策只能看“造价最低、距离最短”吗？湿地生态破坏属于什么问题？",
+          hint2: "从“多指标权衡”和“绿色可持续发展”两个角度组织答案，提出绕行、降噪或生态补偿等可操作措施。",
+          solution: "反驳意见：工程实践不能只追求路线最短和造价最低，技术与工程具有两面性，直接穿越湿地核心区会破坏野生动植物栖息地、造成噪声与水体污染，违背绿色可持续发展原则。\n合理化建议：应综合权衡通行效率、建造成本与生态保护，采取适当绕避湿地核心区、加装声屏障、采用低污染预制拼装工艺等措施，在满足交通需求的同时最大限度保护生态环境。"
+        }
+      ]
+    },
+    {
+      id: 2,
+      badge: "第 2 讲 · 闭环流程",
+      shortTitle: "五步闭环与设计草图",
+      title: "工程设计五步闭环、明确限制条件与绘制设计草图",
+      goal: "牢记工程设计五步螺旋闭环，学会从任务书拆出限制条件与评价标准，并画出规范设计草图",
+      painPoint: "很多同学一拿到纸桥或小车任务，**草图都不画就直接动手折、边做边改，第一次测垮了就偷偷多拿一张纸**！这违背了工程师最核心的两条纪律：**先明确限制再画图设计，在既定限制内迭代优化**。",
+      svg: "eng_cycle_sketch",
+      keyPoints: [
+        "**工程设计五步闭环**：**① 明确问题与限制 → ② 设计方案与画图 → ③ 制作原型/模型 → ④ 测试与评估 → ⑤ 优化迭代**。核心特征是“**螺旋迭代**”，而非一次性走完的直线。",
+        "**明确问题三清单**：**核心需求**（要实现什么功能）、**限制条件**（材料、数量、尺寸、时间、成本等硬红线，违反即不合格）、**评价标准**（承重、稳定性、成本、美观等可量化打分维度）。",
+        "**方案构思与筛选**：先发散提出**多套候选方案**，用“是否满足限制条件 + 评价标准打分表”筛选最优方案，而不是想到第一个点子就盲目开工。",
+        "**规范设计草图四要素**：清晰的**结构外形（含正视/侧视/截面）**、准确的**关键尺寸（带单位，如 20 cm）**、明确的**选用材料**、清楚的**连接/折叠方式**。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 从工程任务书中拆分“需求、限制条件、评价标准”",
+          q: "某校举办七年级“A4 纸桥”工程挑战赛，任务书规定：\n“利用不超过 2 张 A4 纸和不超过 20 cm 长的透明胶带，在 30 分钟内搭建一座跨越 20 cm 宽河谷的桥梁模型；要求至少能承重 100 g 钩码，赛后按极限承重（60%）、结构稳定性（25%）、造型美观度（15%）综合评分。”\n请从任务书中分别提取：核心需求、限制条件和评价标准。",
+          detective: [
+            "① 找“核心需求”（要造什么、解决什么问题）：搭建一座能跨越 20 cm 河谷且承重达标的桥梁模型。",
+            "② 找“限制条件”（带“不超过 / 至少 / 在……内”的硬红线）：≤2 张 A4 纸、≤20 cm 胶带、≤30 分钟、跨度 20 cm、最低承重 100 g。",
+            "③ 找“评价标准”（用来给合格方案排高低分的维度）：极限承重（60%）、结构稳定性（25%）、造型美观度（15%）。"
+          ],
+          solution: "解：\n• 核心需求：制作一座能够跨越 20 cm 宽度并安全承载重物的纸桥模型。\n• 限制条件：① 材料限用不超过 2 张 A4 纸和 20 cm 透明胶带；② 制作时间不超过 30 分钟；③ 桥梁跨度为 20 cm；④ 最低承重不少于 100 g。\n• 评价标准：按极限承重（占 60%）、结构稳定性（占 25%）和造型美观度（占 15%）进行量化综合评分。",
+          ans: "需求=跨20cm承重桥；限制=材料/时间/跨度/最低承重红线；评价=承重60%+稳定25%+美观15%"
+        },
+        {
+          title: "母题 2 · 设计草图纠错与违规方案排查",
+          q: "上述比赛中，甲、乙、丙三组提交了如下初稿：\n• 甲组：画了一座瓦楞纸桥，标明桥长 24 cm、跨度 20 cm、波浪高 2 cm，用 2 张 A4 纸和 15 cm 胶带拼接，附带截面图。\n• 乙组：只画了一根横线写着“用纸折一下”，未标尺寸、材料用量与连接方式。\n• 丙组：画了精美的双层桁架桥，但材料清单写着“3 张 A4 纸 + 2 根木筷加固”。\n请评价三组方案，并说明哪组可以进入原型制作阶段。",
+          detective: [
+            "① 先用“限制条件红线”一票否决：丙组用 3 张 A4 纸还违规加木筷，突破材料红线 → 淘汰/退回重改。",
+            "② 再查“设计草图四要素”：乙组缺尺寸、缺截面结构、缺材料用量与连接方式 → 无法指导制作，退回补充。",
+            "③ 核验甲组：2 张 A4 纸 ≤ 2 张，15 cm 胶带 ≤ 20 cm，桥长 24 cm 可稳搭 20 cm 河谷（两端各留 2 cm 搭接），草图四要素齐全 → 可进入原型制作！"
+          ],
+          solution: "解：\n• 甲组方案合格，可以进入原型制作阶段：完全满足材料和跨度限制条件（桥长 24 cm 给两端留出了 2 cm 支承搭接），且草图包含外形、截面、尺寸、材料与连接方式。\n• 乙组方案不合格：草图过于简略，缺少结构细节、关键尺寸、材料分配和胶带连接位置，无法按图制作。\n• 丙组方案不合格：违反“不超过 2 张 A4 纸”的限制条件且违规引入木筷，必须删去违规材料重新设计。",
+          ans: "仅甲组可进入原型制作；乙组草图缺要素，丙组违反材料限制条件"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "某小组制作小车时，第一次试跑发现小车总是向右跑偏，他们调整了前轮轴的固定角度后再次试跑，小车终于走直线了。这主要体现了工程设计五步闭环中的哪两个关键环节？",
+          hint1: "先看“试跑发现跑偏”属于哪一步，再看“调整前轮轴后再次试跑”属于哪一步。",
+          hint2: "试跑发现问题 = 测试与评估；针对问题改进并再次验证 = 优化迭代。",
+          solution: "主要体现了“测试与评估”和“优化迭代”两个环节（通过测试定位跑偏缺陷，针对性改进后再次测试验证，体现螺旋迭代思想）。"
+        },
+        {
+          level: "核心变式",
+          q: "在“20 分钟内用 2 张 A4 纸做跨度 20 cm 纸桥”的活动中，小宇第一版纸桥只承受了 80 g 就塌了。他灵机一动，从书包里拿出一把塑料直尺垫在纸桥下面，结果承受了 500 g。你赞同他的做法吗？为什么？",
+          hint1: "先核对任务书的“限制条件”是什么？垫塑料直尺有没有碰红线？",
+          hint2: "工程优化必须在既定限制条件内寻求最优解，不能违规更换或偷加材料。",
+          solution: "不赞同。因为任务书明确规定了“限用 2 张 A4 纸”的限制条件，垫入塑料直尺违反了材料限制，属于无效违规方案。正确做法是在 2 张 A4 纸的限制内，通过改变折叠结构（如瓦楞、三角形桁架、空心圆筒）来提升承重。"
+        },
+        {
+          level: "能力提升",
+          q: "如果你要设计一座跨度 20 cm、限用 2 张 A4 纸的“纸桥”，请问你的桥面总长度应该设计为恰好 20 cm，还是 24~26 cm？画设计草图时除了总长度，还必须标清哪 3 项关键信息？",
+          hint1: "想想看：河谷宽 20 cm，如果桥长刚好 20 cm，桥的两端还能稳稳搭在桥墩上吗？",
+          hint2: "桥长必须大于跨度（两端各留 2~3 cm 搭接支承）；再对照“规范草图四要素”补齐其余 3 项。",
+          solution: "桥面总长度应设计为 24~26 cm（不能恰好 20 cm），因为桥梁两端必须各留出 2~3 cm 搭接在两岸桥墩上，防止受压微微弯曲时整桥滑落。\n画草图时还须标清：① 桥面截面形状与高度/宽度尺寸（如瓦楞波高、护栏高）；② 2 张 A4 纸的具体分配（如几张折主梁、几张做桥面或加劲肋）；③ 胶带粘贴与折叠连接方式。"
+        }
+      ]
+    },
+    {
+      id: 3,
+      badge: "第 3 讲 · 力学解密",
+      shortTitle: "结构承重与稳定性",
+      title: "结构承重与稳定性原理（三角形稳定性、拱形分散力、纸桥承重优化）",
+      goal: "掌握改变截面形状抗弯、三角形稳定性与拱形分散力原理，会用控制变量法分析纸桥对比实验",
+      painPoint: "一张 A4 纸平放着连一块橡皮都托不住，折成波浪或拱形却能托起一大瓶矿泉水！很多同学只背得出“折一折更结实”，到了实验分析题问**“为什么瓦楞更抗弯”“为什么拱桥要有桥座”“跨度变大怎么影响承重”**就卡壳了。",
+      svg: "bridge_forces",
+      keyPoints: [
+        "**增大截面高度抗弯（瓦楞 / 槽形 / 空心圆筒）**：平板纸厚度极薄，受重力极易向下弯折；把纸折成**波浪瓦楞、U形/W形槽或卷成空心圆筒**，在不增加材料的前提下大幅增大了截面竖向高度，抗弯曲能力成倍提升！",
+        "**三角形稳定性**：三角形三边长度确定后形状唯一固定，受力时不易发生倾斜变形；四边形框架易拉斜变形，**加一根斜杆分割成两个三角形**即可瞬间加固（如埃菲尔铁塔、桁架桥、空调外机三角支架）。",
+        "**拱形分散力原理**：拱形受压时能把向下的重力**分解并传递到两侧的拱脚**，大大减轻跨中弯矩；但拱脚会产生**向外推的水平推力**，必须靠稳固的桥台/挡块或底部拉杆抵住外推力，否则拱会向两侧摊平垮塌！",
+        "**跨度规律与控制变量**：在其他条件相同时，**跨度越大，桥梁最大承重越小**；做对比实验探究“结构形状”对承重的影响时，必须控制**纸张材质、张数、跨度、加载位置与方式**完全相同。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 纸桥结构承重对比实验与控制变量分析",
+          q: "科学兴趣小组用相同规格的 A4 纸（每组 2 张）、相同跨度 20 cm 和相同加载位置（桥面正中），测得 4 种结构的极限承重如下：\n• 第 1 组（平板双层叠放）：35 g\n• 第 2 组（U 形槽桥面）：160 g\n• 第 3 组（波浪瓦楞桥面 + 平面覆纸）：280 g\n• 第 4 组（拱形主梁 + 两侧稳固挡块 + 平面桥面）：420 g\n（1）对比第 1、2、3 组数据，可得出什么实验结论？\n（2）实验中为什么要求四组都用 2 张相同 A4 纸且把钩码都放在桥面正中？\n（3）若撤去第 4 组两侧抵住拱脚的挡块，最大承重会明显下降，原因是什么？",
+          detective: [
+            "① 读第 1→2→3 组变量：材料、跨度全相同，唯一变量是【横截面结构形状】，承重从 35 g → 160 g → 280 g 剧增 → 结论：改变横截面形状（增大厚度/弯折成槽形或瓦楞）可显著提高抗弯承重。",
+            "② 问“为什么保持相同”：这是科学探究必考的【控制变量法】，确保承重差异只由结构形状引起。",
+            "③ 剖析拱形力学：拱受压把力传向两侧并产生【向外推的力】，撤去挡块后拱脚外滑摊平，拱形结构失效导致承重骤降。"
+          ],
+          solution: "解：\n（1）在材料和跨度相同时，改变结构的横截面形状（如由平板改为 U 形槽或波浪瓦楞结构），能显著增大抗弯曲能力，大幅提升纸桥的承重能力。\n（2）遵循控制变量法，排除纸张数量、材质与受力位置不同对承重结果的干扰，保证实验对比的公平性与科学性。\n（3）拱形受压时会把向下的力向两侧传递，对拱脚产生向外的推力；撤去挡块后无法抵住该外推力，拱脚向外滑移展平，导致桥梁迅速失稳塌陷。",
+          ans: "（1）改变结构形状可大幅提高抗弯承重；（2）控制变量，排除其他因素干扰；（3）缺少抵住拱脚外推力的支承，拱形外滑塌陷"
+        },
+        {
+          title: "母题 2 · 跨度影响与桁架加固工程诊断",
+          q: "某组用三角形桁架结构制作了一座纸桥，跨度为 15 cm 时测得最大承重为 480 g；把同一座桥架在 30 cm 宽的跨度上重新测试，最大承重骤降到 140 g，且破坏前桥身出现向一侧扭转倾倒的现象。\n（1）跨度增大导致承重骤降的规律是什么？\n（2）针对“向一侧扭转倾倒”的失效现象，如何在不增加违规材料的前提下提出 2 条结构优化措施？",
+          detective: [
+            "① 抓数据变化：同一座桥，跨度 15 cm → 30 cm（变大），承重 480 g → 140 g（骤降） → 结论：相同结构与材料下，跨度越大，桥梁最大承重越小。",
+            "② 抓失效现象：“向一侧扭转倾倒”说明【横向稳定性不足】（左右两个桁架片之间缺少横向联系，或重心偏高/支承面太窄）。",
+            "③ 对症出招：在左右桁架之间加【横向连杆/对角斜撑（构成空间三角形）】，并适当【加宽桥墩支承面、降低重心】。"
+          ],
+          solution: "解：\n（1）在材料与结构相同时，桥梁跨度越大，其最大承重能力越小（跨中弯矩随跨度增大而显著增加）。\n（2）可采取的优化措施（任答两条合理措施）：\n① 在左右两侧桁架之间增设横向连杆和斜向支撑（形成稳固的空间三角形），防止桥身左右扭转；\n② 适当加宽桥面与桥墩的接触支承宽度、确保左右对称粘接，降低整体重心以提高抗侧翻稳定性。",
+          ans: "（1）跨度越大，最大承重越小；（2）左右桁架间加横向/斜向三角连杆；加宽支承面并保证左右对称"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "日常生活中，空调外机支架、自行车车架、高压输电铁塔都大量采用三角形结构，而几乎不用纯四边形框架，这是利用了什么原理？如果一个木质四边形框架有些摇晃，最简单的加固方法是什么？",
+          hint1: "回忆三角形与四边形在受力变形时的核心差异。",
+          hint2: "加一根木条把四边形的对角连起来，会把它分成两个什么图形？",
+          solution: "利用了“三角形具有稳定性（三边确定后不易变形）”的原理。\n最简单的加固方法：在四边形框架的一条对角线上钉一根斜木条（斜撑），将其分割成两个稳固的三角形。"
+        },
+        {
+          level: "核心变式",
+          q: "小铭想探究“瓦楞折叠层数对纸桥承重的影响”，设计了两组实验：A 组用 1 张 A4 纸折成 4 道波浪，跨度 15 cm；B 组用 2 张 A4 纸折成 8 道波浪，跨度 25 cm。请指出他的实验设计存在哪两处明显错误，并说明如何改正。",
+          hint1: "用“控制变量法”逐项检查：自变量是谁？除了自变量之外，还有哪些量被偷偷改掉了？",
+          hint2: "A、B 两组同时改变了“纸张数”“波浪道数”和“跨度”三个变量，无法判断是谁引起的承重变化！",
+          solution: "两处明显错误：① 没有控制桥梁跨度相同（15 cm 与 25 cm 不同）；② 同时改变了纸张张数和折叠波浪数，变量不唯一。\n改正方法：将两组跨度统一为相同值（如均为 20 cm），且统一用相同张数（如均为 2 张 A4 纸）只改变折叠瓦楞层数/波浪数（或统一波浪高度只改变叠放层数），确保每次只改变一个变量。"
+        },
+        {
+          level: "能力提升",
+          q: "某小组用 2 张 A4 纸制作了跨度 20 cm 的拱形纸桥，第一次加载 200 g 砝码时发现两个问题：① 纸拱底部向两侧滑开；② 桥面中部被砝码压出凹痕。请针对这两个具体失效点，分别提出在限制条件内可操作的优化方案。",
+          hint1: "一一对应拆解：问题①是拱脚外推没拉住；问题②是桥面局部抗压/抗弯太薄。",
+          hint2: "解决外滑：用纸条/胶带在拱的两端底部连一根“拉杆（系杆）”把两拱脚拉紧；解决中部凹痕：把桥面折成 U 形槽/瓦楞或在拱顶与桥面间加支撑立柱分散压力。",
+          solution: "针对问题①（拱脚向两侧滑开）：用一条裁下的 A4 纸条折叠加固后粘在拱形两端底部充当“拉杆（系杆）”，用拉力抵住拱脚向外的推力，防止纸拱摊平。\n针对问题②（桥面中部压出凹痕）：将平面桥面改为双折边槽形或浅瓦楞结构，并在桥面与拱肋之间加设纸质短撑，将局部荷载更均匀地传递到主拱上；改进后再次用同一加载方式测试对比承重数据。"
+        }
+      ]
+    },
+    {
+      id: 4,
+      badge: "第 4 讲 · 评估迭代",
+      shortTitle: "保温装置与多指标权衡",
+      title: "简易保温装置与工程测试评估、多指标权衡及迭代改进",
+      goal: "理解阻断热传导/对流/辐射的保温设计，会算工程多指标加权总分并写出规范的迭代优化方案",
+      painPoint: "期末工程大题最喜欢两连击：先考**“保温杯哪一层防传导、哪一层防对流/辐射”**，再给一张**“多方案评分表”**让你算综合得分并提改进建议！记住两大拿分铁律：**① 单项第一 ≠ 综合最优，必须按权重算总分；② 提改进必须“找短板 → 给措施 → 再测试”**！",
+      svg: "thermos_eval",
+      keyPoints: [
+        "**保温核心：同时削弱三种热传递**：① **热传导**——用导热慢的不良导体（泡沫、棉花、气泡膜、木塞、静止空气层、真空夹层）；② **热对流**——加装**密封杯盖**，防止杯内热空气上升与冷空气交换（同时减少蒸发散热）；③ **热辐射**——内胆/夹层贴**光亮锡箔纸/镀银层**反射热辐射。",
+        "**保温测试控制变量**：对比不同保温装置时，必须保证**初始水温相同、水量相同、容器内杯规格相同、环境温度相同、测温时长相同**，用“相同时间内的降温幅度 Δt”量化评估（Δt 越小，保温越好）。",
+        "**多指标加权综合评估**：工程方案很少十全十美，常用加权总分衡量综合优劣：\n`综合总分 = 指标1得分 × 权重1 + 指标2得分 × 权重2 + 指标3得分 × 权重3`（各权重之和为 100%）。",
+        "**规范迭代改进三步答法**：① **定位短板**（结合测试数据/评分表指出失分最多或散热最快的薄弱环节）；② **精准施策**（在限制条件内提出具体可操作的结构/材料调整）；③ **复测验证**（在相同条件下再次测试对比数据）。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 简易保温杯降温数据对比与热传递分析",
+          q: "某班开展“自制简易保温杯”工程实践，各组向相同塑料内杯中倒入 200 mL、80 ℃ 的热水，记录 15 分钟后的水温如下：\n• 对照组（裸露塑料杯，无盖）：54 ℃\n• A 组（外包 1 cm 棉花，无盖）：61 ℃\n• B 组（外包 1 cm 棉花 + 泡沫密封盖）：70 ℃\n• C 组（外包 1 cm 棉花 + 锡箔反光层 + 泡沫密封盖）：74 ℃\n（1）计算四组 15 分钟内的降温幅度 Δt，并判断哪组保温效果最好。\n（2）对比 A 组和 B 组数据，说明加装密封盖能使水温多保持 9 ℃ 的主要原因。\n（3）C 组比 B 组又少降了 4 ℃，所增加的锡箔反光层主要减弱了哪种热传递方式？",
+          detective: [
+            "① 算降温幅度 Δt = 初温 − 末温：对照 80−54=26℃，A 组 80−61=19℃，B 组 80−70=10℃，C 组 80−74=6℃ → Δt 最小的 C 组最好。",
+            "② 看 A 与 B 的唯一变量：【有无密封盖】。加盖后阻断了杯口热空气上升与外界冷空气交换（热对流），同时大幅减少了热水蒸发吸热。",
+            "③ 看 B 与 C 的唯一变量：【锡箔反光层】。光亮金属箔像镜子一样把向外辐射的热量反射回杯内 → 主要减弱【热辐射】。"
+          ],
+          solution: "解：\n（1）降温幅度 Δt 分别为：对照组 26 ℃，A 组 19 ℃，B 组 10 ℃，C 组 6 ℃。C 组降温最少，保温效果最好。\n（2）A、B 两组唯一变量是是否加装密封盖。加装密封盖有效阻断了杯口处的空气热对流（并减少了水分蒸发带走的热量），因此保温效果大幅提升。\n（3）锡箔反光层表面光亮，能将热量反射回杯内，主要减弱了热辐射。",
+          ans: "（1）Δt：26℃、19℃、10℃、6℃，C组最好；（2）减少热对流（及蒸发散热）；（3）减弱热辐射"
+        },
+        {
+          title: "母题 2 · 简易保温装置多指标加权评估与权衡迭代",
+          q: "评审团按“保温性能占 50%、成本控制占 30%、便携美观占 20%”对三套简易保温杯方案打分（单项满分 100 分）：\n• 方案甲（单层泡沫）：保温 70 分，成本 90 分，便携 80 分\n• 方案乙（厚棉 + 金属壳）：保温 96 分，成本 50 分，便携 70 分\n• 方案丙（双层气泡膜 + 锡箔 + 卡扣密封盖）：保温 88 分，成本 80 分，便携 85 分\n（1）分别计算三套方案的加权综合总分，应优先选用哪套方案？\n（2）方案乙的“保温性能”最高（96 分），为什么反而综合总分最低？若想对方案乙进行迭代优化，最应优先改进哪一项？",
+          detective: [
+            "① 逐项乘权重再求和（权重 0.5 / 0.3 / 0.2）：\n   • 甲：70×0.5 + 90×0.3 + 80×0.2 = 35 + 27 + 16 = 78 分\n   • 乙：96×0.5 + 50×0.3 + 70×0.2 = 48 + 15 + 14 = 77 分\n   • 丙：88×0.5 + 80×0.3 + 85×0.2 = 44 + 24 + 17 = 85 分",
+            "② 对比总分：85 > 78 > 77 → 优先选用方案丙！",
+            "③ 诊断方案乙：成本仅 50 分（占 30% 权重拖了很大后腿），便携也偏低（厚棉+金属壳太重太贵） → 应优先降低外壳与材料成本、减轻自重（如改用轻质再生塑料/硬纸筒外壳）。"
+          ],
+          solution: "解：\n（1）计算各方案综合总分：\n• 方案甲：70 × 50% + 90 × 30% + 80 × 20% = 35 + 27 + 16 = 78（分）\n• 方案乙：96 × 50% + 50 × 30% + 70 × 20% = 48 + 15 + 14 = 77（分）\n• 方案丙：88 × 50% + 80 × 30% + 85 × 20% = 44 + 24 + 17 = 85（分）\n因为 85 > 78 > 77，应优先选用方案丙。\n（2）虽然方案乙保温单项最高，但使用了昂贵且偏重的金属壳与大量厚棉，导致成本控制分（50 分）和便携分（70 分）严重拉低总分，体现了工程“单项最高未必综合最优”的权衡规律。迭代时应优先降低成本并减重，例如改用低成本轻质硬纸筒或废旧塑料瓶作外壳，在尽量保住保温效果的前提下大幅提高成本与便携得分，随后重新测试评估。",
+          ans: "（1）甲 78 分、乙 77 分、丙 85 分，选方案丙；（2）成本与便携短板严重拉分；优先改用轻质低成本外壳并复测"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "生活中常见真空不锈钢保温杯有三个精妙设计：① 旋紧硅胶圈杯盖；② 双层杯壁间抽成真空；③ 内胆外壁镀银。请分别写出它们主要减弱了哪一种热传递方式？",
+          hint1: "回忆三种热传递方式：热传导、热对流、热辐射。",
+          hint2: "真空没有介质可以同时阻止传导和对流；杯盖封住杯口空气流动；镀银像镜子反光。",
+          solution: "① 旋紧硅胶圈杯盖：主要减弱热对流（并减少蒸发散热）；\n② 双层杯壁抽真空：缺乏传热介质，同时大幅减弱热传导和热对流；\n③ 内胆外壁镀银：像镜面一样反射热量，主要减弱热辐射。"
+        },
+        {
+          level: "核心变式",
+          q: "某工程比赛按“承重能力 50%、成本控制 30%、结构稳定性 20%”评估两套纸桥方案：\n• 方案一：承重 90 分，成本 60 分，稳定性 75 分；\n• 方案二：承重 82 分，成本 85 分，稳定性 90 分。\n请精确计算两套方案的综合总分，并说明最终应选哪一套、高出多少分？",
+          hint1: "把每个单项得分分别乘以对应权重 0.5、0.3、0.2，再相加。",
+          hint2: "方案一 = 90×0.5 + 60×0.3 + 75×0.2；方案二 = 82×0.5 + 85×0.3 + 90×0.2。",
+          solution: "方案一总分 = 90 × 50% + 60 × 30% + 75 × 20% = 45 + 18 + 15 = 78（分）。\n方案二总分 = 82 × 50% + 85 × 30% + 90 × 20% = 41 + 25.5 + 18 = 84.5（分）。\n84.5 − 78 = 6.5（分），最终应选方案二，比方案一高出 6.5 分。"
+        },
+        {
+          level: "能力提升",
+          q: "小晴制作的简易保温杯（塑料杯外包单层报纸、盖一张硬卡纸）在首次测试中 15 分钟水温从 80 ℃ 降到了 62 ℃（降温 18 ℃），保温不理想。请你用控制变量思想，帮她设计“两轮迭代改进”方案，并说明测试时如何确保数据可靠。",
+          hint1: "先找她的第一版有哪些散热漏洞：硬卡纸盖不密封（对流漏热）、单层报纸隔热差且无反光层（传导+辐射）。",
+          hint2: "控制变量迭代：第一轮只升级杯盖密封，测一次；第二轮再升级侧壁保温层（如加气泡膜/棉花+锡箔），测一次；保证每次初温、水量、时长一致。",
+          solution: "故障定位：① 硬卡纸盖缝隙大，杯口热对流与蒸发散热严重；② 单层报纸隔热性能弱且缺乏防辐射层。\n两轮控制变量迭代方案：\n• 第 1 轮迭代（只改杯盖）：将硬卡纸换为贴合杯口的厚泡沫密封盖，保持外壁单层报纸不变，重新倒入等量 80 ℃ 热水测 15 分钟后水温，验证减少热对流的效果；\n• 第 2 轮迭代（只改外壁）：保留泡沫密封盖，将外壁单层报纸升级为“内贴光亮锡箔纸 + 外包双层气泡膜/棉花”，再次在相同条件下复测 15 分钟降温幅度，对比三轮数据确认最优方案。\n数据可靠要点：每轮测试均控制初始水温 80 ℃、水量相同、环境温度相近、测温时间严格为 15 分钟。"
+        }
+      ]
+    }
+  ],
+  quiz: [
+    {
+      num: 1,
+      lesson: 1,
+      q: "下列各项活动中，核心目标最符合“科学”而非“技术”或“工程”的是哪一项？",
+      options: [
+        "研发续航 1000 公里的固态锂电池工艺",
+        "通过长期观测总结出行星绕太阳运行的规律",
+        "统筹地质、环保与预算建设川藏铁路",
+        "设计一款可折叠便携式太阳能露营灯"
+      ],
+      answer: 1,
+      explain: "科学的核心是探索自然、发现规律（总结行星运行规律）；研发电池工艺、设计露营灯属于技术（发明方法与产品）；建设川藏铁路属于综合集成建造大型系统的工程。"
+    },
+    {
+      num: 2,
+      lesson: 2,
+      q: "在“像工程师那样实践”的工程设计五步闭环中，规范的实践流程是下列哪一项？",
+      options: [
+        "明确问题与限制 → 设计方案与画图 → 制作原型 → 测试与评估 → 优化迭代",
+        "制作原型 → 明确问题 → 测试评估 → 设计画图 → 优化迭代",
+        "设计画图 → 随意采购材料 → 制作成品 → 一次完工不再修改",
+        "测试评估 → 明确问题 → 制作原型 → 放弃重来"
+      ],
+      answer: 0,
+      explain: "规范工程设计五步闭环为：明确问题与限制 → 设计方案与画图 → 制作原型/模型 → 测试与评估 → 优化迭代，并且是一个根据测试缺陷不断循环改进的螺旋过程。"
+    },
+    {
+      num: 3,
+      lesson: 3,
+      q: "在用 2 张 A4 纸制作跨度 20 cm 的纸桥挑战中，下列做法最不利于提高纸桥承重能力的是哪一项？",
+      options: [
+        "把纸折成波浪形瓦楞结构增大截面高度",
+        "把纸卷成空心圆筒并拼接成三角形桁架",
+        "做成拱形结构并在桥脚处用纸条拉杆抵住外推力",
+        "直接把两张纸平整叠放，不做任何弯折处理"
+      ],
+      answer: 3,
+      explain: "平板纸截面厚度极薄，抗弯曲能力最差，稍加砝码就会向下弯折塌陷；瓦楞、三角形桁架、带拉杆的拱形都能大幅增强抗弯与传力能力。"
+    },
+    {
+      num: 4,
+      lesson: 4,
+      q: "制作简易保温杯时，为了尽可能减少热水通过“热对流”与“热辐射”散失，最针对性的两项措施组合是？",
+      options: [
+        "去掉杯盖散热 + 外壳涂成深黑色",
+        "改用纯铜外壳 + 增大杯口直径",
+        "加装贴合紧密的密封杯盖 + 在夹层贴光亮锡箔纸",
+        "只把塑料杯涂上彩漆 + 把杯子放进风扇旁"
+      ],
+      answer: 2,
+      explain: "密封杯盖能有效阻断杯口空气流动，减弱热对流（和蒸发散热）；光亮锡箔纸像镜面一样反射热量，减弱热辐射。"
+    }
+  ],
+  quizAdv: [
+    {
+      num: 1,
+      lesson: 1,
+      tag: "航天/高铁实例归类",
+      q: "围绕中国空间站与“复兴号”高铁有四项活动：① 空间站内揭示微重力下火焰呈球形燃烧的规律；② 研发高铁低阻力流线型车头制造工艺；③ 整合桥梁、隧道、供电、调度与安全标准建成高铁运营网络；④ 空间站搭载高灵敏度巡天望远镜推动天文学新发现。下列归类与理解完全正确的是？",
+      options: [
+        "①是技术，②是科学，③是工程，④说明科学推动技术",
+        "①是工程，②是技术，③是科学，④说明工程取代科学",
+        "①是科学，②是技术，③是工程，④说明技术与工程进步反哺科学研究",
+        "①②都是科学，③④都是工程，三者互不相关"
+      ],
+      answer: 2,
+      explain: "①揭示自然规律属于科学；②研发制造工艺属于技术；③统筹多专业与标准建设复杂运行网络属于工程；④先进望远镜装备助力天文学发现，典型体现技术与工程进步为科学提供观测工具、反哺科学研究。"
+    },
+    {
+      num: 2,
+      lesson: 2,
+      tag: "流程排序与限制条件识别",
+      q: "某工程小组接到任务：“利用不超过 2 张 A4 纸和 20 cm 胶带，在 25 分钟内制作一座跨度 20 cm、至少承重 150 g 的纸桥，赛后按承重与稳定性综合评奖。”下列判断完全正确的是？",
+      options: [
+        "“承重与稳定性综合评奖”属于限制条件，“不超过 2 张 A4 纸”属于评价标准",
+        "为了节省时间，应跳过画设计草图，直接动手制作，测完就算全部完成",
+        "若首测只承重 120 g，可在桥底垫一根塑料尺再测，这属于巧妙迭代",
+        "“不超过 2 张 A4 纸、20 cm 胶带、25 分钟、跨度 20 cm、至少承重 150 g”均属限制条件，须在满足它们的前提下迭代优化"
+      ],
+      answer: 3,
+      explain: "任务书中的材料、时间、跨度、最低承重都是不可突破的硬红线（限制条件），“按承重与稳定性综合评奖”才是评价标准；垫塑料尺属违规改材料，跳过草图与不迭代均违背工程五步闭环。"
+    },
+    {
+      num: 3,
+      lesson: 3,
+      tag: "纸桥跨度与截面对比实验",
+      q: "某组探究纸桥承重影响因素，用相同 A4 纸（各 2 张）测得四组数据：\n甲：平板式，跨度 20 cm，承重 35 g；\n乙：瓦楞式，跨度 20 cm，承重 270 g；\n丙：瓦楞式，跨度 30 cm，承重 135 g；\n丁：拱形（无挡块），跨度 20 cm，承重 110 g。\n下列实验分析正确的是？",
+      options: [
+        "对比甲、乙可知改变截面形状能大幅提高抗弯承重；对比乙、丙可知相同结构下跨度越大承重越小",
+        "对比甲、丙可以同时得出截面形状和跨度对承重的准确结论",
+        "对比乙、丁说明拱形结构在任何情况下都不如瓦楞结构结实",
+        "对比甲、丁说明改变纸张颜色可以成倍提升纸桥承重"
+      ],
+      answer: 0,
+      explain: "按控制变量法：甲与乙只有截面形状不同（跨度同为 20 cm），证明瓦楞抗弯远强于平板；乙与丙只有跨度不同（同为瓦楞），证明跨度从 20 cm 增至 30 cm 后承重减半。甲、丙有两个变量不可直接对比；丁未设挡块抵住拱脚外推力，不能据此否定带稳固支承的拱形结构。"
+    },
+    {
+      num: 4,
+      lesson: 4,
+      tag: "多指标加权评分与迭代改进",
+      q: "某简易保温杯评测按“保温效果 50%、成本控制 25%、便携性 25%”加权计分，三套方案单项得分如下：\n• 方案 A：保温 92，成本 56，便携 68\n• 方案 B：保温 84，成本 80，便携 88\n• 方案 C：保温 76，成本 92，便携 84\n请问哪套方案综合总分最高？若在此最优方案基础上加贴薄锡箔层迭代，使保温升至 92 分、成本微降至 76 分、便携仍为 88 分，迭代后综合总分变为多少？",
+      options: [
+        "方案 A 最高（77 分）；迭代后 85 分",
+        "方案 B 最高（84 分）；迭代后 87 分",
+        "方案 C 最高（82 分）；迭代后 86 分",
+        "方案 A 与 B 并列最高（84 分）；迭代后 88 分"
+      ],
+      answer: 1,
+      explain: "逐项加权计算（0.5 / 0.25 / 0.25）：\n• 方案 A = 92×0.5 + 56×0.25 + 68×0.25 = 46 + 14 + 17 = 77 分；\n• 方案 B = 84×0.5 + 80×0.25 + 88×0.25 = 42 + 20 + 22 = 84 分（最高）；\n• 方案 C = 76×0.5 + 92×0.25 + 84×0.25 = 38 + 23 + 21 = 82 分。\n方案 B 迭代后总分 = 92×0.5 + 76×0.25 + 88×0.25 = 46 + 19 + 22 = 87 分（净增 3 分）！"
+    }
+  ]
+};
+
+const SVGS = {
+  sci_tech_eng: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="科学、技术与工程辨析与相互促进图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <defs>
+      <marker id="arrMint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M1,2 L9,5 L1,8 z" fill="#4a9d7c"/>
+      </marker>
+      <marker id="arrSky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M1,2 L9,5 L1,8 z" fill="#5593b8"/>
+      </marker>
+    </defs>
+
+    <!-- Science -->
+    <rect x="16" y="18" width="154" height="114" rx="12" fill="#fcf1f4" stroke="#d97288" stroke-width="1.6"/>
+    <text x="93" y="40" font-size="13" fill="#be566d" text-anchor="middle" font-weight="800">科学 Science</text>
+    <text x="93" y="59" font-size="10.5" fill="#2c262d" text-anchor="middle" font-weight="700">问“是什么 / 为什么”</text>
+    <text x="93" y="77" font-size="9.8" fill="#5f5563" text-anchor="middle">核心：认识自然 · 发现规律</text>
+    <rect x="28" y="88" width="130" height="34" rx="7" fill="#ffffff" stroke="#f3d6de"/>
+    <text x="93" y="103" font-size="9.5" fill="#be566d" text-anchor="middle" font-weight="700">例：发现电磁感应规律</text>
+    <text x="93" y="116" font-size="9.2" fill="#5f5563" text-anchor="middle">发现万有引力定律</text>
+
+    <!-- Technology -->
+    <rect x="203" y="18" width="154" height="114" rx="12" fill="#f2f8fc" stroke="#5593b8" stroke-width="1.6"/>
+    <text x="280" y="40" font-size="13" fill="#3a6e8f" text-anchor="middle" font-weight="800">技术 Technology</text>
+    <text x="280" y="59" font-size="10.5" fill="#2c262d" text-anchor="middle" font-weight="700">问“怎么做”</text>
+    <text x="280" y="77" font-size="9.8" fill="#5f5563" text-anchor="middle">核心：发明方法 · 工具工艺</text>
+    <rect x="215" y="88" width="130" height="34" rx="7" fill="#ffffff" stroke="#d5e7f2"/>
+    <text x="280" y="103" font-size="9.5" fill="#3a6e8f" text-anchor="middle" font-weight="700">例：发明发电机 / 显微镜</text>
+    <text x="280" y="116" font-size="9.2" fill="#5f5563" text-anchor="middle">耐高温隔热瓦工艺</text>
+
+    <!-- Engineering -->
+    <rect x="390" y="18" width="154" height="114" rx="12" fill="#f0f9f5" stroke="#4a9d7c" stroke-width="1.6"/>
+    <text x="467" y="40" font-size="13" fill="#377f63" text-anchor="middle" font-weight="800">工程 Engineering</text>
+    <text x="467" y="59" font-size="10.5" fill="#2c262d" text-anchor="middle" font-weight="700">做“造系统 / 权衡约束”</text>
+    <text x="467" y="77" font-size="9.8" fill="#5f5563" text-anchor="middle">核心：综合集成 · 解决复杂需求</text>
+    <rect x="402" y="88" width="130" height="34" rx="7" fill="#ffffff" stroke="#cdeae0"/>
+    <text x="467" y="103" font-size="9.5" fill="#377f63" text-anchor="middle" font-weight="700">例：中国空间站 / 高铁网</text>
+    <text x="467" y="116" font-size="9.2" fill="#5f5563" text-anchor="middle">港珠澳大桥系统</text>
+
+    <!-- Connecting Arrows -->
+    <line x1="173" y1="62" x2="199" y2="62" stroke="#5593b8" stroke-width="1.8" marker-end="url(#arrSky)"/>
+    <line x1="199" y1="84" x2="173" y2="84" stroke="#5593b8" stroke-width="1.8" marker-end="url(#arrSky)"/>
+    <text x="186" y="56" font-size="8.5" fill="#3a6e8f" text-anchor="middle" font-weight="700">指导</text>
+    <text x="186" y="96" font-size="8.5" fill="#3a6e8f" text-anchor="middle" font-weight="700">反哺</text>
+
+    <line x1="360" y1="62" x2="386" y2="62" stroke="#4a9d7c" stroke-width="1.8" marker-end="url(#arrMint)"/>
+    <line x1="386" y1="84" x2="360" y2="84" stroke="#4a9d7c" stroke-width="1.8" marker-end="url(#arrMint)"/>
+    <text x="373" y="56" font-size="8.5" fill="#377f63" text-anchor="middle" font-weight="700">支撑</text>
+    <text x="373" y="96" font-size="8.5" fill="#377f63" text-anchor="middle" font-weight="700">需求</text>
+
+    <!-- Bottom Banner -->
+    <rect x="16" y="144" width="528" height="28" rx="8" fill="#fdf9f0" stroke="#f3e4c6"/>
+    <text x="280" y="162" font-size="10.5" fill="#9c6222" text-anchor="middle" font-weight="700">🌱 工程权衡与技术两面性：兼顾安全 · 成本 · 环保 · 伦理，坚持绿色可持续发展！</text>
+  </svg>`,
+
+  eng_cycle_sketch: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="工程设计五步闭环与设计草图四要素">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <defs>
+      <marker id="arrStep" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1,2 L9,5 L1,8 z" fill="#8879c4"/>
+      </marker>
+      <marker id="arrLoop" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M1,2 L9,5 L1,8 z" fill="#c9863c"/>
+      </marker>
+    </defs>
+
+    <!-- 5 Steps -->
+    <rect x="12" y="22" width="96" height="58" rx="10" fill="#fcf1f4" stroke="#d97288" stroke-width="1.6"/>
+    <text x="60" y="45" font-size="11" fill="#be566d" text-anchor="middle" font-weight="800">1.明确问题</text>
+    <text x="60" y="64" font-size="9.2" fill="#5f5563" text-anchor="middle">需求·限制·标准</text>
+
+    <rect x="122" y="22" width="96" height="58" rx="10" fill="#f5f3fb" stroke="#8879c4" stroke-width="1.6"/>
+    <text x="170" y="45" font-size="11" fill="#6b5cae" text-anchor="middle" font-weight="800">2.设计方案</text>
+    <text x="170" y="64" font-size="9.2" fill="#5f5563" text-anchor="middle">多方案比选+草图</text>
+
+    <rect x="232" y="22" width="96" height="58" rx="10" fill="#f2f8fc" stroke="#5593b8" stroke-width="1.6"/>
+    <text x="280" y="45" font-size="11" fill="#3a6e8f" text-anchor="middle" font-weight="800">3.制作原型</text>
+    <text x="280" y="64" font-size="9.2" fill="#5f5563" text-anchor="middle">严格按图按限施工</text>
+
+    <rect x="342" y="22" width="96" height="58" rx="10" fill="#f0f9f5" stroke="#4a9d7c" stroke-width="1.6"/>
+    <text x="390" y="45" font-size="11" fill="#377f63" text-anchor="middle" font-weight="800">4.测试评估</text>
+    <text x="390" y="64" font-size="9.2" fill="#5f5563" text-anchor="middle">量化记录找短板</text>
+
+    <rect x="452" y="22" width="96" height="58" rx="10" fill="#fdf9f0" stroke="#c9863c" stroke-width="1.6"/>
+    <text x="500" y="45" font-size="11" fill="#9c6222" text-anchor="middle" font-weight="800">5.优化迭代</text>
+    <text x="500" y="64" font-size="9.2" fill="#5f5563" text-anchor="middle">针对改进再验证</text>
+
+    <!-- Forward Arrows -->
+    <line x1="108" y1="51" x2="120" y2="51" stroke="#8879c4" stroke-width="1.8" marker-end="url(#arrStep)"/>
+    <line x1="218" y1="51" x2="230" y2="51" stroke="#8879c4" stroke-width="1.8" marker-end="url(#arrStep)"/>
+    <line x1="328" y1="51" x2="340" y2="51" stroke="#8879c4" stroke-width="1.8" marker-end="url(#arrStep)"/>
+    <line x1="438" y1="51" x2="450" y2="51" stroke="#8879c4" stroke-width="1.8" marker-end="url(#arrStep)"/>
+
+    <!-- Feedback Loop -->
+    <path d="M 500 80 L 500 108 Q 500 116 490 116 L 180 116 Q 170 116 170 108 L 170 84" fill="none" stroke="#c9863c" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrLoop)"/>
+    <rect x="234" y="103" width="206" height="22" rx="11" fill="#fdf9f0" stroke="#f3e4c6"/>
+    <text x="337" y="118" font-size="9.8" fill="#9c6222" text-anchor="middle" font-weight="800">螺旋迭代闭环：暴露缺陷 → 改进 → 再测</text>
+
+    <!-- Sketch 4 Elements Bar -->
+    <rect x="14" y="138" width="532" height="34" rx="9" fill="#f0f9f5" stroke="#cdeae0"/>
+    <text x="280" y="159" font-size="10.4" fill="#377f63" text-anchor="middle" font-weight="700">📐 规范设计草图四要素：① 外形与截面结构　② 关键尺寸(带单位)　③ 选用材料与用量　④ 连接/折叠方式</text>
+  </svg>`,
+
+  bridge_forces: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="四种纸桥结构受力与抗弯原理对比图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <defs>
+      <marker id="arrF" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+        <path d="M1,2 L9,5 L1,8 z" fill="#d97288"/>
+      </marker>
+      <marker id="arrOut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+        <path d="M1,2 L9,5 L1,8 z" fill="#4a9d7c"/>
+      </marker>
+    </defs>
+
+    <!-- 1. Flat -->
+    <rect x="12" y="14" width="126" height="128" rx="11" fill="#fcf1f4" stroke="#f3d6de"/>
+    <text x="75" y="32" font-size="10.8" fill="#be566d" text-anchor="middle" font-weight="800">① 平板梁式</text>
+    <rect x="22" y="88" width="14" height="22" fill="#d8cfd3" rx="2"/>
+    <rect x="114" y="88" width="14" height="22" fill="#d8cfd3" rx="2"/>
+    <line x1="28" y1="88" x2="122" y2="88" stroke="#938896" stroke-width="2" stroke-dasharray="3,2"/>
+    <path d="M 28 88 Q 75 112 122 88" fill="none" stroke="#d97288" stroke-width="2.5"/>
+    <line x1="75" y1="46" x2="75" y2="80" stroke="#d97288" stroke-width="2" marker-end="url(#arrF)"/>
+    <text x="84" y="64" font-size="9.5" fill="#be566d" font-weight="700">F</text>
+    <text x="75" y="131" font-size="9.2" fill="#5f5563" text-anchor="middle">截面极薄 · 极易下弯</text>
+
+    <!-- 2. Corrugated -->
+    <rect x="148" y="14" width="126" height="128" rx="11" fill="#fdf9f0" stroke="#f3e4c6"/>
+    <text x="211" y="32" font-size="10.8" fill="#9c6222" text-anchor="middle" font-weight="800">② 折纸瓦楞式</text>
+    <rect x="158" y="92" width="14" height="18" fill="#d8cfd3" rx="2"/>
+    <rect x="250" y="92" width="14" height="18" fill="#d8cfd3" rx="2"/>
+    <line x1="164" y1="74" x2="258" y2="74" stroke="#c9863c" stroke-width="1.8"/>
+    <polyline points="164,92 174,75 184,92 194,75 204,92 214,75 224,92 234,75 244,92 254,75 258,84" fill="none" stroke="#c9863c" stroke-width="2"/>
+    <line x1="211" y1="44" x2="211" y2="70" stroke="#d97288" stroke-width="2" marker-end="url(#arrF)"/>
+    <text x="211" y="131" font-size="9.2" fill="#5f5563" text-anchor="middle">增大截面高度 · 抗弯强</text>
+
+    <!-- 3. Truss -->
+    <rect x="284" y="14" width="126" height="128" rx="11" fill="#f5f3fb" stroke="#e3ddf4"/>
+    <text x="347" y="32" font-size="10.8" fill="#6b5cae" text-anchor="middle" font-weight="800">③ 三角形桁架</text>
+    <rect x="294" y="92" width="14" height="18" fill="#d8cfd3" rx="2"/>
+    <rect x="386" y="92" width="14" height="18" fill="#d8cfd3" rx="2"/>
+    <line x1="300" y1="92" x2="394" y2="92" stroke="#8879c4" stroke-width="2.2"/>
+    <line x1="316" y1="68" x2="378" y2="68" stroke="#8879c4" stroke-width="2"/>
+    <polyline points="300,92 316,68 332,92 347,68 362,92 378,68 394,92" fill="none" stroke="#6b5cae" stroke-width="1.8"/>
+    <line x1="347" y1="42" x2="347" y2="64" stroke="#d97288" stroke-width="2" marker-end="url(#arrF)"/>
+    <text x="347" y="131" font-size="9.2" fill="#5f5563" text-anchor="middle">三角形刚性 · 稳定不变形</text>
+
+    <!-- 4. Arch -->
+    <rect x="420" y="14" width="128" height="128" rx="11" fill="#f0f9f5" stroke="#cdeae0"/>
+    <text x="484" y="32" font-size="10.8" fill="#377f63" text-anchor="middle" font-weight="800">④ 拱形结构</text>
+    <rect x="428" y="86" width="14" height="24" fill="#4a9d7c" rx="2"/>
+    <rect x="526" y="86" width="14" height="24" fill="#4a9d7c" rx="2"/>
+    <line x1="436" y1="68" x2="532" y2="68" stroke="#377f63" stroke-width="1.8"/>
+    <path d="M 442 104 Q 484 52 526 104" fill="none" stroke="#4a9d7c" stroke-width="2.6"/>
+    <line x1="484" y1="40" x2="484" y2="64" stroke="#d97288" stroke-width="2" marker-end="url(#arrF)"/>
+    <line x1="462" y1="90" x2="444" y2="100" stroke="#4a9d7c" stroke-width="1.6" marker-end="url(#arrOut)"/>
+    <line x1="506" y1="90" x2="524" y2="100" stroke="#4a9d7c" stroke-width="1.6" marker-end="url(#arrOut)"/>
+    <text x="484" y="131" font-size="9.2" fill="#5f5563" text-anchor="middle">分散力至拱脚 · 须抵外推</text>
+
+    <!-- Bottom Rule -->
+    <rect x="12" y="150" width="536" height="24" rx="7" fill="#f2f8fc" stroke="#d5e7f2"/>
+    <text x="280" y="166" font-size="10.2" fill="#3a6e8f" text-anchor="middle" font-weight="700">📌 纸桥铁律：同材料下“结构决定抗弯”，同结构下“跨度越大，极限承重越小”！</text>
+  </svg>`,
+
+  thermos_eval: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="简易保温装置三维阻热剖析与多指标加权评估图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+
+    <!-- Left: Thermos Cross Section -->
+    <rect x="14" y="12" width="262" height="160" rx="12" fill="#f0f9f5" stroke="#cdeae0"/>
+    <text x="145" y="32" font-size="11.2" fill="#377f63" text-anchor="middle" font-weight="800">① 简易保温杯 · 三重阻热防线</text>
+
+    <!-- Outer shell -->
+    <rect x="34" y="54" width="84" height="100" rx="8" fill="#ffffff" stroke="#5593b8" stroke-width="2"/>
+    <!-- Insulation layer -->
+    <rect x="42" y="60" width="68" height="86" rx="5" fill="#fdf9f0" stroke="#c9863c" stroke-dasharray="3,2"/>
+    <!-- Foil lining -->
+    <rect x="50" y="64" width="52" height="76" rx="4" fill="#eef4f8" stroke="#8879c4" stroke-width="1.6"/>
+    <!-- Hot water -->
+    <rect x="54" y="84" width="44" height="52" rx="3" fill="#fcf1f4" stroke="#d97288"/>
+    <text x="76" y="114" font-size="10" fill="#be566d" text-anchor="middle" font-weight="800">80℃热水</text>
+    <!-- Lid -->
+    <rect x="30" y="44" width="92" height="12" rx="4" fill="#4a9d7c"/>
+
+    <!-- Callouts -->
+    <text x="132" y="54" font-size="9.8" fill="#377f63" font-weight="800">① 密封杯盖</text>
+    <text x="132" y="67" font-size="9" fill="#5f5563">→ 减少热对流与蒸发</text>
+
+    <text x="132" y="95" font-size="9.8" fill="#9c6222" font-weight="800">② 泡沫/棉花/真空层</text>
+    <text x="132" y="108" font-size="9" fill="#5f5563">→ 减弱热传导</text>
+
+    <text x="132" y="136" font-size="9.8" fill="#6b5cae" font-weight="800">③ 锡箔反光/镀银层</text>
+    <text x="132" y="149" font-size="9" fill="#5f5563">→ 反射减弱热辐射</text>
+
+    <!-- Right: Weighted Scoring -->
+    <rect x="288" y="12" width="258" height="160" rx="12" fill="#f5f3fb" stroke="#e3ddf4"/>
+    <text x="417" y="32" font-size="11.2" fill="#6b5cae" text-anchor="middle" font-weight="800">② 工程多指标加权评估与权衡</text>
+
+    <rect x="302" y="44" width="230" height="28" rx="7" fill="#ffffff" stroke="#e3ddf4"/>
+    <text x="417" y="62" font-size="10" fill="#2c262d" text-anchor="middle" font-weight="700">总分 = 保温×50% + 成本×30% + 便携×20%</text>
+
+    <text x="304" y="92" font-size="9.5" fill="#5f5563" font-weight="700">方案乙(保温最高96，成本低50)</text>
+    <rect x="304" y="97" width="174" height="10" rx="5" fill="#f3d6de"/>
+    <rect x="304" y="97" width="134" height="10" rx="5" fill="#d97288"/>
+    <text x="486" y="106" font-size="9.5" fill="#be566d" font-weight="800">77分</text>
+
+    <text x="304" y="125" font-size="9.5" fill="#5f5563" font-weight="700">方案丙(各项均衡：88 / 80 / 85)</text>
+    <rect x="304" y="130" width="174" height="10" rx="5" fill="#cdeae0"/>
+    <rect x="304" y="130" width="150" height="10" rx="5" fill="#4a9d7c"/>
+    <text x="486" y="139" font-size="9.5" fill="#377f63" font-weight="800">85分 ✓</text>
+
+    <text x="417" y="162" font-size="9.5" fill="#6b5cae" text-anchor="middle" font-weight="800">💡 单项最高 ≠ 综合最优，紧盯短板迭代！</text>
+  </svg>`
+};
+
+const ACCENTS = ['#4a9d7c', '#5593b8', '#8879c4', '#c9863c'];
+
+const BRIDGE_STRUCTS = {
+  flat:       { name: '平板梁式',   sub: '直接叠放 · 易下弯',   k: 1.0, craftCost: 5,  baseStab: 48, spanExp: 1.70 },
+  corrugated: { name: '折纸瓦楞式', sub: '波浪抗弯 · 高性价比', k: 4.2, craftCost: 14, baseStab: 78, spanExp: 1.45 },
+  truss:      { name: '三角形桁架', sub: '刚性稳固 · 工艺较繁', k: 5.6, craftCost: 22, baseStab: 92, spanExp: 1.35 },
+  arch:       { name: '拱形结构',   sub: '拱脚传力 · 承重突出', k: 6.2, craftCost: 18, baseStab: 84, spanExp: 1.30 }
+};
+
+const STORE_KEY = 'grade7_sci_ch5_course_v1';
+let progress = { done: {}, quizBest: null, quizAdvBest: null };
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+  if (saved && typeof saved === 'object') progress = Object.assign({ done: {}, quizBest: null, quizAdvBest: null }, saved);
+} catch (e) {}
+function saveProg() { try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch (e) {} }
+
+let activeView = 'overview'; // 'overview' | 1..4 | 'quiz' | 'quiz-adv'
+let quizStates = {
+  basic: { answers: {}, submitted: false },
+  adv: { answers: {}, submitted: false }
+};
+let labState = { struct: 'corrugated', span: 20, layers: 2 };
+
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function fmt(s) {
+  return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+}
+function toggleSidebar(open) {
+  document.getElementById('sidebar').classList.toggle('open', open);
+  document.getElementById('backdrop').classList.toggle('show', open);
+}
+
+function goView(view, pushHash = true) {
+  activeView = view;
+  toggleSidebar(false);
+  if (pushHash) {
+    const h = view === 'overview' ? '#overview' : (view === 'quiz' ? '#quiz' : (view === 'quiz-adv' ? '#quiz-adv' : `#lesson/${view}`));
+    if (location.hash !== h) history.pushState(null, '', h);
+  }
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function syncHash() {
+  const h = location.hash || '';
+  if (h === '#quiz') activeView = 'quiz';
+  else if (h === '#quiz-adv') activeView = 'quiz-adv';
+  else if (h.startsWith('#lesson/')) {
+    const n = Number(h.slice(8));
+    activeView = COURSE.lessons.some(l => l.id === n) ? n : 'overview';
+  } else {
+    activeView = 'overview';
+  }
+  renderAll();
+}
+window.addEventListener('hashchange', syncHash);
+
+function totalPractices() {
+  return COURSE.lessons.reduce((a, l) => a + l.practices.length, 0);
+}
+function donePracticesInLesson(lessonId) {
+  const l = COURSE.lessons.find(x => x.id === lessonId);
+  if (!l) return 0;
+  return l.practices.filter((_, i) => progress.done[`L${lessonId}P${i}`]).length;
+}
+function togglePracticeDone(lessonId, pIdx) {
+  const k = `L${lessonId}P${pIdx}`;
+  if (progress.done[k]) delete progress.done[k]; else progress.done[k] = true;
+  saveProg();
+  renderSidebar();
+  const btn = document.getElementById(`chk-${k}`);
+  const card = document.getElementById(`pcard-${k}`);
+  const isDone = !!progress.done[k];
+  if (btn) {
+    btn.classList.toggle('checked', isDone);
+    btn.textContent = isDone ? '✓ 已掌握此题' : '○ 标记已掌握';
+  }
+  if (card) card.classList.toggle('done', isDone);
+}
+
+function toggleHint(id, btn) {
+  const panel = document.getElementById(id);
+  if (!panel) return;
+  const open = panel.classList.toggle('open');
+  btn.classList.toggle('active', open);
+}
+
+function toggleTransCard(el) {
+  el.classList.toggle('open');
+  const cta = el.querySelector('.trans-cta');
+  if (cta) cta.textContent = el.classList.contains('open') ? '点击收起解析' : '先自己默想，点击核对 →';
+}
+
+/* Interactive Paper Bridge & Multi-Criteria Engineering Simulator */
+function evaluateBridge(structKey, span, layers) {
+  const s = BRIDGE_STRUCTS[structKey] || BRIDGE_STRUCTS.corrugated;
+  const sp = Math.max(15, Math.min(35, Number(span) || 20));
+  const ly = Math.max(1, Math.min(4, Number(layers) || 2));
+  const loadG = Math.round(25 * s.k * Math.pow(ly, 1.35) * Math.pow(20 / sp, s.spanExp));
+  const loadScore = Math.min(100, Math.round(loadG / 5));
+  const costScore = Math.max(10, Math.min(100, Math.round(100 - (ly - 1) * 18 - s.craftCost)));
+  const stabScore = Math.max(15, Math.min(100, Math.round(s.baseStab - (sp - 20) * 1.4 + (ly - 2) * 4)));
+  let stabLabel = '较差（易塌陷失稳）';
+  if (stabScore >= 85) stabLabel = '优秀（刚性稳固）';
+  else if (stabScore >= 70) stabLabel = '良好（轻微形变）';
+  else if (stabScore >= 50) stabLabel = '一般（明显下弯）';
+  const total = Number((loadScore * 0.50 + costScore * 0.25 + stabScore * 0.25).toFixed(1));
+  return { name: s.name, span: sp, layers: ly, loadG, loadScore, costScore, stabScore, stabLabel, total };
+}
+
+function buildBridgePreviewSvg(res) {
+  const halfSpan = Math.round(48 + (res.span - 15) * 2.1); // 48..90
+  const x1 = 130 - halfSpan;
+  const x2 = 130 + halfSpan;
+  const sag = res.stabScore >= 85 ? 2 : (res.stabScore >= 70 ? 6 : (res.stabScore >= 50 ? 12 : 20));
+  const midY = 72 + sag;
+  let shapeSvg = '';
+  if (labState.struct === 'flat') {
+    shapeSvg = `<path d="M ${x1} 72 Q 130 ${midY + 6} ${x2} 72" fill="none" stroke="#d97288" stroke-width="${2 + res.layers * 0.8}"/>`;
+  } else if (labState.struct === 'corrugated') {
+    const pts = [];
+    const steps = 12;
+    for (let i = 0; i <= steps; i++) {
+      const px = x1 + ((x2 - x1) * i) / steps;
+      const py = (i % 2 === 0 ? 72 : 58) + Math.round(sag * Math.sin((Math.PI * i) / steps));
+      pts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+    }
+    shapeSvg = `<line x1="${x1}" y1="58" x2="${x2}" y2="58" stroke="#c9863c" stroke-width="1.8"/>
+      <polyline points="${pts.join(' ')}" fill="none" stroke="#c9863c" stroke-width="2"/>`;
+  } else if (labState.struct === 'truss') {
+    const pts = [];
+    const segs = 6;
+    for (let i = 0; i <= segs; i++) {
+      const px = x1 + ((x2 - x1) * i) / segs;
+      const py = i % 2 === 0 ? 72 : 48;
+      pts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+    }
+    shapeSvg = `<line x1="${x1}" y1="72" x2="${x2}" y2="72" stroke="#8879c4" stroke-width="2.2"/>
+      <line x1="${x1 + (x2 - x1) / 6}" y1="48" x2="${x2 - (x2 - x1) / 6}" y2="48" stroke="#8879c4" stroke-width="2"/>
+      <polyline points="${pts.join(' ')}" fill="none" stroke="#6b5cae" stroke-width="1.8"/>`;
+  } else {
+    shapeSvg = `<line x1="${x1}" y1="54" x2="${x2}" y2="54" stroke="#377f63" stroke-width="2"/>
+      <path d="M ${x1 + 4} 84 Q 130 ${42 + Math.round(sag * 0.4)} ${x2 - 4} 84" fill="none" stroke="#4a9d7c" stroke-width="2.8"/>
+      <line x1="${x1 + 4}" y1="84" x2="${x2 - 4}" y2="84" stroke="#4a9d7c" stroke-width="1.2" stroke-dasharray="4,2"/>`;
+  }
+  return `<svg viewBox="0 0 260 118" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="纸桥结构动态示意">
+    <rect width="260" height="118" rx="8" fill="#faf8f7"/>
+    <rect x="${x1 - 14}" y="72" width="18" height="32" rx="3" fill="#cfc7cb"/>
+    <rect x="${x2 - 4}" y="72" width="18" height="32" rx="3" fill="#cfc7cb"/>
+    ${shapeSvg}
+    <rect x="116" y="18" width="28" height="18" rx="4" fill="#fcf1f4" stroke="#d97288" stroke-width="1.4"/>
+    <text x="130" y="30" font-size="8.5" fill="#be566d" text-anchor="middle" font-weight="800">${res.loadG}g</text>
+    <line x1="130" y1="36" x2="130" y2="48" stroke="#d97288" stroke-width="1.8"/>
+    <text x="130" y="110" font-size="9.5" fill="#5f5563" text-anchor="middle" font-weight="700">跨度 ${res.span} cm · ${res.layers} 层 A4 纸（${esc(res.name)}）</text>
+  </svg>`;
+}
+
+function getBridgeAdvice(res) {
+  if (labState.struct === 'flat') {
+    return '诊断：平板梁式截面太薄，抗弯承重极弱！试试在不增加纸张层数的前提下，切换为「折纸瓦楞式 / 三角形桁架 / 拱形结构」，观察综合总分如何跃升。';
+  }
+  if (res.layers === 4 && res.loadScore === 100) {
+    return '权衡提示：4 层纸虽让承重已满 100 分，但材料成本分大幅下跌，反而拉低了加权总分！试着减到 3 层，体会“适度用材、结构优先”的工程权衡。';
+  }
+  if (res.span >= 30 && res.loadScore < 60) {
+    return '大跨度预警：跨度增大到 ' + res.span + ' cm 后弯矩显著上升！此时须结合「三角形桁架 / 拱形结构」或适度增加层数来应对大跨度挑战。';
+  }
+  if (res.total >= 80) {
+    return '优秀工程解：当前方案在承重、成本与稳定性三项指标间取得了出色平衡！你还可以只改动 1 个变量（控制变量法）探索是否还能再迭代优化。';
+  }
+  return '可继续迭代：观察上方三项指标条中最短的一块短板，每次只调整“结构 / 跨度 / 层数”中的一个变量，记录总分变化！';
+}
+
+function setLabStruct(s) {
+  labState.struct = s;
+  renderLab();
+}
+function onLabSlider(field, val) {
+  labState[field] = Number(val);
+  updateLabOutput();
+}
+function applyLabPreset(struct, span, layers) {
+  labState.struct = struct;
+  labState.span = span;
+  labState.layers = layers;
+  renderLab();
+}
+
+function updateLabOutput() {
+  const res = evaluateBridge(labState.struct, labState.span, labState.layers);
+  const base = evaluateBridge('flat', labState.span, labState.layers);
+  const diff = Number((res.total - base.total).toFixed(1));
+  const spanVal = document.getElementById('labSpanVal');
+  const layerVal = document.getElementById('labLayerVal');
+  if (spanVal) spanVal.textContent = `${res.span} cm`;
+  if (layerVal) layerVal.textContent = `${res.layers} 张 A4 纸`;
+  const out = document.getElementById('bridgeLabOut');
+  if (!out) return;
+  const loadPart = (res.loadScore * 0.5).toFixed(1);
+  const costPart = (res.costScore * 0.25).toFixed(1);
+  const stabPart = (res.stabScore * 0.25).toFixed(1);
+  out.innerHTML = `
+    <div class="lab-viz-grid">
+      <div class="lab-svg-box">${buildBridgePreviewSvg(res)}</div>
+      <div class="lab-metrics">
+        <div class="metric-card">
+          <div class="metric-label">预计极限承重（权重 50%）</div>
+          <div class="metric-val" style="color:var(--rose-deep);">${res.loadG} g <span style="font-size:0.78rem;color:var(--text-muted);">(${res.loadScore}分)</span></div>
+          <div class="metric-bar"><div class="metric-fill" style="width:${res.loadScore}%;background:var(--rose);"></div></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">材料成本得分（权重 25%）</div>
+          <div class="metric-val" style="color:var(--amber);">${res.costScore} 分</div>
+          <div class="metric-bar"><div class="metric-fill" style="width:${res.costScore}%;background:var(--amber);"></div></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">结构稳定性（权重 25%）</div>
+          <div class="metric-val" style="color:var(--sky);">${res.stabScore} 分</div>
+          <div class="metric-sub">${esc(res.stabLabel)}</div>
+          <div class="metric-bar"><div class="metric-fill" style="width:${res.stabScore}%;background:var(--sky);"></div></div>
+        </div>
+        <div class="metric-card" style="background:var(--mint-soft);border-color:var(--mint-border);">
+          <div class="metric-label" style="color:var(--mint-deep);">加权工程综合总分</div>
+          <div class="metric-val" style="color:var(--mint-deep);font-size:1.22rem;">${res.total} 分</div>
+          <div class="metric-sub">${diff >= 0 ? '较同条件平板 +' + diff + ' 分' : '较同条件平板 ' + diff + ' 分'}</div>
+        </div>
+      </div>
+    </div>
+    <div class="lab-steps">
+      <div>① 加权核算：承重 ${res.loadScore}×50% (<strong>${loadPart}</strong>) + 成本 ${res.costScore}×25% (<strong>${costPart}</strong>) + 稳定性 ${res.stabScore}×25% (<strong>${stabPart}</strong>)</div>
+      <div class="lab-res">✅ 当前方案【${esc(res.name)} · 跨度 ${res.span} cm · ${res.layers} 层】综合总分 = ${res.total} 分</div>
+      <div class="lab-advice">💡 ${esc(getBridgeAdvice(res))}</div>
+    </div>`;
+}
+
+function renderLab() {
+  const box = document.getElementById('bridgeLabBox');
+  if (!box) return;
+  box.innerHTML = `
+    <div class="lab-struct-row">
+      ${Object.keys(BRIDGE_STRUCTS).map(k => {
+        const s = BRIDGE_STRUCTS[k];
+        return `
+          <button type="button" class="lab-struct-btn ${labState.struct === k ? 'active' : ''}" onclick="setLabStruct('${k}')">
+            <span>${esc(s.name)}</span>
+            <span class="lab-struct-sub">${esc(s.sub)}</span>
+          </button>`;
+      }).join('')}
+    </div>
+    <div class="lab-controls">
+      <div class="lab-ctrl-card">
+        <div class="lab-ctrl-top">
+          <span>桥梁跨度（限制条件）</span>
+          <span class="lab-ctrl-val" id="labSpanVal">${labState.span} cm</span>
+        </div>
+        <input class="lab-range" type="range" min="15" max="35" step="5" value="${labState.span}" oninput="onLabSlider('span', this.value)" />
+        <div class="lab-range-ticks"><span>15cm</span><span>20cm</span><span>25cm</span><span>30cm</span><span>35cm</span></div>
+      </div>
+      <div class="lab-ctrl-card">
+        <div class="lab-ctrl-top">
+          <span>材料层数（A4 纸用量）</span>
+          <span class="lab-ctrl-val" id="labLayerVal">${labState.layers} 张 A4 纸</span>
+        </div>
+        <input class="lab-range" type="range" min="1" max="4" step="1" value="${labState.layers}" oninput="onLabSlider('layers', this.value)" />
+        <div class="lab-range-ticks"><span>1张(极省)</span><span>2张(标准)</span><span>3张(加强)</span><span>4张(超预算)</span></div>
+      </div>
+    </div>
+    <div class="lab-presets">
+      <span style="font-size:0.75rem;color:var(--text-muted);font-weight:600;">一键对比经典工程场景：</span>
+      <button type="button" class="preset-chip" onclick="applyLabPreset('flat', 20, 2)">基准平板(20cm·2张)</button>
+      <button type="button" class="preset-chip" onclick="applyLabPreset('corrugated', 20, 2)">瓦楞优化(20cm·2张)</button>
+      <button type="button" class="preset-chip" onclick="applyLabPreset('truss', 30, 2)">大跨度桁架(30cm·2张)</button>
+      <button type="button" class="preset-chip" onclick="applyLabPreset('arch', 20, 3)">拱形均衡解(20cm·3张)</button>
+      <button type="button" class="preset-chip" onclick="applyLabPreset('arch', 20, 4)">过度堆料反例(20cm·4张)</button>
+    </div>
+    <div id="bridgeLabOut"></div>`;
+  updateLabOutput();
+}
+
+function renderSidebar() {
+  const total = totalPractices();
+  const doneCnt = Object.keys(progress.done).filter(k => progress.done[k]).length;
+  const pct = total ? Math.round((doneCnt / total) * 100) : 0;
+  document.getElementById('sidebarProgText').textContent = `${doneCnt} / ${total}`;
+  document.getElementById('sidebarProgFill').style.width = pct + '%';
+  document.getElementById('mobileProg').textContent = `${pct}%`;
+
+  document.getElementById('sidebarNav').innerHTML = `
+    <button class="nav-btn ${activeView === 'overview' ? 'active' : ''}" onclick="goView('overview')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--mint);"></span><span class="nav-text">课程导学与纸桥模拟器</span></span>
+      <span class="nav-badge">导学</span>
+    </button>
+    <div class="nav-sep"></div>
+    ${COURSE.lessons.map((l, idx) => {
+      const done = donePracticesInLesson(l.id);
+      const tot = l.practices.length;
+      const color = ACCENTS[idx % ACCENTS.length];
+      return `
+        <button class="nav-btn ${activeView === l.id ? 'active' : ''}" onclick="goView(${l.id})">
+          <span class="nav-left">
+            <span class="nav-dot" style="background:${color};"></span>
+            <span class="nav-text">第${l.id}讲 · ${esc(l.shortTitle)}</span>
+          </span>
+          <span class="nav-badge ${done === tot ? 'done' : ''}">${done}/${tot}</span>
+        </button>`;
+    }).join('')}
+    <div class="nav-sep"></div>
+    <button class="nav-btn ${activeView === 'quiz' ? 'active' : ''}" onclick="goView('quiz')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--rose);"></span><span class="nav-text">综合诊断测 · 基础（${COURSE.quiz.length}题）</span></span>
+      <span class="nav-badge ${progress.quizBest === COURSE.quiz.length ? 'done' : ''}">${progress.quizBest !== null ? progress.quizBest + '/' + COURSE.quiz.length : '基础'}</span>
+    </button>
+    <button class="nav-btn ${activeView === 'quiz-adv' ? 'active' : ''}" onclick="goView('quiz-adv')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--amber);"></span><span class="nav-text">综合诊断测 · 进阶（${COURSE.quizAdv.length}题）</span></span>
+      <span class="nav-badge ${progress.quizAdvBest === COURSE.quizAdv.length ? 'done' : ''}">${progress.quizAdvBest !== null ? progress.quizAdvBest + '/' + COURSE.quizAdv.length : '进阶'}</span>
+    </button>
+    <a class="back-science-link" href="grade7-science.html#chapter/5">← 返回浙教版科学第5章笔记</a>
+  `;
+}
+
+function renderOverview() {
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card">
+        <div class="tag-row">
+          <span class="tag tag-mint">浙教版七年级上册 · 第5章</span>
+          <span class="tag tag-sky">2024/2025 新课标新版 · 工程思维专训</span>
+          <span class="tag tag-amber">4 讲精讲 + 8 母题 + 12 巩固题 + 双诊断测</span>
+        </div>
+        <h1>${esc(COURSE.meta.title)}</h1>
+        <p class="hero-sub">${esc(COURSE.meta.subtitle)}</p>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin-top:6px;">学习建议：先玩转下方「纸桥结构与工程多指标评估模拟器」亲手感受工程权衡与迭代优化，再刷 6 张热身翻翻卡，随后按第 1→4 讲逐讲攻克！</p>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🌉 互动实验室：纸桥结构与工程多指标评估模拟器</h2>
+          <span class="sec-badge">亲手体验“结构优化 + 多指标权衡”</span>
+        </div>
+        <div class="bridge-lab" id="bridgeLabBox"></div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🎯 课前热身：第5章核心思维「6 张速记翻翻卡」</h2>
+          <span class="sec-badge">点击卡片自测</span>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-sub);margin-bottom:12px;">把这 6 张最常考的工程概念、闭环流程、力学与阻热口诀记熟，大题答题模板立刻清晰！</p>
+        <div class="trans-grid">
+          ${COURSE.translatorCards.map(c => `
+            <div class="trans-card" onclick="toggleTransCard(this)">
+              <div class="trans-cn">${esc(c.cn)}</div>
+              <div class="trans-cta">先自己默想，点击核对 →</div>
+              <div class="trans-ans">
+                <div class="trans-key">${esc(c.key)}</div>
+                <div class="trans-tip">${esc(c.tip)}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">📚 4 讲从概念到工程实战阶梯课程表</h2>
+          <button class="primary-btn" style="padding:7px 15px;font-size:0.82rem;" onclick="goView(1)">从第 1 讲开始学 →</button>
+        </div>
+        <div class="lesson-grid">
+          ${COURSE.lessons.map((l, idx) => {
+            const done = donePracticesInLesson(l.id);
+            const tot = l.practices.length;
+            return `
+              <article class="lesson-tile" style="--accent:${ACCENTS[idx % ACCENTS.length]};" onclick="goView(${l.id})">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <span class="tag tag-mint">${esc(l.badge)}</span>
+                  <span class="nav-badge ${done === tot ? 'done' : ''}">巩固 ${done}/${tot}</span>
+                </div>
+                <div class="lesson-tile-title">${esc(l.title)}</div>
+                <div class="lesson-tile-goal">${esc(l.goal)}</div>
+                <div class="lesson-tile-foot">
+                  <span style="color:var(--text-muted);">${l.examples.length} 道精讲母题 · ${tot} 道梯度巩固</span>
+                  <span style="color:var(--mint-deep);font-weight:700;">进入学习 →</span>
+                </div>
+              </article>`;
+          }).join('')}
+        </div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🧪 综合诊断过关测（基础 + 进阶双卷）</h2>
+          <span class="sec-badge">每卷 4 题 · 精准定位薄弱讲</span>
+        </div>
+        <div class="quiz-entry-grid">
+          <article class="quiz-entry-card" style="--entry-accent:var(--mint);" onclick="goView('quiz')">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span class="tag tag-mint">基础过关测 · ${COURSE.quiz.length} 题</span>
+              <span class="nav-badge ${progress.quizBest === COURSE.quiz.length ? 'done' : ''}">${progress.quizBest !== null ? '最高 ' + progress.quizBest + '/' + COURSE.quiz.length : '未测'}</span>
+            </div>
+            <div class="lesson-tile-title">概念辨析、五步闭环与基础原理自检</div>
+            <div class="lesson-tile-goal">检验 4 讲核心知识是否扎实，每题对应 1 讲，交卷后自动定位薄弱讲次。</div>
+            <div class="lesson-tile-foot">
+              <span style="color:var(--text-muted);">推荐：学完 4 讲后先测基础版</span>
+              <span style="color:var(--mint-deep);font-weight:700;">开始自测 →</span>
+            </div>
+          </article>
+          <article class="quiz-entry-card" style="--entry-accent:var(--amber);" onclick="goView('quiz-adv')">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span class="tag tag-amber">进阶过关测 · ${COURSE.quizAdv.length} 题</span>
+              <span class="nav-badge ${progress.quizAdvBest === COURSE.quizAdv.length ? 'done' : ''}">${progress.quizAdvBest !== null ? '最高 ' + progress.quizAdvBest + '/' + COURSE.quizAdv.length : '未测'}</span>
+            </div>
+            <div class="lesson-tile-title">期中/期末工程综合与实验拔高挑战</div>
+            <div class="lesson-tile-goal">覆盖航天/高铁归类、限制条件排查、纸桥控制变量实验分析与保温杯多指标加权迭代。</div>
+            <div class="lesson-tile-foot">
+              <span style="color:var(--text-muted);">推荐：基础满贯后冲刺高分</span>
+              <span style="color:#9c6222;font-weight:700;">挑战进阶 →</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>`;
+  renderLab();
+}
+
+function renderLesson(lessonId) {
+  const l = COURSE.lessons.find(x => x.id === lessonId);
+  if (!l) { goView('overview'); return; }
+  const idx = COURSE.lessons.findIndex(x => x.id === lessonId);
+  const prev = idx > 0 ? COURSE.lessons[idx - 1] : null;
+  const next = idx < COURSE.lessons.length - 1 ? COURSE.lessons[idx + 1] : null;
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card">
+        <div class="tag-row">
+          <span class="tag tag-mint">${esc(l.badge)}</span>
+          <span class="tag tag-sky">目标：${esc(l.goal)}</span>
+        </div>
+        <h1>${esc(l.title)}</h1>
+      </section>
+
+      <div class="pain-box"><strong>🧭 老师点拨（为什么这一讲最容易丢分）：</strong>${fmt(l.painPoint)}</div>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">🗺️ 思维工具图与核心要点</h2><span class="sec-badge">看图记模型</span></div>
+        ${l.svg && SVGS[l.svg] ? `<div class="svg-frame" style="margin-bottom:14px;">${SVGS[l.svg]}</div>` : ''}
+        <ul class="kp-list">
+          ${l.keyPoints.map(k => `<li>${fmt(k)}</li>`).join('')}
+        </ul>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">🔍 详细母题精讲（跟着“思路侦探”一步步找得分点）</h2><span class="sec-badge">共 ${l.examples.length} 道母题</span></div>
+        ${l.examples.map(ex => `
+          <div class="ex-card">
+            <div class="ex-title">${esc(ex.title)}</div>
+            <div class="ex-q">【题目】${esc(ex.q)}</div>
+            <div class="detective-box">
+              <div class="detective-head">🕵️ 思路侦探三步拆解（怎么精准踩中采分点？）</div>
+              <ul class="detective-list">
+                ${ex.detective.map(d => `<li>${esc(d)}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="sol-box"><strong>【规范解答】</strong>\n${esc(ex.solution)}<div class="sol-ans">✅ 核心结论：${esc(ex.ans)}</div></div>
+          </div>
+        `).join('')}
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">✏️ 从易到难巩固训练（先独立作答，卡壳再逐级点提示！）</h2><span class="sec-badge">共 ${l.practices.length} 题</span></div>
+        ${l.practices.map((p, pi) => {
+          const k = `L${l.id}P${pi}`;
+          const isDone = !!progress.done[k];
+          return `
+            <div class="prac-card ${isDone ? 'done' : ''}" id="pcard-${k}">
+              <div class="prac-top">
+                <span class="tag tag-amber">巩固 ${pi + 1} · ${esc(p.level)}</span>
+                <button type="button" class="done-chk ${isDone ? 'checked' : ''}" id="chk-${k}" onclick="togglePracticeDone(${l.id}, ${pi})">${isDone ? '✓ 已掌握此题' : '○ 标记已掌握'}</button>
+              </div>
+              <div class="prac-q">${esc(p.q)}</div>
+              <div class="hint-bar">
+                <button type="button" class="hint-btn" onclick="toggleHint('h1-${k}', this)">💡 提示 1：帮我抓考点</button>
+                <button type="button" class="hint-btn" onclick="toggleHint('h2-${k}', this)">🧩 提示 2：给答题框架</button>
+                <button type="button" class="hint-btn btn-sol" onclick="toggleHint('h3-${k}', this)">✅ 查看完整解答</button>
+              </div>
+              <div class="hint-panel hp-1" id="h1-${k}"><strong>考点提示：</strong>${esc(p.hint1)}</div>
+              <div class="hint-panel hp-2" id="h2-${k}"><strong>答题框架：</strong>${esc(p.hint2)}</div>
+              <div class="hint-panel hp-3" id="h3-${k}"><strong>完整解答：</strong>\n${esc(p.solution)}</div>
+            </div>`;
+        }).join('')}
+      </section>
+
+      <div class="pager">
+        <button class="pager-btn prev" onclick="goView(${prev ? prev.id : "'overview'"})">
+          <div class="pager-dir">← ${prev ? '上一讲' : '返回导学'}</div>
+          <div class="pager-name">${prev ? `第${prev.id}讲 · ${esc(prev.shortTitle)}` : '课程导学与纸桥模拟器'}</div>
+        </button>
+        <button class="pager-btn next" onclick="goView(${next ? next.id : "'quiz'"})">
+          <div class="pager-dir">${next ? '下一讲' : '去测一测'} →</div>
+          <div class="pager-name">${next ? `第${next.id}讲 · ${esc(next.shortTitle)}` : `综合诊断过关测（基础 ${COURSE.quiz.length} 题）`}</div>
+        </button>
+      </div>
+    </div>`;
+}
+
+function getQuizConfig(mode) {
+  if (mode === 'adv') {
+    return {
+      mode: 'adv',
+      items: COURSE.quizAdv,
+      bestKey: 'quizAdvBest',
+      title: '探索技术与工程 · 进阶综合诊断过关测',
+      sub: '聚焦浙教版七上第5章期中/期末高频工程综合题，每题对应 1 讲核心思维，交卷后自动判分并定位薄弱讲次！',
+      tags: [
+        { cls: 'tag-amber', text: `${COURSE.quizAdv.length} 题进阶拔高诊断` },
+        { cls: 'tag-rose', text: '航天高铁归类 / 限制条件识别 / 纸桥实验分析 / 多指标加权迭代' }
+      ],
+      passMsg: '太强了！全部 4 道工程实践进阶挑战一次通关，第5章新课标工程思维已经稳居高分段！'
+    };
+  }
+  return {
+    mode: 'basic',
+    items: COURSE.quiz,
+    bestKey: 'quizBest',
+    title: '探索技术与工程 · 基础综合诊断过关测',
+    sub: '检验 4 讲核心概念、闭环流程与力学/阻热基本功，交卷后自动定位薄弱讲次；通关后可继续挑战进阶过关测！',
+    tags: [
+      { cls: 'tag-mint', text: `${COURSE.quiz.length} 题精准诊断` },
+      { cls: 'tag-sky', text: '每题对应 1 讲核心考点' }
+    ],
+    passMsg: '太棒了！全部 4 个第5章基础关口一次通关，基本功已经稳稳拿捏！'
+  };
+}
+
+function pickQuizOpt(mode, num, oi) {
+  const st = quizStates[mode];
+  if (!st || st.submitted) return;
+  st.answers[num] = oi;
+  renderQuiz(mode);
+}
+function submitQuiz(mode) {
+  const cfg = getQuizConfig(mode);
+  const st = quizStates[mode];
+  st.submitted = true;
+  let score = 0;
+  cfg.items.forEach(q => { if (st.answers[q.num] === q.answer) score++; });
+  if (progress[cfg.bestKey] === null || score > progress[cfg.bestKey]) {
+    progress[cfg.bestKey] = score;
+    saveProg();
+    renderSidebar();
+  }
+  renderQuiz(mode);
+}
+function resetQuiz(mode) {
+  quizStates[mode] = { answers: {}, submitted: false };
+  renderQuiz(mode);
+}
+
+function renderQuiz(mode = 'basic') {
+  const cfg = getQuizConfig(mode);
+  const st = quizStates[mode];
+  const isAdv = mode === 'adv';
+  const letters = ['A', 'B', 'C', 'D'];
+  let score = 0;
+  const weakLessons = [];
+  if (st.submitted) {
+    cfg.items.forEach(q => {
+      if (st.answers[q.num] === q.answer) score++;
+      else weakLessons.push(q.lesson);
+    });
+  }
+  const bestVal = progress[cfg.bestKey];
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card ${isAdv ? 'adv-hero' : ''}">
+        <div class="tag-row">
+          ${cfg.tags.map(t => `<span class="tag ${t.cls}">${esc(t.text)}</span>`).join('')}
+          ${bestVal !== null ? `<span class="tag tag-mint">历史最高：${bestVal} / ${cfg.items.length}</span>` : ''}
+        </div>
+        <h1>${esc(cfg.title)}</h1>
+        <p class="hero-sub">${esc(cfg.sub)}</p>
+        <div class="quiz-tabs">
+          <button type="button" class="quiz-tab ${!isAdv ? 'active' : ''}" onclick="goView('quiz')">
+            <span>基础过关测（${COURSE.quiz.length}题）</span>
+            <span class="quiz-tab-badge">${progress.quizBest !== null ? progress.quizBest + '/' + COURSE.quiz.length : '未测'}</span>
+          </button>
+          <button type="button" class="quiz-tab adv ${isAdv ? 'active' : ''}" onclick="goView('quiz-adv')">
+            <span>进阶过关测（${COURSE.quizAdv.length}题）</span>
+            <span class="quiz-tab-badge">${progress.quizAdvBest !== null ? progress.quizAdvBest + '/' + COURSE.quizAdv.length : '未测'}</span>
+          </button>
+        </div>
+      </section>
+
+      ${st.submitted ? `
+      <section class="section-box" style="background:linear-gradient(120deg,#f0f9f5,#f2f8fc);border-color:var(--mint-border);">
+        <h2 style="font-size:1.35rem;color:var(--mint-deep);margin-bottom:6px;">本次${isAdv ? '进阶' : '基础'}诊断得分：${score} / ${cfg.items.length}</h2>
+        ${weakLessons.length === 0
+          ? `<p style="font-size:0.92rem;color:var(--text);">${esc(cfg.passMsg)}</p>`
+          : `<p style="font-size:0.9rem;color:var(--text-sub);margin-bottom:10px;">系统定位出需要重点回看的薄弱讲次（点击按钮直接跳回对应讲解）：</p>
+             <div style="display:flex;flex-wrap:wrap;gap:8px;">
+               ${weakLessons.map(lid => {
+                 const l = COURSE.lessons.find(x => x.id === lid);
+                 return `<button type="button" class="hint-btn active" onclick="goView(${lid})">回看第 ${lid} 讲：${esc(l.badge)} →</button>`;
+               }).join('')}
+             </div>`}
+        ${!isAdv ? `<div style="margin-top:12px;"><button type="button" class="primary-btn" style="background:var(--amber);" onclick="goView('quiz-adv')">继续挑战进阶过关测（${COURSE.quizAdv.length}题） →</button></div>` : ''}
+      </section>` : ''}
+
+      ${cfg.items.map(q => {
+        const chosen = st.answers[q.num];
+        return `
+          <div class="quiz-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="tag ${isAdv ? 'tag-amber' : 'tag-mint'}">第 ${q.num} 题 · 对应第 ${q.lesson} 讲</span>
+                ${q.tag ? `<span class="tag tag-lilac">${esc(q.tag)}</span>` : ''}
+              </div>
+              ${st.submitted ? `<span class="tag ${chosen === q.answer ? 'tag-mint' : 'tag-rose'}">${chosen === q.answer ? '✓ 正确' : '✗ 需巩固'}</span>` : ''}
+            </div>
+            <div style="font-size:0.94rem;font-weight:700;color:var(--text);white-space:pre-line;">${esc(q.q)}</div>
+            <div class="quiz-opts">
+              ${q.options.map((opt, oi) => {
+                let cls = '';
+                if (st.submitted) {
+                  if (oi === q.answer) cls = 'right';
+                  else if (oi === chosen) cls = 'wrong';
+                } else if (oi === chosen) {
+                  cls = 'sel';
+                }
+                return `
+                  <button type="button" class="q-opt ${cls}" ${st.submitted ? 'disabled' : ''} onclick="pickQuizOpt('${mode}', ${q.num}, ${oi})">
+                    <span class="q-key">${letters[oi]}</span>
+                    <span>${esc(opt)}</span>
+                  </button>`;
+              }).join('')}
+            </div>
+            ${st.submitted ? `<div class="hint-panel hp-3 open" style="margin-top:10px;"><strong>解析（正确答案 ${letters[q.answer]}）：</strong>${esc(q.explain)}</div>` : ''}
+          </div>`;
+      }).join('')}
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+        ${!st.submitted ? `<button type="button" class="primary-btn" onclick="submitQuiz('${mode}')">提交${isAdv ? '进阶' : '基础'}诊断判分</button>` : ''}
+        <button type="button" class="ghost-btn" onclick="resetQuiz('${mode}')">重新测一次</button>
+        <button type="button" class="ghost-btn" onclick="goView('${isAdv ? 'quiz' : 'quiz-adv'}')">${isAdv ? `切换基础过关测（${COURSE.quiz.length}题）` : `切换进阶过关测（${COURSE.quizAdv.length}题）`}</button>
+        <button type="button" class="ghost-btn" onclick="goView('overview')">返回课程导学</button>
+      </div>
+    </div>`;
+}
+
+function renderAll() {
+  renderSidebar();
+  if (activeView === 'overview') renderOverview();
+  else if (activeView === 'quiz') renderQuiz('basic');
+  else if (activeView === 'quiz-adv') renderQuiz('adv');
+  else renderLesson(activeView);
+}
+
+document.addEventListener('keydown', (e) => {
+  if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+  if (typeof activeView === 'number') {
+    if (e.key === 'ArrowLeft' && activeView > 1) goView(activeView - 1);
+    else if (e.key === 'ArrowRight' && activeView < COURSE.lessons.length) goView(activeView + 1);
+    else if (e.key === 'Escape') goView('overview');
+  } else if ((activeView === 'quiz' || activeView === 'quiz-adv') && e.key === 'Escape') {
+    goView('overview');
+  }
+});
+
+syncHash();
+</script>
+</body>
+</html>

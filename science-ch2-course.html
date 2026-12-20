@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>丰富多彩的生命世界 · 专项教辅课（浙教版七上）· Grade 7 Science</title>
+<style>
+  :root {
+    --bg: #faf8f7;
+    --surface: #ffffff;
+    --sidebar-bg: #ffffff;
+    --subtle-bg: #f6f2f3;
+    --text: #2c262d;
+    --text-sub: #5f5563;
+    --text-muted: #938896;
+
+    --rose: #d97288;
+    --rose-deep: #be566d;
+    --rose-soft: #fcf1f4;
+    --rose-border: #f3d6de;
+
+    --lilac: #8879c4;
+    --lilac-deep: #6b5cae;
+    --lilac-soft: #f5f3fb;
+    --lilac-border: #e3ddf4;
+
+    --mint: #4a9d7c;
+    --mint-deep: #377f63;
+    --mint-soft: #f0f9f5;
+    --mint-border: #cdeae0;
+
+    --amber: #c9863c;
+    --amber-soft: #fdf9f0;
+    --amber-border: #f3e4c6;
+
+    --sky: #5593b8;
+    --sky-soft: #f2f8fc;
+    --sky-border: #d5e7f2;
+
+    --border: #ede7e9;
+    --border-hover: #c5dfd4;
+    --shadow-sm: 0 1px 3px rgba(60, 40, 50, 0.04);
+    --shadow-md: 0 6px 20px rgba(60, 40, 50, 0.06);
+    --sidebar-w: 276px;
+    --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.72; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+  button, input { font-family: inherit; color: inherit; }
+  a { text-decoration: none; color: inherit; }
+
+  .app-layout { display: flex; min-height: 100vh; }
+
+  /* Sidebar */
+  .sidebar {
+    width: var(--sidebar-w); flex-shrink: 0; background: var(--sidebar-bg);
+    border-right: 1px solid var(--border); height: 100vh; position: sticky; top: 0;
+    display: flex; flex-direction: column; z-index: 50; transition: transform 0.24s ease;
+  }
+  .sidebar-brand {
+    padding: 18px 16px 16px;
+    background: linear-gradient(150deg, #effaf5 0%, #f2f8fc 58%, #f6f3fc 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .subject-tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-bottom: 14px;
+    background: rgba(255, 255, 255, 0.85); border: 1px solid var(--border); padding: 3px; border-radius: 10px;
+  }
+  .subject-tab { text-align: center; font-size: 0.75rem; font-weight: 600; padding: 5px 2px; border-radius: 7px; color: var(--text-sub); transition: all 0.16s; }
+  .subject-tab:hover { color: var(--mint-deep); background: rgba(74, 157, 124, 0.1); }
+  .subject-tab.current { background: var(--mint); color: #ffffff; font-weight: 700; }
+
+  .brand-title { font-size: 1.04rem; font-weight: 700; color: var(--text); }
+  .brand-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+  .sidebar-progress { margin-top: 12px; background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+  .sp-top { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 600; color: var(--text-sub); }
+  .sp-top span:last-child { color: var(--mint-deep); font-weight: 700; }
+  .sp-bar { height: 5px; background: #eaf3ef; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .sp-fill { height: 100%; background: linear-gradient(90deg, var(--mint), var(--sky), var(--lilac)); border-radius: 999px; transition: width 0.3s ease; }
+
+  .sidebar-scroll { flex: 1; overflow-y: auto; padding: 14px 12px 24px; display: flex; flex-direction: column; gap: 5px; }
+  .nav-btn {
+    width: 100%; border: 1px solid transparent; background: transparent; border-radius: 10px;
+    padding: 9px 11px; text-align: left; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    transition: all 0.14s ease;
+  }
+  .nav-btn:hover { background: var(--subtle-bg); }
+  .nav-btn.active { background: var(--mint-soft); border-color: var(--mint-border); }
+  .nav-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .nav-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .nav-text { font-size: 0.83rem; font-weight: 600; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nav-btn.active .nav-text { color: var(--mint-deep); font-weight: 700; }
+  .nav-badge { font-size: 0.7rem; font-weight: 700; background: var(--subtle-bg); color: var(--text-muted); padding: 1px 7px; border-radius: 999px; flex-shrink: 0; }
+  .nav-badge.done { background: var(--mint-soft); color: var(--mint-deep); }
+  .nav-sep { height: 1px; background: var(--border); margin: 8px 4px; }
+  .back-sci-link {
+    display: block; text-align: center; margin-top: 8px; padding: 8px 10px;
+    border-radius: 10px; border: 1px dashed var(--border-hover); background: var(--bg);
+    font-size: 0.8rem; font-weight: 600; color: var(--text-sub); transition: all 0.14s;
+  }
+  .back-sci-link:hover { border-color: var(--mint); color: var(--mint-deep); background: var(--mint-soft); }
+
+  /* Mobile bar */
+  .mobile-bar {
+    display: none; position: sticky; top: 0; z-index: 40;
+    background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border); padding: 11px 16px;
+    align-items: center; justify-content: space-between;
+  }
+  .menu-toggle { border: 1px solid var(--border); background: var(--bg); font-weight: 600; font-size: 0.82rem; padding: 5px 12px; border-radius: 8px; cursor: pointer; }
+  .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(44, 38, 45, 0.28); z-index: 45; }
+  .sidebar-backdrop.show { display: block; }
+
+  /* Main */
+  .main-area { flex: 1; min-width: 0; padding: 26px 32px 72px; max-width: 1040px; margin: 0 auto; width: 100%; }
+  .fade-in { animation: fadeSlide 0.2s ease; }
+  @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero-card {
+    background: linear-gradient(135deg, #effaf5 0%, #f2f8fc 52%, #f7f4fd 100%);
+    border: 1px solid var(--border); border-radius: 20px; padding: 24px 26px;
+    box-shadow: var(--shadow-sm); margin-bottom: 20px; position: relative; overflow: hidden;
+  }
+  .hero-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--mint), var(--sky), var(--lilac)); }
+  .hero-card h1 { font-size: clamp(1.3rem, 2.5vw, 1.72rem); font-weight: 800; color: var(--text); line-height: 1.3; }
+  .hero-sub { font-size: 0.9rem; color: var(--text-sub); margin-top: 6px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+  .tag { font-size: 0.74rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .tag-lilac { background: var(--lilac-soft); color: var(--lilac-deep); border: 1px solid var(--lilac-border); }
+  .tag-rose { background: var(--rose-soft); color: var(--rose-deep); border: 1px solid var(--rose-border); }
+  .tag-mint { background: var(--mint-soft); color: var(--mint-deep); border: 1px solid var(--mint-border); }
+  .tag-amber { background: var(--amber-soft); color: #9c6222; border: 1px solid var(--amber-border); }
+  .tag-sky { background: var(--sky-soft); color: #3a6e8f; border: 1px solid var(--sky-border); }
+
+  /* Panels */
+  .section-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 20px 22px; box-shadow: var(--shadow-sm); margin-bottom: 16px;
+  }
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .sec-h2 { font-size: 1.04rem; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 8px; }
+  .sec-badge { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--mint-soft); color: var(--mint-deep); }
+
+  .pain-box {
+    background: var(--amber-soft); border: 1px solid var(--amber-border); border-left: 4px solid var(--amber);
+    border-radius: 12px; padding: 13px 16px; font-size: 0.92rem; color: #7a4f1f; margin-bottom: 16px;
+  }
+  .svg-frame { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 8px; overflow: hidden; }
+  .svg-frame svg { display: block; width: 100%; height: auto; max-height: 230px; }
+
+  .kp-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .kp-list li {
+    background: var(--mint-soft); border: 1px solid var(--mint-border); border-radius: 11px;
+    padding: 10px 14px; font-size: 0.93rem; color: var(--text);
+  }
+
+  /* Interactive Microscope Simulator */
+  .scope-lab { background: var(--bg); border: 1px solid var(--mint-border); border-radius: 14px; padding: 16px; }
+  .lab-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .lab-ctrl-group { background: #ffffff; border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; }
+  .lab-ctrl-label { font-size: 0.78rem; font-weight: 700; color: var(--text-sub); margin-bottom: 7px; }
+  .lab-pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .lab-pill {
+    border: 1px solid var(--border); background: var(--bg); color: var(--text-sub);
+    font-size: 0.82rem; font-weight: 700; padding: 4px 11px; border-radius: 999px;
+    cursor: pointer; transition: all 0.14s;
+  }
+  .lab-pill:hover { border-color: var(--mint); color: var(--mint-deep); background: var(--mint-soft); }
+  .lab-pill.active { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+  .lab-pill.sky.active { background: var(--sky); border-color: var(--sky); color: #ffffff; }
+  .lab-pill.lilac.active { background: var(--lilac); border-color: var(--lilac); color: #ffffff; }
+  .lab-pill.rose.active { background: var(--rose); border-color: var(--rose); color: #ffffff; }
+
+  .scope-stage { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .stage-card {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+  .stage-title { font-size: 0.8rem; font-weight: 800; color: var(--text-sub); }
+  .stage-card svg { width: 100%; max-width: 240px; height: auto; display: block; }
+  .lab-metrics {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px;
+  }
+  .metric-box {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px;
+  }
+  .metric-k { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); }
+  .metric-v { font-size: 0.96rem; font-weight: 800; color: var(--mint-deep); margin-top: 2px; }
+  .lab-steps {
+    background: #ffffff; border: 1px solid var(--mint-border); border-left: 3.5px solid var(--mint);
+    border-radius: 10px; padding: 11px 14px; font-size: 0.89rem; color: var(--text);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .lab-res { font-size: 0.96rem; font-weight: 800; color: var(--mint-deep); margin-top: 2px; }
+
+  /* Translator flashcards */
+  .trans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 11px; }
+  .trans-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 13px;
+    padding: 13px 15px; cursor: pointer; transition: all 0.16s ease;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .trans-card:hover { border-color: var(--mint); background: #ffffff; box-shadow: var(--shadow-sm); }
+  .trans-cn { font-size: 0.91rem; font-weight: 700; color: var(--text); }
+  .trans-ans {
+    display: none; background: var(--mint-soft); border: 1px solid var(--mint-border);
+    border-radius: 9px; padding: 8px 11px;
+  }
+  .trans-card.open .trans-ans { display: block; }
+  .trans-math { font-size: 0.94rem; font-weight: 800; color: var(--mint-deep); }
+  .trans-tip { font-size: 0.8rem; color: var(--text-sub); margin-top: 3px; }
+  .trans-cta { font-size: 0.76rem; font-weight: 700; color: var(--mint-deep); }
+
+  /* Worked Examples */
+  .ex-card {
+    background: var(--bg); border: 1px solid var(--mint-border); border-radius: 15px;
+    padding: 17px 19px; margin-bottom: 14px;
+  }
+  .ex-card:last-child { margin-bottom: 0; }
+  .ex-title { font-size: 0.94rem; font-weight: 800; color: var(--mint-deep); margin-bottom: 6px; }
+  .ex-q { font-size: 0.97rem; font-weight: 700; color: var(--text); background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; margin-bottom: 11px; white-space: pre-line; }
+  .detective-box {
+    background: var(--sky-soft); border: 1px solid var(--sky-border); border-radius: 11px;
+    padding: 11px 14px; margin-bottom: 10px;
+  }
+  .detective-head { font-size: 0.82rem; font-weight: 800; color: #3a6e8f; margin-bottom: 6px; }
+  .detective-list { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 0.89rem; color: var(--text); }
+  .sol-box {
+    background: #ffffff; border: 1px solid var(--mint-border); border-left: 3.5px solid var(--mint);
+    border-radius: 10px; padding: 11px 14px; font-size: 0.9rem; white-space: pre-line; color: var(--text);
+  }
+  .sol-ans { margin-top: 8px; font-weight: 800; color: var(--mint-deep); font-size: 0.93rem; }
+
+  /* Practice Problems with Progressive Hints */
+  .prac-card {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 15px;
+    padding: 16px 18px; margin-bottom: 12px; transition: border-color 0.15s;
+  }
+  .prac-card.done { border-color: var(--mint-border); background: #fbfefd; }
+  .prac-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .prac-q { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 11px; white-space: pre-line; }
+  .hint-bar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .hint-btn {
+    border: 1px solid var(--border); background: var(--bg); color: var(--text-sub);
+    font-size: 0.8rem; font-weight: 600; padding: 5px 12px; border-radius: 8px;
+    cursor: pointer; transition: all 0.14s;
+  }
+  .hint-btn:hover { border-color: var(--mint); color: var(--mint-deep); background: var(--mint-soft); }
+  .hint-btn.active { background: var(--sky); color: #ffffff; border-color: var(--sky); }
+  .hint-btn.btn-sol.active { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+  .done-chk {
+    border: 1px solid var(--border); background: #ffffff; color: var(--text-sub);
+    font-size: 0.78rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; cursor: pointer;
+    transition: all 0.14s;
+  }
+  .done-chk.checked { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+
+  .hint-panel { display: none; margin-top: 9px; padding: 10px 13px; border-radius: 10px; font-size: 0.88rem; }
+  .hint-panel.open { display: block; }
+  .hp-1 { background: var(--amber-soft); border: 1px solid var(--amber-border); color: #7a4f1f; }
+  .hp-2 { background: var(--sky-soft); border: 1px solid var(--sky-border); color: #2b5470; }
+  .hp-3 { background: var(--mint-soft); border: 1px solid var(--mint-border); color: var(--text); white-space: pre-line; }
+
+  /* Overview Grid */
+  .lesson-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .lesson-tile {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px; box-shadow: var(--shadow-sm); cursor: pointer;
+    display: flex; flex-direction: column; gap: 8px; position: relative; overflow: hidden;
+    transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+  }
+  .lesson-tile::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: var(--accent, var(--mint)); }
+  .lesson-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--border-hover); }
+  .lesson-tile-title { font-size: 1rem; font-weight: 800; color: var(--text); line-height: 1.4; }
+  .lesson-tile-goal { font-size: 0.84rem; color: var(--text-sub); }
+  .lesson-tile-foot { margin-top: auto; padding-top: 8px; border-top: 1px solid #f4eff1; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; }
+
+  /* Quiz */
+  .hero-card.adv-hero { background: linear-gradient(135deg, #fdf8f0 0%, #fdf2f5 55%, #f0f9f5 100%); }
+  .hero-card.adv-hero::before { background: linear-gradient(90deg, var(--amber), var(--rose), var(--mint)); }
+  .quiz-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .quiz-tab {
+    border: 1px solid var(--border); background: rgba(255, 255, 255, 0.9); color: var(--text-sub);
+    font-size: 0.84rem; font-weight: 700; padding: 7px 14px; border-radius: 999px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: all 0.15s ease;
+  }
+  .quiz-tab:hover { border-color: var(--mint); color: var(--mint-deep); background: #ffffff; }
+  .quiz-tab.active { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+  .quiz-tab.adv.active { background: var(--amber); border-color: var(--amber); color: #ffffff; }
+  .quiz-tab-badge { font-size: 0.72rem; padding: 1px 7px; border-radius: 999px; background: rgba(44, 38, 45, 0.08); }
+  .quiz-tab.active .quiz-tab-badge { background: rgba(255, 255, 255, 0.24); color: #ffffff; }
+
+  .quiz-entry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+  .quiz-entry-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 15px;
+    padding: 16px 18px; cursor: pointer; display: flex; flex-direction: column; gap: 7px;
+    position: relative; overflow: hidden; transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+  }
+  .quiz-entry-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: var(--entry-accent, var(--mint)); }
+  .quiz-entry-card:hover { transform: translateY(-2px); background: #ffffff; box-shadow: var(--shadow-md); border-color: var(--border-hover); }
+
+  .quiz-card { background: #ffffff; border: 1px solid var(--border); border-radius: 15px; padding: 16px 18px; margin-bottom: 12px; }
+  .quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-top: 10px; }
+  .q-opt {
+    border: 1px solid var(--border); background: var(--bg); border-radius: 10px;
+    padding: 9px 12px; font-size: 0.89rem; font-weight: 600; text-align: left; cursor: pointer;
+    display: flex; align-items: center; gap: 8px; transition: all 0.14s;
+  }
+  .q-opt:hover:not(:disabled) { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-deep); }
+  .q-opt.sel { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-deep); }
+  .q-opt.right { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-deep); }
+  .q-opt.wrong { border-color: #d65a6e; background: #fdf0f2; color: #b83b50; }
+  .q-key { width: 22px; height: 22px; border-radius: 6px; background: #ffffff; border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; flex-shrink: 0; }
+  .primary-btn { border: none; background: var(--mint); color: #ffffff; font-size: 0.92rem; font-weight: 700; padding: 10px 22px; border-radius: 10px; cursor: pointer; transition: background 0.15s; }
+  .primary-btn:hover { background: var(--mint-deep); }
+  .ghost-btn { border: 1px solid var(--border); background: #ffffff; color: var(--text-sub); font-size: 0.86rem; font-weight: 600; padding: 9px 16px; border-radius: 10px; cursor: pointer; }
+  .ghost-btn:hover { border-color: var(--mint); color: var(--mint-deep); background: var(--mint-soft); }
+
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .pager-btn { border: 1px solid var(--border); background: #ffffff; border-radius: 13px; padding: 13px 16px; cursor: pointer; text-align: left; box-shadow: var(--shadow-sm); transition: all 0.14s; }
+  .pager-btn.next { text-align: right; }
+  .pager-btn:hover:not(:disabled) { border-color: var(--mint); background: var(--mint-soft); }
+  .pager-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .pager-dir { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+  .pager-name { font-size: 0.94rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+
+  @media (max-width: 900px) {
+    .mobile-bar { display: flex; }
+    .sidebar { position: fixed; left: 0; top: 0; bottom: 0; transform: translateX(-100%); box-shadow: 8px 0 28px rgba(44, 38, 45, 0.14); }
+    .sidebar.open { transform: translateX(0); }
+    .main-area { padding: 18px 14px 56px; }
+    .scope-stage { grid-template-columns: 1fr; }
+    .pager { grid-template-columns: 1fr; }
+    .pager-btn.next { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-toggle" onclick="toggleSidebar(true)">课程目录</button>
+  <strong style="font-size:0.94rem;">第2章 · 生命世界专训</strong>
+  <span id="mobileProg" style="font-size:0.8rem;color:var(--mint-deep);font-weight:700;">0%</span>
+</div>
+<div class="sidebar-backdrop" id="backdrop" onclick="toggleSidebar(false)"></div>
+
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="subject-tabs">
+        <a class="subject-tab" href="index.html">首页</a>
+        <a class="subject-tab" href="grade7-english.html">英语</a>
+        <a class="subject-tab" href="grade7-math.html">数学</a>
+        <a class="subject-tab current" href="grade7-science.html">科学</a>
+      </div>
+      <div class="brand-title">丰富多彩的生命世界</div>
+      <div class="brand-sub">浙教版七上第2章 · 5讲阶梯专训</div>
+      <div class="sidebar-progress">
+        <div class="sp-top">
+          <span>巩固题通关进度</span>
+          <span id="sidebarProgText">0 / 15</span>
+        </div>
+        <div class="sp-bar"><div class="sp-fill" id="sidebarProgFill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="sidebar-scroll" id="sidebarNav"></div>
+  </aside>
+
+  <main class="main-area" id="mainArea"></main>
+</div>
+
+<script>
+const COURSE = {
+  meta: {
+    title: "丰富多彩的生命世界 · 从“显微镜与细胞”到“动植物分类”专项突破课",
+    subtitle: "浙教版七年级上册第2章（2024/2025新课标新版）· 5 讲精讲 + 10 道母题 + 15 道分级巩固题 + 基础/进阶双诊断测",
+    audience: "专为“显微镜移像/污点老搞反、细胞结构易漏掉叶绿体条件、白果/鲸鱼/蝙蝠分类总踩坑、二歧检索表不会读”的七年级同学设计"
+  },
+  translatorCards: [
+    {
+      cn: "显微镜两大必考公式：总放大倍数怎么算？字母 b / p 在视野里像什么？",
+      math: "总倍数 = 目镜 × 物镜；成像 = 平面旋转 180°（b↔q，p↔d）",
+      tip: "物像上下左右全倒立！把纸上的字旋转 180° 就是视野里的像；移像口诀“偏哪移哪”。"
+    },
+    {
+      cn: "临时装片滴液红线：洋葱表皮 vs 人体口腔上皮分别滴什么液体？",
+      math: "洋葱表皮 → 清水；口腔上皮 → 0.9% 生理盐水",
+      tip: "植物细胞有细胞壁兜底不怕涨破；口腔上皮细胞无细胞壁，滴 0.9% 生理盐水才能维持正常形态！"
+    },
+    {
+      cn: "动植物细胞结构速辨：植物细胞比动物细胞多哪三个特有结构？",
+      math: "细胞壁 + 液泡（含细胞液）+ 叶绿体（仅绿色部分！）",
+      tip: "⚠️ 高频大坑：洋葱鳞片叶内表皮、根尖细胞埋在地下无叶绿素，没有叶绿体！"
+    },
+    {
+      cn: "五大植物类群演化链：哪三类靠孢子繁殖？哪两类靠种子繁殖？",
+      math: "孢子：藻类 → 苔藓 → 蕨类 ｜ 种子：裸子 → 被子",
+      tip: "口诀“藻苔蕨裸被”：藻无根茎叶，苔有茎叶假根，蕨有真根茎叶，裸无果皮，被有六大器官！"
+    },
+    {
+      cn: "五大脊椎动物类群：按低等到高等排列，哪两类是恒温动物？",
+      math: "鱼类 → 两栖类 → 爬行类 → 鸟类 → 哺乳类（仅鸟、哺乳恒温）",
+      tip: "别被俗名骗！鲸/海豚/蝙蝠是哺乳类，企鹅/鸵鸟是鸟类，娃娃鱼是两栖类，鳄鱼是爬行类。"
+    },
+    {
+      cn: "生物分类七等级（大→小）及亲缘关系规律是什么？",
+      math: "界 → 门 → 纲 → 目 → 科 → 属 → 种（种最基本）",
+      tip: "铁律口诀：“等级越小，物种数量越少，共同特征越多，亲缘关系越近！”"
+    }
+  ],
+  lessons: [
+    {
+      id: 1,
+      badge: "第 1 讲 · 微观之眼",
+      shortTitle: "显微镜与三大考题",
+      title: "显微镜构造、规范操作与三大高频考题",
+      goal: "彻底拿捏倒立成像、“偏哪移哪”、污点三处定位与低倍换高倍细胞数/明暗变化规律",
+      painPoint: "期中考试显微镜失分几乎全集中在四个坑：① 把“旋转 180°”误当成“只上下翻”，把 **p 错写成 b**（正确是 **d**！）；② 移像时想太多反倒移反，忘了 **“偏哪移哪”**；③ 低倍换高倍后伸手去转**粗准焦螺旋**压碎玻片；④ 算满视野细胞数时忘了放大倍数是**线度**，面积要除以倍数的**平方**！",
+      svg: "sci_microscope",
+      keyPoints: [
+        "**镜头长度与放大倍数**：**目镜**无螺纹，越长放大倍数越**小**；**物镜**有螺纹，越长放大倍数越**大**（且离载玻片越近）。总放大倍数 = 目镜倍数 × 物镜倍数。",
+        "**操作安全红线**：安放 → 对光（低倍物镜对通光孔 + 调反光镜见白亮圆形视野）→ 放片调焦（**降镜筒时眼睛从侧面看物镜**防压碎！升镜筒时左眼看目镜找物像）。",
+        "**倒立像与偏哪移哪**：视野中成**上下左右全倒立的虚像**（把装片纸面旋转 180°：`b↔q`、`p↔d`）；物像偏向哪个方向，就往**同一方向**移动装片将其移至中央。",
+        "**低倍换高倍四步曲**：① 移像至中央 → ② 转转换器换高倍镜 → ③ 换大光圈 / 凹面镜增亮 → ④ **只调细准焦螺旋**至清晰（严禁动粗准焦螺旋！）。",
+        "**视野细胞数与污点定位**：倍数扩大为原来的 k 倍时，视野变暗、细胞变大，**单行细胞数变为 1/k**，**充满整个圆形视野的细胞数变为 1/k²**。污点只可能在**目镜、物镜、装片**三处之一（绝不在反光镜上）。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 倍数变化与单行 / 满视野细胞数计算",
+          q: "某显微镜配有 5×、10× 两个目镜和 10×、40× 两个物镜。\n(1) 这台显微镜的最大与最小放大倍数分别是多少？\n(2) 用 5× 目镜和 10× 物镜观察时，视野直径上排成单行的细胞有 16 个；若换用 10× 目镜和 40× 物镜，这一行能看到几个细胞？\n(3) 若用 10× 目镜和 10× 物镜时，整个圆形视野均匀充满了 64 个细胞，换用 40× 物镜（目镜不变）后，视野中约能看到几个细胞？",
+          detective: [
+            "① 找倍数公式：总倍数 = 目镜 × 物镜。最大选“大×大”= 10×40 = 400 倍；最小选“小×小”= 5×10 = 50 倍。",
+            "② 判排列方式（单行 vs 满视野）：第 (2) 问是“直径排成单行”，放大倍数从 50× 变为 400×（扩大 8 倍），单行细胞数只需除以 8。",
+            "③ 满视野要平方：第 (3) 问是“充满整个圆形视野”，倍数从 100× 变为 400×（线度扩大 4 倍），视野实际观察面积缩小为原来的 1/4² = 1/16，故细胞数 = 64 ÷ 16！"
+          ],
+          solution: "解：\n(1) 最大放大倍数 = 10 × 40 = 400（倍）；最小放大倍数 = 5 × 10 = 50（倍）。\n(2) 放大倍数由 50 倍变为 400 倍，扩大为原来的 400 ÷ 50 = 8 倍。\n    因为细胞排成单行，所以数目 = 16 ÷ 8 = 2（个）。\n(3) 放大倍数由 10 × 10 = 100 倍变为 10 × 40 = 400 倍，扩大为原来的 4 倍。\n    因为细胞充满整个视野，数目按面积平方反比缩小：64 ÷ 4² = 64 ÷ 16 = 4（个）。",
+          ans: "(1) 400 倍、50 倍；(2) 2 个；(3) 4 个"
+        },
+        {
+          title: "母题 2 · 倒立像、移像居中与污点三步排查综合",
+          q: "小浙在显微镜视野的左上方看到一个字母“p”和一个黑色污点。他先移动装片，“p”移动但污点不动；再转动目镜，污点仍不动。\n(1) 载玻片上实际写的是什么字母？\n(2) 要把该物像移到视野正中央，应向哪个方向移动装片？\n(3) 这个黑色污点位于显微镜的哪个部件上？",
+          detective: [
+            "① 判实物字母：把视野看到的“p”在纸面上顺时针旋转 180°（不是左右翻或上下翻！），竖杠从左下跑到右上，圆圈从右上跑到左下，刚好是字母“d”。",
+            "② 判移像方向：直接套黄金口诀“偏哪移哪”——物像偏在左上方，就向左上方推装片！",
+            "③ 排污点位置：污点只能在目镜、物镜、装片三处之一。动装片不动 → 不在装片；转目镜不动 → 不在目镜；排除法直接锁定在物镜上！"
+          ],
+          solution: "解：\n(1) 显微镜成上下左右全倒立的虚像，将“p”旋转 180° 得“d”，故载玻片上实际写着“d”。\n(2) 依据“偏哪移哪”原则，物像偏在视野左上方，应向左上方移动装片，物像即向右下方移至正中央。\n(3) 移动装片与转动目镜污点均不动，排除了装片与目镜，因此污点一定在物镜上。",
+          ans: "(1) d；(2) 左上方；(3) 物镜"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "载玻片上写着字母“b”，用 10× 目镜和 10× 物镜观察时，物像出现在视野的左下方。此时总放大倍数是多少？视野中看到的字母是什么？要把物像移到中央应向哪个方向移装片？",
+          hint1: "总倍数 = 目镜 × 物镜；把字母“b”在纸上倒转 180° 看像哪个字母；移像口诀“偏哪移哪”。",
+          hint2: "10 × 10 = 100 倍；“b”旋转 180° 后竖笔在右下方、圆弧在左上方，即字母“q”；物像在左下方就往左下方移装片。",
+          solution: "总放大倍数 = 10 × 10 = 100 倍；\n将“b”旋转 180° 得“q”，故视野中看到“q”；\n物像偏在视野左下方，应向左下方移动装片，才能将其移至视野正中央。"
+        },
+        {
+          level: "核心变式",
+          q: "用 10× 目镜和 10× 物镜观察洋葱表皮，视野直径上排成单行的细胞有 12 个。若转动转换器换用 40× 物镜，这一行能看到几个细胞？视野明暗如何变化？若物像模糊应调节哪个结构？",
+          hint1: "先算换物镜前后的放大倍数比（注意是单行排列！），再回忆高倍镜下视野亮度与调焦禁令。",
+          hint2: "倍数从 100× 变为 400×（扩大 4 倍），单行细胞数 = 12 ÷ 4；高倍镜进光少视野变暗，严禁转粗准焦螺旋！",
+          solution: "① 倍数由 100× 增至 400×（扩大 4 倍），单行细胞数 = 12 ÷ 4 = 3（个）；\n② 视野变暗（可换用大光圈和凹面镜增亮）；\n③ 换高倍镜后物像模糊，只能微调细准焦螺旋（严禁转动粗准焦螺旋，以防压碎玻片）。"
+        },
+        {
+          level: "能力提升",
+          q: "用 5× 目镜与 10× 物镜观察时，整个圆形视野中紧密排满了 64 个细胞，且视野中出现一个黑点。把物镜换成 40×（目镜不变）后，约能看到几个细胞？若移动装片黑点不动，转动目镜黑点随目镜一起转动，则黑点在哪里？",
+          hint1: "注意关键词“整个圆形视野排满”——面积按倍数的平方缩小！黑点判断用“装片 → 目镜 → 物镜”三步排除法。",
+          hint2: "倍数从 5×10 = 50× 变为 5×40 = 200×（扩大 4 倍），满视野细胞数 = 64 ÷ 4²；转动目镜时黑点跟着动，说明黑点就在目镜上。",
+          solution: "① 放大倍数由 50× 变为 200×，线度扩大 4 倍，满视野面积缩小为原来的 1/4² = 1/16，故可见细胞数 = 64 ÷ 16 = 4（个）；\n② 移动装片黑点不动（不在装片），转动目镜黑点随之转动，说明污点在目镜上。"
+        }
+      ]
+    },
+    {
+      id: 2,
+      badge: "第 2 讲 · 生命基石",
+      shortTitle: "临时装片与细胞",
+      title: "临时装片制作（洋葱 vs 口腔上皮）与动植物细胞辨析",
+      goal: "熟记两大装片制作细节与失误原因反推，精准区分动植物细胞结构与核心功能",
+      painPoint: "同学在细胞题上最常掉进三个陷阱：① 看到“细胞壁、液泡、叶绿体”就以为**所有植物细胞都有叶绿体**（洋葱内表皮和根尖其实没有！）；② 混淆**洋葱滴清水、口腔上皮滴 0.9% 生理盐水**；③ 实验分析题看到“视野出现黑边亮圆圈（气泡）”或“细胞重叠”，却说不出到底是哪一步做错了！",
+      svg: "sci_cells",
+      keyPoints: [
+        "**细胞学说核心**：胡克最先发现的是软木死细胞的**细胞壁**；施莱登、施旺和魏尔肖共同确立细胞学说——所有动物和植物都由细胞构成，**细胞是生物体结构和功能的基本单位**，新细胞由老细胞分裂产生。",
+        "**临时装片七字诀**：擦 → 滴 → 撕（刮）→ 展（涂）→ 盖 → 染 → 吸。洋葱内表皮滴**清水**，人体口腔上皮滴 **0.9% 生理盐水**（维持细胞正常形态，防吸水涨破）。",
+        "**防气泡与失误反推**：盖盖玻片必须**一侧先接触液滴，呈 45° 角缓缓放下**（平扣易产生黑边明亮的气泡）；细胞重叠 → 未展平/未涂匀；口腔视野有食物残渣 → 未先漱口。",
+        "**共有结构功能**：**细胞膜**（紧贴细胞壁内侧，保护并控制物质进出）、**细胞质**（生命活动主要场所）、**细胞核**（含遗传物质 DNA，控制生物发育和遗传）。",
+        "**植物特有三结构**：**细胞壁**（纤维素构成，保护支持，使植物细胞呈多边形）、**液泡**（内含细胞液，储存糖分、酸味及花青素等色素，如西瓜汁/红心火龙果汁）、**叶绿体**（光合作用场所，**仅存于绿色部分**，洋葱内表皮和根尖细胞无叶绿体！）。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 临时装片实验异常现象反推",
+          q: "某同学制作并观察“人体口腔上皮细胞临时装片”时，遇到以下三种异常现象，请分别指出原因及改进方法：\n(1) 视野中出现许多边缘很黑、中央明亮的圆形结构，用镊子轻压盖玻片会变形移动；\n(2) 视野中细胞聚成一团、彼此重叠，看不清单个细胞；\n(3) 细胞形态胀大甚至破裂模糊。",
+          detective: [
+            "① 识别“黑边亮圆圈”：这是教科书最经典的气泡特征！产生气泡的元凶一定是“盖盖玻片”操作不规范。",
+            "② 识别“细胞重叠成团”：说明牙签刮下的细胞没有分散开，对应步骤“涂抹均匀”（若是洋葱表皮则对应“展平”）。",
+            "③ 识别“动物细胞胀大破裂”：动物细胞没有细胞壁保护，放到清水里会吸水涨破，说明把 0.9% 生理盐水错滴成了清水！"
+          ],
+          solution: "解：\n(1) 视野中是气泡；原因是盖盖玻片时直接平扣。\n    改进：使盖玻片一侧先接触载玻片上的液滴，再呈 45° 角缓缓放下。\n(2) 原因是取材后未在生理盐水中涂抹均匀。\n    改进：用消毒牙签在生理盐水滴中轻轻涂抹几下，使细胞分散开。\n(3) 原因是误滴了清水，导致口腔上皮细胞吸水涨破。\n    改进：改滴 0.9% 的生理盐水，以维持细胞的正常形态。",
+          ans: "(1) 气泡，应一侧接触液滴呈 45° 缓缓放下；(2) 未涂抹均匀；(3) 误滴清水，应滴 0.9% 生理盐水"
+        },
+        {
+          title: "母题 2 · 动植物细胞结构功能与“叶绿体陷阱”",
+          q: "生活中常见以下现象，请填写对应的细胞结构名称：\n(1) 切开西瓜流出的红色甜汁液来自 ______ 内的细胞液；\n(2) 热水烫菠菜时水变绿，但冷水洗菠菜水不变绿，是因为高温破坏了控制物质进出的 ______；\n(3) 克隆羊“多莉”长得像提供细胞核的母羊，说明遗传物质主要存在于 ______；\n(4) 在显微镜下观察洋葱鳞片叶内表皮细胞，能否看到叶绿体？请说明理由。",
+          detective: [
+            "① 汁液、甜味、花青素色素 → 全部找植物细胞的“液泡”（细胞液）。",
+            "② “冷水不漏、热水漏出” → 活细胞的细胞膜能控制物质进出（阻止叶绿素外漏），高温把细胞膜破坏后色素就漏到水中了！",
+            "③ 遗传与发育控制中心 → 细胞核；洋葱内表皮埋在地下呈无色透明，不做光合作用 → 绝没有叶绿体！"
+          ],
+          solution: "解：\n(1) 液泡（液泡内的细胞液溶解有糖分和色素）；\n(2) 细胞膜（细胞膜控制物质进出，高温使其失去选择透过性）；\n(3) 细胞核（细胞核含遗传物质，控制生物的遗传和发育）；\n(4) 不能。因为叶绿体只存在于植物体的绿色部分（如叶肉细胞），洋葱鳞片叶内表皮位于地下、呈无色透明，不含叶绿体。",
+          ans: "(1) 液泡；(2) 细胞膜；(3) 细胞核；(4) 不能，洋葱内表皮非绿色不含叶绿体"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "请写出制作洋葱鳞片叶内表皮细胞临时装片与人体口腔上皮细胞临时装片的 2 个不同点（从滴液和取材展开两方面回答）。",
+          hint1: "对比两套实验在“滴”和“撕/刮、展/涂”这两步的具体材料和动作差异。",
+          hint2: "洋葱：滴清水，撕取内表皮并用镊子展平；口腔上皮：滴 0.9% 生理盐水，漱口后用消毒牙签轻刮并涂抹均匀。",
+          solution: "不同点：\n① 滴液不同：洋葱内表皮滴清水；口腔上皮细胞滴 0.9% 生理盐水（维持正常形态）。\n② 取材与展平方式不同：洋葱用镊子撕取内表皮并在水滴中展平；口腔上皮先漱口再用消毒牙签轻刮口腔内侧壁，在生理盐水中涂抹均匀。"
+        },
+        {
+          level: "核心变式",
+          q: "用显微镜观察成熟的番茄果肉细胞与人体口腔上皮细胞，两者都具有的结构有哪些？番茄果肉细胞特有的结构有哪些（注意判断是否有叶绿体）？",
+          hint1: "先列出动植物共有三结构，再检查成熟红番茄果肉是红色还是绿色，小心叶绿体陷阱！",
+          hint2: "共有：细胞膜、细胞质、细胞核。成熟红番茄果肉含细胞壁和液泡（红色素在液泡中），成熟果肉已不含叶绿体（叶绿体主要在绿色叶肉/未熟青果皮中）。",
+          solution: "① 两者共有结构：细胞膜、细胞质、细胞核。\n② 成熟番茄果肉细胞特有结构：细胞壁、液泡（不含叶绿体，红色素位于液泡的细胞液中；只有未成熟青番茄表皮或叶片等绿色部分才有叶绿体）。"
+        },
+        {
+          level: "能力提升",
+          q: "小杭做口腔上皮细胞临时装片，染完色放到显微镜下观察，发现视野里除细胞外还有许多形状不规则的黑色块状物，且盖玻片边缘干涸。请问黑色块状物最可能是什么？怎么在下次实验中同时避免这两个问题？",
+          hint1: "思考取材前漏掉了哪一步准备工作？以及染色时为什么另一侧会干涸？",
+          hint2: "黑色不规则杂质通常是未漱口残留的食物碎屑；滴液太少或用吸水纸吸得太干会导致装片干涸。",
+          solution: "① 黑色不规则块状物最可能是口腔中的食物残渣；\n② 改进方法：刮取口腔上皮前先用凉开水彻底漱口，清除食物残渣；滴加 0.9% 生理盐水量要适中，染色时在一侧滴稀碘液/亚甲基蓝，对侧用吸水纸轻轻吸引，染液浸润标本即可停止，避免把液体全部吸干。"
+        }
+      ]
+    },
+    {
+      id: 3,
+      badge: "第 3 讲 · 绿色王国",
+      shortTitle: "五大植物类群",
+      title: "五大植物类群特征对比与器官精准判断",
+      goal: "理清“藻→苔→蕨→裸→被”五级演化梯队，秒辨银杏白果、松球果、海带与葫芦藓等易混考点",
+      painPoint: "植物分类最容易被日常叫法误导：① 以为**海带、紫菜**吃的是“叶子”（错！藻类根本没有根茎叶分化）；② 把**银杏的“白果”和松树的“松球果”**当成果实，错归为被子植物（错！它们都是裸子植物的**裸露种子**）；③ 分不清**苔藓**（无真根、无输导组织、指示空气污染）和**蕨类**（有真根茎叶、有输导组织、叶背孢子囊）！",
+      svg: "sci_plants",
+      keyPoints: [
+        "**第一分水岭（有无种子）**：**孢子植物**（藻类、苔藓、蕨类，无种子，靠孢子繁殖，生殖多依赖水） vs **种子植物**（裸子、被子，靠种子繁殖，生殖摆脱水的限制）。",
+        "**孢子三兄弟对比**：① **藻类**（海带/紫菜/水绵）：**无根茎叶分化**；② **苔藓**（葫芦藓/地钱）：有茎和叶，只有**假根**（无输导组织），矮小喜阴湿，可**监测空气污染**；③ **蕨类**（肾蕨/胎生狗脊/满江红）：有**真根、茎、叶及输导组织**，叶背有褐色孢子囊，古代蕨类形成**煤炭**。",
+        "**裸子 vs 被子一刀切**：只看**种子外面有没有果皮包被**！**裸子植物**（松、杉、柏、银杏、苏铁）无果皮、无真正花和果实，种子裸露（“白果”“松子”都是种子！）；**被子植物**（桃、水稻、花生、樟树等）有果皮包被，具**根、茎、叶、花、果实、种子**六大器官。",
+        "**演化总规律**：藻类 → 苔藓 → 蕨类 → 裸子植物 → 被子植物，结构由简单到复杂，生境由水生到陆生，被子植物种类最多、适应性最强。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 五大植物类群“对号入座”与器官识别",
+          q: "校园里常见五种植物：① 水绵、② 葫芦藓、③ 肾蕨、④ 银杏、⑤ 香樟树。\n(1) 依靠孢子繁殖的是哪些（填序号）？其中哪一种已经分化出真正的根、茎、叶和输导组织？\n(2) 银杏树秋天落下的“白果”属于什么器官？银杏和香樟树最根本的区别是什么？",
+          detective: [
+            "① 先给五种植物贴类群标签：① 水绵（藻类）、② 葫芦藓（苔藓）、③ 肾蕨（蕨类）、④ 银杏（裸子）、⑤ 香樟树（被子）。",
+            "② 找孢子繁殖阵营：藻、苔、蕨即 ①②③；其中只有蕨类（③ 肾蕨）有真正的根、茎、叶和输导组织。",
+            "③ 辨“白果”与裸被之分：银杏是裸子植物，没有真正的果实，“白果”是裸露的种子；与被子植物香樟树的根本区别在于“种子外有无果皮包被”！"
+          ],
+          solution: "解：\n(1) 依靠孢子繁殖的是 ① 水绵、② 葫芦藓、③ 肾蕨。\n    其中 ③ 肾蕨属于蕨类植物，已经分化出真正的根、茎、叶和输导组织。\n(2) 银杏的“白果”属于种子（不是果实）。\n    银杏（裸子植物）与香樟树（被子植物）最根本的区别是：种子外面有没有果皮包被（香樟有果皮，银杏无果皮）。",
+          ans: "(1) ①②③；③ 肾蕨；(2) 种子；种子外有无果皮包被"
+        },
+        {
+          title: "母题 2 · 生态习性解释（苔藓、蕨类与裸子植物）",
+          q: "请用植物形态结构知识解释以下自然现象：\n(1) 森林里树干背阴潮湿处常长满矮小的苔藓，但工厂废气排放区却很难找到苔藓，为什么？\n(2) 为什么蕨类植物一般比苔藓植物长得更高大，但仍大多生活在阴湿环境中？",
+          detective: [
+            "① 苔藓矮小喜阴湿 → 无真根、无输导组织，吸水输水能力差，且生殖离不开水。",
+            "② 工厂区难见苔藓 → 苔藓的叶只有一层细胞，二氧化硫等有毒气体可从背腹两面侵入，因此对空气污染极敏感（空气污染指示植物）。",
+            "③ 蕨类更高大但仍喜阴湿 → 有真根和输导组织（能长高），但靠孢子繁殖，受精过程依然离不开水！"
+          ],
+          solution: "解：\n(1) ① 苔藓没有真正的根和输导组织，吸水与输水能力弱，因此植株矮小且喜阴湿；\n    ② 苔藓的叶很薄（仅一层细胞），有毒气体易从背腹两面侵入，所以无法在空气污染严重的工厂区存活。\n(2) 蕨类植物有了真正的根和输导组织，能吸收和运输足够水分，故比苔藓高大；但它靠孢子繁殖，生殖过程仍离不开水，因此大多生活在阴湿环境中。",
+          ans: "(1) 苔藓无真根/输导组织，叶仅一层细胞易受毒气侵害；(2) 蕨类有真根与输导组织但孢子生殖仍离不开水"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "把下列植物按五大类群分类：海带、马尾松、豌豆、地钱、满江红。",
+          hint1: "回忆每一类群的代表植物：水里海带、矮小地钱、水面蕨类满江红、松柏银杏、开花结豆荚的豌豆。",
+          hint2: "藻类（海带）、苔藓（地钱）、蕨类（满江红）、裸子（马尾松）、被子（豌豆）。注意满江红不是藻类而是水生蕨类！",
+          solution: "藻类植物：海带；\n苔藓植物：地钱；\n蕨类植物：满江红（⚠️ 易错：它是水生蕨类，有根茎叶分化）；\n裸子植物：马尾松；\n被子植物：豌豆。"
+        },
+        {
+          level: "核心变式",
+          q: "我们常吃的花生仁、松子、海带、银杏白果中，哪几种属于种子（其中哪两种无果皮包被）？哪一种植物具有根、茎、叶、花、果实、种子六大器官？",
+          hint1: "先判断各自所属类群：花生（被子）、松树（裸子）、海带（藻类）、银杏（裸子）。再辨别食用部位是不是种子。",
+          hint2: "花生仁是花生果实剥去果皮后的种子，松子和银杏白果都是裸子植物的裸露种子；六大器官齐全的只有被子植物！",
+          solution: "① 属于种子的其实有三种：花生仁（被子植物种子）、松子（裸子植物种子）、银杏白果（裸子植物种子）；其中松子和银杏白果是“无果皮包被的裸露种子”，而海带是藻类的叶状体，不是种子。\n② 具有六大器官的植物是花生（被子植物）。"
+        },
+        {
+          level: "能力提升",
+          q: "某植物具有以下特征：① 有真正的根、茎、叶；② 体内有输导组织；③ 既不开花也不结果，叶片背面生有许多褐色隆起。请判断它属于哪一植物类群？叶片背面的褐色隆起是什么？该类群古代植物与人类哪种化石能源有关？",
+          hint1: "逐条排除：有真根和输导组织 → 排除藻类和苔藓；不开花不结果且叶背有褐色隆起 → 排除被子植物和裸子植物！",
+          hint2: "有真根茎叶 + 输导组织 + 叶背褐色孢子囊 = 蕨类植物；古代高大蕨类形成了煤炭。",
+          solution: "① 该植物属于蕨类植物；\n② 叶片背面的褐色隆起是孢子囊群（内含大量用于繁殖的孢子）；\n③ 古代高大蕨类植物遗体埋藏地下经漫长地质作用形成了煤炭。"
+        }
+      ]
+    },
+    {
+      id: 4,
+      badge: "第 4 讲 · 动物群英",
+      shortTitle: "脊椎与无脊椎动物",
+      title: "脊椎动物五大类群与无脊椎动物核心特征",
+      goal: "牢记“脊柱、体表、呼吸、生殖、体温”五大硬指标，一眼识破鲸/蝙蝠/企鹅/娃娃鱼/鱿鱼等俗名陷阱",
+      painPoint: "动物分类考题专抓“看名字猜类群”的同学！看到**鲸鱼、娃娃鱼、鳄鱼、鱿鱼**带个“鱼”字就选鱼类，看到**蝙蝠**会飞就选鸟类，看到**蜘蛛、螃蟹**有外骨骼就当成昆虫——只要用**“有无脊柱 + 呼吸 + 生殖 + 体温”**四大科学硬指标一一卡尺，任何伪装都能秒破！",
+      svg: "sci_animals",
+      keyPoints: [
+        "**动物分类第一刀**：按体内**有无脊柱**分为 **脊椎动物**（鱼、两栖、爬行、鸟、哺乳）和 **无脊椎动物**（刺胞、扁形、线虫、环节、软体、节肢、棘皮等）。",
+        "**五大脊椎动物硬指标**：① **鱼类**：鳃呼吸、鳍游泳、变温卵生；② **两栖类**（青蛙/娃娃鱼）：幼体鳃、成体肺+皮肤辅助、变温卵生；③ **爬行类**（龟/蛇/鳄鱼）：鳞片或甲、肺呼吸、变温卵生（真正陆生）；④ **鸟类**（鸽/企鹅/鸵鸟）：羽毛、翼、肺呼吸+气囊辅助、**恒温**卵生；⑤ **哺乳类**（猫/鲸/海豚/蝙蝠）：体表被毛、肺呼吸、**胎生哺乳**、**恒温**。",
+        "**体温分界线**：整个动物界中，**只有鸟类和哺乳类是恒温动物**，其余所有脊椎动物（鱼、两栖、爬行）和无脊椎动物都是**变温动物**！",
+        "**无脊椎霸主——节肢动物**：动物界**种类最多**的类群！特征是**体表有外骨骼、身体和附肢分节**。其中**昆虫纲**（蝗虫/蝴蝶/蜜蜂/蚂蚁）特征为“身体分**头、胸、腹**三部分，**3 对足、一般 2 对翅**”；⚠️ **蜘蛛（4 对足）、螃蟹/虾（5 对足）、蜈蚣（多对足）是节肢动物，但不是昆虫！**",
+        "**俗名陷阱红黑榜**：真鱼 = 鲨鱼/带鱼/海马；假鱼 = 娃娃鱼（两栖）、鳄鱼/甲鱼（爬行）、鲸鱼/海豚（哺乳）、鱿鱼/章鱼/墨鱼（软体动物）；会飞哺乳 = 蝙蝠；不飞鸟类 = 企鹅/鸵鸟。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · “带鱼字的动物”大排查（期中必考）",
+          q: "下列六种名称中都带“鱼”字的动物：① 鲨鱼、② 娃娃鱼、③ 鳄鱼、④ 鲸鱼、⑤ 鱿鱼、⑥ 海马。\n(1) 哪些属于无脊椎动物？它归属哪一具体类群？\n(2) 哪些是真正的鱼类？\n(3) 其余几种分别属于脊椎动物的哪一类群？体温恒定的是哪一种？",
+          detective: [
+            "① 第一刀切脊柱：⑤ 鱿鱼身体柔软无脊柱，属无脊椎动物中的软体动物；其余 ①②③④⑥ 均有脊柱。",
+            "② 找真正鱼类：终生水生、用鳃呼吸、用鳍游泳 → ① 鲨鱼和 ⑥ 海马（海马虽名马但确是用鳃呼吸、鳍游泳的鱼类！）。",
+            "③ 逐个核验硬指标：② 娃娃鱼（大鲵）幼体鳃、成体肺+皮肤 → 两栖类；③ 鳄鱼覆角质鳞片、肺呼吸、卵生 → 爬行类；④ 鲸鱼肺呼吸、胎生哺乳 → 哺乳类，也是六者中唯一恒温的动物！"
+          ],
+          solution: "解：\n(1) 无脊椎动物是 ⑤ 鱿鱼，属于软体动物。\n(2) 真正的鱼类是 ① 鲨鱼和 ⑥ 海马。\n(3) ② 娃娃鱼属于两栖类，③ 鳄鱼属于爬行类，④ 鲸鱼属于哺乳类；\n    六种动物中只有 ④ 鲸鱼（哺乳类）是恒温动物。",
+          ans: "(1) ⑤ 鱿鱼（软体动物）；(2) ① 鲨鱼、⑥ 海马；(3) 两栖、爬行、哺乳；恒温：④ 鲸鱼"
+        },
+        {
+          title: "母题 2 · 蝙蝠、企鹅与节肢动物（昆虫）辨析",
+          q: "阅读四种动物并回答：\nA. 蝙蝠（会飞、体表被毛、胎生哺乳）；B. 企鹅（不会飞、体表覆羽毛、卵生恒温）；C. 蜘蛛（身体分头胸部和腹部、4 对足、有外骨骼）；D. 蜜蜂（身体分头胸腹、3 对足、2 对翅、有外骨骼）。\n(1) A 和 B 分别属于哪一动物类群？为什么蝙蝠不属于鸟类？\n(2) C 和 D 都属于哪一类无脊椎动物？哪一个是昆虫？说明判断依据。",
+          detective: [
+            "① 看本质特征不看“会不会飞”：A 蝙蝠胎生哺乳、体表被毛 → 铁打的哺乳动物；B 企鹅覆羽毛、卵生恒温 → 铁打的鸟类！",
+            "② 辨节肢动物与昆虫的包含关系：昆虫只是节肢动物里的一个纲！C 和 D 都有外骨骼、附肢分节 → 同属节肢动物。",
+            "③ 卡昆虫三标准：“头胸腹三部分 + 3 对足 + 一般 2 对翅” → D 蜜蜂全符合，C 蜘蛛 4 对足且无翅，故不是昆虫！"
+          ],
+          solution: "解：\n(1) A 蝙蝠属于哺乳动物，B 企鹅属于鸟类。\n    蝙蝠虽然能飞行，但体表被毛而非羽毛，且生殖方式为胎生、哺乳，具备哺乳动物最本质的特征，因此不属于鸟类。\n(2) C 蜘蛛和 D 蜜蜂都属于节肢动物（体表有外骨骼、身体和附肢分节）。\n    D 蜜蜂是昆虫，因为它身体分头、胸、腹三部分，有 3 对足、2 对翅；而 C 蜘蛛有 4 对足且无翅，不是昆虫。",
+          ans: "(1) A 哺乳类、B 鸟类（胎生哺乳被毛）；(2) 节肢动物；D 蜜蜂是昆虫"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "将下列动物按体温是否恒定分为两组：鲫鱼、青蛙、家鸽、扬子鳄、大熊猫、企鹅、海豚、蚯蚓。",
+          hint1: "记住唯一铁律：动物界中只有“鸟类”和“哺乳类”是恒温动物，其余统统是变温动物！",
+          hint2: "找出其中的鸟类（家鸽、企鹅）和哺乳类（大熊猫、海豚），其余 4 种归入变温动物。",
+          solution: "恒温动物（鸟类 + 哺乳类）：家鸽、企鹅、大熊猫、海豚；\n变温动物：鲫鱼（鱼类）、青蛙（两栖类）、扬子鳄（爬行类）、蚯蚓（环节动物）。"
+        },
+        {
+          level: "核心变式",
+          q: "青蛙和乌龟既能下水又能上岸，为什么青蛙属于两栖动物，而乌龟却属于爬行动物？请从体表特征、呼吸器官和生殖发育三方面对比说明。",
+          hint1: "判断“两栖类”看的不是“能不能水陆两栖”，而是幼体与成体的呼吸及受精发育是否依赖水！",
+          hint2: "青蛙：皮肤裸露湿润辅助呼吸、体外受精、幼体用鳃；乌龟：体表有坚硬的甲、终生用肺呼吸、体内受精陆地产卵（有卵壳）。",
+          solution: "① 体表特征：青蛙皮肤裸露湿润（辅助呼吸）；乌龟体表覆盖坚硬的甲，可防止水分散失。\n② 呼吸器官：青蛙幼体（蝌蚪）用鳃呼吸，成体用肺呼吸并靠皮肤辅助；乌龟终生用肺呼吸。\n③ 生殖发育：青蛙水中体外受精、变态发育离不开水；乌龟体内受精、在陆地产带硬壳的卵，真正摆脱了对水环境的依赖，故属爬行动物。"
+        },
+        {
+          level: "能力提升",
+          q: "小明去海边采集了 5 种无脊椎动物标本：海葵、蚯蚓、河蚌、蝗虫、海星。请写出它们各自所属的无脊椎动物类群，并指出其中哪一种所属类群的物种数量在自然界中最多？该动物有哪些适于陆地生活的典型特征？",
+          hint1: "依次回想刺胞、环节、软体、节肢、棘皮五大类群代表动物，再找出数量最多的类群。",
+          hint2: "海葵（刺胞）、蚯蚓（环节）、河蚌（软体）、蝗虫（节肢·昆虫）、海星（棘皮）；节肢动物种类最多，外骨骼可防体内水分蒸发。",
+          solution: "① 所属类群：海葵（刺胞动物）、蚯蚓（环节动物）、河蚌（软体动物）、蝗虫（节肢动物·昆虫纲）、海星（棘皮动物）。\n② 蝗虫所属的节肢动物是自然界种类和数量最多的动物类群。\n③ 蝗虫适于陆地生活的典型特征：体表有坚韧的外骨骼（保护内部器官并防止体内水分蒸发）、身体和附肢分节、具 3 对足和 2 对翅（运动能力强）。"
+        }
+      ]
+    },
+    {
+      id: 5,
+      badge: "第 5 讲 · 分类思维",
+      shortTitle: "分类等级与检索表",
+      title: "生物分类七等级、亲缘判断与二歧检索表实战",
+      goal: "吃透“等级越小亲缘越近”规律，熟练读懂并编写动植物二歧分类检索表，掌握生物多样性保护核心",
+      painPoint: "很多同学背熟了“界门纲目科属种”，做题却总把方向搞反——误以为等级越大（如“目”比“科”大）共同特征越多！另外遇到编号式二歧检索表（`1a / 1b …… 2`）常常看花眼。记住两招：① **把七等级画成倒金字塔**（越往下越窄＝种越少、越像一家人）；② **读检索表只做“是非题”逐步跳转**！",
+      svg: "sci_taxonomy",
+      keyPoints: [
+        "**七大分类等级（从大到小）**：**界 → 门 → 纲 → 目 → 科 → 属 → 种**，其中 **种（物种）** 是生物分类的最基本单位。",
+        "**亲缘判断黄金律**：分类等级越**小**（越靠近“种”），包含的生物种类越**少**，生物之间的共同特征越**多**，亲缘关系越**近**！（反之等级越大，种类越多，共同特征越少，亲缘越远）。",
+        "**同级比较技巧**：判断甲与乙、甲与丙谁亲缘更近，只需找出各自**共同所属的最低（最小）分类等级**，等级越小亲缘越近（例如同属 > 同科 > 同目 > 同纲）。",
+        "**二歧分类检索表（二分法）**：每一步都用**一对相反、稳定、易辨的特征**（如“有脊柱 vs 无脊柱”“胎生 vs 卵生”“种子有果皮 vs 无果皮”）将生物一分为二，按编号 `1a/1b → 2a/2b → …` 顺藤摸瓜即可锁定物种。",
+        "**生物多样性与保护**：包含物种、遗传（基因）和生态系统多样性。保护最有效的措施是**建立自然保护区（就地保护）**；严禁随意放生外来物种（如巴西红耳龟、福寿螺、加拿大一枝黄花），以防**生物入侵**。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 分类等级表判断亲缘关系与共同特征",
+          q: "下表列出四种常见动物的分类地位：\n• 虎：食肉目 · 猫科 · 豹属\n• 狮：食肉目 · 猫科 · 豹属\n• 猫：食肉目 · 猫科 · 猫属\n• 狼：食肉目 · 犬科 · 犬属\n(1) 这四种动物中，与虎亲缘关系最近的是谁？最远的是谁？\n(2) 相比“食肉目”，“猫科”所包含的生物种类更 ______（多/少），共同特征更 ______（多/少）。",
+          detective: [
+            "① 找虎与其他动物共同所属的最小等级：虎与狮同“豹属”，虎与猫同“猫科”，虎与狼仅同“食肉目”。",
+            "② 比较等级大小：属 < 科 < 目 → 等级越小亲缘越近！故虎与狮最近，与狼最远。",
+            "③ 套口诀比较“科”与“目”：科比目等级更小 → 物种数量更少，共同特征更多！"
+          ],
+          solution: "解：\n(1) 虎与狮同属豹属，虎与猫同属猫科，虎与狼同属食肉目。\n    因为分类等级 属 < 科 < 目，等级越小亲缘关系越近，所以与虎亲缘关系最近的是狮，最远的是狼。\n(2) “猫科”比“食肉目”分类等级更小，因此包含的生物种类更少，共同特征更多。",
+          ans: "(1) 最近：狮；最远：狼；(2) 少；多"
+        },
+        {
+          title: "母题 2 · 编号式二歧分类检索表实战阅读与补全",
+          q: "请阅读针对“海带、葫芦藓、肾蕨、银杏、桃树”五种植物的二歧检索表并填空：\n1a 无种子（孢子繁殖）……………… 2\n1b 有种子（种子繁殖）……………… 4\n2a 无根、茎、叶分化………………… 甲\n2b 有茎和叶分化……………………… 3\n3a 有假根、无输导组织……………… 乙\n3b 有真根和输导组织………………… 丙\n4a 种子裸露、无果皮包被…………… 丁\n4b （  ①  ）…………………………… 桃树\n请写出甲、乙、丙、丁分别代表的植物名称，并补全 ① 处的对立特征。",
+          detective: [
+            "① 先走 `1a`（无种子）分支：进入 2 → `2a` 无根茎叶分化直接锁定藻类（海带 = 甲）；`2b` 进入 3。",
+            "② 走 3 分支：`3a` 假根无输导组织 → 苔藓（葫芦藓 = 乙）；`3b` 真根有输导组织 → 蕨类（肾蕨 = 丙）。",
+            "③ 再走 `1b`（有种子）分支进入 4：`4a` 种子裸露无果皮 → 裸子植物（银杏 = 丁）；`4b` 必须写与 `4a` 严格对立的特征 → “种子外有果皮包被”！"
+          ],
+          solution: "解：\n甲：海带（藻类，无种子、无根茎叶分化）；\n乙：葫芦藓（苔藓，无种子、有茎叶和假根）；\n丙：肾蕨（蕨类，无种子、有真根茎叶和输导组织）；\n丁：银杏（裸子植物，有种子但无果皮包被）；\n① 处应填与 4a 对立的特征：“种子外有果皮包被”。",
+          ans: "甲：海带；乙：葫芦藓；丙：肾蕨；丁：银杏；①：种子外有果皮包被"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "生物分类的七个等级从大到小依次是什么？其中最基本的分类单位是哪一个？在“界、纲、科、种”四个等级中，哪个等级包含的生物种类最多？哪个等级生物间共同特征最多？",
+          hint1: "按顺序默背七字口诀，再套用“等级越大数量越多，等级越小共同点越多”。",
+          hint2: "七等级：界、门、纲、目、科、属、种；“界”最大，“种”最小且最基本。",
+          solution: "① 从大到小依次为：界、门、纲、目、科、属、种；\n② 最基本的分类单位是：种；\n③ 包含生物种类最多的是“界”，共同特征最多的是“种”。"
+        },
+        {
+          level: "核心变式",
+          q: "已知水稻和小麦同属禾本科，水稻和玉米同属禾本科，水稻和大豆同属被子植物门，而水稻（稻属）与野生稻同属稻属。请问与水稻亲缘关系最近的是哪一种？最远的是哪一种？",
+          hint1: "分别标出每种植物与水稻共同所属的最小分类等级：野生稻（属）、小麦/玉米（科）、大豆（门）。",
+          hint2: "等级大小关系：属 < 科 < 门，等级越小亲缘越近，等级越大亲缘越远。",
+          solution: "水稻与野生稻同属（最小等级），与小麦、玉米同科，与大豆同门（最大等级）。\n因为 属 < 科 < 门，所以与水稻亲缘关系最近的是野生稻，最远的是大豆。"
+        },
+        {
+          level: "能力提升",
+          q: "请根据以下动物二歧检索表，判断 P、Q、R、S 分别对应“鲫鱼、青蛙、家鸽、蝙蝠、蚯蚓”中的哪四种动物，并指出哪一种动物未出现在 P~S 中：\n1a 体内无脊柱……………………………… 蚯蚓\n1b 体内有脊柱……………………………… 2\n2a 体温恒定………………………………… 3\n2b 体温不恒定……………………………… 4\n3a 胎生、哺乳……………………………… P\n3b 卵生、体表覆羽毛……………………… Q\n4a 终生用鳃呼吸、用鳍游泳……………… R\n4b 幼体用鳃、成体用肺和皮肤辅助呼吸… S",
+          hint1: "先按 `2a/2b` 把四种脊椎动物分成“恒温组（家鸽、蝙蝠）”和“变温组（鲫鱼、青蛙）”，再逐条匹配 3 和 4。",
+          hint2: "恒温中胎生哺乳的是蝙蝠（P），卵生覆羽毛的是家鸽（Q）；变温中终生鳃呼吸是鲫鱼（R），成体肺+皮肤是青蛙（S）。",
+          solution: "P：蝙蝠（有脊柱、恒温、胎生哺乳）；\nQ：家鸽（有脊柱、恒温、卵生覆羽毛）；\nR：鲫鱼（有脊柱、变温、鳃呼吸鳍游泳）；\nS：青蛙（有脊柱、变温、幼体鳃成体肺+皮肤辅助）。\n未出现在 P~S 中的是蚯蚓（它已在 1a 无脊柱处检索出来）。"
+        }
+      ]
+    }
+  ],
+  quiz: [
+    {
+      num: 1,
+      lesson: 1,
+      q: "载玻片上写着字母“p”，用 10× 目镜和 40× 物镜观察时，物像位于视野右上方。此时总放大倍数、视野中看到的字母及移回中央应移动装片的方向分别是？",
+      options: [
+        "50 倍；b；左下方",
+        "400 倍；d；右上方",
+        "400 倍；q；左下方",
+        "400 倍；d；左下方"
+      ],
+      answer: 1,
+      explain: "总倍数 = 10 × 40 = 400 倍；“p”在纸面旋转 180° 得“d”；移像遵循“偏哪移哪”，物像在右上方，应向右上方移动装片，故选 B。"
+    },
+    {
+      num: 2,
+      lesson: 2,
+      q: "制作人体口腔上皮细胞临时装片时，在载玻片中央滴加 0.9% 生理盐水的主要目的是？",
+      options: [
+        "杀死细胞，便于染色观察",
+        "使细胞吸水膨胀，看得更清楚",
+        "维持细胞的正常形态，防止吸水涨破",
+        "清洗载玻片上的灰尘和气泡"
+      ],
+      answer: 2,
+      explain: "动物细胞没有细胞壁保护，若滴清水会吸水涨破；滴 0.9% 生理盐水可保持细胞内外渗透压平衡，维持细胞正常形态，故选 C。"
+    },
+    {
+      num: 3,
+      lesson: 3,
+      q: "下列植物中，具有真正的根、茎、叶和输导组织，且依靠孢子繁殖的是？",
+      options: [
+        "肾蕨",
+        "葫芦藓",
+        "海带",
+        "银杏"
+      ],
+      answer: 0,
+      explain: "肾蕨属于蕨类植物，有真根、茎、叶及输导组织，靠孢子繁殖；海带（藻类）无根茎叶，葫芦藓（苔藓）无真根和输导组织，银杏（裸子植物）靠种子繁殖，故选 A。"
+    },
+    {
+      num: 4,
+      lesson: 4,
+      q: "下列各组动物中，全部属于恒温动物的一组是？",
+      options: [
+        "青蛙、家鸽",
+        "鲨鱼、鲸鱼",
+        "鳄鱼、蝙蝠",
+        "企鹅、海豚"
+      ],
+      answer: 3,
+      explain: "只有鸟类和哺乳类是恒温动物。企鹅属于鸟类，海豚属于哺乳类，两者均为恒温动物；青蛙（两栖）、鲨鱼（鱼类）、鳄鱼（爬行）均为变温动物，故选 D。"
+    },
+    {
+      num: 5,
+      lesson: 5,
+      q: "在生物分类的七个等级“界、门、纲、目、科、属、种”中，下列叙述正确的是？",
+      options: [
+        "“界”是最基本的分类单位",
+        "分类等级越小，生物之间的共同特征越多、亲缘关系越近",
+        "同“目”的生物比同“科”的生物亲缘关系更近",
+        "分类等级越大，包含的生物种类越少"
+      ],
+      answer: 1,
+      explain: "最基本的分类单位是“种”；分类等级越小，包含生物种类越少、共同特征越多、亲缘关系越近。“科”比“目”等级小，所以同科比同目亲缘更近，故选 B。"
+    }
+  ],
+  quizAdv: [
+    {
+      num: 1,
+      lesson: 1,
+      tag: "低倍换高倍细胞数变化与污点排查",
+      q: "用 10× 目镜和 10× 物镜观察时，整个圆形视野中均匀排满了 64 个细胞，且视野中有一黑点。移动装片和转动目镜时黑点均不动；转动转换器换用 40× 物镜后，黑点消失了。此时视野中约能看到多少个细胞？原黑点位于何处？",
+      options: [
+        "16 个；目镜上",
+        "16 个；原低倍物镜上",
+        "4 个；原低倍物镜上",
+        "4 个；反光镜上"
+      ],
+      answer: 2,
+      explain: "放大倍数由 100× 变为 400×（线度扩大 4 倍），因细胞充满整个圆形视野，数目按面积平方反比变为 64 ÷ 4² = 4 个（⚠️ 误选 16 是混淆了单行公式！）；移动装片和转目镜黑点不动，换物镜后黑点消失，确证污点在原低倍物镜上（绝不在反光镜上），故选 C。"
+    },
+    {
+      num: 2,
+      lesson: 2,
+      tag: "细胞结构与装片失误原因反推",
+      q: "某同学用显微镜观察自制的洋葱鳞片叶内表皮细胞临时装片，看到视野中既有规则的多边形细胞，又有几个“边缘很黑、中央发亮、轻压会变形”的圆圈。下列分析完全正确的是？",
+      options: [
+        "圆圈是盖盖玻片操作不当产生的气泡，且该视野细胞中找不到叶绿体",
+        "圆圈是含色素的液泡，且该视野细胞中能看到许多绿色叶绿体",
+        "圆圈是未展平重叠的细胞，细胞能保持多边形主要靠细胞膜支持",
+        "装片制作时应滴 0.9% 生理盐水，否则洋葱细胞会吸水涨破"
+      ],
+      answer: 0,
+      explain: "边缘发黑、中央发亮、轻压变形的是气泡（盖盖玻片未一侧接触液滴呈 45° 缓缓放下所致）；洋葱鳞片叶内表皮位于地下呈无色透明，不含叶绿体！洋葱细胞呈多边形靠细胞壁支持且不怕清水涨破，故选 A。"
+    },
+    {
+      num: 3,
+      lesson: 3,
+      tag: "银杏/松/蕨/葫芦藓易混植物辨析",
+      q: "对银杏、马尾松、肾蕨、葫芦藓四种植物进行比较，下列说法完全正确的是？",
+      options: [
+        "银杏结的“白果”是果实，因此银杏属于被子植物",
+        "葫芦藓和肾蕨都没有真正的根和输导组织，均靠孢子繁殖",
+        "四种植物都具有根、茎、叶和种子四种器官",
+        "银杏和马尾松的种子都无果皮包被，肾蕨与葫芦藓都靠孢子繁殖"
+      ],
+      answer: 3,
+      explain: "银杏和马尾松都是裸子植物，“白果”和“松子”都是裸露的种子而非果实（排除 A）；肾蕨（蕨类）有真根和输导组织，而葫芦藓（苔藓）只有假根、无输导组织（排除 B、C）；两者均靠孢子繁殖，故 D 完全正确！"
+    },
+    {
+      num: 4,
+      lesson: 4,
+      tag: "鲸/蝙蝠/企鹅/娃娃鱼易混动物分类",
+      q: "关于鲸、蝙蝠、企鹅、娃娃鱼（大鲵）和蜘蛛五种动物的归类与特征，下列判断正确的是？",
+      options: [
+        "鲸和娃娃鱼都生活在水中，因此都用鳃呼吸、属于鱼类",
+        "鲸和蝙蝠都胎生哺乳属哺乳动物，企鹅覆羽毛属鸟类，三者均为恒温动物",
+        "蝙蝠和企鹅都能飞行，均属于鸟类；蜘蛛有外骨骼和 4 对足，属于昆虫",
+        "娃娃鱼幼体和成体都只用肺呼吸，与企鹅一样属于恒温动物"
+      ],
+      answer: 1,
+      explain: "鲸和蝙蝠都是哺乳动物（胎生哺乳、肺呼吸、恒温），企鹅是鸟类（覆羽毛、卵生、恒温），三者皆恒温，B 正确！⚠️ 避坑：娃娃鱼是变温两栖类（幼体鳃、成体肺+皮肤）；蜘蛛有 4 对足是节肢动物但不是昆虫！"
+    },
+    {
+      num: 5,
+      lesson: 5,
+      tag: "二歧检索表与分类等级亲缘判断",
+      q: "已知：家猫（猫科·猫属）、东北虎（猫科·豹属）、非洲狮（猫科·豹属）、狼（犬科·犬属）同属食肉目。若编写二歧检索表先按“1a 属于猫科 / 1b 属于犬科”分类，再对猫科按“2a 属于豹属 / 2b 属于猫属”分类，下列说法错误的是？",
+      options: [
+        "东北虎与非洲狮共同所属的最小等级是“属”，亲缘关系最近",
+        "在 1b 分支直接检索出来的动物是狼",
+        "家猫与狼同属食肉目，比家猫与东北虎的共同特征更多",
+        "检索表每一步都依据一对对立的分类特征将生物一分为二"
+      ],
+      answer: 2,
+      explain: "家猫与东北虎同属“猫科”，家猫与狼仅同属“食肉目”。因为“科”比“目”等级更小，所以家猫与东北虎的共同特征更多、亲缘关系更近，C 选项把规律说反了！本题选错误的，故选 C。"
+    }
+  ]
+};
+
+const SVGS = {
+  sci_microscope: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="显微镜镜头倍数、倒立成像、移像与污点定位思维图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <rect x="16" y="14" width="166" height="156" rx="11" fill="#f0f9f5" stroke="#cdeae0"/>
+    <text x="99" y="34" font-size="11.5" fill="#377f63" text-anchor="middle" font-weight="800">① 镜头长短与倍数</text>
+    <rect x="34" y="48" width="22" height="40" rx="4" fill="#ffffff" stroke="#4a9d7c" stroke-width="1.6"/>
+    <text x="45" y="102" font-size="9.5" fill="#377f63" text-anchor="middle">长目镜</text>
+    <text x="45" y="114" font-size="9.5" fill="#5f5563" text-anchor="middle">低倍(5×)</text>
+    <rect x="70" y="64" width="22" height="24" rx="4" fill="#4a9d7c"/>
+    <text x="81" y="102" font-size="9.5" fill="#377f63" text-anchor="middle" font-weight="700">短目镜</text>
+    <text x="81" y="114" font-size="9.5" fill="#377f63" text-anchor="middle" font-weight="700">高倍(16×)</text>
+    <line x1="103" y1="44" x2="103" y2="122" stroke="#cdeae0" stroke-dasharray="3,2"/>
+    <rect x="115" y="64" width="20" height="24" rx="3" fill="#ffffff" stroke="#5593b8" stroke-width="1.6"/>
+    <text x="125" y="102" font-size="9.5" fill="#3a6e8f" text-anchor="middle">短物镜</text>
+    <text x="125" y="114" font-size="9.5" fill="#5f5563" text-anchor="middle">10×</text>
+    <rect x="148" y="46" width="20" height="42" rx="3" fill="#5593b8"/>
+    <text x="158" y="102" font-size="9.5" fill="#3a6e8f" text-anchor="middle" font-weight="700">长物镜</text>
+    <text x="158" y="114" font-size="9.5" fill="#3a6e8f" text-anchor="middle" font-weight="700">40×</text>
+    <rect x="26" y="128" width="146" height="32" rx="7" fill="#ffffff" stroke="#cdeae0"/>
+    <text x="99" y="142" font-size="9.8" fill="#377f63" text-anchor="middle" font-weight="700">目镜越短倍数越大</text>
+    <text x="99" y="155" font-size="9.8" fill="#3a6e8f" text-anchor="middle" font-weight="700">物镜越长倍数越大(近片)</text>
+
+    <rect x="194" y="14" width="176" height="156" rx="11" fill="#f2f8fc" stroke="#d5e7f2"/>
+    <text x="282" y="34" font-size="11.5" fill="#3a6e8f" text-anchor="middle" font-weight="800">② 倒立 180° 与偏哪移哪</text>
+    <rect x="208" y="46" width="54" height="50" rx="8" fill="#ffffff" stroke="#8879c4"/>
+    <text x="235" y="60" font-size="9" fill="#6b5cae" text-anchor="middle">装片实物</text>
+    <text x="235" y="86" font-size="22" fill="#2c262d" text-anchor="middle" font-weight="800">p</text>
+    <text x="282" y="75" font-size="11" fill="#be566d" text-anchor="middle" font-weight="800">180°→</text>
+    <circle cx="332" cy="71" r="26" fill="#ffffff" stroke="#5593b8" stroke-width="1.8"/>
+    <text x="322" y="66" font-size="17" fill="#be566d" text-anchor="middle" font-weight="800">d</text>
+    <line x1="332" y1="48" x2="332" y2="94" stroke="#e3ddf4" stroke-dasharray="2,2"/>
+    <line x1="309" y1="71" x2="355" y2="71" stroke="#e3ddf4" stroke-dasharray="2,2"/>
+    <rect x="206" y="106" width="152" height="54" rx="8" fill="#ffffff" stroke="#d5e7f2"/>
+    <text x="282" y="123" font-size="10.2" fill="#be566d" text-anchor="middle" font-weight="800">b ↔ q ｜ p ↔ d</text>
+    <text x="282" y="139" font-size="10" fill="#2c262d" text-anchor="middle">物像偏左上 → 装片移左上</text>
+    <text x="282" y="154" font-size="9.8" fill="#377f63" text-anchor="middle" font-weight="700">换高倍：只调细准焦螺旋！</text>
+
+    <rect x="382" y="14" width="162" height="156" rx="11" fill="#fdf9f0" stroke="#f3e4c6"/>
+    <text x="463" y="34" font-size="11.5" fill="#9c6222" text-anchor="middle" font-weight="800">③ 细胞数与污点排查</text>
+    <rect x="394" y="45" width="138" height="52" rx="8" fill="#ffffff" stroke="#f3e4c6"/>
+    <text x="463" y="62" font-size="10" fill="#9c6222" text-anchor="middle" font-weight="700">倍数扩大为 k 倍时：</text>
+    <text x="463" y="77" font-size="10" fill="#2c262d" text-anchor="middle">单行细胞数 → 变为 1/k</text>
+    <text x="463" y="91" font-size="10" fill="#be566d" text-anchor="middle" font-weight="800">满视野细胞数 → 变为 1/k²</text>
+    <rect x="394" y="105" width="138" height="55" rx="8" fill="#fcf1f4" stroke="#f3d6de"/>
+    <text x="463" y="122" font-size="10.2" fill="#be566d" text-anchor="middle" font-weight="800">污点三处定位法</text>
+    <text x="463" y="138" font-size="9.6" fill="#2c262d" text-anchor="middle">移装片动→装片｜转目镜动→目镜</text>
+    <text x="463" y="152" font-size="9.6" fill="#377f63" text-anchor="middle" font-weight="700">均不动→物镜（绝不在反光镜）</text>
+  </svg>`,
+
+  sci_cells: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="动植物细胞结构对比与45度盖盖玻片防气泡图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <rect x="16" y="14" width="196" height="156" rx="11" fill="#f0f9f5" stroke="#cdeae0"/>
+    <text x="114" y="32" font-size="11.5" fill="#377f63" text-anchor="middle" font-weight="800">植物细胞（多边形）</text>
+    <polygon points="56,50 132,50 148,74 148,128 132,150 56,150 40,128 40,74" fill="#dff3ea" stroke="#377f63" stroke-width="2.6"/>
+    <polygon points="60,55 128,55 142,76 142,126 128,145 60,145 46,126 46,76" fill="#f8fdfb" stroke="#4a9d7c" stroke-width="1.2" stroke-dasharray="3,2"/>
+    <ellipse cx="96" cy="108" rx="34" ry="22" fill="#e6f4fc" stroke="#5593b8" stroke-width="1.4"/>
+    <text x="96" y="112" font-size="9.5" fill="#3a6e8f" text-anchor="middle" font-weight="700">大液泡</text>
+    <circle cx="72" cy="74" r="11" fill="#e9e3fa" stroke="#8879c4" stroke-width="1.5"/>
+    <text x="72" y="77" font-size="8.5" fill="#6b5cae" text-anchor="middle" font-weight="700">核</text>
+    <ellipse cx="118" cy="72" rx="9" ry="5" fill="#4a9d7c"/>
+    <ellipse cx="126" cy="86" rx="8" ry="4.5" fill="#4a9d7c"/>
+    <text x="176" y="64" font-size="9.2" fill="#377f63" text-anchor="middle" font-weight="700">细胞壁</text>
+    <text x="176" y="84" font-size="9.2" fill="#377f63" text-anchor="middle">叶绿体*</text>
+    <text x="176" y="106" font-size="9.2" fill="#3a6e8f" text-anchor="middle">液泡</text>
+    <text x="114" y="164" font-size="9" fill="#c94a5e" text-anchor="middle" font-weight="700">*洋葱内表皮/根尖无叶绿体</text>
+
+    <rect x="224" y="14" width="154" height="156" rx="11" fill="#fcf1f4" stroke="#f3d6de"/>
+    <text x="301" y="32" font-size="11.5" fill="#be566d" text-anchor="middle" font-weight="800">动物细胞（无壁）</text>
+    <ellipse cx="301" cy="96" rx="50" ry="38" fill="#fff9fa" stroke="#d97288" stroke-width="2"/>
+    <circle cx="301" cy="94" r="14" fill="#e9e3fa" stroke="#8879c4" stroke-width="1.6"/>
+    <text x="301" y="97" font-size="9.5" fill="#6b5cae" text-anchor="middle" font-weight="700">细胞核</text>
+    <text x="301" y="72" font-size="9" fill="#be566d" text-anchor="middle">细胞膜</text>
+    <text x="301" y="122" font-size="9" fill="#5f5563" text-anchor="middle">细胞质</text>
+    <text x="301" y="158" font-size="9.5" fill="#be566d" text-anchor="middle" font-weight="700">滴 0.9% 生理盐水防涨破</text>
+
+    <rect x="390" y="14" width="154" height="156" rx="11" fill="#f2f8fc" stroke="#d5e7f2"/>
+    <text x="467" y="32" font-size="11.5" fill="#3a6e8f" text-anchor="middle" font-weight="800">45° 缓缓盖盖玻片</text>
+    <rect x="404" y="114" width="126" height="10" rx="2" fill="#e3ddf4" stroke="#8879c4"/>
+    <ellipse cx="468" cy="112" rx="22" ry="6" fill="#bfe4f7" stroke="#5593b8"/>
+    <line x1="450" y1="112" x2="500" y2="66" stroke="#377f63" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 492 78 Q 504 90 500 106" fill="none" stroke="#d97288" stroke-width="1.6" stroke-dasharray="3,2"/>
+    <polygon points="500,109 496,101 504,102" fill="#d97288"/>
+    <text x="498" y="64" font-size="9.5" fill="#377f63" font-weight="700">盖玻片</text>
+    <text x="476" y="96" font-size="9.5" fill="#be566d" font-weight="800">45°</text>
+    <text x="467" y="142" font-size="9.6" fill="#2c262d" text-anchor="middle">一侧先接触液滴再缓缓放下</text>
+    <text x="467" y="158" font-size="9.6" fill="#377f63" text-anchor="middle" font-weight="700">✓ 有效防止产生黑边气泡</text>
+  </svg>`,
+
+  sci_plants: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="五大植物类群演化与器官特征对比图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <rect x="16" y="12" width="314" height="24" rx="7" fill="#f2f8fc" stroke="#d5e7f2"/>
+    <text x="173" y="28" font-size="11" fill="#3a6e8f" text-anchor="middle" font-weight="800">无种子 · 孢子植物（生殖多离不开水）</text>
+    <rect x="338" y="12" width="206" height="24" rx="7" fill="#f0f9f5" stroke="#cdeae0"/>
+    <text x="441" y="28" font-size="11" fill="#377f63" text-anchor="middle" font-weight="800">有种子 · 种子植物（适应陆地）</text>
+
+    <rect x="16" y="44" width="98" height="102" rx="10" fill="#f2f8fc" stroke="#5593b8" stroke-width="1.4"/>
+    <text x="65" y="63" font-size="12" fill="#3a6e8f" text-anchor="middle" font-weight="800">1. 藻类</text>
+    <text x="65" y="81" font-size="9.8" fill="#2c262d" text-anchor="middle">无根茎叶分化</text>
+    <text x="65" y="97" font-size="9.5" fill="#5f5563" text-anchor="middle">多生活于水中</text>
+    <text x="65" y="116" font-size="9.3" fill="#3a6e8f" text-anchor="middle" font-weight="700">海带 · 紫菜</text>
+    <text x="65" y="131" font-size="9.3" fill="#3a6e8f" text-anchor="middle" font-weight="700">水绵 · 衣藻</text>
+
+    <rect x="124" y="44" width="98" height="102" rx="10" fill="#f5f3fb" stroke="#8879c4" stroke-width="1.4"/>
+    <text x="173" y="63" font-size="12" fill="#6b5cae" text-anchor="middle" font-weight="800">2. 苔藓</text>
+    <text x="173" y="81" font-size="9.8" fill="#2c262d" text-anchor="middle">有茎叶、假根</text>
+    <text x="173" y="97" font-size="9.5" fill="#be566d" text-anchor="middle" font-weight="700">无输导组织</text>
+    <text x="173" y="116" font-size="9.3" fill="#6b5cae" text-anchor="middle" font-weight="700">葫芦藓 · 地钱</text>
+    <text x="173" y="131" font-size="9" fill="#5f5563" text-anchor="middle">监测空气污染</text>
+
+    <rect x="232" y="44" width="98" height="102" rx="10" fill="#fdf9f0" stroke="#c9863c" stroke-width="1.4"/>
+    <text x="281" y="63" font-size="12" fill="#9c6222" text-anchor="middle" font-weight="800">3. 蕨类</text>
+    <text x="281" y="81" font-size="9.8" fill="#2c262d" text-anchor="middle">真根茎叶</text>
+    <text x="281" y="97" font-size="9.5" fill="#377f63" text-anchor="middle" font-weight="700">有输导组织</text>
+    <text x="281" y="116" font-size="9.3" fill="#9c6222" text-anchor="middle" font-weight="700">肾蕨 · 满江红</text>
+    <text x="281" y="131" font-size="9" fill="#5f5563" text-anchor="middle">古代形成煤炭</text>
+
+    <rect x="338" y="44" width="98" height="102" rx="10" fill="#fcf1f4" stroke="#d97288" stroke-width="1.4"/>
+    <text x="387" y="63" font-size="12" fill="#be566d" text-anchor="middle" font-weight="800">4. 裸子</text>
+    <text x="387" y="81" font-size="9.8" fill="#be566d" text-anchor="middle" font-weight="700">无果皮包被</text>
+    <text x="387" y="97" font-size="9.5" fill="#2c262d" text-anchor="middle">无真花/果实</text>
+    <text x="387" y="116" font-size="9.3" fill="#be566d" text-anchor="middle" font-weight="700">松 · 杉 · 柏</text>
+    <text x="387" y="131" font-size="9.3" fill="#be566d" text-anchor="middle" font-weight="700">银杏(白果)</text>
+
+    <rect x="446" y="44" width="98" height="102" rx="10" fill="#f0f9f5" stroke="#4a9d7c" stroke-width="1.6"/>
+    <text x="495" y="63" font-size="12" fill="#377f63" text-anchor="middle" font-weight="800">5. 被子</text>
+    <text x="495" y="81" font-size="9.8" fill="#377f63" text-anchor="middle" font-weight="700">有果皮包被</text>
+    <text x="495" y="97" font-size="9.5" fill="#2c262d" text-anchor="middle">六大器官齐全</text>
+    <text x="495" y="116" font-size="9.3" fill="#377f63" text-anchor="middle" font-weight="700">桃 · 水稻</text>
+    <text x="495" y="131" font-size="9.3" fill="#377f63" text-anchor="middle" font-weight="700">花生 · 樟树</text>
+
+    <line x1="24" y1="164" x2="528" y2="164" stroke="#4a9d7c" stroke-width="2"/>
+    <polygon points="536,164 525,159 525,169" fill="#4a9d7c"/>
+    <text x="280" y="177" font-size="10" fill="#377f63" text-anchor="middle" font-weight="700">演化趋势：水生 → 陆生 ｜ 简单 → 复杂 ｜ 低等 → 高等（被子植物种类最多）</text>
+  </svg>`,
+
+  sci_animals: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="脊椎动物五大类群与无脊椎动物分类图谱">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <rect x="14" y="12" width="346" height="160" rx="11" fill="#f0f9f5" stroke="#cdeae0"/>
+    <text x="187" y="31" font-size="11.5" fill="#377f63" text-anchor="middle" font-weight="800">有脊柱 · 五大脊椎动物（仅鸟类、哺乳类恒温）</text>
+
+    <rect x="24" y="42" width="60" height="86" rx="8" fill="#ffffff" stroke="#5593b8"/>
+    <text x="54" y="59" font-size="11" fill="#3a6e8f" text-anchor="middle" font-weight="800">鱼类</text>
+    <text x="54" y="75" font-size="9" fill="#2c262d" text-anchor="middle">鳃·鳍</text>
+    <text x="54" y="90" font-size="9" fill="#5f5563" text-anchor="middle">变温卵生</text>
+    <text x="54" y="107" font-size="8.6" fill="#3a6e8f" text-anchor="middle">鲨鱼/海马</text>
+
+    <rect x="90" y="42" width="60" height="86" rx="8" fill="#ffffff" stroke="#4a9d7c"/>
+    <text x="120" y="59" font-size="11" fill="#377f63" text-anchor="middle" font-weight="800">两栖</text>
+    <text x="120" y="75" font-size="9" fill="#2c262d" text-anchor="middle">鳃→肺+皮</text>
+    <text x="120" y="90" font-size="9" fill="#5f5563" text-anchor="middle">变温卵生</text>
+    <text x="120" y="107" font-size="8.6" fill="#377f63" text-anchor="middle">蛙/娃娃鱼</text>
+
+    <rect x="156" y="42" width="60" height="86" rx="8" fill="#ffffff" stroke="#c9863c"/>
+    <text x="186" y="59" font-size="11" fill="#9c6222" text-anchor="middle" font-weight="800">爬行</text>
+    <text x="186" y="75" font-size="9" fill="#2c262d" text-anchor="middle">鳞/甲·肺</text>
+    <text x="186" y="90" font-size="9" fill="#5f5563" text-anchor="middle">变温卵生</text>
+    <text x="186" y="107" font-size="8.6" fill="#9c6222" text-anchor="middle">龟/蛇/鳄</text>
+
+    <rect x="222" y="42" width="60" height="86" rx="8" fill="#fcf1f4" stroke="#d97288" stroke-width="1.5"/>
+    <text x="252" y="59" font-size="11" fill="#be566d" text-anchor="middle" font-weight="800">鸟类</text>
+    <text x="252" y="75" font-size="9" fill="#2c262d" text-anchor="middle">羽毛·翼</text>
+    <text x="252" y="90" font-size="9" fill="#be566d" text-anchor="middle" font-weight="700">恒温卵生</text>
+    <text x="252" y="107" font-size="8.6" fill="#be566d" text-anchor="middle">鸽/企鹅</text>
+
+    <rect x="288" y="42" width="62" height="86" rx="8" fill="#f5f3fb" stroke="#8879c4" stroke-width="1.6"/>
+    <text x="319" y="59" font-size="11" fill="#6b5cae" text-anchor="middle" font-weight="800">哺乳</text>
+    <text x="319" y="75" font-size="9" fill="#2c262d" text-anchor="middle">被毛·肺</text>
+    <text x="319" y="90" font-size="9" fill="#6b5cae" text-anchor="middle" font-weight="700">恒温胎生</text>
+    <text x="319" y="107" font-size="8.6" fill="#6b5cae" text-anchor="middle">鲸/蝙蝠</text>
+
+    <rect x="24" y="136" width="192" height="24" rx="6" fill="#ffffff" stroke="#d5e7f2"/>
+    <text x="120" y="152" font-size="9.5" fill="#5f5563" text-anchor="middle" font-weight="700">变温动物（鱼 · 两栖 · 爬行）</text>
+    <rect x="222" y="136" width="128" height="24" rx="6" fill="#fcf1f4" stroke="#f3d6de"/>
+    <text x="286" y="152" font-size="9.5" fill="#be566d" text-anchor="middle" font-weight="800">恒温动物（鸟 · 哺乳）</text>
+
+    <rect x="372" y="12" width="174" height="160" rx="11" fill="#fdf9f0" stroke="#f3e4c6"/>
+    <text x="459" y="31" font-size="11.5" fill="#9c6222" text-anchor="middle" font-weight="800">无脊柱 · 重点节肢动物</text>
+    <rect x="382" y="42" width="154" height="62" rx="8" fill="#ffffff" stroke="#c9863c" stroke-width="1.4"/>
+    <text x="459" y="58" font-size="10.2" fill="#9c6222" text-anchor="middle" font-weight="800">节肢动物（种类最多！）</text>
+    <text x="459" y="74" font-size="9.4" fill="#2c262d" text-anchor="middle">外骨骼 + 身体/附肢分节</text>
+    <text x="459" y="89" font-size="9.2" fill="#377f63" text-anchor="middle" font-weight="700">昆虫：头胸腹·3对足·2对翅</text>
+    <text x="459" y="100" font-size="8.6" fill="#be566d" text-anchor="middle">⚠️ 蜘蛛(4对足)/蟹不是昆虫</text>
+    <rect x="382" y="112" width="154" height="50" rx="8" fill="#ffffff" stroke="#f3e4c6"/>
+    <text x="459" y="128" font-size="9.5" fill="#5f5563" text-anchor="middle" font-weight="700">其他高频无脊椎类群</text>
+    <text x="459" y="143" font-size="9.1" fill="#2c262d" text-anchor="middle">软体(蜗牛/鱿鱼) · 环节(蚯蚓)</text>
+    <text x="459" y="156" font-size="9.1" fill="#2c262d" text-anchor="middle">刺胞(水螅) · 扁形(涡虫) · 棘皮</text>
+  </svg>`,
+
+  sci_taxonomy: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="生物分类七等级倒金字塔与二歧检索表思维图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <rect x="14" y="12" width="268" height="160" rx="11" fill="#f5f3fb" stroke="#e3ddf4"/>
+    <text x="148" y="30" font-size="11.5" fill="#6b5cae" text-anchor="middle" font-weight="800">① 七大分类等级（倒金字塔）</text>
+    <rect x="32" y="38" width="144" height="16" rx="4" fill="#d5e7f2"/>
+    <text x="104" y="50" font-size="10" fill="#2c262d" text-anchor="middle" font-weight="800">界（最大 · 种类最多）</text>
+    <rect x="44" y="56" width="120" height="15" rx="4" fill="#dcebf6"/>
+    <text x="104" y="67" font-size="9.8" fill="#2c262d" text-anchor="middle" font-weight="700">门</text>
+    <rect x="56" y="73" width="96" height="15" rx="4" fill="#e3ddf4"/>
+    <text x="104" y="84" font-size="9.8" fill="#2c262d" text-anchor="middle" font-weight="700">纲</text>
+    <rect x="66" y="90" width="76" height="15" rx="4" fill="#ecdff6"/>
+    <text x="104" y="101" font-size="9.8" fill="#2c262d" text-anchor="middle" font-weight="700">目</text>
+    <rect x="74" y="107" width="60" height="15" rx="4" fill="#f3d6de"/>
+    <text x="104" y="118" font-size="9.8" fill="#be566d" text-anchor="middle" font-weight="700">科</text>
+    <rect x="82" y="124" width="44" height="15" rx="4" fill="#cdeae0"/>
+    <text x="104" y="135" font-size="9.8" fill="#377f63" text-anchor="middle" font-weight="700">属</text>
+    <rect x="88" y="141" width="32" height="17" rx="4" fill="#4a9d7c"/>
+    <text x="104" y="153" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="800">种</text>
+
+    <line x1="196" y1="44" x2="196" y2="152" stroke="#4a9d7c" stroke-width="2"/>
+    <polygon points="196,158 191,148 201,148" fill="#4a9d7c"/>
+    <text x="236" y="64" font-size="9.6" fill="#3a6e8f" text-anchor="middle" font-weight="700">等级越小</text>
+    <text x="236" y="84" font-size="9.6" fill="#be566d" text-anchor="middle" font-weight="700">数量越少 ↓</text>
+    <text x="236" y="106" font-size="9.6" fill="#377f63" text-anchor="middle" font-weight="700">共同特征 ↑</text>
+    <text x="236" y="128" font-size="9.6" fill="#6b5cae" text-anchor="middle" font-weight="800">亲缘越近 ↑</text>
+    <text x="236" y="152" font-size="9" fill="#5f5563" text-anchor="middle">种 = 最基本单位</text>
+
+    <rect x="294" y="12" width="252" height="160" rx="11" fill="#f0f9f5" stroke="#cdeae0"/>
+    <text x="420" y="30" font-size="11.5" fill="#377f63" text-anchor="middle" font-weight="800">② 二歧分类检索表（一分为二）</text>
+    <rect x="372" y="39" width="96" height="22" rx="6" fill="#ffffff" stroke="#4a9d7c"/>
+    <text x="420" y="54" font-size="9.8" fill="#2c262d" text-anchor="middle" font-weight="700">待分动物集合</text>
+    <line x1="420" y1="61" x2="352" y2="82" stroke="#5593b8" stroke-width="1.6"/>
+    <line x1="420" y1="61" x2="484" y2="82" stroke="#4a9d7c" stroke-width="1.6"/>
+    <rect x="308" y="82" width="88" height="24" rx="6" fill="#f2f8fc" stroke="#5593b8"/>
+    <text x="352" y="98" font-size="9.4" fill="#3a6e8f" text-anchor="middle" font-weight="700">1a 无脊柱→蚯蚓</text>
+    <rect x="434" y="82" width="100" height="24" rx="6" fill="#ffffff" stroke="#4a9d7c"/>
+    <text x="484" y="98" font-size="9.4" fill="#377f63" text-anchor="middle" font-weight="700">1b 有脊柱 → 2</text>
+    <line x1="484" y1="106" x2="438" y2="128" stroke="#d97288" stroke-width="1.5"/>
+    <line x1="484" y1="106" x2="508" y2="128" stroke="#c9863c" stroke-width="1.5"/>
+    <rect x="392" y="128" width="76" height="28" rx="6" fill="#fcf1f4" stroke="#d97288"/>
+    <text x="430" y="140" font-size="8.8" fill="#be566d" text-anchor="middle" font-weight="700">2a 恒温</text>
+    <text x="430" y="151" font-size="8.6" fill="#2c262d" text-anchor="middle">鸟 / 哺乳</text>
+    <rect x="474" y="128" width="64" height="28" rx="6" fill="#fdf9f0" stroke="#c9863c"/>
+    <text x="506" y="140" font-size="8.8" fill="#9c6222" text-anchor="middle" font-weight="700">2b 变温</text>
+    <text x="506" y="151" font-size="8.6" fill="#2c262d" text-anchor="middle">鱼/两/爬</text>
+    <text x="350" y="146" font-size="9" fill="#5f5563" text-anchor="middle">每次只用一对</text>
+    <text x="350" y="159" font-size="9" fill="#377f63" text-anchor="middle" font-weight="700">对立显著特征</text>
+  </svg>`
+};
+
+const ACCENTS = ['#4a9d7c', '#5593b8', '#8879c4', '#c9863c', '#d97288'];
+
+const STORE_KEY = 'grade7_sci_ch2_course_v1';
+let progress = { done: {}, quizBest: null, quizAdvBest: null };
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+  if (saved && typeof saved === 'object') progress = Object.assign({ done: {}, quizBest: null, quizAdvBest: null }, saved);
+} catch (e) {}
+function saveProg() { try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch (e) {} }
+
+let activeView = 'overview'; // 'overview' | 1..5 | 'quiz' | 'quiz-adv'
+let quizStates = {
+  basic: { answers: {}, submitted: false },
+  adv: { answers: {}, submitted: false }
+};
+let scopeState = { specimen: 'p', eye: 10, obj: 10, pos: '左上' };
+
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function fmt(s) {
+  return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+}
+function toggleSidebar(open) {
+  document.getElementById('sidebar').classList.toggle('open', open);
+  document.getElementById('backdrop').classList.toggle('show', open);
+}
+
+function goView(view, pushHash = true) {
+  activeView = view;
+  toggleSidebar(false);
+  if (pushHash) {
+    const h = view === 'overview' ? '#overview' : (view === 'quiz' ? '#quiz' : (view === 'quiz-adv' ? '#quiz-adv' : `#lesson/${view}`));
+    if (location.hash !== h) history.pushState(null, '', h);
+  }
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function syncHash() {
+  const h = location.hash || '';
+  if (h === '#quiz') activeView = 'quiz';
+  else if (h === '#quiz-adv') activeView = 'quiz-adv';
+  else if (h.startsWith('#lesson/')) {
+    const n = Number(h.slice(8));
+    activeView = COURSE.lessons.some(l => l.id === n) ? n : 'overview';
+  } else {
+    activeView = 'overview';
+  }
+  renderAll();
+}
+window.addEventListener('hashchange', syncHash);
+
+function totalPractices() {
+  return COURSE.lessons.reduce((a, l) => a + l.practices.length, 0);
+}
+function donePracticesInLesson(lessonId) {
+  const l = COURSE.lessons.find(x => x.id === lessonId);
+  if (!l) return 0;
+  return l.practices.filter((_, i) => progress.done[`L${lessonId}P${i}`]).length;
+}
+function togglePracticeDone(lessonId, pIdx) {
+  const k = `L${lessonId}P${pIdx}`;
+  if (progress.done[k]) delete progress.done[k]; else progress.done[k] = true;
+  saveProg();
+  renderSidebar();
+  const btn = document.getElementById(`chk-${k}`);
+  const card = document.getElementById(`pcard-${k}`);
+  const isDone = !!progress.done[k];
+  if (btn) {
+    btn.classList.toggle('checked', isDone);
+    btn.textContent = isDone ? '✓ 已掌握此题' : '○ 标记已掌握';
+  }
+  if (card) card.classList.toggle('done', isDone);
+}
+
+function toggleHint(id, btn) {
+  const panel = document.getElementById(id);
+  if (!panel) return;
+  const open = panel.classList.toggle('open');
+  btn.classList.toggle('active', open);
+}
+
+function toggleTransCard(el) {
+  el.classList.toggle('open');
+  const cta = el.querySelector('.trans-cta');
+  if (cta) cta.textContent = el.classList.contains('open') ? '点击收起答案' : '先自己默背，点击核对 →';
+}
+
+/* Interactive Microscope Imaging & Field Simulator */
+const SPECIMEN_ROT_MAP = {
+  b: { label: 'q', note: '“b”旋转 180° 后竖笔移至右下方、圆弧移至左上方，变成“q”' },
+  p: { label: 'd', note: '“p”旋转 180° 后竖笔移至右上方、圆弧移至左下方，变成“d”' },
+  d: { label: 'p', note: '“d”旋转 180° 后竖笔移至左下方、圆弧移至右上方，变成“p”' },
+  q: { label: 'b', note: '“q”旋转 180° 后竖笔移至左上方、圆弧移至右下方，变成“b”' },
+  '上': { label: '倒立的“上”', note: '“上”旋转 180° 后长横在最上方、竖笔向下、短横朝左' }
+};
+const POS_MAP = {
+  '左上': { cx: 66, cy: 62, opp: '右下', slideDx: -26, slideDy: -22, imgToX: 100, imgToY: 96 },
+  '右上': { cx: 134, cy: 62, opp: '左下', slideDx: 26, slideDy: -22, imgToX: 100, imgToY: 96 },
+  '左下': { cx: 66, cy: 130, opp: '右上', slideDx: -26, slideDy: 22, imgToX: 100, imgToY: 96 },
+  '右下': { cx: 134, cy: 130, opp: '左上', slideDx: 26, slideDy: 22, imgToX: 100, imgToY: 96 }
+};
+
+function setScopeParam(key, val) {
+  scopeState[key] = val;
+  renderScopeLab();
+}
+
+function getScopeAnalysis() {
+  const { specimen, eye, obj, pos } = scopeState;
+  const totalMag = eye * obj;
+  const rot = SPECIMEN_ROT_MAP[specimen] || SPECIMEN_ROT_MAP.p;
+  const pInfo = POS_MAP[pos] || POS_MAP['左上'];
+  // Exact integer single-row cell counts based on 64 cells across diameter at 50x
+  const singleRowCells = Math.round((64 * 50) / totalMag);
+  const ratioFrom50 = totalMag / 50;
+  let brightness = '很亮';
+  let fieldFill = '#ffffff';
+  let lightAdvice = '光线充足，用平面镜 + 较小光圈即可';
+  if (totalMag >= 400) {
+    brightness = '较暗';
+    fieldFill = totalMag >= 640 ? '#d7e2dd' : '#e2ece7';
+    lightAdvice = '高倍镜进光少，需换大光圈 + 凹面镜增亮，且只调细准焦螺旋！';
+  } else if (totalMag >= 160) {
+    brightness = '适中偏暗';
+    fieldFill = '#edf5f1';
+    lightAdvice = obj === 40
+      ? '已切换至 40× 高倍物镜，建议换大光圈/凹面镜，严禁动粗准焦螺旋！'
+      : '倍数较高，可适当调大光圈保证视野清晰';
+  } else if (totalMag >= 100) {
+    brightness = '明亮';
+    fieldFill = '#f8fcfa';
+    lightAdvice = '低倍观察视野亮、范围大，适合先找像并移至中央';
+  }
+  const fontSize = totalMag <= 50 ? 20 : (totalMag <= 100 ? 25 : (totalMag <= 160 ? 30 : (totalMag <= 200 ? 34 : (totalMag <= 400 ? 40 : 45))));
+  const otherObj = obj === 10 ? 40 : 10;
+  const switchSummary = obj === 10
+    ? `若将物镜由 10× 换为 40×（总倍数 ${eye * 40}×，扩大 4 倍）：视野变暗，单行细胞数变为 1/4（约 ${Math.round((64 * 50) / (eye * 40))} 个），满视野细胞数变为 1/16！`
+    : `相比同目镜 10× 低倍镜（${eye * 10}×）：当前倍数扩大 4 倍，细胞体积显著变大，单行细胞数减少为 1/4（由 ${Math.round((64 * 50) / (eye * 10))} 个减为 ${singleRowCells} 个），满视野细胞数减少为 1/16！`;
+  return { totalMag, rot, pInfo, singleRowCells, ratioFrom50, brightness, fieldFill, lightAdvice, fontSize, otherObj, switchSummary };
+}
+
+function renderScopeLab() {
+  const box = document.getElementById('scopeLabBox');
+  if (!box) return;
+  const { specimen, eye, obj, pos } = scopeState;
+  const info = getScopeAnalysis();
+  const sx = 100, sy = 96;
+  const ax = sx + info.pInfo.slideDx, ay = sy + info.pInfo.slideDy;
+
+  const slideSvg = `
+    <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="载玻片实物与移动方向示意图">
+      <rect x="14" y="42" width="172" height="106" rx="10" fill="#f2f8fc" stroke="#5593b8" stroke-width="1.8"/>
+      <rect x="64" y="60" width="72" height="72" rx="6" fill="#ffffff" stroke="#8879c4" stroke-dasharray="4,2"/>
+      <text x="100" y="106" font-size="34" fill="#2c262d" text-anchor="middle" font-weight="800">${esc(specimen)}</text>
+      <line x1="${sx}" y1="${sy}" x2="${ax * 1.4 - sx * 0.4}" y2="${ay * 1.4 - sy * 0.4}" stroke="#4a9d7c" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="${ax * 1.4 - sx * 0.4}" cy="${ay * 1.4 - sy * 0.4}" r="4.5" fill="#4a9d7c"/>
+      <rect x="26" y="12" width="148" height="22" rx="11" fill="#f0f9f5" stroke="#cdeae0"/>
+      <text x="100" y="27" font-size="10.5" fill="#377f63" text-anchor="middle" font-weight="800">向【${esc(pos)}方】推装片</text>
+      <text x="100" y="168" font-size="10" fill="#5f5563" text-anchor="middle">载玻片实物（正立放置）</text>
+    </svg>`;
+
+  const fieldSvg = `
+    <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="显微镜目镜倒立圆形视野模拟">
+      <defs><clipPath id="scopeClip"><circle cx="100" cy="96" r="68"/></clipPath></defs>
+      <circle cx="100" cy="96" r="70" fill="#2c262d"/>
+      <circle cx="100" cy="96" r="68" fill="${info.fieldFill}" stroke="#4a9d7c" stroke-width="2"/>
+      <g clip-path="url(#scopeClip)">
+        <line x1="100" y1="28" x2="100" y2="164" stroke="#cdeae0" stroke-dasharray="3,3"/>
+        <line x1="32" y1="96" x2="168" y2="96" stroke="#cdeae0" stroke-dasharray="3,3"/>
+        <circle cx="100" cy="96" r="4" fill="none" stroke="#4a9d7c" stroke-width="1.4"/>
+        <line x1="${info.pInfo.cx}" y1="${info.pInfo.cy}" x2="100" y2="96" stroke="#d97288" stroke-width="1.8" stroke-dasharray="4,3"/>
+        <g transform="translate(${info.pInfo.cx}, ${info.pInfo.cy}) rotate(180)">
+          <text x="0" y="${Math.round(info.fontSize * 0.34)}" font-size="${info.fontSize}" fill="#be566d" text-anchor="middle" font-weight="800">${esc(specimen)}</text>
+        </g>
+      </g>
+      <rect x="26" y="4" width="148" height="20" rx="10" fill="#fcf1f4" stroke="#f3d6de"/>
+      <text x="100" y="18" font-size="10" fill="#be566d" text-anchor="middle" font-weight="800">视野倒立像：${esc(info.rot.label)}（${info.totalMag}×）</text>
+      <text x="100" y="177" font-size="9.8" fill="#5f5563" text-anchor="middle">物像偏${esc(pos)} → 随推片向${esc(info.pInfo.opp)}居中</text>
+    </svg>`;
+
+  box.innerHTML = `
+    <div class="lab-controls">
+      <div class="lab-ctrl-group">
+        <div class="lab-ctrl-label">1. 装片标本字母</div>
+        <div class="lab-pill-row">
+          ${['b', 'p', 'd', 'q', '上'].map(ch => `<button type="button" class="lab-pill ${specimen === ch ? 'active' : ''}" onclick="setScopeParam('specimen','${ch}')">${esc(ch)}</button>`).join('')}
+        </div>
+      </div>
+      <div class="lab-ctrl-group">
+        <div class="lab-ctrl-label">2. 选择目镜倍数</div>
+        <div class="lab-pill-row">
+          ${[5, 10, 16].map(v => `<button type="button" class="lab-pill sky ${eye === v ? 'active' : ''}" onclick="setScopeParam('eye',${v})">${v}×</button>`).join('')}
+        </div>
+      </div>
+      <div class="lab-ctrl-group">
+        <div class="lab-ctrl-label">3. 选择物镜倍数</div>
+        <div class="lab-pill-row">
+          ${[10, 40].map(v => `<button type="button" class="lab-pill lilac ${obj === v ? 'active' : ''}" onclick="setScopeParam('obj',${v})">${v}×${v === 10 ? '低倍' : '高倍'}</button>`).join('')}
+        </div>
+      </div>
+      <div class="lab-ctrl-group">
+        <div class="lab-ctrl-label">4. 视野中物像偏离位置</div>
+        <div class="lab-pill-row">
+          ${['左上', '右上', '左下', '右下'].map(p => `<button type="button" class="lab-pill rose ${pos === p ? 'active' : ''}" onclick="setScopeParam('pos','${p}')">${esc(p)}</button>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div class="scope-stage">
+      <div class="stage-card">
+        <div class="stage-title">装片实物与移片方向</div>
+        ${slideSvg}
+      </div>
+      <div class="stage-card">
+        <div class="stage-title">目镜视野实时成像（旋转 180°）</div>
+        ${fieldSvg}
+      </div>
+    </div>
+
+    <div class="lab-metrics">
+      <div class="metric-box"><div class="metric-k">总放大倍数</div><div class="metric-v">${eye} × ${obj} = ${info.totalMag} 倍</div></div>
+      <div class="metric-box"><div class="metric-k">视野倒立虚像</div><div class="metric-v" style="color:var(--rose-deep);">${esc(info.rot.label)}</div></div>
+      <div class="metric-box"><div class="metric-k">视野明暗度</div><div class="metric-v" style="color:var(--sky);">${esc(info.brightness)}</div></div>
+      <div class="metric-box"><div class="metric-k">单行细胞数（50×为64个）</div><div class="metric-v" style="color:var(--lilac-deep);">${info.singleRowCells} 个</div></div>
+    </div>
+
+    <div class="lab-steps" id="scopeLabSteps">
+      <div>① <strong>成像规律（旋转 180°）</strong>：${esc(info.rot.note)}。</div>
+      <div>② <strong>高低倍视野与调光</strong>：${esc(info.switchSummary)} ${esc(info.lightAdvice)}</div>
+      <div class="lab-res">③ 移像居中结论（偏哪移哪）：物像偏在【${esc(pos)}方】→ 将装片向【${esc(pos)}方】移动 → 物像向【${esc(info.pInfo.opp)}方】移至正中央！</div>
+    </div>
+  `;
+}
+
+function renderSidebar() {
+  const total = totalPractices();
+  const doneCnt = Object.keys(progress.done).filter(k => progress.done[k]).length;
+  const pct = total ? Math.round((doneCnt / total) * 100) : 0;
+  document.getElementById('sidebarProgText').textContent = `${doneCnt} / ${total}`;
+  document.getElementById('sidebarProgFill').style.width = pct + '%';
+  document.getElementById('mobileProg').textContent = `${pct}%`;
+
+  document.getElementById('sidebarNav').innerHTML = `
+    <button class="nav-btn ${activeView === 'overview' ? 'active' : ''}" onclick="goView('overview')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--mint);"></span><span class="nav-text">课程导学与显微镜实验室</span></span>
+      <span class="nav-badge">导学</span>
+    </button>
+    <div class="nav-sep"></div>
+    ${COURSE.lessons.map((l, idx) => {
+      const done = donePracticesInLesson(l.id);
+      const tot = l.practices.length;
+      const color = ACCENTS[idx % ACCENTS.length];
+      return `
+        <button class="nav-btn ${activeView === l.id ? 'active' : ''}" onclick="goView(${l.id})">
+          <span class="nav-left">
+            <span class="nav-dot" style="background:${color};"></span>
+            <span class="nav-text">第${l.id}讲 · ${esc(l.shortTitle)}</span>
+          </span>
+          <span class="nav-badge ${done === tot ? 'done' : ''}">${done}/${tot}</span>
+        </button>`;
+    }).join('')}
+    <div class="nav-sep"></div>
+    <button class="nav-btn ${activeView === 'quiz' ? 'active' : ''}" onclick="goView('quiz')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--rose);"></span><span class="nav-text">综合诊断测 · 基础（5题）</span></span>
+      <span class="nav-badge ${progress.quizBest === COURSE.quiz.length ? 'done' : ''}">${progress.quizBest !== null ? progress.quizBest + '/' + COURSE.quiz.length : '基础'}</span>
+    </button>
+    <button class="nav-btn ${activeView === 'quiz-adv' ? 'active' : ''}" onclick="goView('quiz-adv')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--amber);"></span><span class="nav-text">综合诊断测 · 进阶（5题）</span></span>
+      <span class="nav-badge ${progress.quizAdvBest === COURSE.quizAdv.length ? 'done' : ''}">${progress.quizAdvBest !== null ? progress.quizAdvBest + '/' + COURSE.quizAdv.length : '进阶'}</span>
+    </button>
+    <a class="back-sci-link" href="grade7-science.html#chapter/2">← 返回浙教版科学第2章笔记</a>
+  `;
+}
+
+function renderOverview() {
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card">
+        <div class="tag-row">
+          <span class="tag tag-mint">浙教版七年级上册 · 第2章</span>
+          <span class="tag tag-sky">专治“显微镜操作、动植物细胞与生物分类易错坑”</span>
+          <span class="tag tag-lilac">5 讲精讲 + 10 母题 + 15 巩固题 + 双诊断测</span>
+        </div>
+        <h1>${esc(COURSE.meta.title)}</h1>
+        <p class="hero-sub">${esc(COURSE.meta.subtitle)}</p>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin-top:6px;">学习建议：先动手玩透下方「显微镜成像与视野调节模拟器」和 6 张「核心考点翻翻卡」，再按第 1→5 讲逐讲攻克母题与巩固题，最后完成基础 + 进阶双卷诊断！</p>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🔬 互动实验室：显微镜成像与视野调节模拟器</h2>
+          <span class="sec-badge">倒立 180° · 倍数明暗 · 偏哪移哪</span>
+        </div>
+        <div class="scope-lab" id="scopeLabBox"></div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🎯 课前热身：第 2 章核心考点「速记翻翻卡」</h2>
+          <span class="sec-badge">点击卡片自测</span>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-sub);margin-bottom:12px;">把这 6 张贯穿全章的高频考点记牢，选择题和实验分析题直接秒杀！</p>
+        <div class="trans-grid">
+          ${COURSE.translatorCards.map(c => `
+            <div class="trans-card" onclick="toggleTransCard(this)">
+              <div class="trans-cn">${esc(c.cn)}</div>
+              <div class="trans-cta">先自己默背，点击核对 →</div>
+              <div class="trans-ans">
+                <div class="trans-math">${esc(c.math)}</div>
+                <div class="trans-tip">${esc(c.tip)}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">📚 5 讲从微观到宏观阶梯突破课程表</h2>
+          <button class="primary-btn" style="padding:7px 15px;font-size:0.82rem;" onclick="goView(1)">从第 1 讲开始学 →</button>
+        </div>
+        <div class="lesson-grid">
+          ${COURSE.lessons.map((l, idx) => {
+            const done = donePracticesInLesson(l.id);
+            const tot = l.practices.length;
+            return `
+              <article class="lesson-tile" style="--accent:${ACCENTS[idx % ACCENTS.length]};" onclick="goView(${l.id})">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <span class="tag tag-mint">${esc(l.badge)}</span>
+                  <span class="nav-badge ${done === tot ? 'done' : ''}">巩固 ${done}/${tot}</span>
+                </div>
+                <div class="lesson-tile-title">${esc(l.title)}</div>
+                <div class="lesson-tile-goal">${esc(l.goal)}</div>
+                <div class="lesson-tile-foot">
+                  <span style="color:var(--text-muted);">2 道精讲母题 · 3 道梯度巩固</span>
+                  <span style="color:var(--mint-deep);font-weight:700;">进入学习 →</span>
+                </div>
+              </article>`;
+          }).join('')}
+        </div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🧪 综合诊断过关测（基础 + 进阶双卷）</h2>
+          <span class="sec-badge">每卷 5 题 · 精准定位薄弱讲</span>
+        </div>
+        <div class="quiz-entry-grid">
+          <article class="quiz-entry-card" style="--entry-accent:var(--mint);" onclick="goView('quiz')">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span class="tag tag-mint">基础过关测 · 5 题</span>
+              <span class="nav-badge ${progress.quizBest === COURSE.quiz.length ? 'done' : ''}">${progress.quizBest !== null ? '最高 ' + progress.quizBest + '/' + COURSE.quiz.length : '未测'}</span>
+            </div>
+            <div class="lesson-tile-title">第 2 章核心概念与实验基础自检</div>
+            <div class="lesson-tile-goal">每题精准对应 1 讲核心知识，检验基本功是否扎实，交卷后自动定位薄弱讲次。</div>
+            <div class="lesson-tile-foot">
+              <span style="color:var(--text-muted);">推荐：学完 5 讲后先测基础版</span>
+              <span style="color:var(--mint-deep);font-weight:700;">开始自测 →</span>
+            </div>
+          </article>
+          <article class="quiz-entry-card" style="--entry-accent:var(--amber);" onclick="goView('quiz-adv')">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span class="tag tag-amber">进阶过关测 · 5 题</span>
+              <span class="nav-badge ${progress.quizAdvBest === COURSE.quizAdv.length ? 'done' : ''}">${progress.quizAdvBest !== null ? '最高 ' + progress.quizAdvBest + '/' + COURSE.quizAdv.length : '未测'}</span>
+            </div>
+            <div class="lesson-tile-title">期中/期末高频易错与压轴拔高挑战</div>
+            <div class="lesson-tile-goal">直击满视野细胞数平方反比、污点排查、装片气泡反推、易混动植物与检索表实战。</div>
+            <div class="lesson-tile-foot">
+              <span style="color:var(--text-muted);">推荐：基础满贯后冲刺高分</span>
+              <span style="color:#9c6222;font-weight:700;">挑战进阶 →</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>`;
+  renderScopeLab();
+}
+
+function renderLesson(lessonId) {
+  const l = COURSE.lessons.find(x => x.id === lessonId);
+  if (!l) { goView('overview'); return; }
+  const idx = COURSE.lessons.findIndex(x => x.id === lessonId);
+  const prev = idx > 0 ? COURSE.lessons[idx - 1] : null;
+  const next = idx < COURSE.lessons.length - 1 ? COURSE.lessons[idx + 1] : null;
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card">
+        <div class="tag-row">
+          <span class="tag tag-mint">${esc(l.badge)}</span>
+          <span class="tag tag-sky">目标：${esc(l.goal)}</span>
+        </div>
+        <h1>${esc(l.title)}</h1>
+      </section>
+
+      <div class="pain-box"><strong>🧭 老师点拨（为什么期中期末总容易丢分）：</strong>${fmt(l.painPoint)}</div>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">🗺️ 思维工具图与核心要点</h2><span class="sec-badge">先看图记规律</span></div>
+        ${l.svg && SVGS[l.svg] ? `<div class="svg-frame" style="margin-bottom:14px;">${SVGS[l.svg]}</div>` : ''}
+        <ul class="kp-list">
+          ${l.keyPoints.map(k => `<li>${fmt(k)}</li>`).join('')}
+        </ul>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">🔍 详细母题精讲（跟着“思路侦探”三步破题）</h2><span class="sec-badge">共 ${l.examples.length} 道母题</span></div>
+        ${l.examples.map(ex => `
+          <div class="ex-card">
+            <div class="ex-title">${esc(ex.title)}</div>
+            <div class="ex-q">【题目】${esc(ex.q)}</div>
+            <div class="detective-box">
+              <div class="detective-head">🕵️ 思路侦探三步拆解（怎么一眼抓住破题关键？）</div>
+              <ul class="detective-list">
+                ${ex.detective.map(d => `<li>${esc(d)}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="sol-box"><strong>【规范解答】</strong>\n${esc(ex.solution)}<div class="sol-ans">✅ 最终答案：${esc(ex.ans)}</div></div>
+          </div>
+        `).join('')}
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">✏️ 从易到难巩固训练（先思考，卡壳再逐级点提示！）</h2><span class="sec-badge">共 ${l.practices.length} 题</span></div>
+        ${l.practices.map((p, pi) => {
+          const k = `L${l.id}P${pi}`;
+          const isDone = !!progress.done[k];
+          return `
+            <div class="prac-card ${isDone ? 'done' : ''}" id="pcard-${k}">
+              <div class="prac-top">
+                <span class="tag tag-amber">巩固 ${pi + 1} · ${esc(p.level)}</span>
+                <button type="button" class="done-chk ${isDone ? 'checked' : ''}" id="chk-${k}" onclick="togglePracticeDone(${l.id}, ${pi})">${isDone ? '✓ 已掌握此题' : '○ 标记已掌握'}</button>
+              </div>
+              <div class="prac-q">${esc(p.q)}</div>
+              <div class="hint-bar">
+                <button type="button" class="hint-btn" onclick="toggleHint('h1-${k}', this)">💡 提示 1：帮我找思路</button>
+                <button type="button" class="hint-btn" onclick="toggleHint('h2-${k}', this)">🧩 提示 2：关键依据</button>
+                <button type="button" class="hint-btn btn-sol" onclick="toggleHint('h3-${k}', this)">✅ 查看完整解答</button>
+              </div>
+              <div class="hint-panel hp-1" id="h1-${k}"><strong>思路提示：</strong>${esc(p.hint1)}</div>
+              <div class="hint-panel hp-2" id="h2-${k}"><strong>关键依据：</strong>${esc(p.hint2)}</div>
+              <div class="hint-panel hp-3" id="h3-${k}"><strong>完整解答：</strong>\n${esc(p.solution)}</div>
+            </div>`;
+        }).join('')}
+      </section>
+
+      <div class="pager">
+        <button class="pager-btn prev" onclick="goView(${prev ? prev.id : "'overview'"})">
+          <div class="pager-dir">← ${prev ? '上一讲' : '返回导学'}</div>
+          <div class="pager-name">${prev ? `第${prev.id}讲 · ${esc(prev.shortTitle)}` : '课程导学与显微镜实验室'}</div>
+        </button>
+        <button class="pager-btn next" onclick="goView(${next ? next.id : "'quiz'"})">
+          <div class="pager-dir">${next ? '下一讲' : '去测一测'} →</div>
+          <div class="pager-name">${next ? `第${next.id}讲 · ${esc(next.shortTitle)}` : '综合诊断过关测（基础 5 题）'}</div>
+        </button>
+      </div>
+    </div>`;
+}
+
+function getQuizConfig(mode) {
+  if (mode === 'adv') {
+    return {
+      mode: 'adv',
+      items: COURSE.quizAdv,
+      bestKey: 'quizAdvBest',
+      title: '丰富多彩的生命世界 · 进阶综合诊断测',
+      sub: '聚焦浙教版七上期中/期末高频易错与拔高综合题，每题对应 1 讲核心思维，交卷后自动判分并精准定位薄弱讲次！',
+      tags: [
+        { cls: 'tag-amber', text: '5 题进阶拔高诊断' },
+        { cls: 'tag-rose', text: '细胞数平方 / 污点 / 气泡 / 易混动植物 / 检索表' }
+      ],
+      passMsg: '太强了！全部 5 道第 2 章进阶压轴关口一次通关，显微镜与动植物分类已稳居高分段！'
+    };
+  }
+  return {
+    mode: 'basic',
+    items: COURSE.quiz,
+    bestKey: 'quizBest',
+    title: '丰富多彩的生命世界 · 基础综合诊断测',
+    sub: '检验 5 讲核心概念与实验基本功，交卷后自动定位薄弱讲次；通关后可继续挑战进阶过关测！',
+    tags: [
+      { cls: 'tag-mint', text: '5 题精准诊断' },
+      { cls: 'tag-sky', text: '每题对应 1 讲核心考点' }
+    ],
+    passMsg: '太棒了！全部 5 个第 2 章基础核心关口一次通关，基础已经稳稳拿捏！'
+  };
+}
+
+function pickQuizOpt(mode, num, oi) {
+  const st = quizStates[mode];
+  if (!st || st.submitted) return;
+  st.answers[num] = oi;
+  renderQuiz(mode);
+}
+function submitQuiz(mode) {
+  const cfg = getQuizConfig(mode);
+  const st = quizStates[mode];
+  st.submitted = true;
+  let score = 0;
+  cfg.items.forEach(q => { if (st.answers[q.num] === q.answer) score++; });
+  if (progress[cfg.bestKey] === null || score > progress[cfg.bestKey]) {
+    progress[cfg.bestKey] = score;
+    saveProg();
+    renderSidebar();
+  }
+  renderQuiz(mode);
+}
+function resetQuiz(mode) {
+  quizStates[mode] = { answers: {}, submitted: false };
+  renderQuiz(mode);
+}
+
+function renderQuiz(mode = 'basic') {
+  const cfg = getQuizConfig(mode);
+  const st = quizStates[mode];
+  const isAdv = mode === 'adv';
+  const letters = ['A', 'B', 'C', 'D'];
+  let score = 0;
+  const weakLessons = [];
+  if (st.submitted) {
+    cfg.items.forEach(q => {
+      if (st.answers[q.num] === q.answer) score++;
+      else weakLessons.push(q.lesson);
+    });
+  }
+  const bestVal = progress[cfg.bestKey];
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card ${isAdv ? 'adv-hero' : ''}">
+        <div class="tag-row">
+          ${cfg.tags.map(t => `<span class="tag ${t.cls}">${esc(t.text)}</span>`).join('')}
+          ${bestVal !== null ? `<span class="tag tag-mint">历史最高：${bestVal} / ${cfg.items.length}</span>` : ''}
+        </div>
+        <h1>${esc(cfg.title)}</h1>
+        <p class="hero-sub">${esc(cfg.sub)}</p>
+        <div class="quiz-tabs">
+          <button type="button" class="quiz-tab ${!isAdv ? 'active' : ''}" onclick="goView('quiz')">
+            <span>基础过关测（5题）</span>
+            <span class="quiz-tab-badge">${progress.quizBest !== null ? progress.quizBest + '/' + COURSE.quiz.length : '未测'}</span>
+          </button>
+          <button type="button" class="quiz-tab adv ${isAdv ? 'active' : ''}" onclick="goView('quiz-adv')">
+            <span>进阶过关测（5题）</span>
+            <span class="quiz-tab-badge">${progress.quizAdvBest !== null ? progress.quizAdvBest + '/' + COURSE.quizAdv.length : '未测'}</span>
+          </button>
+        </div>
+      </section>
+
+      ${st.submitted ? `
+      <section class="section-box" style="background:linear-gradient(120deg,#f0f9f5,#f2f8fc);border-color:var(--mint-border);">
+        <h2 style="font-size:1.35rem;color:var(--mint-deep);margin-bottom:6px;">本次${isAdv ? '进阶' : '基础'}诊断得分：${score} / ${cfg.items.length}</h2>
+        ${weakLessons.length === 0
+          ? `<p style="font-size:0.92rem;color:var(--text);">${esc(cfg.passMsg)}</p>`
+          : `<p style="font-size:0.9rem;color:var(--text-sub);margin-bottom:10px;">系统定位出需要重点回看的薄弱讲次（点击按钮直接跳回对应讲解）：</p>
+             <div style="display:flex;flex-wrap:wrap;gap:8px;">
+               ${weakLessons.map(lid => {
+                 const l = COURSE.lessons.find(x => x.id === lid);
+                 return `<button type="button" class="hint-btn active" onclick="goView(${lid})">回看第 ${lid} 讲：${esc(l.badge)} →</button>`;
+               }).join('')}
+             </div>`}
+        ${!isAdv ? `<div style="margin-top:12px;"><button type="button" class="primary-btn" style="background:var(--amber);" onclick="goView('quiz-adv')">继续挑战进阶过关测（5题） →</button></div>` : ''}
+      </section>` : ''}
+
+      ${cfg.items.map(q => {
+        const chosen = st.answers[q.num];
+        return `
+          <div class="quiz-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="tag ${isAdv ? 'tag-amber' : 'tag-mint'}">第 ${q.num} 题 · 对应第 ${q.lesson} 讲</span>
+                ${q.tag ? `<span class="tag tag-sky">${esc(q.tag)}</span>` : ''}
+              </div>
+              ${st.submitted ? `<span class="tag ${chosen === q.answer ? 'tag-mint' : 'tag-rose'}">${chosen === q.answer ? '✓ 正确' : '✗ 需巩固'}</span>` : ''}
+            </div>
+            <div style="font-size:0.95rem;font-weight:700;color:var(--text);">${esc(q.q)}</div>
+            <div class="quiz-opts">
+              ${q.options.map((opt, oi) => {
+                let cls = '';
+                if (st.submitted) {
+                  if (oi === q.answer) cls = 'right';
+                  else if (oi === chosen) cls = 'wrong';
+                } else if (oi === chosen) {
+                  cls = 'sel';
+                }
+                return `
+                  <button type="button" class="q-opt ${cls}" ${st.submitted ? 'disabled' : ''} onclick="pickQuizOpt('${mode}', ${q.num}, ${oi})">
+                    <span class="q-key">${letters[oi]}</span>
+                    <span>${esc(opt)}</span>
+                  </button>`;
+              }).join('')}
+            </div>
+            ${st.submitted ? `<div class="hint-panel hp-3 open" style="margin-top:10px;"><strong>解析（正确答案 ${letters[q.answer]}）：</strong>${esc(q.explain)}</div>` : ''}
+          </div>`;
+      }).join('')}
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+        ${!st.submitted ? `<button type="button" class="primary-btn" onclick="submitQuiz('${mode}')">提交${isAdv ? '进阶' : '基础'}诊断判分</button>` : ''}
+        <button type="button" class="ghost-btn" onclick="resetQuiz('${mode}')">重新测一次</button>
+        <button type="button" class="ghost-btn" onclick="goView('${isAdv ? 'quiz' : 'quiz-adv'}')">${isAdv ? '切换基础过关测（5题）' : '切换进阶过关测（5题）'}</button>
+        <button type="button" class="ghost-btn" onclick="goView('overview')">返回课程导学</button>
+      </div>
+    </div>`;
+}
+
+function renderAll() {
+  renderSidebar();
+  if (activeView === 'overview') renderOverview();
+  else if (activeView === 'quiz') renderQuiz('basic');
+  else if (activeView === 'quiz-adv') renderQuiz('adv');
+  else renderLesson(activeView);
+}
+
+document.addEventListener('keydown', (e) => {
+  if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  if (typeof activeView === 'number') {
+    if (e.key === 'ArrowLeft' && activeView > 1) goView(activeView - 1);
+    else if (e.key === 'ArrowRight' && activeView < COURSE.lessons.length) goView(activeView + 1);
+    else if (e.key === 'Escape') goView('overview');
+  } else if ((activeView === 'quiz' || activeView === 'quiz-adv') && e.key === 'Escape') {
+    goView('overview');
+  }
+});
+
+syncHash();
+</script>
+</body>
+</html>

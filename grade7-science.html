@@ -243,6 +243,15 @@
     flex-shrink: 0; cursor: pointer; transition: all 0.15s;
   }
   .feature-banner:hover .fb-cta { background: var(--rose); color: #ffffff; border-color: var(--rose); }
+  .feature-banner.course-hub-banner:hover { transform: none; border-color: var(--mint); box-shadow: var(--shadow-sm); }
+  .course-pill-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; width: 100%; padding-top: 2px; }
+  .course-pill-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    border: 1px solid var(--mint-border); background: #ffffff; color: var(--mint-deep);
+    font-size: 0.79rem; font-weight: 600; padding: 5px 12px; border-radius: 999px;
+    transition: all 0.15s ease;
+  }
+  .course-pill-link:hover { background: var(--mint); border-color: var(--mint); color: #ffffff; }
 
   /* Toolbar */
   .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
@@ -782,9 +791,63 @@ function clearSearch() { searchQuery = ''; const i = document.getElementById('se
 function toggleOnlyUnlearned() { onlyUnlearned = !onlyUnlearned; renderMain(); }
 function resetFilters() { searchQuery = ''; onlyUnlearned = false; renderMain(); }
 
+const SCIENCE_COURSES = [
+  {
+    chapter: 1,
+    href: 'science-ch1-course.html',
+    pill: '第1章 测量探究',
+    title: '第1章 探索自然的科学专项教辅课：从“测量踩坑”到“实验满分”',
+    sub: '4 讲精讲 + 8 道母题 + 12 道三级提示巩固题 + 基础/进阶双诊断测（各 4 题）+ 互动量筒/刻度尺实验台',
+    bg: 'linear-gradient(110deg,#f0f9f5 0%,#f2f8fc 100%)',
+    border: 'var(--mint-border)',
+    color: 'var(--mint-deep)'
+  },
+  {
+    chapter: 2,
+    href: 'science-ch2-course.html',
+    pill: '第2章 生命细胞',
+    title: '第2章 丰富多彩的生命世界专项突破课：从“显微镜与细胞”到“动植物分类”',
+    sub: '5 讲精讲 + 10 道母题 + 15 道三级提示巩固题 + 基础/进阶双诊断测（各 5 题）+ 互动显微镜成像模拟器',
+    bg: 'linear-gradient(110deg,#f0f9f5 0%,#fdf5f7 100%)',
+    border: 'var(--mint-border)',
+    color: 'var(--mint-deep)'
+  },
+  {
+    chapter: 3,
+    href: 'science-ch3-course.html',
+    pill: '第3章 宇宙经纬',
+    title: '第3章 广袤浩瀚的宇宙专项教辅课：从“经纬迷糊”到“天文满贯”',
+    sub: '4 讲拆解 + 8 道母题 + 12 道三级提示巩固题 + 基础/进阶双诊断测（各 4 题）+ 互动经纬网半球判定实验室',
+    bg: 'linear-gradient(110deg,#f2f8fc 0%,#f5f3fb 100%)',
+    border: 'var(--sky-border)',
+    color: '#3a6e8f'
+  },
+  {
+    chapter: 4,
+    href: 'science-ch4-course.html',
+    pill: '第4章 运动天文',
+    title: '第4章 多种多样的运动专项教辅课：从“速度/天文易混”到“满分通关”',
+    sub: '5 讲拆解 + 10 道母题 + 15 道三级提示巩固题 + 基础/进阶双诊断测（各 5 题）+ 互动速度与节气月相实验室',
+    bg: 'linear-gradient(110deg,#f5f3fb 0%,#f0f9f5 100%)',
+    border: 'var(--lilac-border)',
+    color: 'var(--lilac-deep)'
+  },
+  {
+    chapter: 5,
+    href: 'science-ch5-course.html',
+    pill: '第5章 技术工程',
+    title: '第5章 探索技术与工程的世界专项教辅课：从“工程思维启蒙”到“实践满分作答”',
+    sub: '4 讲拆解 + 8 道母题 + 12 道三级提示巩固题 + 基础/进阶双诊断测（各 4 题）+ 互动纸桥承重优化实验台',
+    bg: 'linear-gradient(110deg,#fdf9f0 0%,#f0f9f5 100%)',
+    border: 'var(--amber-border)',
+    color: '#9c6222'
+  }
+];
+
 function renderListPage() {
   const chInfo = activeChapter === 'all' ? null : CHAPTER_LIST.find(c => c.chapter === activeChapter);
   const lab = chInfo ? LABS_DATA.find(x => x.chapter === chInfo.chapter) : null;
+  const sc = activeChapter === 'all' ? null : SCIENCE_COURSES.find(x => x.chapter === activeChapter);
 
   const bannerHtml = lab
     ? `<div class="feature-banner" onclick="openLabPage(${lab.chapter})">
@@ -808,6 +871,32 @@ function renderListPage() {
         <button class="fb-cta" type="button">全部实验 →</button>
       </div>`;
 
+  const courseBanner = activeChapter === 'all'
+    ? `<div class="feature-banner course-hub-banner" style="margin-top:10px;background:linear-gradient(110deg,#f0f9f5 0%,#f2f8fc 100%);border-color:var(--mint-border);cursor:default;">
+        <div class="fb-left">
+          <span class="fb-icon" style="border-color:var(--mint-border);color:var(--mint-deep);">专训</span>
+          <div>
+            <div class="fb-title">七年级科学上册 · 5 章专项突破课全集</div>
+            <div class="fb-sub">22 讲精讲 + 44 道母题 + 66 道三级提示巩固题 + 5 个互动实验台 + 基础/进阶双诊断测</div>
+          </div>
+        </div>
+        <div class="course-pill-row">
+          ${SCIENCE_COURSES.map(c => `<a class="course-pill-link" href="${escapeHtml(c.href)}">${escapeHtml(c.pill)} →</a>`).join('')}
+        </div>
+      </div>`
+    : (sc
+      ? `<a class="feature-banner" href="${escapeHtml(sc.href)}" style="margin-top:10px;background:${sc.bg};border-color:${sc.border};">
+          <div class="fb-left">
+            <span class="fb-icon" style="border-color:${sc.border};color:${sc.color};">专训</span>
+            <div>
+              <div class="fb-title">${escapeHtml(sc.title)}</div>
+              <div class="fb-sub">${escapeHtml(sc.sub)}</div>
+            </div>
+          </div>
+          <span class="fb-cta" style="border-color:${sc.border};color:${sc.color};">进入专训课 →</span>
+        </a>`
+      : '');
+
   document.getElementById('mainArea').innerHTML = `
     <section class="unit-hero">
       <h1>
@@ -816,6 +905,7 @@ function renderListPage() {
       </h1>
       <p class="unit-hero-tip">严格同步 2024/2025 新课标浙教版七年级上下册科学教材，点击任意卡片进入详情页学习与自查</p>
       ${bannerHtml}
+      ${courseBanner}
       <div class="toolbar">
         <div class="search-wrap">
           <span class="search-ico">⌕</span>

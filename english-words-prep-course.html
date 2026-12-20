@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>词法核心：名词、代词、数词与介词专项突破课（人教版七年级）· Grade 7 English</title>
+<style>
+  :root {
+    --bg: #faf8f7;
+    --surface: #ffffff;
+    --sidebar-bg: #ffffff;
+    --subtle-bg: #f6f2f3;
+    --text: #2c262d;
+    --text-sub: #5f5563;
+    --text-muted: #938896;
+
+    --rose: #d97288;
+    --rose-deep: #be566d;
+    --rose-soft: #fcf1f4;
+    --rose-border: #f3d6de;
+
+    --lilac: #8879c4;
+    --lilac-deep: #6b5cae;
+    --lilac-soft: #f5f3fb;
+    --lilac-border: #e3ddf4;
+
+    --mint: #4a9d7c;
+    --mint-deep: #377f63;
+    --mint-soft: #f0f9f5;
+    --mint-border: #cdeae0;
+
+    --amber: #c9863c;
+    --amber-soft: #fdf9f0;
+    --amber-border: #f3e4c6;
+
+    --sky: #5593b8;
+    --sky-soft: #f2f8fc;
+    --sky-border: #d5e7f2;
+
+    --border: #ede7e9;
+    --border-hover: #dfc9d0;
+    --shadow-sm: 0 1px 3px rgba(60, 40, 50, 0.04);
+    --shadow-md: 0 6px 20px rgba(60, 40, 50, 0.06);
+    --sidebar-w: 276px;
+    --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.72; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+  button, input { font-family: inherit; color: inherit; }
+  a { text-decoration: none; color: inherit; }
+  code {
+    font-family: var(--mono); font-size: 0.88em; font-weight: 700;
+    background: rgba(217, 114, 136, 0.09); color: var(--rose-deep);
+    padding: 1px 5px; border-radius: 5px;
+  }
+  del { color: var(--text-muted); text-decoration: line-through; }
+
+  .app-layout { display: flex; min-height: 100vh; }
+
+  /* Sidebar */
+  .sidebar {
+    width: var(--sidebar-w); flex-shrink: 0; background: var(--sidebar-bg);
+    border-right: 1px solid var(--border); height: 100vh; position: sticky; top: 0;
+    display: flex; flex-direction: column; z-index: 50; transition: transform 0.24s ease;
+  }
+  .sidebar-brand {
+    padding: 18px 16px 16px;
+    background: linear-gradient(150deg, #fdf3f6 0%, #f8f3fc 55%, #f2f8fc 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .subject-tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin-bottom: 14px;
+    background: rgba(255, 255, 255, 0.85); border: 1px solid var(--border); padding: 3px; border-radius: 10px;
+  }
+  .subject-tab { text-align: center; font-size: 0.75rem; font-weight: 600; padding: 5px 2px; border-radius: 7px; color: var(--text-sub); transition: all 0.16s; }
+  .subject-tab:hover { color: var(--rose-deep); background: rgba(217, 114, 136, 0.1); }
+  .subject-tab.current { background: var(--rose); color: #ffffff; font-weight: 700; }
+
+  .brand-title { font-size: 1.02rem; font-weight: 700; color: var(--text); }
+  .brand-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+  .sidebar-progress { margin-top: 12px; background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+  .sp-top { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 600; color: var(--text-sub); }
+  .sp-top span:last-child { color: var(--rose-deep); font-weight: 700; }
+  .sp-bar { height: 5px; background: #f3ebee; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .sp-fill { height: 100%; background: linear-gradient(90deg, var(--rose), var(--lilac), var(--mint)); border-radius: 999px; transition: width 0.3s ease; }
+
+  .sidebar-scroll { flex: 1; overflow-y: auto; padding: 14px 12px 24px; display: flex; flex-direction: column; gap: 5px; }
+  .nav-btn {
+    width: 100%; border: 1px solid transparent; background: transparent; border-radius: 10px;
+    padding: 9px 11px; text-align: left; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    transition: all 0.14s ease;
+  }
+  .nav-btn:hover { background: var(--subtle-bg); }
+  .nav-btn.active { background: var(--rose-soft); border-color: var(--rose-border); }
+  .nav-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .nav-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .nav-text { font-size: 0.83rem; font-weight: 600; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nav-btn.active .nav-text { color: var(--rose-deep); font-weight: 700; }
+  .nav-badge { font-size: 0.7rem; font-weight: 700; background: var(--subtle-bg); color: var(--text-muted); padding: 1px 7px; border-radius: 999px; flex-shrink: 0; }
+  .nav-badge.done { background: var(--mint-soft); color: var(--mint-deep); }
+  .nav-sep { height: 1px; background: var(--border); margin: 8px 4px; }
+  .back-eng-link {
+    display: block; text-align: center; margin-top: 8px; padding: 8px 10px;
+    border-radius: 10px; border: 1px dashed var(--border-hover); background: var(--bg);
+    font-size: 0.8rem; font-weight: 600; color: var(--text-sub); transition: all 0.14s;
+  }
+  .back-eng-link:hover { border-color: var(--rose); color: var(--rose-deep); background: var(--rose-soft); }
+
+  /* Mobile bar */
+  .mobile-bar {
+    display: none; position: sticky; top: 0; z-index: 40;
+    background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border); padding: 11px 16px;
+    align-items: center; justify-content: space-between;
+  }
+  .menu-toggle { border: 1px solid var(--border); background: var(--bg); font-weight: 600; font-size: 0.82rem; padding: 5px 12px; border-radius: 8px; cursor: pointer; }
+  .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(44, 38, 45, 0.28); z-index: 45; }
+  .sidebar-backdrop.show { display: block; }
+
+  /* Main */
+  .main-area { flex: 1; min-width: 0; padding: 26px 32px 72px; max-width: 1040px; margin: 0 auto; width: 100%; }
+  .fade-in { animation: fadeSlide 0.2s ease; }
+  @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero-card {
+    background: linear-gradient(135deg, #fdf4f6 0%, #f7f4fd 52%, #f2f8fc 100%);
+    border: 1px solid var(--border); border-radius: 20px; padding: 24px 26px;
+    box-shadow: var(--shadow-sm); margin-bottom: 20px; position: relative; overflow: hidden;
+  }
+  .hero-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--rose), var(--lilac), var(--sky)); }
+  .hero-card h1 { font-size: clamp(1.3rem, 2.5vw, 1.72rem); font-weight: 800; color: var(--text); line-height: 1.3; }
+  .hero-sub { font-size: 0.9rem; color: var(--text-sub); margin-top: 6px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+  .tag { font-size: 0.74rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+  .tag-lilac { background: var(--lilac-soft); color: var(--lilac-deep); border: 1px solid var(--lilac-border); }
+  .tag-rose { background: var(--rose-soft); color: var(--rose-deep); border: 1px solid var(--rose-border); }
+  .tag-mint { background: var(--mint-soft); color: var(--mint-deep); border: 1px solid var(--mint-border); }
+  .tag-amber { background: var(--amber-soft); color: #9c6222; border: 1px solid var(--amber-border); }
+  .tag-sky { background: var(--sky-soft); color: #3a6e8f; border: 1px solid var(--sky-border); }
+
+  /* Panels */
+  .section-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+    padding: 20px 22px; box-shadow: var(--shadow-sm); margin-bottom: 16px;
+  }
+  .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .sec-h2 { font-size: 1.04rem; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 8px; }
+  .sec-badge { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--rose-soft); color: var(--rose-deep); }
+
+  .pain-box {
+    background: var(--amber-soft); border: 1px solid var(--amber-border); border-left: 4px solid var(--amber);
+    border-radius: 12px; padding: 13px 16px; font-size: 0.92rem; color: #7a4f1f; margin-bottom: 16px;
+  }
+  .svg-frame { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 8px; overflow: hidden; }
+  .svg-frame svg { display: block; width: 100%; height: auto; max-height: 225px; }
+
+  .kp-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .kp-list li {
+    background: var(--mint-soft); border: 1px solid var(--mint-border); border-radius: 11px;
+    padding: 10px 14px; font-size: 0.93rem; color: var(--text);
+  }
+
+  /* Speak button */
+  .speak-btn {
+    border: 1px solid var(--rose-border); background: var(--rose-soft); color: var(--rose-deep);
+    font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.14s;
+    flex-shrink: 0;
+  }
+  .speak-btn:hover { background: var(--rose); border-color: var(--rose); color: #ffffff; }
+  .speak-btn.speaking { background: var(--rose-deep); border-color: var(--rose-deep); color: #ffffff; }
+
+  /* Interactive English Lab */
+  .eng-lab { background: var(--bg); border: 1px solid var(--rose-border); border-radius: 14px; padding: 15px 16px; }
+  .lab-mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .lab-mode-btn {
+    border: 1px solid var(--border); background: #ffffff; color: var(--text-sub);
+    font-size: 0.83rem; font-weight: 700; padding: 7px 15px; border-radius: 999px; cursor: pointer; transition: all 0.14s;
+  }
+  .lab-mode-btn:hover { border-color: var(--rose); color: var(--rose-deep); }
+  .lab-mode-btn.active { background: var(--rose); border-color: var(--rose); color: #ffffff; }
+
+  .lab-group { margin-bottom: 11px; }
+  .lab-label { font-size: 0.8rem; font-weight: 700; color: var(--text-sub); margin-bottom: 6px; }
+  .lab-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .lab-chip {
+    border: 1px solid var(--border); background: #ffffff; color: var(--text-sub);
+    font-size: 0.82rem; font-weight: 700; padding: 5px 12px; border-radius: 10px;
+    cursor: pointer; transition: all 0.14s;
+  }
+  .lab-chip:hover { border-color: var(--rose); color: var(--rose-deep); background: var(--rose-soft); }
+  .lab-chip.active { background: var(--rose); border-color: var(--rose); color: #ffffff; }
+  .lab-chip.slot.active { background: var(--lilac); border-color: var(--lilac); color: #ffffff; }
+  .lab-chip.prep-chip { font-family: var(--mono); font-size: 0.83rem; }
+
+  .lab-result {
+    margin-top: 12px; background: #ffffff; border: 1px solid var(--rose-border); border-left: 4px solid var(--rose);
+    border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 9px;
+  }
+  .lab-res-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .lab-res-word { font-family: var(--mono); font-size: 1.25rem; font-weight: 800; color: var(--rose-deep); }
+  .lab-four-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  }
+  .lab-four-cell {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 9px;
+    padding: 6px 8px; text-align: center; font-size: 0.78rem;
+  }
+  .lab-four-cell.hit {
+    background: var(--rose-soft); border-color: var(--rose); color: var(--rose-deep);
+  }
+  .lab-four-cell .c-k { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; }
+  .lab-four-cell.hit .c-k { color: var(--rose-deep); }
+  .lab-four-cell .c-v { font-family: var(--mono); font-size: 0.94rem; font-weight: 800; margin-top: 1px; }
+  .lab-ex-row {
+    background: var(--sky-soft); border: 1px solid var(--sky-border); border-radius: 10px;
+    padding: 9px 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .lab-ex-en { font-size: 0.93rem; font-weight: 700; color: var(--text); }
+  .lab-ex-zh { font-size: 0.8rem; color: var(--text-sub); }
+  .lab-trap-box {
+    background: var(--amber-soft); border: 1px solid var(--amber-border); border-radius: 9px;
+    padding: 8px 11px; font-size: 0.84rem; color: #7a4f1f;
+  }
+  .prep-pill {
+    display: inline-block; font-family: var(--mono); font-size: 1.05rem; font-weight: 800;
+    padding: 2px 12px; border-radius: 999px; color: #ffffff;
+  }
+  .prep-pill.in { background: var(--mint); }
+  .prep-pill.on { background: var(--rose); }
+  .prep-pill.at { background: var(--sky); }
+
+  /* Translator flashcards */
+  .trans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 11px; }
+  .trans-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 13px;
+    padding: 13px 15px; cursor: pointer; transition: all 0.16s ease;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .trans-card:hover { border-color: var(--rose); background: #ffffff; box-shadow: var(--shadow-sm); }
+  .trans-cn { font-size: 0.91rem; font-weight: 700; color: var(--text); }
+  .trans-ans {
+    display: none; background: var(--rose-soft); border: 1px solid var(--rose-border);
+    border-radius: 9px; padding: 8px 11px;
+  }
+  .trans-card.open .trans-ans { display: block; }
+  .trans-math { font-family: var(--mono); font-size: 0.94rem; font-weight: 800; color: var(--rose-deep); }
+  .trans-tip { font-size: 0.8rem; color: var(--text-sub); margin-top: 4px; }
+  .trans-cta { font-size: 0.76rem; font-weight: 700; color: var(--rose-deep); }
+
+  /* Worked Examples */
+  .ex-card {
+    background: var(--bg); border: 1px solid var(--rose-border); border-radius: 15px;
+    padding: 17px 19px; margin-bottom: 14px;
+  }
+  .ex-card:last-child { margin-bottom: 0; }
+  .ex-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .ex-title { font-size: 0.94rem; font-weight: 800; color: var(--rose-deep); }
+  .ex-q { font-size: 0.96rem; font-weight: 700; color: var(--text); background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 11px 14px; margin-bottom: 11px; white-space: pre-line; }
+  .detective-box {
+    background: var(--sky-soft); border: 1px solid var(--sky-border); border-radius: 11px;
+    padding: 11px 14px; margin-bottom: 10px;
+  }
+  .detective-head { font-size: 0.82rem; font-weight: 800; color: #3a6e8f; margin-bottom: 6px; }
+  .detective-list { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 0.89rem; color: var(--text); }
+  .sol-box {
+    background: #ffffff; border: 1px solid var(--mint-border); border-left: 3.5px solid var(--mint);
+    border-radius: 10px; padding: 11px 14px; font-size: 0.9rem; white-space: pre-line; color: var(--text);
+  }
+  .sol-ans { margin-top: 8px; font-weight: 800; color: var(--mint-deep); font-size: 0.93rem; }
+
+  /* Practice Problems with Progressive Hints */
+  .prac-card {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 15px;
+    padding: 16px 18px; margin-bottom: 12px; transition: border-color 0.15s;
+  }
+  .prac-card.done { border-color: var(--mint-border); background: #fbfefd; }
+  .prac-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .prac-q { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 11px; white-space: pre-line; }
+  .hint-bar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .hint-btn {
+    border: 1px solid var(--border); background: var(--bg); color: var(--text-sub);
+    font-size: 0.8rem; font-weight: 600; padding: 5px 12px; border-radius: 8px;
+    cursor: pointer; transition: all 0.14s;
+  }
+  .hint-btn:hover { border-color: var(--rose); color: var(--rose-deep); background: var(--rose-soft); }
+  .hint-btn.active { background: var(--rose); color: #ffffff; border-color: var(--rose); }
+  .hint-btn.btn-sol.active { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+  .done-chk {
+    border: 1px solid var(--border); background: #ffffff; color: var(--text-sub);
+    font-size: 0.78rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; cursor: pointer;
+    transition: all 0.14s;
+  }
+  .done-chk.checked { background: var(--mint); border-color: var(--mint); color: #ffffff; }
+
+  .hint-panel { display: none; margin-top: 9px; padding: 10px 13px; border-radius: 10px; font-size: 0.88rem; }
+  .hint-panel.open { display: block; }
+  .hp-1 { background: var(--amber-soft); border: 1px solid var(--amber-border); color: #7a4f1f; }
+  .hp-2 { background: var(--sky-soft); border: 1px solid var(--sky-border); color: #2b5470; }
+  .hp-3 { background: var(--mint-soft); border: 1px solid var(--mint-border); color: var(--text); white-space: pre-line; }
+
+  /* Overview Grid */
+  .lesson-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .lesson-tile {
+    background: #ffffff; border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px; box-shadow: var(--shadow-sm); cursor: pointer;
+    display: flex; flex-direction: column; gap: 8px; position: relative; overflow: hidden;
+    transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+  }
+  .lesson-tile::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: var(--accent, var(--rose)); }
+  .lesson-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--border-hover); }
+  .lesson-tile-title { font-size: 1rem; font-weight: 800; color: var(--text); line-height: 1.4; }
+  .lesson-tile-goal { font-size: 0.84rem; color: var(--text-sub); }
+  .lesson-tile-foot { margin-top: auto; padding-top: 8px; border-top: 1px solid #f4eff1; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; }
+
+  /* Quiz */
+  .hero-card.adv-hero { background: linear-gradient(135deg, #fdf8f0 0%, #fdf2f5 55%, #f6f3fc 100%); }
+  .hero-card.adv-hero::before { background: linear-gradient(90deg, var(--amber), var(--rose), var(--lilac)); }
+  .quiz-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .quiz-tab {
+    border: 1px solid var(--border); background: rgba(255, 255, 255, 0.9); color: var(--text-sub);
+    font-size: 0.84rem; font-weight: 700; padding: 7px 14px; border-radius: 999px;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: all 0.15s ease;
+  }
+  .quiz-tab:hover { border-color: var(--rose); color: var(--rose-deep); background: #ffffff; }
+  .quiz-tab.active { background: var(--rose); border-color: var(--rose); color: #ffffff; }
+  .quiz-tab.adv.active { background: var(--amber); border-color: var(--amber); color: #ffffff; }
+  .quiz-tab-badge { font-size: 0.72rem; padding: 1px 7px; border-radius: 999px; background: rgba(44, 38, 45, 0.08); }
+  .quiz-tab.active .quiz-tab-badge { background: rgba(255, 255, 255, 0.24); color: #ffffff; }
+
+  .quiz-entry-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+  .quiz-entry-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 15px;
+    padding: 16px 18px; cursor: pointer; display: flex; flex-direction: column; gap: 7px;
+    position: relative; overflow: hidden; transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+  }
+  .quiz-entry-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: var(--entry-accent, var(--rose)); }
+  .quiz-entry-card:hover { transform: translateY(-2px); background: #ffffff; box-shadow: var(--shadow-md); border-color: var(--border-hover); }
+
+  .quiz-card { background: #ffffff; border: 1px solid var(--border); border-radius: 15px; padding: 16px 18px; margin-bottom: 12px; }
+  .quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin-top: 10px; }
+  .q-opt {
+    border: 1px solid var(--border); background: var(--bg); border-radius: 10px;
+    padding: 9px 12px; font-size: 0.9rem; font-weight: 600; text-align: left; cursor: pointer;
+    display: flex; align-items: center; gap: 8px; transition: all 0.14s;
+  }
+  .q-opt:hover:not(:disabled) { border-color: var(--rose); background: var(--rose-soft); color: var(--rose-deep); }
+  .q-opt.sel { border-color: var(--rose); background: var(--rose-soft); color: var(--rose-deep); }
+  .q-opt.right { border-color: var(--mint); background: var(--mint-soft); color: var(--mint-deep); }
+  .q-opt.wrong { border-color: #d65a6e; background: #fdf0f2; color: #b83b50; }
+  .q-key { width: 22px; height: 22px; border-radius: 6px; background: #ffffff; border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 800; flex-shrink: 0; }
+  .primary-btn { border: none; background: var(--rose); color: #ffffff; font-size: 0.92rem; font-weight: 700; padding: 10px 22px; border-radius: 10px; cursor: pointer; transition: background 0.15s; }
+  .primary-btn:hover { background: var(--rose-deep); }
+  .ghost-btn { border: 1px solid var(--border); background: #ffffff; color: var(--text-sub); font-size: 0.86rem; font-weight: 600; padding: 9px 16px; border-radius: 10px; cursor: pointer; }
+  .ghost-btn:hover { border-color: var(--rose); color: var(--rose-deep); background: var(--rose-soft); }
+
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .pager-btn { border: 1px solid var(--border); background: #ffffff; border-radius: 13px; padding: 13px 16px; cursor: pointer; text-align: left; box-shadow: var(--shadow-sm); transition: all 0.14s; }
+  .pager-btn.next { text-align: right; }
+  .pager-btn:hover:not(:disabled) { border-color: var(--rose); background: var(--rose-soft); }
+  .pager-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .pager-dir { font-size: 0.76rem; color: var(--text-muted); font-weight: 600; }
+  .pager-name { font-size: 0.94rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+
+  @media (max-width: 900px) {
+    .mobile-bar { display: flex; }
+    .sidebar { position: fixed; left: 0; top: 0; bottom: 0; transform: translateX(-100%); box-shadow: 8px 0 28px rgba(44, 38, 45, 0.14); }
+    .sidebar.open { transform: translateX(0); }
+    .main-area { padding: 18px 14px 56px; }
+    .pager { grid-template-columns: 1fr; }
+    .pager-btn.next { text-align: left; }
+    .lab-four-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="mobile-bar">
+  <button class="menu-toggle" onclick="toggleSidebar(true)">课程目录</button>
+  <strong style="font-size:0.94rem;">词法核心 · 专项突破课</strong>
+  <span id="mobileProg" style="font-size:0.8rem;color:var(--rose-deep);font-weight:700;">0%</span>
+</div>
+<div class="sidebar-backdrop" id="backdrop" onclick="toggleSidebar(false)"></div>
+
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="subject-tabs">
+        <a class="subject-tab" href="index.html">首页</a>
+        <a class="subject-tab current" href="grade7-english.html">英语</a>
+        <a class="subject-tab" href="grade7-math.html">数学</a>
+        <a class="subject-tab" href="grade7-science.html">科学</a>
+      </div>
+      <div class="brand-title">词法核心 · 专项突破课</div>
+      <div class="brand-sub">人教版七上/下 · 5讲阶梯教辅</div>
+      <div class="sidebar-progress">
+        <div class="sp-top">
+          <span>巩固题通关进度</span>
+          <span id="sidebarProgText">0 / 15</span>
+        </div>
+        <div class="sp-bar"><div class="sp-fill" id="sidebarProgFill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="sidebar-scroll" id="sidebarNav"></div>
+  </aside>
+
+  <main class="main-area" id="mainArea"></main>
+</div>
+
+<script>
+const COURSE = {
+  meta: {
+    title: "词法核心：名词、代词、数词与介词专项突破课",
+    subtitle: "人教版（2024/2025 新课标）七年级英语上/下册 · 5 讲精讲 + 10 道母题 + 15 道分级巩固题 + 基础/进阶双诊断测",
+    audience: "专为“复数变不对、代词四格总混淆、序数词拼错、in/on/at 老选反”的七年级同学设计"
+  },
+  translatorCards: [
+    {
+      cn: "名词复数 f/fe 变形 & 单复同形高频词",
+      math: "wolf→wolves, leaf→leaves | sheep / deer / fish / Chinese 单复同形",
+      tip: "口诀：狼(wolf)叶(leaf)刀(knife)妻(wife)改 v 加 es；绵羊鹿鱼中国人（sheep, deer, fish, Chinese）绝不加 s！",
+      audio: "Wolves and sheep eat near the fallen leaves."
+    },
+    {
+      cn: "共同所有 vs 各自所有：Tom 和 Jerry 的房间怎么写？",
+      math: "Tom and Jerry's room（合住1间）vs Tom's and Jerry's rooms（各自1间）",
+      tip: "一眼看穿：只有 1 个 's → 共同拥有（后接单数名词）；2 个 's → 各自拥有（后接复数名词）！",
+      audio: "This is Tom and Jerry's room, and those are Tom's and Jerry's bikes."
+    },
+    {
+      cn: "形物代 vs 名物代秒判口诀：什么时候用 my，什么时候用 mine？",
+      math: "有名用形（my book），无名用名（mine = my book）",
+      tip: "紧盯空格后面有没有名词！有名词就选 my/your/her/our/their；后面没名词就选 mine/yours/hers/ours/theirs。",
+      audio: "This is my book, and that one on the desk is mine."
+    },
+    {
+      cn: "序数词变化黄金口诀（1~99 全搞定）",
+      math: "一二三特殊记，八去t九去e，ve要用f替，整十变y为ie，几十几只变个位",
+      tip: "必背高频错点：first / second / third，fifth(5th)，eighth(8th)，ninth(9th)，twelfth(12th)，twentieth(20th)，twenty-first(21st)。",
+      audio: "First, second, third, fifth, eighth, ninth, twelfth, twentieth."
+    },
+    {
+      cn: "时间介词 in / on / at 三句速记口诀",
+      math: "in 年月季与泛指早午晚｜on 星期日期与某天早午晚｜at 钟点正午与夜晚",
+      tip: "头号陷阱：in the morning（泛指），但只要加上星期、日期或天气修饰就必须改 on（on Monday morning / on a cold morning）！",
+      audio: "We raise the flag on Monday morning at seven forty."
+    },
+    {
+      cn: "方位介词头号双胞胎：in front of vs in the front of",
+      math: "in front of（外部前面）vs in the front of（内部前部）",
+      tip: "无 the 在外面（教室外面的树），有 the 在里面（教室里面的讲台 / 公交车里的司机座位）！",
+      audio: "There is a tree in front of the classroom, and a desk in the front of the classroom."
+    }
+  ],
+  lessons: [
+    {
+      id: 1,
+      badge: "第 1 讲 · 名词核心",
+      shortTitle: "名词复数与不可数计量",
+      title: "名词单复数全规则与可数/不可数名词计量",
+      goal: "打通名词变复数六大规则与不规则词表，彻底分清可数/不可数名词及量词搭配",
+      painPoint: "七年级英语完形和语法填空里，很多同学明明认识单词，却因为写成 **two wolfs / three sheeps / many advices / two breads** 丢光基础分！记住：**可数名词先看词尾与不规则特例，不可数名词绝不能加 a/an 或 -s，想数个数必须借用“数词 + 量词 + of”**。",
+      svg: "noun_plural",
+      keyPoints: [
+        "**规则变复数四通道**：① 一般直接加 `-s`（penguin → penguins）；② 以 `s, x, ch, sh` 结尾加 `-es`（fox → foxes, dish → dishes）；③ 辅音 + `y` 变 `y` 为 `i` 加 `-es`（country → countries, strawberry → strawberries, hobby → hobbies，注意元音 + y 直接加 s 如 boys）；④ 以 `f / fe` 结尾常改 `v` 加 `-es`（wolf → wolves, leaf → leaves, knife → knives）。以 `o` 结尾常考有生命加 `-es`（tomatoes, potatoes），无生命加 `-s`（photos, pianos, zoos）。",
+        "**必背不规则与单复同形**：变内部元音：`tooth → teeth`, `foot → feet`, `man → men`, `woman → women`；特殊变化：`child → children`, `mouse → mice`；**单复同形**（绝不加 s）：`sheep, deer, fish`（表条数）, `Chinese, Japanese`。",
+        "**高频不可数名词清单（新课标七上/下核心）**：抽象/信息类 `information, advice, news, homework, weather, luck, noise, fun`；食物/饮品类 `bread, rice, porridge, mutton, beef, pork, sugar, salt, milk, water, juice, coffee, tea`。作主语时谓语动词一律用**单数**！",
+        "**不可数名词计量与修饰词**：不可直接用 `a/an` 或基数词，要用 `a piece of information / advice / bread`，`two glasses of milk`，`three bowls of beef noodles`（数量 ≥ 2 时只把**量词**变复数，不可数名词本身不变！）。修饰词：`many / a few` 修饰可数复数，`much / a little` 修饰不可数，`some / any / a lot of` 两者通吃。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 名词单复数规则、不规则与单复同形综合",
+          q: "用括号内所给名词的适当形式填空：\nThere are two ______ (wolf), five ______ (sheep), and many yellow ______ (leaf) near the hill. Every morning, the children brush their ______ (tooth) after getting up.",
+          audio: "There are two wolves, five sheep, and many yellow leaves near the hill. Every morning, the children brush their teeth after getting up.",
+          detective: [
+            "① 查数词与修饰词：`two`、`five`、`many` 和 `their`（复数主语 the children 的牙齿）都明确提示后面要用复数形式。",
+            "② 逐词匹配规则通道：`wolf` 和 `leaf` 均以 `f` 结尾 → 改 `f` 为 `v` 加 `-es`（wolves / leaves）；`sheep` 是单复同形铁律词 → 保持 `sheep` 不加 s。",
+            "③ 核对不规则词：`tooth` 变复数把中间的 `oo` 改成 `ee` → `teeth`（同族记忆：foot → feet）。"
+          ],
+          solution: "解：\n1. two 修饰 wolf（f 结尾）→ wolves\n2. five 修饰 sheep（单复同形）→ sheep\n3. many 修饰 leaf（f 结尾）→ leaves\n4. their 对应 children 的牙齿，tooth 不规则变化 → teeth",
+          ans: "wolves; sheep; leaves; teeth"
+        },
+        {
+          title: "母题 2 · 不可数名词修饰与量词计数（高频易错）",
+          q: "单项选择：\nMiss Gao gives us ______ useful ______ on how to make good study habits.\nA. many; advices    B. a lot of; advice    C. two; piece of advice    D. a; advice",
+          audio: "Miss Gao gives us a lot of useful advice on how to make good study habits.",
+          detective: [
+            "① 先定词性：`advice`（建议）是七年级最常考的**不可数名词**，绝对不能加 `-s`，也不能直接加 `a / an` → 瞬间排除 A（advices）和 D（a advice）。",
+            "② 再查量词单复数：C 项想表达“两条建议”，数词 `two` 后面的量词 `piece` 必须变复数写成 `two pieces of advice`，漏了 `-s` 所以 C 错！",
+            "③ 验证正确项：`a lot of` 既可修饰可数名词复数，也可修饰不可数名词，`a lot of useful advice` 语法完全正确。"
+          ],
+          solution: "解：\nadvice 为不可数名词，不能用 a/many 修饰，也不能加 -s；\n用量词计量时应为 two pieces of advice；\na lot of 可修饰不可数名词，故选 B。",
+          ans: "B（a lot of; advice）"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "用括号内所给词的适当形式填空：\n1. We can see many cute ______ (fox) and ______ (penguin) in the zoo.\n2. Would you like some ______ (strawberry) and ______ (tomato) for lunch?",
+          hint1: "依次判断四个词的词尾类型：x 结尾、普通结尾、辅音+y 结尾、o 结尾（有生命蔬果）。",
+          hint2: "fox → 加 es；penguin → 加 s；strawberry → 改 y 为 i 加 es；tomato → 有生命蔬果加 es。",
+          solution: "1. foxes; penguins（fox 以 x 结尾加 -es；penguin 直接加 -s）\n2. strawberries; tomatoes（strawberry 辅音+y 变 i 加 -es；tomato 加 -es）"
+        },
+        {
+          level: "核心变式",
+          q: "单项选择：\n— What would you like for breakfast, Peter?\n— I'd like ______ and ______, please.\nA. two bread; a glass of milk\nB. two pieces of bread; a glass of milk\nC. two pieces of breads; two milks\nD. two breads; two glasses of milk",
+          hint1: "先判断 bread（面包）和 milk（牛奶）在英语中是可数还是不可数名词？",
+          hint2: "bread 和 milk 都是不可数名词，绝不能直接加 -s，也不能直接写 two bread；“两片面包”须借助复数量词 two pieces of bread。",
+          solution: "选 B。\nbread 与 milk 均为不可数名词，不能加 -s，也不能直接用基数词修饰。\n“两片面包” = two pieces of bread，“一杯牛奶” = a glass of milk。"
+        },
+        {
+          level: "能力提升",
+          q: "用括号内所给词的适当形式填空（小心双陷阱！）：\nThere ______ (be) some exciting ______ (news) and a lot of useful ______ (information) in the notice. By the way, how many ______ (woman) teachers and ______ (Chinese) are in the hall?",
+          hint1: "第一空看 There be 就近原则，离 be 最近的是 news（不可数）；第二、三空 news 和 information 都是不可数名词！",
+          hint2: "man/woman 修饰职业复数名词时要“双变复数”（women teachers）；Chinese 单复同形不加 s！",
+          solution: "is; news; information; women; Chinese\n【拆解】\n① news 虽以 s 结尾，却是不可数名词，There be 就近用 is；\n② news 与 information 均不可数，保持原形；\n③ woman teacher 变复数两个词都要变 → women teachers；\n④ Chinese 单复同形 → Chinese。"
+        }
+      ]
+    },
+    {
+      id: 2,
+      badge: "第 2 讲 · 名词所有格",
+      shortTitle: "'s / s' 与 of 所有格",
+      title: "名词所有格（'s / s' / 共同与各自 / of 与双重所有格）",
+      goal: "零失误区分 s 结尾复数所有格、共同与各自所有，掌握无生命 of 所有格与双重所有格入门",
+      painPoint: "一遇到“我父母的房间”就写成 **my parents's room**，或者看到“露西和莉莉的房间”分不清到底该加几个 `'s`！其实所有格只有两条铁律：**有生命先看词尾是不是复数 `-s`，两人共有只在最后加 `'s`；无生命乖乖用 `of` 从后往前翻**。",
+      svg: "noun_possessive",
+      keyPoints: [
+        "**有生命 `'s` 与 `s'` 规则**：① 单数名词直接加 `'s`（`Tom's bike`, `my grandpa's fishing rod`）；② **以 `-s` 结尾的复数名词只加撇号 `'`**（`my parents' room`, `Teachers' Day`, `the students' lockers`）；③ **不以 `-s` 结尾的不规则复数名词仍加 `'s`**（`Children's Day`, `Women's Day`, `Men's shoes`）。",
+        "**共同所有 vs 各自所有（必考对比）**：① **A and B's + 单数名词** = 两人共同拥有（`Lucy and Lily's bedroom is tidy.` 两人合住一间）；② **A's and B's + 复数名词** = 两人各自拥有（`Lucy's and Lily's schoolbags are on the desk.` 每人一个包）。",
+        "**无生命 `of` 所有格（倒译结构）**：表示无生命事物的所属关系用 **A of B**（意为“B 的 A”），如 `a map of China`（中国地图）、`the name of our school`（我们学校的名字）、`the door of the classroom`（教室的门）。",
+        "**时间距离特例 & 双重所有格入门**：表示时间、距离、国家等也可用 `'s / s'`，如 `ten minutes' walk`（步行十分钟的路程）、`today's news`；**双重所有格** `a/an/two + 名词 + of + 名词's / 名物代` 表示“……中的一个/几个”，如 `a friend of my father's`（我爸爸的一位朋友）、`a photo of mine`（我收藏的一张照片）。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 共同所有 vs 各自所有 + 主谓一致判断",
+          q: "对比完成下面两道题：\n(1) Look! That tidy bedroom is ______. They share the big desk together.\n(2) Those two red schoolbags are ______. Each girl has a nice one.\nA. Emma and Ella's    B. Emma's and Ella's    C. Emma's and Ella    D. Emma and Ellas'",
+          audio: "That tidy bedroom is Emma and Ella's. Those two red schoolbags are Emma's and Ella's.",
+          detective: [
+            "① 抓题干数量线索：第 (1) 题是单数 `That tidy bedroom is` + `share...together`（共用），说明只有一间共同拥有的卧室。",
+            "② 抓第 (2) 题数量线索：`Those two red schoolbags are` + `Each girl has...`（每人一个），说明是各自拥有的两个书包。",
+            "③ 对号入座：共同所有只在后一个人名加 `'s`（Emma and Ella's → A）；各自所有在每个人名后都加 `'s`（Emma's and Ella's → B）。"
+          ],
+          solution: "解：\n(1) 卧室为单数且两人合住（共同所有），只在后者加 's → 选 A（Emma and Ella's）。\n(2) 书包为复数且每人一个（各自所有），两人分别加 's → 选 B（Emma's and Ella's）。",
+          ans: "(1) A；(2) B"
+        },
+        {
+          title: "母题 2 · 复数所有格、节日、时间距离与双重所有格",
+          q: "单项选择：\n— How far is the library from your home?\n— It's only ten ______ walk. And I often go there with a classmate of ______.\nA. minute's; my brother    B. minutes'; my brother's    C. minutes's; my brother's    D. minute; my brother",
+          audio: "It is only ten minutes' walk. I often go there with a classmate of my brother's.",
+          detective: [
+            "① 先看第一空：`ten`（十）后面的 `minute` 必须先变成复数 `minutes`；因为复数已经以 `-s` 结尾，加所有格时**只加撇号 `'`** → `ten minutes' walk`（排除 A、C、D）。",
+            "② 再验证第二空：“我哥哥的一位同学”强调“我哥哥众多同学中的一位”，须用双重所有格 `a classmate of my brother's`（= one of my brother's classmates）。",
+            "③ 顺手避坑：绝不能写成 `minutes's` 或 `parents's`！"
+          ],
+          solution: "解：\n第一空：“步行10分钟的路程”中 ten 后接复数 minutes，以 s 结尾的复数所有格只加 '，即 ten minutes' walk；\n第二空：“我哥哥的一位同学”用双重所有格 a classmate of my brother's；\n故选 B。",
+          ans: "B（minutes'; my brother's）"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "单项选择：\n— Whose photo is this on the wall?\n— It is my ______ photo. They took it in Hangzhou last year.\nA. parent's    B. parents'    C. parents's    D. parents",
+          hint1: "看后句代词 `They`（他们），说明是爸爸妈妈两个人（复数 parents），而不是单数 parent。",
+          hint2: "parents 是以 -s 结尾的复数名词，变所有格时只在末尾加一个撇号 '，绝不加 's！",
+          solution: "选 B（parents'）。\n由 They 可知主语是复数 parents；以 -s 结尾的复数名词加所有格直接加撇号 '，写作 my parents' photo。"
+        },
+        {
+          level: "核心变式",
+          q: "单项选择：\nJune 1st is ______ Day, and September 10th is ______ Day.\nA. Childrens'; Teachers'    B. Children's; Teacher's\nC. Children's; Teachers'    D. Childrens'; Teacher's",
+          hint1: "判断两个复数词是否以 -s 结尾：children（不以 s 结尾的复数）vs teachers（以 s 结尾的复数）。",
+          hint2: "不以 s 结尾的复数加 's → Children's Day；以 s 结尾的复数只加 ' → Teachers' Day（全天下老师共同的节日，用复数！）。",
+          solution: "选 C（Children's; Teachers'）。\nchildren 是不以 s 结尾的复数名词，所有格加 's → Children's Day；teachers 以 s 结尾，所有格只加 ' → Teachers' Day。"
+        },
+        {
+          level: "能力提升",
+          q: "根据中文意思完成句子（每空一词）：\n1. 这是我们学校的一张地图。\nThis is a ______ ______ our school.\n2. 玛丽是彼得的一位好朋友（用双重所有格）。\nMary is a good friend ______ ______.\n3. 露西和莉莉的爸爸都是医生（注意各自拥有）。\n______ and ______ fathers are both doctors.",
+          hint1: "第 1 题“学校”无生命，用 of 所有格倒译；第 2 题双重所有格为 `of + 人名's`；第 3 题 `fathers` 和 `both` 提示两人不是亲姐妹，各有各的爸爸！",
+          hint2: "1. map of；2. of Peter's；3. Lucy's; Lily's（注意首字母大写）。",
+          solution: "1. map of（无生命名词用 A of B 倒译）\n2. of Peter's（双重所有格：a good friend of Peter's）\n3. Lucy's; Lily's（fathers 为复数且有 both，说明各自所有，两人分别加 's）"
+        }
+      ]
+    },
+    {
+      id: 3,
+      badge: "第 3 讲 · 代词四格",
+      shortTitle: "人称与物主代词辨析",
+      title: "人称代词主宾格、形物代与名物代精准辨析",
+      goal: "建立“动词/介词位置 + 空后有无名词”两步秒杀法，彻底根治 my/mine、her/hers、its/it's 混用",
+      painPoint: "英语代词一个“我”就有 `I / me / my / mine` 四副面孔，很多同学靠“读着顺口”乱选，写出 **My is Tom / Help I / This is mine book / It's name is Coco** 等经典扣分句！只要学会**两步定位法**，代词题可以做到 100% 稳拿满分。",
+      svg: "pronoun_grid",
+      keyPoints: [
+        "**四格完整速查表**：① `I / me / my / mine`；② `you / you / your / yours`；③ `he / him / his / his`；④ `she / her / her / hers`；⑤ `it / it / its / its`；⑥ `we / us / our / ours`；⑦ `they / them / their / theirs`。",
+        "**主格 vs 宾格铁律**：**主格**站在谓语动词**前面**作主语（`She loves music.`）；**宾格**紧跟在**动词或介词后面**作宾语（`Please help him.`, `Listen to us.`, `This gift is for me.`, `The racket belongs to her.`）。",
+        "**形物代 vs 名物代铁律（有名用形，无名用名）**：空格后**有名词** → 必用**形物代**（`my book`, `her hobby`, `their classroom`）；空格后**无名词** → 必用**名物代**（`Mine is at home.`, `This racket is hers.`, `Ours is modern too.`）。记住公式：**名物代 = 形物代 + 名词**。",
+        "**四大高频易混防坑警报**：① `her` 身兼“宾格 + 形物代”（`help her` / `her bag`），名物代才是 `hers`；② `his` 身兼“形物代 + 名物代”；③ `its`（它的，形物代）≠ `it's`（= it is 它是）；④ 多人称并列作主语讲礼貌：单数用 **二、三、一**（`you, he and I`），复数用 **一、二、三**（`we, you and they`）。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 语篇连环判定主格、宾格与形物代",
+          q: "用括号内所给代词的适当形式填空：\nMs Gao teaches ______ (we) English this term. ______ (she) classes are always fun, so all of ______ (we) like ______ (she) very much.",
+          audio: "Ms Gao teaches us English this term. Her classes are always fun, so all of us like her very much.",
+          detective: [
+            "① 第 1 空在动词 `teaches` 后面（teach sb. sth. 双宾结构）→ 动词后用**宾格** `us`。",
+            "② 第 2 空紧跟名词 `classes`（……的课），套口诀「有名用形」→ **形物代** `Her`（注意句首首字母大写！）。",
+            "③ 第 3 空在介词 `of` 后面 → 介词后必用**宾格** `us`；第 4 空在动词 `like` 后面 → 动词后必用**宾格** `her`。"
+          ],
+          solution: "解：\n1. teaches 后接宾格 → us\n2. classes 为名词，前用形物代且句首大写 → Her\n3. 介词 of 后接宾格 → us\n4. 动词 like 后接宾格 → her",
+          ans: "us; Her; us; her"
+        },
+        {
+          title: "母题 2 · 形物代 vs 名物代 + belong to 句型转换",
+          q: "单项选择：\n— Whose badminton racket is this? Is it ______?\n— No, ______ is blue. This red one is ______, and it belongs to ______.\nA. your; mine; her; she    B. yours; my; hers; her\nC. yours; mine; hers; her    D. your; my; her; hers",
+          audio: "Whose badminton racket is this? Is it yours? No, mine is blue. This red one is hers, and it belongs to her.",
+          detective: [
+            "① 第 1 空 `Is it ____?` 空后无名词 → 「无名用名」，用名物代 `yours`（= your racket），排除 A、D。",
+            "② 第 2 空 `____ is blue` 作主语且空后直接是动词 `is`、无名词 → 用名物代 `mine`（= my racket），排除 B！",
+            "③ 验证第 3、4 空：`This red one is ____` 空后无名词 → 名物代 `hers`；`belongs to ____` 中 `to` 是介词，介词后必须接**宾格** `her`！四空全对，锁定 C。"
+          ],
+          solution: "解：\n① 空后无名词 → 名物代 yours；\n② 空后无名词作主语 → 名物代 mine；\n③ 空后无名词作表语 → 名物代 hers；\n④ belong to 中 to 是介词，后接宾格 her；\n故选 C。",
+          ans: "C（yours; mine; hers; her）"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "单项选择：\n— Excuse me, is this ______ ruler?\n— No, ______ is in my pencil box. Maybe it's Tom's.\nA. your; my    B. yours; mine    C. your; mine    D. yours; my",
+          hint1: "两空都先盯紧空格后面有没有名词！第一空后有 `ruler`，第二空后直接是动词 `is`。",
+          hint2: "第一空有名词用形物代 `your`；第二空无名词用名物代 `mine`（= my ruler）。",
+          solution: "选 C（your; mine）。\n第一空后有名词 ruler，用形物代 your；第二空后无名词，用名物代 mine 作主语。"
+        },
+        {
+          level: "核心变式",
+          q: "用括号内所给代词的适当形式填空：\nOur classroom is large and modern, and ______ (they) is clean too. Let's share ______ (we) storybooks with ______ (they) after class.",
+          hint1: "分别判断三空位置：① 空后无名词、作主语；② 空后有名词 `storybooks`；③ 紧跟介词 `with` 后面。",
+          hint2: "① 无名用名 → theirs；② 有名用形 → our；③ 介词后用宾格 → them。",
+          solution: "theirs; our; them\n【解析】\n① theirs = their classroom，空后无名词用名物代；\n② our 修饰 storybooks，有名用形；\n③ with 是介词，后接宾格 them。"
+        },
+        {
+          level: "能力提升",
+          q: "单项选择（警惕 its / it's 与介词后宾格双坑！）：\nLook at that cute penguin! ______ name is Coco, and ______ from Antarctica. Please keep this secret between you and ______.\nA. It's; its; I    B. Its; it's; me    C. Its; its; me    D. It's; it's; mine",
+          hint1: "拆解 `its`（它的，形物代，后接名词）和 `it's`（= it is，主语+be 动词）；再看 `between` 是什么词性？",
+          hint2: "第一空后有名词 `name` → 用形物代 `Its`；第二空缺主语和 be 动词（它来自南极）→ `it's`；`between` 是介词，介词后人称代词必须用宾格 `me`！",
+          solution: "选 B（Its; it's; me）。\n① Its name = 它的名字（形物代）；\n② it's from... = it is from...（它来自……）；\n③ between 是介词，“在你我之间”必须用宾格 between you and me，绝不能写 between you and I！"
+        }
+      ]
+    },
+    {
+      id: 4,
+      badge: "第 4 讲 · 数词与时刻",
+      shortTitle: "序数词、日期与时刻表达",
+      title: "基数词、序数词口诀、日期写法与时刻顺读/逆读",
+      goal: "默写无错拼出 1~99 序数词，熟练掌握日期冠词避坑及 past / to / quarter / half 时刻互换",
+      painPoint: "期中期末一考日期和时刻，全班一半人会栽在三个坑里：① 拼成 **nineth / twelveth / twentyth / fourty**；② 写成 **my the twelfth birthday**（物主代词和 the 叠用）；③ 把 `7:45` 逆读成 **a quarter to seven**（忘记用 `to` 时小时必须 +1）！",
+      svg: "numeral_time",
+      keyPoints: [
+        "**基数词拼写高频坑**：`twelve`（12）、`twenty`（20）、`forty`（40，**去掉 u**！绝不是 fourty）、`ninety`（90，**保留 e**！）。三位数字百位与十位间加 `and`（`125 = one hundred and twenty-five`）。",
+        "**序数词黄金变形口诀**：① **一、二、三特殊记**（`first, second, third`）；② **八去 t，九去 e**（`eighth, ninth`）；③ **ve 要用 f 替**（`five → fifth`, `twelve → twelfth`）；④ **整十变 y 为 ie 再加 th**（`twenty → twentieth`, `thirty → thirtieth`）；⑤ **若是遇到几十几，只变个位就可以**（`twenty-first`, `thirty-second`）。",
+        "**序数词冠词与日期写法**：序数词表“第几”通常加 `the`（`the ninth floor`），但前面已有 **my / his / Tom's** 等物主代词或名词所有格时，**绝不加 `the`**（`my twelfth birthday`）。日期：`October 12th` / `12th October`，具体日期前介词用 `on`。",
+        "**时刻顺读 vs 逆读（past / to / quarter / half）**：① **顺读法**（直接小时+分钟）：`6:15 = six fifteen`，`7:45 = seven forty-five`；② **逆读法**：分钟 **≤ 30** 用 **past**（几点过几分），`6:15 = a quarter past six`，`6:30 = half past six`；分钟 **> 30** 用 **to**（差 `60 - 分钟` 到**下一小时**，**小时数必 +1**！），`7:45 = a quarter to eight`，`7:50 = ten to eight`。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 序数词拼写变形与冠词避坑",
+          q: "用括号内所给数词的适当形式填空：\nToday is my sister's ______ (twelve) birthday. She gets ______ (nine) nice gifts, and the ______ (nine) one from her best friend is a cute watch. Next month is my grandpa's ______ (sixty) birthday.",
+          audio: "Today is my sister's twelfth birthday. She gets nine nice gifts, and the ninth one is a cute watch.",
+          detective: [
+            "① 判基数还是序数：“第十二个生日”、“第九个礼物”、“第六十个生日”均表顺序 → 用**序数词**；“九份漂亮的礼物”表数量 → 用**基数词** `nine`。",
+            "② 套口诀防拼错：`twelve` 属于「ve 要用 f 替」→ `twelfth`；`nine` 属于「九去 e」→ `ninth`；`sixty` 属于「整十变 y 为 ie 再加 th」→ `sixtieth`。",
+            "③ 检查冠词：`my sister's` 和 `my grandpa's` 是所有格，后面直接接序数词，**不需要再加 `the`**！"
+          ],
+          solution: "解：\n1. 第12个生日：twelve 改 ve 为 f 加 th → twelfth\n2. 九份礼物（数量）：基数词 → nine\n3. 第九个（顺序）：nine 去 e 加 th → ninth\n4. 第60个生日：sixty 改 y 为 ie 加 th → sixtieth",
+          ans: "twelfth; nine; ninth; sixtieth"
+        },
+        {
+          title: "母题 2 · 时刻逆读 past / to / quarter / half 秒判",
+          q: "单项选择：\n— What time does our first class begin?\n— It begins at 7:45. We can also read 7:45 as ______.\nA. a quarter past seven    B. a quarter to seven    C. a quarter to eight    D. forty-five to eight",
+          audio: "Our first class begins at a quarter to eight.",
+          detective: [
+            "① 看分钟是否超过 30：`7:45` 的分钟是 `45 > 30`，逆读必须用 **to**（排除用 `past` 的 A 项，A 表示 7:15）。",
+            "② 算差几分：`60 - 45 = 15` 分钟，15 分钟是一刻钟 = **a quarter**（排除 D 项）。",
+            "③ 最关键一步——**小时 + 1**：差 15 分到 **8 点**（`7 + 1 = 8`），所以是 `a quarter to eight`（B 项表示 6:45，头号陷阱！）。"
+          ],
+          solution: "解：\n7:45 分钟数 45 > 30，用 to 表示“差 15 分到 8 点”；\n15 分钟 = a quarter，小时 7 + 1 = 8；\n故 7:45 = a quarter to eight，选 C。",
+          ans: "C（a quarter to eight）"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "用括号内所给数词的适当形式填空：\n1. May is the ______ (five) month of the year, and August is the ______ (eight) month.\n2. My brother's ______ (twenty) birthday is on October ______ (twenty-one).",
+          hint1: "四空全表顺序（第几月、第几个生日、几月几日），全部用序数词！回忆变形口诀。",
+          hint2: "5 → fifth（ve 变 f）；8 → eighth（去 t）；20 → twentieth（y 变 ie）；21 → twenty-first（几十几只变个位）。",
+          solution: "1. fifth; eighth\n2. twentieth; twenty-first（日期写作 October 21st，读作 October the twenty-first）"
+        },
+        {
+          level: "核心变式",
+          q: "用“逆读法（past / to / quarter / half）”写出下面三个时刻：\n① 6:15   ② 9:30   ③ 10:50",
+          hint1: "先判断分钟 ≤ 30 还是 > 30：① 15 分（≤30 用 past）；② 30 分（=30 用 half past）；③ 50 分（>30 用 to，且算 60-50=10，小时 10+1=11）。",
+          hint2: "15 分 = a quarter；30 分 = half；10:50 = 差 10 分到 11 点。",
+          solution: "① 6:15 = a quarter past six\n② 9:30 = half past nine\n③ 10:50 = ten to eleven（⚠️ 注意小时要加 1，绝不是 ten to ten！）"
+        },
+        {
+          level: "能力提升",
+          q: "单项选择（综合冠词 + 序数词 + 逆读）：\n— When is your ______ birthday, Ella?\n— It's on ______, and our family dinner begins at ______ (6:45 p.m.).\nA. the twelfth; May 9th; a quarter to six\nB. twelfth; May 9th; a quarter to seven\nC. twelveth; May 9th; a quarter past six\nD. twelfth; May 9; a quarter to six",
+          hint1: "依次排雷：① `your` 后面还能加 `the` 吗？`twelfth` 怎么拼？② `6:45` 是差 15 分到几点？",
+          hint2: "your 是物主代词，与 the 不能叠用（排除 A）；12 的序数词是 twelfth 不是 twelveth（排除 C）；6:45 用 to 小时加 1 → a quarter to seven（排除 D）。",
+          solution: "选 B（twelfth; May 9th; a quarter to seven）。\n① 物主代词 your 后不加 the，且 12 变序数词改 ve 为 f → twelfth；\n② 6:45 = 差 15 分到 7 点 → a quarter to seven。"
+        }
+      ]
+    },
+    {
+      id: 5,
+      badge: "第 5 讲 · 时间与方位介词",
+      shortTitle: "in/on/at 与方位介词",
+      title: "时间介词（in / on / at 陷阱）与方位介词全景图",
+      goal: "秒杀具体某天早晚与零介词陷阱，借助校园空间图精准区分六组核心方位介词",
+      painPoint: "为什么 `in the morning` 用 **in**，换成 `Monday morning` 或 `a cold winter morning` 就必须改 **on**？为什么 `this morning` 前面什么介词都不能加？还有 `in front of` 和 `in the front of` 只差一个 `the`，意思却天差地别！这一讲把时间和空间两张图一次焊牢。",
+      svg: "prep_time_place",
+      keyPoints: [
+        "**时间介词金字塔（大 in、中 on、小 at）**：① **in** + 年 / 月 / 季节 / 泛指早午晚（`in 2026`, `in July`, `in winter`, `in the morning`）；② **on** + 星期 / 具体日期 / 单日节日 / **具体某天的早午晚**（`on Monday`, `on May 1st`, `on Children's Day`, `on Monday morning`, `on a cold winter morning`）；③ **at** + 钟点 / 正午 / 夜晚（`at 7:30`, `at noon`, `at night`）。",
+        "**时间零介词避坑铁律**：当时间词前面已有 **this / that / every / next / last** 修饰时，**前面不加任何介词**！例如：`this morning`, `every Sunday`, `last week`, `next Friday`（绝不写 ~~on every Sunday~~ / ~~in this morning~~）。",
+        "**方位介词内外辨析（有无 the 决定内外）**：① **in front of**（在外部前面：学校门口的大树）vs **in the front of**（在内部前部：教室里的黑板/公交车里的司机）；② **behind**（在外部后面）vs **at the back of**（在内部后部）。",
+        "**校园地图四大高频方位短语**：① **across from**（在……对面，隔着路/操场）；② **next to**（紧挨着、在隔壁）；③ **between A and B**（在 A 和 B 两者之间，常考搭配 `and`！）；④ **in the middle of**（在……正中间）。"
+      ],
+      examples: [
+        {
+          title: "母题 1 · 具体某天早晚 + 钟点 + 零介词连环陷阱",
+          q: "单项选择：\nWe raise the flag ______ Monday morning ______ 7:40, and we don't have classes ______ every Sunday.\nA. in; at; on    B. on; at; /    C. on; in; on    D. in; on; /",
+          audio: "We raise the flag on Monday morning at seven forty, and we do not have classes every Sunday.",
+          detective: [
+            "① 第 1 空 `Monday morning` 虽然带着 `morning`，但它具体到了“星期一的早上” → 一旦具体到某天的早午晚，必须用 **on**（排除 A、D）。",
+            "② 第 2 空 `7:40` 是精准钟点时刻 → 钟点前用 **at**（排除 C）。",
+            "③ 第 3 空 `every Sunday` 前面已经有 `every` 修饰 → 触发「零介词铁律」，什么介词都不填（`/`）！"
+          ],
+          solution: "解：\n① 具体某天的早上用 on → on Monday morning；\n② 具体钟点用 at → at 7:40；\n③ every Sunday 前不加介词 → /；\n故选 B。",
+          ans: "B（on; at; /）"
+        },
+        {
+          title: "母题 2 · 方位介词校园地图综合（内外 + 对面 + 两者之间）",
+          q: "单项选择：\nLook at our school map! There is a tall tree ______ the teaching building, and a smart whiteboard is ______ our classroom. The library is ______ the gym and the dining hall.\nA. in the front of; in front of; next to\nB. in front of; in the front of; between\nC. in front of; in the front of; across from\nD. behind; at the back of; among",
+          audio: "There is a tall tree in front of the teaching building, and a smart whiteboard is in the front of our classroom. The library is between the gym and the dining hall.",
+          detective: [
+            "① 判内外：大树长在教学楼**外部前面** → 无 the，用 `in front of`；智能白板挂在教室**内部前部** → 有 the，用 `in the front of`（排除 A、D）。",
+            "② 抓第 3 空关键词：`the gym **and** the dining hall` 中出现了 `... and ...`（两者之间）！",
+            "③ 锁定固定搭配：`between A and B`（在 A 和 B 之间），而 `across from` 只能接一个地点 → 选 B！"
+          ],
+          solution: "解：\n① 大树在教学楼外部前面 → in front of；\n② 智能白板在教室内部前部 → in the front of；\n③ 看见 ... and ... 表两者之间 → between；\n故选 B。",
+          ans: "B（in front of; in the front of; between）"
+        }
+      ],
+      practices: [
+        {
+          level: "基础巩固",
+          q: "用恰当的时间介词（in / on / at）填空：\n① ______ 2026    ② ______ Children's Day    ③ ______ half past six\n④ ______ the afternoon    ⑤ ______ Friday evening",
+          hint1: "逐个对照金字塔：① 年份；② 单日节日；③ 具体钟点；④ 泛指下午；⑤ 具体某天晚上。",
+          hint2: "年/泛指下午用 in；具体单日节日/具体星期晚上用 on；钟点用 at。",
+          solution: "① in（年份）  ② on（具体某一天节日）  ③ at（具体钟点）  ④ in（泛指下午）  ⑤ on（具体某天晚上）"
+        },
+        {
+          level: "核心变式",
+          q: "单项选择：\nThe bus driver always sits ______ the bus, and a small dog is sitting ______ the bus on the road.\nA. in front of; in the front of    B. in the front of; in front of\nC. across from; next to    D. in the middle of; behind",
+          hint1: "先想画面：司机坐在公交车的“里面”还是“外面”？马路上的小狗在公交车的“里面”还是“外面”？",
+          hint2: "有 the 在内部（司机在车内前部 → in the front of）；无 the 在外部（小狗在车外前方马路上 → in front of）。",
+          solution: "选 B（in the front of; in front of）。\n司机在公交车内部前部 → in the front of；小狗在公交车外部前方 → in front of。"
+        },
+        {
+          level: "能力提升",
+          q: "单项选择（时间介词终极三连坑）：\nMy cousin was born ______ a snowy morning ______ December, and she usually reads books ______ night, and she will visit our school ______ this afternoon.\nA. in; in; at; in    B. on; on; in; /\nC. on; in; at; /    D. in; on; at; on",
+          hint1: "逐空排雷：① `a snowy morning` 是带天气修饰的“具体某一个下雪的早晨”；② `December` 是月份；③ `night` 是固定搭配；④ `this afternoon` 带 `this`！",
+          hint2: "具体某天早晨用 on；单独月份用 in；夜晚固定用 at night；this/that/every/next/last 前零介词（/）。",
+          solution: "选 C（on; in; at; /）。\n① a snowy morning 有具体描述（某一天的早晨）→ on；\n② December（单独月份）→ in；\n③ 夜晚固定搭配 → at night；\n④ this afternoon 前有 this → 不填介词（/）。"
+        }
+      ]
+    }
+  ],
+  quiz: [
+    {
+      num: 1,
+      lesson: 1,
+      q: "There are many ______ eating grass on the hill, and I'd like two ______ of milk for breakfast.",
+      options: ["sheeps; glass", "sheep; glasses", "sheep; glass", "sheeps; glasses"],
+      answer: 1,
+      explain: "sheep 单复同形绝不加 -s；two 修饰量词 glass 时，量词要变复数 glasses（two glasses of milk），故选 B。"
+    },
+    {
+      num: 2,
+      lesson: 2,
+      q: "— Look at that clean and tidy room! Whose room is it?\n— It is ______. They share it happily.",
+      options: ["Kate's and Emma's", "Kate's and Emma", "Kate and Emma's", "Kate and Emmas'"],
+      answer: 2,
+      explain: "由单数 room、is 和 share（共用）可知是两人共同拥有一间房间，只在后者加 's，写作 Kate and Emma's，故选 C。"
+    },
+    {
+      num: 3,
+      lesson: 3,
+      q: "— Is this ______ tennis racket, Peter?\n— No, ______ is in my locker. This one is Lily's.",
+      options: ["your; mine", "yours; mine", "your; my", "yours; my"],
+      answer: 0,
+      explain: "套用口诀「有名用形，无名用名」：第一空后有名词 tennis racket 用形物代 your；第二空后无名词作主语用名物代 mine（= my racket），故选 A。"
+    },
+    {
+      num: 4,
+      lesson: 4,
+      q: "Our school bus arrives at 7:45 every morning. Which is another right way to read 7:45?",
+      options: ["a quarter past seven", "a quarter to seven", "fifteen past eight", "a quarter to eight"],
+      answer: 3,
+      explain: "7:45 分钟 45 > 30，逆读用 to，差 15 分（a quarter）到下一小时（7 + 1 = 8），故为 a quarter to eight，选 D。"
+    },
+    {
+      num: 5,
+      lesson: 5,
+      q: "We have a PE class ______ Tuesday morning ______ 9:30.",
+      options: ["in; at", "on; at", "on; in", "at; on"],
+      answer: 1,
+      explain: "Tuesday morning 具体到星期二的早上，时间介词必用 on；9:30 为具体钟点，用 at，故选 B。"
+    }
+  ],
+  quizAdv: [
+    {
+      num: 1,
+      lesson: 1,
+      tag: "不可数量词 + 双复数",
+      q: "There are three ______ teachers in our grade, and they often give us two ______ useful ______.",
+      options: ["woman; piece of; advices", "women; pieces of; advices", "women; pieces of; advice", "woman; pieces of; advice"],
+      answer: 2,
+      explain: "① woman teacher 变复数必须双变复数 → women teachers；② advice 是不可数名词绝不加 -s，“两条建议”须把量词变复数 → two pieces of advice。故选 C。"
+    },
+    {
+      num: 2,
+      lesson: 2,
+      tag: "复数所有格 + 双重所有格",
+      q: "My school is only ten ______ walk from my ______ home, and a friend of ______ lives next to us.",
+      options: ["minutes'; grandparents'; my father's", "minute's; grandparents'; my father", "minutes's; grandparent's; my father's", "minutes'; grandparents's; my father's"],
+      answer: 0,
+      explain: "① ten 后接复数 minutes，以 s 结尾的复数所有格只加 ' → ten minutes' walk；② grandparents 以 s 结尾同样只加 ' → grandparents'；③ 双重所有格“我爸爸的一位朋友” → a friend of my father's。故选 A。"
+    },
+    {
+      num: 3,
+      lesson: 3,
+      tag: "its/it's + 介词宾格",
+      q: "Look at the cute dog! ______ nose is black, and ______ very friendly. Please keep this gift between you and ______.",
+      options: ["It's; its; I", "Its; its; me", "It's; it's; mine", "Its; it's; me"],
+      answer: 3,
+      explain: "① 第一空后有名词 nose（鼻子），用形物代 Its（它的）；② 第二空缺主语和 be 动词，用 it's（= it is）；③ between 为介词，后接人称代词宾格 me（between you and me）。故选 D。"
+    },
+    {
+      num: 4,
+      lesson: 4,
+      tag: "物主代词去 the + 逆读加 1",
+      q: "My ______ birthday is on ______, and the party starts at ______ (8:50 p.m.).",
+      options: ["the twelfth; October 9th; ten to nine", "twelfth; October 9th; ten to nine", "twelveth; October 9th; ten to eight", "twelfth; October nineth; ten past nine"],
+      answer: 1,
+      explain: "① 物主代词 My 后不能再加 the，且 12 的序数词改 ve 为 f → twelfth；② October 9th（9th 拼作 ninth 不是 nineth）；③ 8:50 差 10 分到 9 点（小时 8+1=9）→ ten to nine。故选 B。"
+    },
+    {
+      num: 5,
+      lesson: 5,
+      tag: "某天早晚 + 零介词 + 方位内外",
+      q: "______ a cold winter morning, I saw a cute dog sitting ______ the school bus on the road, and I will visit my aunt ______ next Sunday.",
+      options: ["On; in front of; /", "In; in front of; on", "On; in the front of; /", "In; in the front of; on"],
+      answer: 0,
+      explain: "① a cold winter morning 是有修饰词的“具体某一个早晨” → 用 On；② on the road 提示小狗在校车外部前面 → 无 the 用 in front of；③ next Sunday 前有 next 触发零介词规则 → /。故选 A。"
+    }
+  ]
+};
+
+const LAB_PRONOUNS = [
+  {
+    id: 'I', label: '我 (I)', subj: 'I', obj: 'me', adj: 'my', nom: 'mine',
+    examples: {
+      subj: { en: 'I am in Class 2, Grade 7.', zh: '我在七年级二班。（作主语，放在动词 am 前）', note: '第一人称单数主格 I 在句中任何位置都要大写！' },
+      obj: { en: 'Please tell me your full name.', zh: '请告诉我你的全名。（动词 tell 后作宾语）', note: '动词/介词（如 tell, help, for, with）后面绝不能用 I，必须用宾格 me！' },
+      adj: { en: 'This is my new classmate Peter.', zh: '这是我的新同学彼得。（空后有名词 classmate）', note: '口诀「有名用形」：my 不能单独作主语或表语，后面必须接名词。' },
+      nom: { en: 'That blue schoolbag is mine.', zh: '那个蓝色书包是我的。（空后无名词，mine = my schoolbag）', note: '口诀「无名用名」：mine 后面绝不再跟名词！' }
+    }
+  },
+  {
+    id: 'you', label: '你/你们 (you)', subj: 'you', obj: 'you', adj: 'your', nom: 'yours',
+    examples: {
+      subj: { en: 'You are a very friendly classmate.', zh: '你是一位非常友好的同学。（作主语）', note: 'you 的主格和宾格同形，且无论单复数都配 be 动词 are！' },
+      obj: { en: 'Nice to meet you here!', zh: '很高兴在这里见到你！（动词 meet 后作宾语）', note: 'you 主宾同形，但含义上在这里是受动作影响的宾格。' },
+      adj: { en: 'What is your favourite subject?', zh: '你最喜欢的学科是什么？（空后有名词 subject）', note: '空后有 favourite subject（名词短语），必须用形物代 your。' },
+      nom: { en: 'Is this ping-pong bat yours?', zh: '这个乒乓球拍是你的吗？（空后无名词，yours = your bat）', note: 'yours 末尾不要加撇号，绝不是 your\'s！' }
+    }
+  },
+  {
+    id: 'he', label: '他 (he)', subj: 'he', obj: 'him', adj: 'his', nom: 'his',
+    examples: {
+      subj: { en: 'He plays football after school.', zh: '他放学后踢足球。（作主语，三单动词加 -s）', note: 'he 是第三人称单数主格，一般现在时谓语动词要变三单！' },
+      obj: { en: 'All of us like him very much.', zh: '我们大家都很喜欢他。（动词 like 后作宾语）', note: '不要把宾格 him 错写成形物代 his！' },
+      adj: { en: 'His hobby is playing the guitar.', zh: '他的爱好是弹吉他。（空后有名词 hobby）', note: 'his 既是形物代又是名物代（形名同形），这里后接 hobby 作形物代。' },
+      nom: { en: 'This fishing rod is his.', zh: '这根钓鱼竿是他的。（空后无名词，his = his fishing rod）', note: '⚠️ 高频特例：his 形名同形，绝不能画蛇添足写成 hiss 或 his\'s！' }
+    }
+  },
+  {
+    id: 'she', label: '她 (she)', subj: 'she', obj: 'her', adj: 'her', nom: 'hers',
+    examples: {
+      subj: { en: 'She lives in Hangzhou with her parents.', zh: '她和父母住在杭州。（作主语）', note: 'she 作主语，放在实义动词 lives 前面。' },
+      obj: { en: 'This badminton racket belongs to her.', zh: '这副羽毛球拍属于她。（介词 to 后作宾语）', note: '⚠️ 高频特例：her 身兼“宾格 + 形物代”两职，belong to 后用宾格 her！' },
+      adj: { en: 'Her favourite animal is the penguin.', zh: '她最喜欢的动物是企鹅。（空后有名词 animal）', note: '空后有 favourite animal，这里 her 作形容词性物主代词。' },
+      nom: { en: 'My bike is white, and hers is red.', zh: '我的自行车是白色的，她的是红色的。（空后无名词，hers = her bike）', note: '空后直接接动词 is、没有名词，必须用名物代 hers（不加撇号）！' }
+    }
+  },
+  {
+    id: 'it', label: '它 (it)', subj: 'it', obj: 'it', adj: 'its', nom: 'its',
+    examples: {
+      subj: { en: 'It is a cute baby panda.', zh: '它是一只可爱的熊猫宝宝。（作主语）', note: 'it 主宾同形，作主语指代动物、事物、天气或时间。' },
+      obj: { en: 'I like this dog and often walk it.', zh: '我喜欢这只狗，常遛它。（动词 walk 后作宾语）', note: '动词/介词后用宾格 it（与主格同形）。' },
+      adj: { en: 'Look at the cat! Its eyes are blue.', zh: '看那只猫！它的眼睛是蓝色的。（空后有名词 eyes）', note: '⚠️ 超级陷阱：its（它的，无撇号）≠ it\'s（= it is，它是）！' },
+      nom: { en: 'The dog has a bowl of its own.', zh: '这只狗有它自己的碗。（名物代 its 极少单用，常见于 of its own）', note: '小贴士：初中考试中 its 几乎只考形物代（its name），不考单独作主语/表语的名物代。' }
+    }
+  },
+  {
+    id: 'we', label: '我们 (we)', subj: 'we', obj: 'us', adj: 'our', nom: 'ours',
+    examples: {
+      subj: { en: 'We raise the flag every Monday.', zh: '我们每周一升国旗。（作主语）', note: 'we 是第一人称复数主格，放动词前。' },
+      obj: { en: 'Ms Gao teaches us English.', zh: '高老师教我们英语。（动词 teaches 后作宾语）', note: '“教我们”必须用 teach us，绝不能写成 teach we 或 teach our！' },
+      adj: { en: 'Our school library is large and modern.', zh: '我们学校的图书馆又大又现代。（空后有名词 library）', note: '空后有 school library，用形物代 our。' },
+      nom: { en: 'Their team is strong, and ours is strong too!', zh: '他们的队很强，我们的也很强！（空后无名词，ours = our team）', note: '空后无名词且作主语，用名物代 ours！' }
+    }
+  },
+  {
+    id: 'they', label: '他们/它们 (they)', subj: 'they', obj: 'them', adj: 'their', nom: 'theirs',
+    examples: {
+      subj: { en: 'They are from Australia.', zh: '他们来自澳大利亚。（作主语）', note: 'they 作主语，可指代复数人或复数事物。' },
+      obj: { en: 'Wolves are in danger, so we should save them.', zh: '狼处于危险中，所以我们应该保护它们。（动词 save 后作宾语）', note: 'save / help / with 等动介词后必须用宾格 them！' },
+      adj: { en: 'Their classroom is next to the gym.', zh: '他们的教室紧挨着体育馆。（空后有名词 classroom）', note: '空后有名词 classroom，套口诀「有名用形」选 their。' },
+      nom: { en: 'These books are not ours; they are theirs.', zh: '这些书不是我们的，是他们的。（空后无名词，theirs = their books）', note: 'theirs 后面不接名词，注意拼写 t-h-e-i-r-s！' }
+    }
+  }
+];
+
+const LAB_SLOTS = [
+  { id: 'subj', label: '作主语（动前）', title: '人称代词 · 主格', rule: '放在谓语动词前面，表示动作的发出者或句子主体。' },
+  { id: 'obj', label: '作宾语（动介后）', title: '人称代词 · 宾格', rule: '紧跟在实义动词或介词（to / for / with / of / between）后面。' },
+  { id: 'adj', label: '空后有名词（形物代）', title: '形容词性物主代词', rule: '套用口诀「有名用形」：后面紧跟名词，表示“……的”。' },
+  { id: 'nom', label: '空后无名词（名物代）', title: '名词性物主代词', rule: '套用口诀「无名用名」：名物代 = 形物代 + 名词，后面绝不接名词！' }
+];
+
+const LAB_PREPS = [
+  {
+    phrase: '7:30', prep: 'at',
+    rule: '具体钟点时刻（几点几分）一律用 at。',
+    trap: '不要把钟点混成 in 或 on；顺读（at seven thirty）和逆读（at half past seven）前面都用 at！',
+    en: 'I usually get up at 7:30 on school days.', zh: '我上学日通常 7:30 起床。'
+  },
+  {
+    phrase: 'Monday morning', prep: 'on',
+    rule: '具体到“某一天（星期/日期）的早、午、晚”，一律升级用 on！',
+    trap: '头号易错陷阱！看见 morning 别直接条件反射填 in，只要前面加上 Monday / Sunday / May 1st，就必须用 on！',
+    en: 'We raise the flag on Monday morning.', zh: '我们在周一早上举行升旗仪式。'
+  },
+  {
+    phrase: 'July', prep: 'in',
+    rule: '单独的月份（January ~ December）属于较长时间范围，一律用 in。',
+    trap: '单独月份用 in July；但如果后面加上具体几号（如 July 1st），就变成具体某一天，要立刻改 on July 1st！',
+    en: 'Our summer holiday starts in July.', zh: '我们的暑假在七月开始。'
+  },
+  {
+    phrase: '2026', prep: 'in',
+    rule: '年份、季节（spring/summer/autumn/winter）和世纪都用 in。',
+    trap: '记住“大时间用 in”：年份 > 季节 > 月份，全部归 in 管！',
+    en: 'I will visit the science museum in 2026.', zh: '我将在 2026 年参观科学博物馆。'
+  },
+  {
+    phrase: "Children's Day", prep: 'on',
+    rule: '特指“某一天”的节日（如 Children\'s Day, Teachers\' Day, National Day）用 on。',
+    trap: '只要节日名称里带有 Day（具体某一天），就相当于一个具体日期，用 on！',
+    en: "We have a fun party on Children's Day.", zh: '我们在儿童节举办有趣的派对。'
+  },
+  {
+    phrase: 'the morning', prep: 'in',
+    rule: '泛指一天的早、午、晚（in the morning / afternoon / evening）固定用 in。',
+    trap: '对比记忆：泛指用 in the morning；具体某天用 on Monday morning / on a cold morning！',
+    en: 'I often read English in the morning.', zh: '我经常在早上读英语。'
+  },
+  {
+    phrase: 'a cold winter morning', prep: 'on',
+    rule: '只要 morning / afternoon / evening 前面有天气、状态等具体描述词（特指某一天），必用 on！',
+    trap: '期末压轴高频坑！虽然句里有 winter 和 morning，但核心落脚在“某一个寒冷的早晨”，必须用 on！',
+    en: 'It began to snow on a cold winter morning.', zh: '在一个寒冷的冬日清晨开始下雪了。'
+  },
+  {
+    phrase: 'night', prep: 'at',
+    rule: '固定搭配：at night（在夜晚）、at noon（在正午）、at midnight（在午夜）都用 at。',
+    trap: '⚠️ 注意区分：in the evening（傍晚）用 in，而 at night（夜晚，无 the）用 at！但具体某天夜晚（on Sunday night）用 on。',
+    en: 'Some wild animals look for food at night.', zh: '有些野生动物在夜晚寻找食物。'
+  }
+];
+
+const SVGS = {
+  noun_plural: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="可数名词复数规则与不可数名词计量图解">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <rect x="16" y="14" width="292" height="156" rx="12" fill="#fcf1f4" stroke="#f3d6de"/>
+    <text x="162" y="34" font-size="11.5" fill="#be566d" text-anchor="middle" font-weight="800">① 可数名词变复数 · 六大通道</text>
+    <rect x="28" y="44" width="128" height="34" rx="7" fill="#ffffff" stroke="#f3d6de"/>
+    <text x="92" y="59" font-size="10" fill="#2c262d" text-anchor="middle" font-weight="700">一般 +s / s,x,ch,sh +es</text>
+    <text x="92" y="72" font-size="9.5" fill="#5f5563" text-anchor="middle">penguins / foxes</text>
+    <rect x="168" y="44" width="128" height="34" rx="7" fill="#ffffff" stroke="#f3d6de"/>
+    <text x="232" y="59" font-size="10" fill="#2c262d" text-anchor="middle" font-weight="700">辅音+y → ies</text>
+    <text x="232" y="72" font-size="9.5" fill="#5f5563" text-anchor="middle">country → countries</text>
+    <rect x="28" y="86" width="128" height="34" rx="7" fill="#ffffff" stroke="#f3d6de"/>
+    <text x="92" y="101" font-size="10" fill="#be566d" text-anchor="middle" font-weight="700">f/fe → ves (常考)</text>
+    <text x="92" y="114" font-size="9.5" fill="#5f5563" text-anchor="middle">wolf→wolves / leaf→leaves</text>
+    <rect x="168" y="86" width="128" height="34" rx="7" fill="#ffffff" stroke="#f3d6de"/>
+    <text x="232" y="101" font-size="10" fill="#6b5cae" text-anchor="middle" font-weight="700">不规则变化</text>
+    <text x="232" y="114" font-size="9.5" fill="#5f5563" text-anchor="middle">tooth→teeth / child→children</text>
+    <rect x="28" y="128" width="268" height="30" rx="7" fill="#fdf9f0" stroke="#f3e4c6"/>
+    <text x="162" y="147" font-size="10.2" fill="#9c6222" text-anchor="middle" font-weight="800">单复同形不加 s：sheep · deer · fish · Chinese</text>
+
+    <rect x="322" y="14" width="222" height="156" rx="12" fill="#f0f9f5" stroke="#cdeae0"/>
+    <text x="433" y="34" font-size="11.5" fill="#377f63" text-anchor="middle" font-weight="800">② 不可数名词 · 禁加 s + 量词</text>
+    <rect x="336" y="44" width="194" height="44" rx="8" fill="#ffffff" stroke="#cdeae0"/>
+    <text x="433" y="61" font-size="10" fill="#2c262d" text-anchor="middle" font-weight="700">information · advice · news</text>
+    <text x="433" y="78" font-size="10" fill="#5f5563" text-anchor="middle">bread · milk · mutton · rice</text>
+    <rect x="336" y="96" width="194" height="34" rx="8" fill="#ffffff" stroke="#8879c4"/>
+    <text x="433" y="111" font-size="10.2" fill="#6b5cae" text-anchor="middle" font-weight="800">数词 + 量词(可变复数) + of + 原形</text>
+    <text x="433" y="124" font-size="9.5" fill="#377f63" text-anchor="middle">two pieces of advice / glasses of milk</text>
+    <text x="433" y="154" font-size="10" fill="#be566d" text-anchor="middle" font-weight="700">⚠️ 严禁写 two advices / two breads</text>
+  </svg>`,
+
+  noun_possessive: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="名词所有格共同与各自所有及of所有格对比图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <rect x="16" y="14" width="272" height="156" rx="12" fill="#f5f3fb" stroke="#e3ddf4"/>
+    <text x="152" y="34" font-size="11.5" fill="#6b5cae" text-anchor="middle" font-weight="800">① 共同所有 vs 各自所有</text>
+    <rect x="30" y="46" width="244" height="50" rx="9" fill="#ffffff" stroke="#d5e7f2"/>
+    <text x="42" y="65" font-size="10.5" fill="#3a6e8f" font-weight="800">共同拥有（只有 1 个 's）</text>
+    <text x="42" y="84" font-size="10.5" fill="#2c262d" font-weight="700">Lucy and Lily's room <tspan fill="#377f63">(1 间 · is)</tspan></text>
+    <rect x="30" y="106" width="244" height="52" rx="9" fill="#ffffff" stroke="#f3d6de"/>
+    <text x="42" y="125" font-size="10.5" fill="#be566d" font-weight="800">各自拥有（共有 2 个 's）</text>
+    <text x="42" y="144" font-size="10.5" fill="#2c262d" font-weight="700">Lucy's and Lily's rooms <tspan fill="#be566d">(2 间 · are)</tspan></text>
+
+    <rect x="302" y="14" width="242" height="156" rx="12" fill="#fdf9f0" stroke="#f3e4c6"/>
+    <text x="423" y="34" font-size="11.5" fill="#9c6222" text-anchor="middle" font-weight="800">② 's / s' 规则 &amp; of 倒译</text>
+    <rect x="316" y="46" width="214" height="34" rx="7" fill="#ffffff" stroke="#f3e4c6"/>
+    <text x="423" y="61" font-size="10" fill="#2c262d" text-anchor="middle" font-weight="700">以 s 结尾复数只加 '：parents' room</text>
+    <text x="423" y="74" font-size="9.5" fill="#9c6222" text-anchor="middle">非 s 复数加 's：Children's Day</text>
+    <rect x="316" y="88" width="214" height="32" rx="7" fill="#ffffff" stroke="#cdeae0"/>
+    <text x="423" y="108" font-size="10.2" fill="#377f63" text-anchor="middle" font-weight="700">无生命倒译：a map of China（中国的地图）</text>
+    <rect x="316" y="128" width="214" height="30" rx="7" fill="#fcf1f4" stroke="#f3d6de"/>
+    <text x="423" y="147" font-size="10" fill="#be566d" text-anchor="middle" font-weight="700">双重所有格：a friend of my father's</text>
+  </svg>`,
+
+  pronoun_grid: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="代词四格两步秒判流程图与易混三巨头">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <text x="24" y="24" font-size="12" fill="#be566d" font-weight="800">代词四格“两步秒杀流程图”：先判主宾，再盯空后有无名词！</text>
+    <rect x="20" y="38" width="146" height="58" rx="10" fill="#f2f8fc" stroke="#d5e7f2"/>
+    <text x="93" y="57" font-size="10.5" fill="#3a6e8f" text-anchor="middle" font-weight="800">动词前面作主语</text>
+    <text x="93" y="74" font-size="11" fill="#2c262d" text-anchor="middle" font-weight="800">→ 主格</text>
+    <text x="93" y="89" font-size="9.2" fill="#5f5563" text-anchor="middle">I / you / he / she / we / they</text>
+
+    <rect x="20" y="106" width="146" height="60" rx="10" fill="#f5f3fb" stroke="#e3ddf4"/>
+    <text x="93" y="125" font-size="10.5" fill="#6b5cae" text-anchor="middle" font-weight="800">动词 / 介词后面</text>
+    <text x="93" y="142" font-size="11" fill="#2c262d" text-anchor="middle" font-weight="800">→ 宾格</text>
+    <text x="93" y="157" font-size="9.2" fill="#5f5563" text-anchor="middle">me / him / her / us / them</text>
+
+    <line x1="172" y1="102" x2="196" y2="102" stroke="#d97288" stroke-width="2" stroke-dasharray="3,2"/>
+
+    <rect x="198" y="38" width="198" height="128" rx="12" fill="#fcf1f4" stroke="#f3d6de"/>
+    <text x="297" y="57" font-size="11" fill="#be566d" text-anchor="middle" font-weight="800">表示“谁的” → 看空后！</text>
+    <rect x="212" y="68" width="170" height="40" rx="8" fill="#ffffff" stroke="#cdeae0"/>
+    <text x="297" y="84" font-size="10.5" fill="#377f63" text-anchor="middle" font-weight="800">空后有名词 → 形物代</text>
+    <text x="297" y="100" font-size="9.5" fill="#5f5563" text-anchor="middle">my / your / her / our / their + N</text>
+    <rect x="212" y="116" width="170" height="40" rx="8" fill="#ffffff" stroke="#d97288"/>
+    <text x="297" y="132" font-size="10.5" fill="#be566d" text-anchor="middle" font-weight="800">空后无名词 → 名物代</text>
+    <text x="297" y="148" font-size="9.5" fill="#5f5563" text-anchor="middle">mine / yours / hers / ours / theirs</text>
+
+    <rect x="410" y="38" width="134" height="128" rx="12" fill="#fdf9f0" stroke="#f3e4c6"/>
+    <text x="477" y="58" font-size="10.8" fill="#9c6222" text-anchor="middle" font-weight="800">⚠️ 易混三巨头</text>
+    <text x="477" y="82" font-size="10" fill="#2c262d" text-anchor="middle" font-weight="700">her = 宾格 &amp; 形物</text>
+    <text x="477" y="96" font-size="9.2" fill="#5f5563" text-anchor="middle">(名物代才是 hers)</text>
+    <text x="477" y="118" font-size="10" fill="#2c262d" text-anchor="middle" font-weight="700">his = 形物 &amp; 名物</text>
+    <text x="477" y="142" font-size="10" fill="#be566d" text-anchor="middle" font-weight="800">its(它的) ≠ it's(它是)</text>
+  </svg>`,
+
+  numeral_time: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="时刻逆读past与to钟面分区图和序数词口诀卡">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <rect x="16" y="14" width="268" height="156" rx="12" fill="#f2f8fc" stroke="#d5e7f2"/>
+    <text x="150" y="33" font-size="11.5" fill="#3a6e8f" text-anchor="middle" font-weight="800">① 时刻逆读钟面分区（past vs to）</text>
+    <path d="M 150 52 A 48 48 0 0 1 150 148 Z" fill="#f0f9f5" stroke="#4a9d7c" stroke-width="1.6"/>
+    <path d="M 150 52 A 48 48 0 0 0 150 148 Z" fill="#fcf1f4" stroke="#d97288" stroke-width="1.6"/>
+    <circle cx="150" cy="100" r="3" fill="#2c262d"/>
+    <text x="150" y="48" font-size="9" fill="#5f5563" text-anchor="middle" font-weight="700">12 (o'clock)</text>
+    <text x="150" y="160" font-size="9.5" fill="#377f63" text-anchor="middle" font-weight="700">6 (half past)</text>
+    <text x="234" y="88" font-size="10" fill="#377f63" text-anchor="middle" font-weight="800">≤30分: past</text>
+    <text x="234" y="104" font-size="9.2" fill="#5f5563" text-anchor="middle">a quarter past</text>
+    <text x="234" y="118" font-size="9.2" fill="#5f5563" text-anchor="middle">(本小时)</text>
+    <text x="64" y="88" font-size="10" fill="#be566d" text-anchor="middle" font-weight="800">&gt;30分: to</text>
+    <text x="64" y="104" font-size="9.2" fill="#5f5563" text-anchor="middle">a quarter to</text>
+    <text x="64" y="118" font-size="9.2" fill="#be566d" text-anchor="middle" font-weight="700">(小时必 +1!)</text>
+
+    <rect x="298" y="14" width="246" height="156" rx="12" fill="#f5f3fb" stroke="#e3ddf4"/>
+    <text x="421" y="34" font-size="11.5" fill="#6b5cae" text-anchor="middle" font-weight="800">② 序数词变形必背五关</text>
+    <text x="314" y="58" font-size="10.2" fill="#2c262d" font-weight="700">1/2/3 特殊：first · second · third</text>
+    <text x="314" y="80" font-size="10.2" fill="#be566d" font-weight="700">八去t九去e：eighth · ninth</text>
+    <text x="314" y="102" font-size="10.2" fill="#6b5cae" font-weight="700">ve 变 f 替：fifth · twelfth</text>
+    <text x="314" y="124" font-size="10.2" fill="#377f63" font-weight="700">整十 y→ie：twentieth · thirtieth</text>
+    <rect x="312" y="136" width="218" height="24" rx="6" fill="#ffffff" stroke="#f3d6de"/>
+    <text x="421" y="152" font-size="9.8" fill="#be566d" text-anchor="middle" font-weight="800">⚠️ my twelfth birthday（有物主代词不加 the）</text>
+  </svg>`,
+
+  prep_time_place: `<svg viewBox="0 0 560 184" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="时间介词in/on/at倒金字塔与校园方位介词图">
+    <rect width="560" height="184" rx="10" fill="#ffffff"/>
+    <rect x="16" y="14" width="250" height="156" rx="12" fill="#fdf9f0" stroke="#f3e4c6"/>
+    <text x="141" y="33" font-size="11.5" fill="#9c6222" text-anchor="middle" font-weight="800">① 时间介词倒金字塔</text>
+    <rect x="28" y="43" width="226" height="32" rx="7" fill="#f0f9f5" stroke="#4a9d7c"/>
+    <text x="141" y="63" font-size="10.2" fill="#377f63" text-anchor="middle" font-weight="800">in：年/月/季/泛指早午晚 (in 2026 / July)</text>
+    <rect x="44" y="82" width="194" height="34" rx="7" fill="#fcf1f4" stroke="#d97288"/>
+    <text x="141" y="97" font-size="10" fill="#be566d" text-anchor="middle" font-weight="800">on：星期/日期/具体某天早午晚</text>
+    <text x="141" y="110" font-size="9.2" fill="#5f5563" text-anchor="middle">(on Monday morning / Children's Day)</text>
+    <rect x="66" y="123" width="150" height="26" rx="7" fill="#f2f8fc" stroke="#5593b8"/>
+    <text x="141" y="140" font-size="10" fill="#3a6e8f" text-anchor="middle" font-weight="800">at：钟点 / noon / night</text>
+    <text x="141" y="164" font-size="9.4" fill="#be566d" text-anchor="middle" font-weight="700">⚠️ this/that/every/next/last 前零介词！</text>
+
+    <rect x="280" y="14" width="264" height="156" rx="12" fill="#f2f8fc" stroke="#d5e7f2"/>
+    <text x="412" y="33" font-size="11.5" fill="#3a6e8f" text-anchor="middle" font-weight="800">② 校园方位介词全景图</text>
+    <rect x="296" y="48" width="70" height="34" rx="7" fill="#ffffff" stroke="#8879c4"/>
+    <text x="331" y="69" font-size="9.8" fill="#6b5cae" text-anchor="middle" font-weight="700">Gym</text>
+    <rect x="378" y="48" width="70" height="34" rx="7" fill="#fcf1f4" stroke="#d97288"/>
+    <text x="413" y="69" font-size="9.8" fill="#be566d" text-anchor="middle" font-weight="800">Library</text>
+    <rect x="460" y="48" width="70" height="34" rx="7" fill="#ffffff" stroke="#4a9d7c"/>
+    <text x="495" y="69" font-size="9.8" fill="#377f63" text-anchor="middle" font-weight="700">Hall</text>
+    <text x="413" y="96" font-size="9.2" fill="#5f5563" text-anchor="middle">between Gym and Hall ｜ next to Gym</text>
+    <line x1="296" y1="106" x2="530" y2="106" stroke="#938896" stroke-width="1.4" stroke-dasharray="4,3"/>
+    <rect x="356" y="114" width="114" height="34" rx="7" fill="#ffffff" stroke="#5593b8"/>
+    <text x="413" y="129" font-size="9.6" fill="#3a6e8f" text-anchor="middle" font-weight="800">Classroom (内前: Desk)</text>
+    <text x="413" y="142" font-size="8.8" fill="#5f5563" text-anchor="middle">across from Library</text>
+    <circle cx="322" cy="131" r="11" fill="#f0f9f5" stroke="#4a9d7c"/>
+    <text x="322" y="134" font-size="8.5" fill="#377f63" text-anchor="middle" font-weight="700">Tree</text>
+    <text x="412" y="163" font-size="9.4" fill="#be566d" text-anchor="middle" font-weight="700">树在外部: in front of ｜ 讲台在内部: in the front of</text>
+  </svg>`
+};
+
+const ACCENTS = ['#d97288', '#8879c4', '#5593b8', '#c9863c', '#4a9d7c'];
+
+const STORE_KEY = 'grade7_eng_words_course_v1';
+let progress = { done: {}, quizBest: null, quizAdvBest: null };
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+  if (saved && typeof saved === 'object') progress = Object.assign({ done: {}, quizBest: null, quizAdvBest: null }, saved);
+} catch (e) {}
+function saveProg() { try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch (e) {} }
+
+let activeView = 'overview'; // 'overview' | 1..5 | 'quiz' | 'quiz-adv'
+let quizStates = {
+  basic: { answers: {}, submitted: false },
+  adv: { answers: {}, submitted: false }
+};
+let labState = { tab: 'pronoun', person: 'I', slot: 'adj', prepIdx: 1 };
+
+function esc(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+function fmt(s) {
+  return esc(s)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/~~(.+?)~~/g, '<del>$1</del>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+function speakEn(text, btn) {
+  if (!text || typeof window === 'undefined' || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
+  try {
+    window.speechSynthesis.cancel();
+    const clean = String(text).replace(/sb\./g, 'somebody').replace(/sth\./g, 'something').replace(/\.\.\./g, ' ');
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = 'en-US';
+    u.rate = 0.78;
+    const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+    const best = voices.find(v => /en[-_]US/i.test(v.lang) && /Samantha|Alex|Google|Natural/i.test(v.name)) || voices.find(v => /^en/i.test(v.lang));
+    if (best) u.voice = best;
+    document.querySelectorAll('.speaking').forEach(el => el.classList.remove('speaking'));
+    if (btn) {
+      btn.classList.add('speaking');
+      u.onend = () => btn.classList.remove('speaking');
+      u.onerror = () => btn.classList.remove('speaking');
+    }
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function toggleSidebar(open) {
+  document.getElementById('sidebar').classList.toggle('open', open);
+  document.getElementById('backdrop').classList.toggle('show', open);
+}
+
+function goView(view, pushHash = true) {
+  activeView = view;
+  toggleSidebar(false);
+  if (pushHash) {
+    const h = view === 'overview' ? '#overview' : (view === 'quiz' ? '#quiz' : (view === 'quiz-adv' ? '#quiz-adv' : `#lesson/${view}`));
+    if (location.hash !== h) history.pushState(null, '', h);
+  }
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function syncHash() {
+  const h = location.hash || '';
+  if (h === '#quiz') activeView = 'quiz';
+  else if (h === '#quiz-adv') activeView = 'quiz-adv';
+  else if (h.startsWith('#lesson/')) {
+    const n = Number(h.slice(8));
+    activeView = COURSE.lessons.some(l => l.id === n) ? n : 'overview';
+  } else {
+    activeView = 'overview';
+  }
+  renderAll();
+}
+window.addEventListener('hashchange', syncHash);
+
+function totalPractices() {
+  return COURSE.lessons.reduce((a, l) => a + l.practices.length, 0);
+}
+function donePracticesInLesson(lessonId) {
+  const l = COURSE.lessons.find(x => x.id === lessonId);
+  if (!l) return 0;
+  return l.practices.filter((_, i) => progress.done[`L${lessonId}P${i}`]).length;
+}
+function togglePracticeDone(lessonId, pIdx) {
+  const k = `L${lessonId}P${pIdx}`;
+  if (progress.done[k]) delete progress.done[k]; else progress.done[k] = true;
+  saveProg();
+  renderSidebar();
+  const btn = document.getElementById(`chk-${k}`);
+  const card = document.getElementById(`pcard-${k}`);
+  const isDone = !!progress.done[k];
+  if (btn) {
+    btn.classList.toggle('checked', isDone);
+    btn.textContent = isDone ? '✓ 已掌握此题' : '○ 标记已掌握';
+  }
+  if (card) card.classList.toggle('done', isDone);
+}
+
+function toggleHint(id, btn) {
+  const panel = document.getElementById(id);
+  if (!panel) return;
+  const open = panel.classList.toggle('open');
+  btn.classList.toggle('active', open);
+}
+
+function toggleTransCard(el) {
+  el.classList.toggle('open');
+  const cta = el.querySelector('.trans-cta');
+  if (cta) cta.textContent = el.classList.contains('open') ? '点击收起解析' : '先自己默念，点击核对 →';
+}
+
+/* Interactive Lab: Pronoun Selector & Time Preposition Judge */
+function setLabTab(tab) {
+  labState.tab = tab;
+  renderLab();
+}
+function selectPronounPerson(pid) {
+  labState.person = pid;
+  renderLab();
+}
+function selectPronounSlot(sid) {
+  labState.slot = sid;
+  renderLab();
+}
+function selectPrepPhrase(idx) {
+  labState.prepIdx = idx;
+  renderLab();
+}
+
+function renderLab() {
+  const box = document.getElementById('engLabBox');
+  if (!box) return;
+  const isPron = labState.tab === 'pronoun';
+  if (isPron) {
+    const p = LAB_PRONOUNS.find(x => x.id === labState.person) || LAB_PRONOUNS[0];
+    const s = LAB_SLOTS.find(x => x.id === labState.slot) || LAB_SLOTS[0];
+    const ansWord = p[s.id];
+    const ex = p.examples[s.id];
+    box.innerHTML = `
+      <div class="lab-mode-row">
+        <button type="button" class="lab-mode-btn active" onclick="setLabTab('pronoun')">Tab 1 · 代词精准选择器</button>
+        <button type="button" class="lab-mode-btn" onclick="setLabTab('prep')">Tab 2 · 时间介词 in / on / at 判定器</button>
+      </div>
+      <div class="lab-group">
+        <div class="lab-label">① 选择人称（7 组完整人称）：</div>
+        <div class="lab-chips">
+          ${LAB_PRONOUNS.map(item => `
+            <button type="button" class="lab-chip ${item.id === p.id ? 'active' : ''}" onclick="selectPronounPerson('${item.id}')">${esc(item.label)}</button>
+          `).join('')}
+        </div>
+      </div>
+      <div class="lab-group">
+        <div class="lab-label">② 选择句子位置（决定选哪一格）：</div>
+        <div class="lab-chips">
+          ${LAB_SLOTS.map(slot => `
+            <button type="button" class="lab-chip slot ${slot.id === s.id ? 'active' : ''}" onclick="selectPronounSlot('${slot.id}')">${esc(slot.label)}</button>
+          `).join('')}
+        </div>
+      </div>
+      <div class="lab-result" id="engLabOutput">
+        <div class="lab-res-top">
+          <div>
+            <span style="font-size:0.84rem;color:var(--text-sub);font-weight:700;">精准输出：</span>
+            <span class="lab-res-word">${esc(ansWord)}</span>
+          </div>
+          <span class="tag tag-rose">${esc(s.title)}</span>
+        </div>
+        <div class="lab-four-grid">
+          <div class="lab-four-cell ${s.id === 'subj' ? 'hit' : ''}"><div class="c-k">主格</div><div class="c-v">${esc(p.subj)}</div></div>
+          <div class="lab-four-cell ${s.id === 'obj' ? 'hit' : ''}"><div class="c-k">宾格</div><div class="c-v">${esc(p.obj)}</div></div>
+          <div class="lab-four-cell ${s.id === 'adj' ? 'hit' : ''}"><div class="c-k">形物代</div><div class="c-v">${esc(p.adj)}</div></div>
+          <div class="lab-four-cell ${s.id === 'nom' ? 'hit' : ''}"><div class="c-k">名物代</div><div class="c-v">${esc(p.nom)}</div></div>
+        </div>
+        <div style="font-size:0.86rem;color:var(--text);"><strong>📌 判定逻辑：</strong>${esc(s.rule)}</div>
+        <div class="lab-ex-row">
+          <div>
+            <div class="lab-ex-en">${esc(ex.en)}</div>
+            <div class="lab-ex-zh">${esc(ex.zh)}</div>
+          </div>
+          <button type="button" class="speak-btn" data-en="${esc(ex.en)}" onclick="event.stopPropagation(); speakEn(this.dataset.en, this)">🔊 朗读例句</button>
+        </div>
+        <div class="lab-trap-box"><strong>⚠️ 防踩坑贴士：</strong>${esc(ex.note)}</div>
+      </div>`;
+  } else {
+    const item = LAB_PREPS[labState.prepIdx] || LAB_PREPS[0];
+    box.innerHTML = `
+      <div class="lab-mode-row">
+        <button type="button" class="lab-mode-btn" onclick="setLabTab('pronoun')">Tab 1 · 代词精准选择器</button>
+        <button type="button" class="lab-mode-btn active" onclick="setLabTab('prep')">Tab 2 · 时间介词 in / on / at 判定器</button>
+      </div>
+      <div class="lab-group">
+        <div class="lab-label">点击下方 8 个高频时间短语，立刻查看该配 in / on / at 及易错陷阱：</div>
+        <div class="lab-chips">
+          ${LAB_PREPS.map((it, idx) => `
+            <button type="button" class="lab-chip prep-chip ${idx === labState.prepIdx ? 'active' : ''}" onclick="selectPrepPhrase(${idx})">${esc(it.phrase)}</button>
+          `).join('')}
+        </div>
+      </div>
+      <div class="lab-result" id="engLabOutput">
+        <div class="lab-res-top">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="prep-pill ${esc(item.prep)}">${esc(item.prep)}</span>
+            <span class="lab-res-word" style="color:var(--text);">${esc(item.prep)} ${esc(item.phrase)}</span>
+          </div>
+          <span class="tag ${item.prep === 'on' ? 'tag-rose' : (item.prep === 'in' ? 'tag-mint' : 'tag-sky')}">精准匹配：${esc(item.prep)}</span>
+        </div>
+        <div style="font-size:0.88rem;color:var(--text);"><strong>🧭 判定规则：</strong>${esc(item.rule)}</div>
+        <div class="lab-trap-box"><strong>⚠️ 高频陷阱拆解：</strong>${esc(item.trap)}</div>
+        <div class="lab-ex-row">
+          <div>
+            <div class="lab-ex-en">${esc(item.en)}</div>
+            <div class="lab-ex-zh">${esc(item.zh)}</div>
+          </div>
+          <button type="button" class="speak-btn" data-en="${esc(item.en)}" onclick="event.stopPropagation(); speakEn(this.dataset.en, this)">🔊 朗读例句</button>
+        </div>
+      </div>`;
+  }
+}
+
+function renderSidebar() {
+  const total = totalPractices();
+  const doneCnt = Object.keys(progress.done).filter(k => progress.done[k]).length;
+  const pct = total ? Math.round((doneCnt / total) * 100) : 0;
+  document.getElementById('sidebarProgText').textContent = `${doneCnt} / ${total}`;
+  document.getElementById('sidebarProgFill').style.width = pct + '%';
+  document.getElementById('mobileProg').textContent = `${pct}%`;
+
+  document.getElementById('sidebarNav').innerHTML = `
+    <button class="nav-btn ${activeView === 'overview' ? 'active' : ''}" onclick="goView('overview')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--rose);"></span><span class="nav-text">课程导学与词法实验室</span></span>
+      <span class="nav-badge">导学</span>
+    </button>
+    <div class="nav-sep"></div>
+    ${COURSE.lessons.map((l, idx) => {
+      const done = donePracticesInLesson(l.id);
+      const tot = l.practices.length;
+      const color = ACCENTS[idx % ACCENTS.length];
+      return `
+        <button class="nav-btn ${activeView === l.id ? 'active' : ''}" onclick="goView(${l.id})">
+          <span class="nav-left">
+            <span class="nav-dot" style="background:${color};"></span>
+            <span class="nav-text">第${l.id}讲 · ${esc(l.shortTitle)}</span>
+          </span>
+          <span class="nav-badge ${done === tot ? 'done' : ''}">${done}/${tot}</span>
+        </button>`;
+    }).join('')}
+    <div class="nav-sep"></div>
+    <button class="nav-btn ${activeView === 'quiz' ? 'active' : ''}" onclick="goView('quiz')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--rose);"></span><span class="nav-text">综合诊断测 · 基础（5题）</span></span>
+      <span class="nav-badge ${progress.quizBest === COURSE.quiz.length ? 'done' : ''}">${progress.quizBest !== null ? progress.quizBest + '/' + COURSE.quiz.length : '基础'}</span>
+    </button>
+    <button class="nav-btn ${activeView === 'quiz-adv' ? 'active' : ''}" onclick="goView('quiz-adv')">
+      <span class="nav-left"><span class="nav-dot" style="background:var(--amber);"></span><span class="nav-text">综合诊断测 · 进阶（5题）</span></span>
+      <span class="nav-badge ${progress.quizAdvBest === COURSE.quizAdv.length ? 'done' : ''}">${progress.quizAdvBest !== null ? progress.quizAdvBest + '/' + COURSE.quizAdv.length : '进阶'}</span>
+    </button>
+    <a class="back-eng-link" href="grade7-english.html#grammar/all">← 返回人教版英语同步语法</a>
+  `;
+}
+
+function renderOverview() {
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card">
+        <div class="tag-row">
+          <span class="tag tag-rose">人教版（2024/2025 新课标）七年级上/下册</span>
+          <span class="tag tag-lilac">专治“复数变错、代词四格乱选、介词踩坑”</span>
+          <span class="tag tag-mint">5 讲精讲 + 10 母题 + 15 巩固题 + 双诊断测</span>
+        </div>
+        <h1>${esc(COURSE.meta.title)}</h1>
+        <p class="hero-sub">${esc(COURSE.meta.subtitle)}</p>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin-top:6px;">学习建议：先玩转下方「代词四格 &amp; 时间介词秒判实验室」和「6 张口诀翻翻卡」，再按第 1→5 讲循序渐进打通关，做巩固题卡壳时先点「提示 1」再点「提示 2」！</p>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🔬 互动实验室：代词四格 &amp; 时间介词 in / on / at 秒判实验室</h2>
+          <span class="sec-badge">双模式实时判定 + 例句朗读</span>
+        </div>
+        <div class="eng-lab" id="engLabBox"></div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🎯 课前热身：七年级词法必背 6 张「秒译翻翻卡」</h2>
+          <span class="sec-badge">点击卡片自测</span>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-sub);margin-bottom:12px;">把这 6 张最容易丢分的词法口诀记成条件反射，语法填空、单选和写作都能稳稳避坑！</p>
+        <div class="trans-grid">
+          ${COURSE.translatorCards.map(c => `
+            <div class="trans-card" onclick="toggleTransCard(this)">
+              <div class="trans-cn">${esc(c.cn)}</div>
+              <div class="trans-cta">先自己默念，点击核对 →</div>
+              <div class="trans-ans">
+                <div class="trans-math">${esc(c.math)}</div>
+                <div class="trans-tip">${esc(c.tip)}</div>
+                ${c.audio ? `<div style="margin-top:6px;"><button type="button" class="speak-btn" data-en="${esc(c.audio)}" onclick="event.stopPropagation(); speakEn(this.dataset.en, this)">🔊 听示范句</button></div>` : ''}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">📚 5 讲从易到难阶梯突破课程表</h2>
+          <button class="primary-btn" style="padding:7px 15px;font-size:0.82rem;" onclick="goView(1)">从第 1 讲开始学 →</button>
+        </div>
+        <div class="lesson-grid">
+          ${COURSE.lessons.map((l, idx) => {
+            const done = donePracticesInLesson(l.id);
+            const tot = l.practices.length;
+            return `
+              <article class="lesson-tile" style="--accent:${ACCENTS[idx % ACCENTS.length]};" onclick="goView(${l.id})">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <span class="tag tag-rose">${esc(l.badge)}</span>
+                  <span class="nav-badge ${done === tot ? 'done' : ''}">巩固 ${done}/${tot}</span>
+                </div>
+                <div class="lesson-tile-title">${esc(l.title)}</div>
+                <div class="lesson-tile-goal">${esc(l.goal)}</div>
+                <div class="lesson-tile-foot">
+                  <span style="color:var(--text-muted);">2 道精讲母题 · 3 道梯度巩固</span>
+                  <span style="color:var(--rose-deep);font-weight:700;">进入学习 →</span>
+                </div>
+              </article>`;
+          }).join('')}
+        </div>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head">
+          <h2 class="sec-h2">🧪 综合诊断过关测（基础 + 进阶双卷）</h2>
+          <span class="sec-badge">每卷 5 题 · 精准定位薄弱讲</span>
+        </div>
+        <div class="quiz-entry-grid">
+          <article class="quiz-entry-card" style="--entry-accent:var(--rose);" onclick="goView('quiz')">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span class="tag tag-rose">基础过关测 · 5 题</span>
+              <span class="nav-badge ${progress.quizBest === COURSE.quiz.length ? 'done' : ''}">${progress.quizBest !== null ? '最高 ' + progress.quizBest + '/' + COURSE.quiz.length : '未测'}</span>
+            </div>
+            <div class="lesson-tile-title">名代数量介五大基本功自检</div>
+            <div class="lesson-tile-goal">每题精准对应 1 讲核心规则，交卷后自动判分并定位需要回看的讲次。</div>
+            <div class="lesson-tile-foot">
+              <span style="color:var(--text-muted);">推荐：学完 5 讲后先测基础版</span>
+              <span style="color:var(--rose-deep);font-weight:700;">开始自测 →</span>
+            </div>
+          </article>
+          <article class="quiz-entry-card" style="--entry-accent:var(--amber);" onclick="goView('quiz-adv')">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span class="tag tag-amber">进阶过关测 · 5 题</span>
+              <span class="nav-badge ${progress.quizAdvBest === COURSE.quizAdv.length ? 'done' : ''}">${progress.quizAdvBest !== null ? '最高 ' + progress.quizAdvBest + '/' + COURSE.quizAdv.length : '未测'}</span>
+            </div>
+            <div class="lesson-tile-title">期中/期末易错陷阱与拔高挑战</div>
+            <div class="lesson-tile-goal">覆盖双复数、双重所有格、its/it's 与介词宾格、物主代词去 the、某天早晚与零介词。</div>
+            <div class="lesson-tile-foot">
+              <span style="color:var(--text-muted);">推荐：基础满分后冲刺高分</span>
+              <span style="color:#9c6222;font-weight:700;">挑战进阶 →</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>`;
+  renderLab();
+}
+
+function renderLesson(lessonId) {
+  const l = COURSE.lessons.find(x => x.id === lessonId);
+  if (!l) { goView('overview'); return; }
+  const idx = COURSE.lessons.findIndex(x => x.id === lessonId);
+  const prev = idx > 0 ? COURSE.lessons[idx - 1] : null;
+  const next = idx < COURSE.lessons.length - 1 ? COURSE.lessons[idx + 1] : null;
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card">
+        <div class="tag-row">
+          <span class="tag tag-rose">${esc(l.badge)}</span>
+          <span class="tag tag-mint">目标：${esc(l.goal)}</span>
+        </div>
+        <h1>${esc(l.title)}</h1>
+      </section>
+
+      <div class="pain-box"><strong>🧭 老师点拨（为什么以前总容易踩坑）：</strong>${fmt(l.painPoint)}</div>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">🗺️ 思维工具图与核心要点</h2><span class="sec-badge">先看图记法则</span></div>
+        ${l.svg && SVGS[l.svg] ? `<div class="svg-frame" style="margin-bottom:14px;">${SVGS[l.svg]}</div>` : ''}
+        <ul class="kp-list">
+          ${l.keyPoints.map(k => `<li>${fmt(k)}</li>`).join('')}
+        </ul>
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">🔍 详细母题精讲（跟着“思路侦探”一步步避坑）</h2><span class="sec-badge">共 ${l.examples.length} 道母题</span></div>
+        ${l.examples.map(ex => `
+          <div class="ex-card">
+            <div class="ex-head">
+              <div class="ex-title">${esc(ex.title)}</div>
+              ${ex.audio ? `<button type="button" class="speak-btn" data-en="${esc(ex.audio)}" onclick="event.stopPropagation(); speakEn(this.dataset.en, this)">🔊 朗读正句</button>` : ''}
+            </div>
+            <div class="ex-q">【题目】\n${esc(ex.q)}</div>
+            <div class="detective-box">
+              <div class="detective-head">🕵️ 思路侦探三步拆解（怎么想到这样选/填的？）</div>
+              <ul class="detective-list">
+                ${ex.detective.map(d => `<li>${fmt(d)}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="sol-box"><strong>【规范解答】</strong>\n${esc(ex.solution)}<div class="sol-ans">✅ 最终答案：${esc(ex.ans)}</div></div>
+          </div>
+        `).join('')}
+      </section>
+
+      <section class="section-box">
+        <div class="sec-head"><h2 class="sec-h2">✏️ 从易到难巩固训练（先动笔，卡壳再逐级点提示！）</h2><span class="sec-badge">共 ${l.practices.length} 题</span></div>
+        ${l.practices.map((p, pi) => {
+          const k = `L${l.id}P${pi}`;
+          const isDone = !!progress.done[k];
+          return `
+            <div class="prac-card ${isDone ? 'done' : ''}" id="pcard-${k}">
+              <div class="prac-top">
+                <span class="tag tag-amber">巩固 ${pi + 1} · ${esc(p.level)}</span>
+                <button type="button" class="done-chk ${isDone ? 'checked' : ''}" id="chk-${k}" onclick="togglePracticeDone(${l.id}, ${pi})">${isDone ? '✓ 已掌握此题' : '○ 标记已掌握'}</button>
+              </div>
+              <div class="prac-q">${esc(p.q)}</div>
+              <div class="hint-bar">
+                <button type="button" class="hint-btn" onclick="toggleHint('h1-${k}', this)">💡 提示 1：帮我找题眼</button>
+                <button type="button" class="hint-btn" onclick="toggleHint('h2-${k}', this)">🧩 提示 2：帮我套规则</button>
+                <button type="button" class="hint-btn btn-sol" onclick="toggleHint('h3-${k}', this)">✅ 查看完整解答</button>
+              </div>
+              <div class="hint-panel hp-1" id="h1-${k}"><strong>题眼提示：</strong>${fmt(p.hint1)}</div>
+              <div class="hint-panel hp-2" id="h2-${k}"><strong>规则提示：</strong>${fmt(p.hint2)}</div>
+              <div class="hint-panel hp-3" id="h3-${k}"><strong>完整解答：</strong>\n${fmt(p.solution)}</div>
+            </div>`;
+        }).join('')}
+      </section>
+
+      <div class="pager">
+        <button class="pager-btn prev" onclick="goView(${prev ? prev.id : "'overview'"})">
+          <div class="pager-dir">← ${prev ? '上一讲' : '返回导学'}</div>
+          <div class="pager-name">${prev ? `第${prev.id}讲 · ${esc(prev.shortTitle)}` : '课程导学与词法实验室'}</div>
+        </button>
+        <button class="pager-btn next" onclick="goView(${next ? next.id : "'quiz'"})">
+          <div class="pager-dir">${next ? '下一讲' : '去测一测'} →</div>
+          <div class="pager-name">${next ? `第${next.id}讲 · ${esc(next.shortTitle)}` : '综合诊断过关测（基础 5 题）'}</div>
+        </button>
+      </div>
+    </div>`;
+}
+
+function getQuizConfig(mode) {
+  if (mode === 'adv') {
+    return {
+      mode: 'adv',
+      items: COURSE.quizAdv,
+      bestKey: 'quizAdvBest',
+      title: '词法核心 · 进阶综合诊断过关测',
+      sub: '聚焦人教版七年级期中/期末高频拔高与易错压轴题，每题对应 1 讲核心思维，交卷后自动判分并精准定位薄弱讲次！',
+      tags: [
+        { cls: 'tag-amber', text: '5 题进阶压轴诊断' },
+        { cls: 'tag-rose', text: '双复数 / 双重所有格 / its与it\'s / 去the / 某天早晚与零介词' }
+      ],
+      passMsg: '太强了！全部 5 道词法进阶陷阱题一次通关，名代数量介已经稳居高分段！'
+    };
+  }
+  return {
+    mode: 'basic',
+    items: COURSE.quiz,
+    bestKey: 'quizBest',
+    title: '词法核心 · 基础综合诊断过关测',
+    sub: '检验 5 讲名词、代词、数词与介词基本功，交卷后自动定位薄弱讲次；通关后可继续挑战进阶过关测！',
+    tags: [
+      { cls: 'tag-rose', text: '5 题精准诊断' },
+      { cls: 'tag-lilac', text: '每题对应 1 讲核心法则' }
+    ],
+    passMsg: '太棒了！全部 5 个词法基础核心关口一次通关，基本功已经稳稳拿捏！'
+  };
+}
+
+function pickQuizOpt(mode, num, oi) {
+  const st = quizStates[mode];
+  if (!st || st.submitted) return;
+  st.answers[num] = oi;
+  renderQuiz(mode);
+}
+function submitQuiz(mode) {
+  const cfg = getQuizConfig(mode);
+  const st = quizStates[mode];
+  st.submitted = true;
+  let score = 0;
+  cfg.items.forEach(q => { if (st.answers[q.num] === q.answer) score++; });
+  if (progress[cfg.bestKey] === null || score > progress[cfg.bestKey]) {
+    progress[cfg.bestKey] = score;
+    saveProg();
+    renderSidebar();
+  }
+  renderQuiz(mode);
+}
+function resetQuiz(mode) {
+  quizStates[mode] = { answers: {}, submitted: false };
+  renderQuiz(mode);
+}
+
+function renderQuiz(mode = 'basic') {
+  const cfg = getQuizConfig(mode);
+  const st = quizStates[mode];
+  const isAdv = mode === 'adv';
+  const letters = ['A', 'B', 'C', 'D'];
+  let score = 0;
+  const weakLessons = [];
+  if (st.submitted) {
+    cfg.items.forEach(q => {
+      if (st.answers[q.num] === q.answer) score++;
+      else weakLessons.push(q.lesson);
+    });
+  }
+  const bestVal = progress[cfg.bestKey];
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="fade-in">
+      <section class="hero-card ${isAdv ? 'adv-hero' : ''}">
+        <div class="tag-row">
+          ${cfg.tags.map(t => `<span class="tag ${t.cls}">${esc(t.text)}</span>`).join('')}
+          ${bestVal !== null ? `<span class="tag tag-mint">历史最高：${bestVal} / ${cfg.items.length}</span>` : ''}
+        </div>
+        <h1>${esc(cfg.title)}</h1>
+        <p class="hero-sub">${esc(cfg.sub)}</p>
+        <div class="quiz-tabs">
+          <button type="button" class="quiz-tab ${!isAdv ? 'active' : ''}" onclick="goView('quiz')">
+            <span>基础过关测（5题）</span>
+            <span class="quiz-tab-badge">${progress.quizBest !== null ? progress.quizBest + '/' + COURSE.quiz.length : '未测'}</span>
+          </button>
+          <button type="button" class="quiz-tab adv ${isAdv ? 'active' : ''}" onclick="goView('quiz-adv')">
+            <span>进阶过关测（5题）</span>
+            <span class="quiz-tab-badge">${progress.quizAdvBest !== null ? progress.quizAdvBest + '/' + COURSE.quizAdv.length : '未测'}</span>
+          </button>
+        </div>
+      </section>
+
+      ${st.submitted ? `
+      <section class="section-box" style="background:linear-gradient(120deg,#f0f9f5,#fcf1f4);border-color:var(--mint-border);">
+        <h2 style="font-size:1.35rem;color:var(--mint-deep);margin-bottom:6px;">本次${isAdv ? '进阶' : '基础'}诊断得分：${score} / ${cfg.items.length}</h2>
+        ${weakLessons.length === 0
+          ? `<p style="font-size:0.92rem;color:var(--text);">${esc(cfg.passMsg)}</p>`
+          : `<p style="font-size:0.9rem;color:var(--text-sub);margin-bottom:10px;">系统定位出需要重点回看的薄弱讲次（点击按钮直接跳回对应讲解）：</p>
+             <div style="display:flex;flex-wrap:wrap;gap:8px;">
+               ${weakLessons.map(lid => {
+                 const l = COURSE.lessons.find(x => x.id === lid);
+                 return `<button type="button" class="hint-btn active" onclick="goView(${lid})">回看第 ${lid} 讲：${esc(l.badge)} →</button>`;
+               }).join('')}
+             </div>`}
+        ${!isAdv ? `<div style="margin-top:12px;"><button type="button" class="primary-btn" style="background:var(--amber);" onclick="goView('quiz-adv')">继续挑战进阶过关测（5题） →</button></div>` : ''}
+      </section>` : ''}
+
+      ${cfg.items.map(q => {
+        const chosen = st.answers[q.num];
+        return `
+          <div class="quiz-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="tag ${isAdv ? 'tag-amber' : 'tag-rose'}">第 ${q.num} 题 · 对应第 ${q.lesson} 讲</span>
+                ${q.tag ? `<span class="tag tag-lilac">${esc(q.tag)}</span>` : ''}
+              </div>
+              ${st.submitted ? `<span class="tag ${chosen === q.answer ? 'tag-mint' : 'tag-rose'}">${chosen === q.answer ? '✓ 正确' : '✗ 需巩固'}</span>` : ''}
+            </div>
+            <div style="font-size:0.95rem;font-weight:700;color:var(--text);white-space:pre-line;">${esc(q.q)}</div>
+            <div class="quiz-opts">
+              ${q.options.map((opt, oi) => {
+                let cls = '';
+                if (st.submitted) {
+                  if (oi === q.answer) cls = 'right';
+                  else if (oi === chosen) cls = 'wrong';
+                } else if (oi === chosen) {
+                  cls = 'sel';
+                }
+                return `
+                  <button type="button" class="q-opt ${cls}" ${st.submitted ? 'disabled' : ''} onclick="pickQuizOpt('${mode}', ${q.num}, ${oi})">
+                    <span class="q-key">${letters[oi]}</span>
+                    <span>${esc(opt)}</span>
+                  </button>`;
+              }).join('')}
+            </div>
+            ${st.submitted ? `<div class="hint-panel hp-3 open" style="margin-top:10px;"><strong>解析（正确答案 ${letters[q.answer]}）：</strong>${esc(q.explain)}</div>` : ''}
+          </div>`;
+      }).join('')}
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
+        ${!st.submitted ? `<button type="button" class="primary-btn" onclick="submitQuiz('${mode}')">提交${isAdv ? '进阶' : '基础'}诊断判分</button>` : ''}
+        <button type="button" class="ghost-btn" onclick="resetQuiz('${mode}')">重新测一次</button>
+        <button type="button" class="ghost-btn" onclick="goView('${isAdv ? 'quiz' : 'quiz-adv'}')">${isAdv ? '切换基础过关测（5题）' : '切换进阶过关测（5题）'}</button>
+        <button type="button" class="ghost-btn" onclick="goView('overview')">返回课程导学</button>
+      </div>
+    </div>`;
+}
+
+function renderAll() {
+  renderSidebar();
+  if (activeView === 'overview') renderOverview();
+  else if (activeView === 'quiz') renderQuiz('basic');
+  else if (activeView === 'quiz-adv') renderQuiz('adv');
+  else renderLesson(activeView);
+}
+
+document.addEventListener('keydown', (e) => {
+  if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  if (typeof activeView === 'number') {
+    if (e.key === 'ArrowLeft' && activeView > 1) goView(activeView - 1);
+    else if (e.key === 'ArrowRight' && activeView < COURSE.lessons.length) goView(activeView + 1);
+    else if (e.key === 'Escape') goView('overview');
+  } else if ((activeView === 'quiz' || activeView === 'quiz-adv') && e.key === 'Escape') {
+    goView('overview');
+  }
+});
+
+syncHash();
+</script>
+</body>
+</html>
